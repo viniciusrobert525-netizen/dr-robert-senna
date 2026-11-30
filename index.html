@@ -903,5 +903,133 @@ function updateStats() {
 }
 </script>
 
+<style>
+.senna-zone {
+  background: linear-gradient(145deg, #240b13, #481322);
+  border: 1px solid #a87936;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 24px 0;
+  color: #fff;
+}
+.senna-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.senna-avatar {
+  width: 105px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d5ad62;
+}
+.senna-question {
+  background: #fff;
+  color: #24151a;
+  padding: 18px;
+  border-radius: 14px;
+  margin-top: 16px;
+}
+.senna-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #d6c8c8;
+  border-radius: 10px;
+  background: #fff;
+  color: #24151a;
+  cursor: pointer;
+}
+.senna-option.selected {
+  border: 2px solid #8c243e;
+  background: #f9e9ed;
+}
+.senna-submit {
+  background: #8c243e;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.senna-feedback {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f5ead3;
+  color: #281b13;
+  display: none;
+}
+</style>
+
+<section class="senna-zone" id="seninha-estudos">
+  <div class="senna-header">
+    <img
+      class="senna-avatar"
+      src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png"
+      alt="Senninha, mascote do Dr. Robert Senna"
+    >
+    <div>
+      <h2>Estude com o Senninha!</h2>
+      <p>Raciocínio clínico começa com uma boa base científica.</p>
+    </div>
+  </div>
+
+  <div class="senna-question">
+    <p><strong>QUESTÃO DEMONSTRATIVA | BIOLOGIA | CITOPLASMA E OSMOSE</strong></p>
+    <p><strong>Dificuldade proposta:</strong> alta.</p>
+    <p>Uma célula animal foi colocada em uma solução cuja concentração de solutos é maior que a do meio intracelular. Após algum tempo, observou-se alteração em seu volume. Esse fenômeno ocorre porque:</p>
+
+    <div id="senna-options">
+      <button class="senna-option" onclick="sennaSelect(this,'A')">A) a célula absorve água por transporte ativo.</button>
+      <button class="senna-option" onclick="sennaSelect(this,'B')">B) a água sai da célula por osmose, em direção ao meio mais concentrado.</button>
+      <button class="senna-option" onclick="sennaSelect(this,'C')">C) os sais saem da célula por difusão facilitada, aumentando seu volume.</button>
+      <button class="senna-option" onclick="sennaSelect(this,'D')">D) a membrana celular impede qualquer movimentação de água.</button>
+      <button class="senna-option" onclick="sennaSelect(this,'E')">E) a célula produz água por respiração celular para equilibrar as concentrações.</button>
+    </div>
+
+    <button class="senna-submit" onclick="sennaCheck()">Conferir resposta</button>
+    <div class="senna-feedback" id="senna-feedback"></div>
+  </div>
+</section>
+
+<script>
+let sennaAnswer = "";
+
+function sennaSelect(button, letter) {
+  sennaAnswer = letter;
+  document.querySelectorAll(".senna-option").forEach(option => {
+    option.classList.remove("selected");
+  });
+  button.classList.add("selected");
+  document.getElementById("senna-feedback").style.display = "none";
+}
+
+function sennaCheck() {
+  const feedback = document.getElementById("senna-feedback");
+
+  if (!sennaAnswer) {
+    feedback.style.display = "block";
+    feedback.innerHTML = "Escolha uma alternativa antes de conferir.";
+    return;
+  }
+
+  feedback.style.display = "block";
+
+  if (sennaAnswer === "B") {
+    feedback.innerHTML = "<strong>Mandou bem! Alternativa correta: B.</strong><br><br>O meio externo é hipertônico em relação ao interior da célula. Por osmose, a água se desloca para o meio mais concentrado em solutos. Assim, a célula animal perde água e diminui de volume.<br><br><strong>Por que as outras estão incorretas?</strong><br>A) Osmose não é transporte ativo e, nesse caso, a água sai da célula.<br>C) A saída de sais não explica o fenômeno descrito.<br>D) A membrana é seletivamente permeável, permitindo a movimentação de água.<br>E) A respiração celular não é o mecanismo responsável pelo equilíbrio osmótico.";
+  } else {
+    feedback.innerHTML = "<strong>Quase lá! A alternativa correta é B.</strong><br><br>Em um meio hipertônico, a água sai da célula por osmose. Revise a diferença entre meios isotônico, hipotônico e hipertônico e tente novamente.";
+  }
+}
+</script>
+
 </body>
 </html>
