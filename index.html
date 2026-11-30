@@ -460,5 +460,309 @@ function sendChat(e){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
+<script>
+(function () {
+  'use strict';
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #pathway h1,
+    #pathway .path h1,
+    .center-screen h1 {
+      color: #ffffff !important;
+    }
+
+    #pathway .entry-card > p,
+    .center-screen .entry-card > p {
+      color: #f5eaf0 !important;
+    }
+
+    .mode-update-card {
+      background: #fff;
+      border: 1px solid #eadde2;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 5px 18px rgba(60, 20, 35, .06);
+    }
+
+    .mode-update-card h3 {
+      color: #70243d;
+      margin: 0 0 8px;
+    }
+
+    .mode-update-card p {
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    .mode-update-card button {
+      background: #70243d;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .uneb-status {
+      background: #fff8e9;
+      border: 1px solid #ead8ad;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      color: #513b20;
+      line-height: 1.6;
+    }
+
+    .uneb-status strong {
+      color: #70243d;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const unebExamBank = {
+    2024: { 1: null, 2: null },
+    2025: { 1: null, 2: null }
+  };
+
+  function isVestibular() {
+    return String(window.currentMode || '')
+      .toLowerCase()
+      .includes('vestibular');
+  }
+
+  function updateEsquentaLabels() {
+    const page = document.getElementById('page-aquecimento');
+
+    if (page) {
+      page.querySelectorAll('h1, h2, h3').forEach(el => {
+        el.textContent = el.textContent
+          .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
+          .replace(/Aquecimento/gi, 'Esquenta');
+      });
+
+      page.querySelectorAll('p, span, button, label').forEach(el => {
+        if (el.children.length === 0) {
+          el.textContent = el.textContent
+            .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
+            .replace(/Aquecimento/gi, 'Esquenta');
+        }
+      });
+    }
+
+    const unebPage = document.getElementById('page-uneb');
+
+    if (unebPage) {
+      unebPage.querySelectorAll('h1, h2, h3, p, span, a, button').forEach(el => {
+        if (el.children.length === 0) {
+          el.textContent = el.textContent
+            .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
+            .replace(/Aquecimento/gi, 'Esquenta');
+        }
+      });
+    }
+  }
+
+  function updateOverview(mode) {
+    const page = document.getElementById('page-overview');
+    if (!page) return;
+
+    const heroButton = page.querySelector('.hero button');
+
+    if (heroButton) {
+      heroButton.textContent = isVestibular()
+        ? 'Explorar vestibulares'
+        : 'Começar estudos';
+
+      heroButton.onclick = function () {
+        showPage(isVestibular() ? 'vestibulares' : 'materias');
+      };
+    }
+
+    const oldModeCard = page.querySelector('#mode-overview-card');
+    if (oldModeCard) oldModeCard.remove();
+
+    const card = document.createElement('section');
+    card.id = 'mode-overview-card';
+    card.className = 'mode-update-card';
+
+    if (isVestibular()) {
+      card.innerHTML = `
+        <h3>Preparação para vestibulares</h3>
+        <p>Organize seus estudos por universidade, conheça os processos seletivos e pratique com foco nas provas que deseja realizar.</p>
+        <button onclick="showPage('vestibulares')">Ver universidades</button>
+        <button onclick="showPage('aquecimento')" style="margin-left:8px">Acessar Esquenta UNEB</button>
+      `;
+    } else {
+      card.innerHTML = `
+        <h3>Preparação para o ENEM</h3>
+        <p>Um ambiente dedicado à estrutura do ENEM, com estudos por área do conhecimento, questões, simulados e acompanhamento do desempenho.</p>
+        <button onclick="showPage('materias')">Acessar conteúdos</button>
+        <button onclick="showPage('simulados')" style="margin-left:8px">Ver simulados</button>
+      `;
+    }
+
+    page.appendChild(card);
+
+    page.querySelectorAll('a, button, .card, .grid-item').forEach(el => {
+      const text = (el.innerText || '').toLowerCase();
+
+      if (!isVestibular() &&
+          (text.includes('uneb') || text.includes('vestibular') ||
+           text.includes('universidade'))) {
+        if (!el.closest('#mode-overview-card')) {
+          el.style.display = 'none';
+        }
+      } else {
+        el.style.display = '';
+      }
+    });
+  }
+
+  function updateNavigation() {
+    const vestibularPages = ['vestibulares', 'uneb', 'aquecimento'];
+
+    document.querySelectorAll('.sidebar [data-page]').forEach(item => {
+      const page = item.getAttribute('data-page');
+      item.style.display =
+        !isVestibular() && vestibularPages.includes(page)
+          ? 'none'
+          : '';
+    });
+
+    document.querySelectorAll('.sidebar').forEach(sidebar => {
+      sidebar.querySelectorAll('.nav-label').forEach(label => {
+        const next = label.nextElementSibling;
+        if (next && next.classList.contains('nav-label')) return;
+
+        let current = next;
+        let hasVisibleItem = false;
+
+        while (current && !current.classList.contains('nav-label')) {
+          if (current.style.display !== 'none') hasVisibleItem = true;
+          current = current.nextElementSibling;
+        }
+
+        label.style.display = hasVisibleItem ? '' : 'none';
+      });
+    });
+
+    updateEsquentaLabels();
+  }
+
+  function updateModeInterface(mode) {
+    updateNavigation();
+    updateOverview(mode);
+    updateEsquentaLabels();
+
+    const modeLabel = document.getElementById('mode-label');
+    if (modeLabel) {
+      modeLabel.textContent = isVestibular()
+        ? 'Preparação para Vestibulares'
+        : 'Preparação para o ENEM';
+    }
+  }
+
+  const originalEnterApp = window.enterApp;
+
+  if (typeof originalEnterApp === 'function') {
+    window.enterApp = function (mode) {
+      originalEnterApp(mode);
+      updateModeInterface(mode);
+    };
+  }
+
+  const originalShowPage = window.showPage;
+
+  if (typeof originalShowPage === 'function') {
+    window.showPage = function (name) {
+      if (!isVestibular() &&
+          ['vestibulares', 'uneb', 'aquecimento'].includes(name)) {
+        name = 'overview';
+      }
+
+      originalShowPage(name);
+      updateNavigation();
+    };
+  }
+
+  window.checkExam = function () {
+    const page = document.getElementById('page-aquecimento');
+    if (!page) return;
+
+    const selects = page.querySelectorAll('select');
+    const yearSelect = page.querySelector('#exam-year') || selects[0];
+    const daySelect = page.querySelector('#exam-day') || selects[1];
+
+    const year = yearSelect ? Number(yearSelect.value) : 2025;
+    const day = daySelect ? Number(daySelect.value) : 1;
+
+    let status = page.querySelector('#uneb-exam-status');
+
+    if (!status) {
+      status = document.createElement('div');
+      status.id = 'uneb-exam-status';
+      status.className = 'uneb-status';
+
+      const target = page.querySelector('.container') || page;
+      target.appendChild(status);
+    }
+
+    if (![2024, 2025].includes(year) || ![1, 2].includes(day)) {
+      status.innerHTML = `
+        <strong>Seleção não reconhecida.</strong>
+        Escolha uma das sessões disponíveis: 2024 ou 2025, Dia 1 ou Dia 2.
+      `;
+      return;
+    }
+
+    const exam = unebExamBank[year][day];
+
+    if (!exam) {
+      status.innerHTML = `
+        <strong>Esquenta UNEB ${year}, Dia ${day}</strong>
+        <p>A sessão foi identificada e sua área digital está preparada.</p>
+        <p>O caderno oficial e o gabarito validado desta sessão ainda precisam ser importados para liberar a resolução.</p>
+        <p>Assim que o conteúdo oficial for inserido, esta área poderá apresentar as questões, registrar as respostas, receber o envio e exibir a correção comentada.</p>
+        <strong>Nenhuma questão fictícia será apresentada como prova oficial.</strong>
+      `;
+      return;
+    }
+
+    status.innerHTML = `
+      <strong>Prova disponível.</strong>
+      O caderno oficial foi carregado para esta sessão.
+    `;
+
+    if (typeof window.startUNEBExam === 'function') {
+      window.startUNEBExam(year, day);
+    }
+  };
+
+  window.startUNEBExam = function (year, day) {
+    const exam = unebExamBank[year] && unebExamBank[year][day];
+
+    if (!exam || !Array.isArray(exam.questions) || !exam.questions.length) {
+      return;
+    }
+
+    const page = document.getElementById('page-aquecimento');
+    const status = page.querySelector('#uneb-exam-status');
+
+    status.innerHTML = `
+      <strong>${exam.title || `UNEB ${year}, Dia ${day}`}</strong>
+      <p>O caderno está carregado. A área de resolução será exibida aqui.</p>
+    `;
+  };
+
+  window.unebExamBank = unebExamBank;
+
+  updateEsquentaLabels();
+
+  console.log('Atualização da plataforma carregada.');
+})();
+</script>
 </body>
 </html>
