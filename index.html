@@ -4,810 +4,461 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10070d">
+<meta name="theme-color" content="#35101f">
 <title>Dr. Robert Senna | Preparação para Medicina</title>
 <style>
 :root{
-  --bg:#10070d;--panel:#1c0c16;--panel2:#29111f;
-  --red:#ff244f;--wine:#8e123d;--gold:#f7c76b;
-  --white:#fff7fa;--muted:#c2aeb9;--border:rgba(255,255,255,.1);
+ --wine:#35101f;--wine2:#571b31;--gold:#d9b66d;--cream:#fff9ef;
+ --ink:#29232a;--muted:#817681;--paper:#fff;--bg:#f5f1f2;
+ --line:#eadfe3;--green:#32765c;--shadow:0 12px 35px #35101f12
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 85% 5%,rgba(142,18,61,.25),transparent 30%),var(--bg);color:var(--white);font-family:Arial, sans-serif;min-height:100vh}
-button,input{font:inherit}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .screen{min-height:100vh}
-#welcome,#login,#choose{
-  display:flex;align-items:center;justify-content:center;padding:25px;
-  background:radial-gradient(circle at 50% 35%,rgba(142,18,61,.35),transparent 48%),#10070d;
-}
-.entry-card{
-  width:min(900px,100%);padding:clamp(24px,5vw,55px);
-  border:1px solid rgba(247,199,107,.4);border-radius:28px;
-  background:linear-gradient(145deg,#321020,#190b15 75%);
-  box-shadow:0 25px 90px #0009;text-align:center;
-}
-.entry-kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
-.entry-card h1{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:18px 0}
-.entry-card h1 span{color:var(--red)}
-.entry-card p{color:var(--muted);line-height:1.7;max-width:650px;margin:12px auto}
-.mascot{
-  width:clamp(145px,25vw,220px);height:clamp(145px,25vw,220px);
-  object-fit:cover;border-radius:50%;border:5px solid var(--gold);
-  box-shadow:0 0 45px #f7c76b33;margin:22px auto;
-}
-.primary,.secondary,.choice{
-  border:0;border-radius:12px;padding:15px 20px;font-weight:800;
-}
-.primary{background:linear-gradient(110deg,var(--red),#a50e42);color:white;box-shadow:0 8px 25px #ff244f33}
-.secondary{background:#ffffff0d;border:1px solid var(--border);color:white}
-.entry-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
-.login-box{max-width:470px;width:100%}
-.field{text-align:left;margin:15px 0}
-.field label{display:block;font-size:12px;color:var(--gold);font-weight:bold;margin-bottom:7px}
-.field input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--border);background:#10070d;color:white}
-.login-box .primary{width:100%;margin-top:12px}
-.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.choice{
-  min-height:190px;text-align:left;color:white;padding:25px;
-  border:1px solid #f7c76b66;
-  background:linear-gradient(145deg,#76283d,#310f21);
-  transition:.2s;
-}
-.choice:nth-child(2){background:linear-gradient(145deg,#8c682c,#382411)}
-.choice:hover{transform:translateY(-4px);border-color:var(--gold)}
-.choice strong{display:block;font-size:22px;margin:14px 0}
-.choice span{font-size:12px;line-height:1.6;color:#fffD}
-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:15px 4%;border-bottom:1px solid var(--border);
-  background:#10070df2;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)
-}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--wine));display:grid;place-items:center;font-size:22px}
-.brand strong{font-size:13px;letter-spacing:1px}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.header-actions button{padding:9px 12px;border-radius:9px;font-size:11px;font-weight:bold}
-.mode-label{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:1px}
-.layout{display:grid;grid-template-columns:230px 1fr;max-width:1450px;margin:auto;min-height:calc(100vh - 75px)}
-aside{padding:24px 15px;border-right:1px solid var(--border)}
-.menu-label{color:#9b8491;font-size:10px;font-weight:bold;letter-spacing:1.4px;margin:15px 10px}
-.nav-btn{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:13px 11px;margin:4px 0;border:1px solid transparent;border-radius:11px;background:transparent;color:#d4c1cb;font-size:12px;font-weight:bold}
-.nav-btn.active,.nav-btn:hover{background:#ff244f1c;border-color:#ff244f55;color:white}
-.nav-btn.active{box-shadow:inset 3px 0 var(--red)}
-.side-note{margin-top:25px;padding:14px;border-radius:13px;background:linear-gradient(145deg,#351023,#1b0b15);border:1px solid #f7c76b33}
-.side-note strong{font-size:11px;color:var(--gold)}
-.side-note p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
-main{padding:30px 4%;min-width:0}
-.page{display:none;animation:fade .25s ease}
+.center-screen{display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 15%,#74304a 0,transparent 34%),linear-gradient(145deg,#210a15,#421629 60%,#24101b);color:white}
+.entry-card{width:min(100%,520px);text-align:center}
+.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}
+.entry-card h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,52px);margin:12px 0}
+.entry-card p{color:#e8dce1;line-height:1.65}
+.mascot{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 15px 25px #0005)}
+.speech{position:relative;background:var(--cream);color:var(--wine);padding:20px;border-radius:22px;margin:8px auto 22px;max-width:440px;font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:var(--shadow)}
+.speech:after{content:"";position:absolute;bottom:-13px;left:48%;border-width:14px 12px 0;border-style:solid;border-color:var(--cream) transparent transparent}
+.btn{border:0;border-radius:12px;padding:13px 18px;background:var(--wine);color:white;font-weight:750;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#32101d}
+.btn.light{background:#f1e7eb;color:var(--wine)}
+.btn.outline{background:transparent;border:1px solid #ffffff66;color:white}
+.btn.block{width:100%}
+.entry-form{background:white;color:var(--ink);padding:25px;border-radius:20px;text-align:left;box-shadow:var(--shadow)}
+.entry-form h2{margin-top:0;color:var(--wine)}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:13px;font-weight:750}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+.path{padding:24px 12px;border:1px solid #ffffff44;border-radius:18px;background:#ffffff12;color:white;text-align:left}
+.path strong{display:block;font: bold 25px Georgia;margin:12px 0}
+.path span{font-size:12px;color:#e7dce1}
+.app{min-height:100vh}
+.topbar{height:68px;background:var(--wine);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #20081225}
+.logo{font: bold 21px Georgia;color:white}
+.logo small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--gold)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.mode-pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;color:#f7e5bd;font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 13px}
+.nav-label{font-size:10px;letter-spacing:1.7px;color:#a2959d;font-weight:800;padding:15px 12px 7px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#5e525b;font-weight:650;margin:2px 0}
+.nav:hover,.nav.active{background:#f4e9ed;color:var(--wine)}
+.nav .ico{width:22px;text-align:center}
+.content{padding:28px;max-width:1250px;width:100%;margin:auto}
+.page{display:none}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
-h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin-bottom:12px}
-h1 span{color:var(--red)}
-.subtitle{color:var(--muted);font-size:13px;line-height:1.7;max-width:700px}
-.hero{padding:30px;border-radius:22px;border:1px solid #ff244f55;background:radial-gradient(circle at 90% 10%,#ff244f33,transparent 35%),linear-gradient(120deg,#301021,#190b15);position:relative;overflow:hidden}
-.hero h1{font-size:clamp(28px,4vw,42px);max-width:700px}
-.hero .primary{margin-top:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.stat,.card,.subject,.topic-card{
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--border);border-radius:15px;padding:18px
-}
-.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:9px}
-.stat strong{font-size:24px;color:var(--gold)}
-.section-heading{margin:27px 0 14px}
-.section-heading h2{font-size:17px}
-.section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card h3{font-size:14px;margin:9px 0}
-.card p{font-size:11px;color:var(--muted);line-height:1.7}
-.card .secondary,.card .primary{margin-top:14px;font-size:11px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#9a6b78;font-weight:850}
+h1,h2,h3{color:var(--wine)}
+h1{font: bold clamp(27px,4vw,39px) Georgia;margin:8px 0 12px}
+h2{font: bold 25px Georgia}
+h3{font-size:17px}
+.muted{color:var(--muted);line-height:1.6}
+.hero{background:linear-gradient(120deg,#35101f,#67243c);color:white;padding:28px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;box-shadow:var(--shadow)}
+.hero h1{color:white}
+.hero p{color:#eadce2;max-width:580px;line-height:1.6}
+.hero img{width:145px;max-height:170px;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px #35101f08}
+.card h3{margin:8px 0}
+.card p{font-size:13px;color:var(--muted);line-height:1.55}
 .card-icon{font-size:25px}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.subject strong{font-size:13px}
-.subject p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
-.subject button{margin-top:12px}
-.topic-card{margin:12px 0}
-.topic-card h3{font-size:15px;color:var(--gold);margin-bottom:8px}
-.topic-card p,.topic-card li{font-size:12px;line-height:1.8;color:#e8dce2}
-.topic-card ul{padding-left:20px;margin-top:8px}
-.notice{padding:14px 16px;border-left:3px solid var(--gold);background:#f7c76b12;border-radius:8px;color:#ead9bd;font-size:11px;line-height:1.7;margin-top:18px}
-.question{background:#fff;color:#24151a;padding:18px;border-radius:14px;margin:16px 0}
-.question h3{font-size:14px;margin-bottom:9px}
-.question p{font-size:13px;line-height:1.65;margin:10px 0}
-.question .origin{font-size:10px;color:#6b5961}
-.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid #d6c8c8;border-radius:9px;background:white;color:#24151a;font-size:12px}
-.option.selected{border:2px solid #8c243e;background:#f9e9ed}
-.feedback{display:none;margin-top:13px;padding:13px;border-radius:9px;background:#f5ead3;color:#281b13;font-size:12px;line-height:1.7}
-.question .primary{background:#8c243e;margin-top:10px}
-.pdf-cover{padding:25px;border:1px solid #d0ad6a;border-radius:15px;background:linear-gradient(145deg,#351023,#170a13);margin:18px 0}
-.pdf-cover .cover-label{font-size:10px;letter-spacing:2px;color:var(--gold)}
-.pdf-cover h2{font-size:25px;margin:12px 0}
-.pdf-cover p{font-size:12px;color:var(--muted);line-height:1.7}
-.pdf-content{background:#fff;color:#251a20;border-radius:13px;padding:clamp(18px,4vw,35px);margin-top:16px}
-.pdf-content h2{font-size:22px;color:#76283d;margin:24px 0 10px}
-.pdf-content h3{font-size:16px;color:#76283d;margin:19px 0 8px}
-.pdf-content p,.pdf-content li{font-size:13px;line-height:1.8;margin:8px 0}
-.pdf-content ul,.pdf-content ol{padding-left:22px}
-.pdf-content .callout{padding:13px;background:#f7edf0;border-left:4px solid #8e123d;margin:15px 0}
-.pdf-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
-.pdf-content td,.pdf-content th{border:1px solid #d8cbd0;padding:9px;text-align:left}
-.pdf-content th{background:#f4e6eb}
-.pdf-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-textarea{width:100%;min-height:130px;background:#160a12;color:white;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px}
-footer{text-align:center;padding:25px;color:#927e89;font-size:10px;border-top:1px solid var(--border)}
-.mobile-menu{display:none}
-@media(max-width:760px){
- .layout{display:block}aside{display:none;border:0;border-bottom:1px solid var(--border);padding:10px 16px}aside.open{display:block}
- main{padding:22px 5%}header{padding:12px 4%}
- .mobile-menu{display:block;background:transparent;color:white;border:1px solid var(--border);padding:8px 10px;border-radius:8px}
- .brand strong{font-size:10px}.brand small{font-size:9px}
- .grid,.subject-grid{grid-template-columns:1fr}
- .stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:19px}.stat small{font-size:8px}
- .choice-grid{grid-template-columns:1fr}.choice{min-height:145px}
- .mode-label{display:none}
+.card-link{cursor:pointer;transition:.2s}
+.card-link:hover{border-color:var(--gold);transform:translateY(-2px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 12px}
+.section-head h2{margin:0}
+.university{border-top:4px solid var(--gold)}
+.university .tag{font-size:10px;letter-spacing:1px;color:#98704b;font-weight:800}
+.notice{background:#fff6e7;border:1px solid #f0dfbc;border-radius:12px;padding:14px;color:#70532c;font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 14px;border-radius:30px;font-weight:700;font-size:13px}
+.tab.active{background:var(--wine);color:white}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar select,.toolbar input{padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border:0}
+.status{font-size:11px;background:#f5edf0;color:#765063;border-radius:20px;padding:6px 9px}
+.status.wait{background:#fff3db;color:#8b6221}
+.topic-card{border-left:4px solid var(--gold)}
+.reader{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);max-width:850px;margin:20px auto;box-shadow:var(--shadow);line-height:1.8}
+.reader .cover{background:linear-gradient(145deg,#35101f,#69253f);color:white;padding:35px;border-radius:14px;margin-bottom:28px}
+.reader .cover h1{color:#f3d89e}
+.reader h2{border-bottom:2px solid #e9d6aa;padding-bottom:8px;margin-top:35px}
+.reader h3{margin-top:25px}
+.reader p,.reader li{line-height:1.8}
+.reader .tip{background:#fff6e6;border-left:4px solid var(--gold);padding:14px;margin:18px 0}
+.reader .mascot-strip{background:#f6edf0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;color:var(--wine)}
+.reader .mascot-strip img{width:64px;height:64px;object-fit:contain}
+.question{background:white;padding:20px;border:1px solid var(--line);border-radius:15px;margin:14px 0}
+.question label{display:block;padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}
+.question label:has(input:checked){background:#f8edf1;border-color:var(--wine)}
+.question input{margin-right:8px}
+.answer{background:#edf7f0;padding:13px;border-radius:10px;margin-top:12px;font-size:13px}
+.mascot-help{position:fixed;right:19px;bottom:18px;z-index:30;border:0;background:var(--gold);border-radius:50%;width:70px;height:70px;box-shadow:0 8px 25px #32101d55;overflow:hidden}
+.mascot-help img{width:100%;height:100%;object-fit:contain}
+.chat-panel{position:fixed;right:18px;bottom:100px;width:min(350px,calc(100vw - 36px));background:white;border-radius:18px;box-shadow:0 15px 50px #20081240;z-index:31;overflow:hidden}
+.chat-head{background:var(--wine);color:white;padding:14px;font-weight:800}
+.chat-body{padding:14px;max-height:300px;overflow:auto;font-size:13px;line-height:1.6}
+.chat-body p{background:#f5edf0;padding:10px;border-radius:12px}
+.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid var(--line)}
+.chat-input input{min-width:0;flex:1;border:1px solid var(--line);padding:10px;border-radius:9px}
+.footer-note{font-size:11px;color:var(--muted);text-align:center;padding:25px}
+.timer{font: bold 26px ui-monospace,monospace;color:var(--wine);background:#f7edf0;border-radius:12px;padding:12px}
+.metric{font: bold 30px Georgia;color:var(--wine)}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:flex;overflow-x:auto;padding:8px;position:sticky;top:68px;z-index:10;border-bottom:1px solid var(--line)}
+ .nav-label{display:none}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}
+ .content{padding:17px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero img{width:105px}
+}
+@media(max-width:520px){
+ .grid,.grid.two{grid-template-columns:1fr}
+ .topbar{padding:0 12px}.logo{font-size:17px}
+ .mode-pill{display:none}
+ .hero{padding:20px}.hero img{width:80px}
+ .path-grid{grid-template-columns:1fr 1fr}
 }
 @media print{
- body{background:white!important;color:#111!important}
- header,aside,footer,.pdf-toolbar,.no-print{display:none!important}
- .layout{display:block}.page{display:none!important}#pdfs{display:block!important}
- #pdf-reader{display:block!important}
- .pdf-content{padding:0;margin:0}
- .pdf-content h2,.pdf-content h3{break-after:avoid}
- .pdf-content p,.pdf-content li{orphans:3;widows:3}
+ body{background:white}
+ .topbar,.sidebar,.mascot-help,.chat-panel,.no-print{display:none!important}
+ .layout{display:block}.content{padding:0;max-width:none}
+ .page{display:none!important}#page-reader{display:block!important}
+ .reader{border:0;box-shadow:none;max-width:none;margin:0;padding:10mm}
+ .reader .cover{break-after:page}
 }
 </style>
 </head>
 <body>
 
-<!-- PRIMEIRO ACESSO -->
-<section id="welcome" class="screen">
-  <div class="entry-card">
-    <div class="entry-kicker">DR. ROBERT SENNA APRESENTA</div>
-    <img class="mascot" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    <h1>O SEU FUTURO NA MEDICINA <span>COMEÇA AQUI.</span></h1>
-    <p>Grandes conquistas começam com uma decisão. O Senninha está pronto para acompanhar sua jornada, organizar seus estudos e ajudar você a chegar mais preparado à prova.</p>
-    <h2 style="color:var(--gold);font-size:clamp(20px,4vw,29px);margin-top:25px">Pra o que vamos nos preparar hoje?</h2>
-    <p>Primeiro, vamos conhecer os ambientes de preparação.</p>
-    <div class="entry-actions">
-      <button class="primary" onclick="finishWelcome()">VAMOS COMEÇAR →</button>
-    </div>
-  </div>
+<!-- BOAS-VINDAS: exibida apenas no primeiro acesso deste navegador -->
+<section id="welcome" class="screen center-screen">
+ <div class="entry-card">
+  <div class="brand">DR. ROBERT SENNA</div>
+  <img class="mascot" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  <h1>Seu futuro começa com uma escolha.</h1>
+  <p>Uma jornada de preparação, conhecimento e propósito rumo à Medicina.</p>
+  <button class="btn gold" onclick="finishWelcome()">Começar minha jornada</button>
+ </div>
 </section>
 
 <!-- LOGIN -->
-<section id="login" class="screen hidden">
-  <div class="entry-card login-box">
-    <img class="mascot" style="width:125px;height:125px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    <div class="entry-kicker">ÁREA DO ESTUDANTE</div>
-    <h1>SEU ACESSO <span>À PLATAFORMA</span></h1>
-    <p>Entre para continuar sua preparação com o Dr. Robert Senna.</p>
-    <form onsubmit="demoLogin(event)">
-      <div class="field"><label for="studentEmail">E-MAIL</label><input id="studentEmail" type="email" placeholder="seuemail@exemplo.com" required></div>
-      <div class="field"><label for="studentPassword">SENHA</label><input id="studentPassword" type="password" placeholder="Digite sua senha" required></div>
-      <button class="primary" type="submit">ENTRAR NA PLATAFORMA →</button>
-    </form>
-    <p style="font-size:10px">Versão demonstrativa. A autenticação segura será conectada em etapa própria.</p>
+<section id="login" class="screen center-screen hidden">
+ <div class="entry-card">
+  <div class="brand">DR. ROBERT SENNA</div>
+  <img class="mascot" style="width:125px;height:125px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  <div class="speech">“Você é o maior projeto da sua vida, Não se distraia!”</div>
+  <div class="entry-form">
+   <h2>Entre na sua jornada</h2>
+   <p class="small">Informe seu Gmail para acessar o ambiente de estudos.</p>
+   <form onsubmit="loginDemo(event)">
+    <div class="field"><label for="gmail">Gmail</label><input id="gmail" type="email" placeholder="seuemail@gmail.com" required></div>
+    <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" required></div>
+    <button class="btn block" type="submit">Continuar</button>
+   </form>
+   <p class="small">Protótipo demonstrativo: este formulário ainda não autentica contas nem armazena senhas. A autenticação segura será conectada ao banco de dados em uma etapa posterior.</p>
   </div>
+ </div>
 </section>
 
-<!-- ESCOLHA DO AMBIENTE -->
-<section id="choose" class="screen hidden">
-  <div class="entry-card">
-    <img class="mascot" style="width:125px;height:125px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    <div class="entry-kicker">ESCOLHA SUA ESTRATÉGIA</div>
-    <h1>QUAL É O SEU <span>PRÓXIMO DESAFIO?</span></h1>
-    <p>Selecione o ambiente que corresponde à sua preparação. Você poderá trocar de modalidade sempre que quiser.</p>
-    <div class="choice-grid">
-      <button class="choice" onclick="enterMode('vestibular')">
-        <div style="font-size:32px">🎓</div>
-        <strong>VESTIBULAR</strong>
-        <span>Instituições, bancas, editais, provas anteriores e preparação direcionada.</span>
-      </button>
-      <button class="choice" onclick="enterMode('enem')">
-        <div style="font-size:32px">📘</div>
-        <strong>ENEM</strong>
-        <span>Áreas do conhecimento, competências, habilidades, redação e preparação com foco na TRI.</span>
-      </button>
+<!-- ESCOLHA DA MODALIDADE -->
+<section id="pathway" class="screen center-screen hidden">
+ <div class="entry-card">
+  <div class="brand">DR. ROBERT SENNA</div>
+  <img class="mascot" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  <h1>Para o que vamos nos preparar hoje?</h1>
+  <p>Escolha sua modalidade. Você poderá alterá-la dentro da plataforma quando quiser.</p>
+  <div class="path-grid">
+   <button class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, habilidades e preparação por área.</span></button>
+   <button class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica por universidade e banca.</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- APLICAÇÃO -->
+<div id="app" class="app hidden">
+ <header class="topbar">
+  <div class="logo">Dr. Robert Senna <small>PREPARAÇÃO PARA MEDICINA</small></div>
+  <div class="top-actions">
+   <span id="mode-label" class="mode-pill">Vestibular</span>
+   <button class="btn gold" style="padding:9px 12px;font-size:12px" onclick="showPage('pathway')">Alterar modalidade</button>
+  </div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="nav-label">PLATAFORMA</div>
+   <button class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
+   <button class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
+   <button class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
+   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Aquecimento</button>
+   <button class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
+   <button class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
+   <button class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
+   <button class="nav" data-page="simulados" onclick="showPage('simulados')"><span class="ico">⏱️</span> Simulados</button>
+   <button class="nav" data-page="desempenho" onclick="showPage('desempenho')"><span class="ico">📈</span> Meu desempenho</button>
+   <div class="nav-label">CONTA</div>
+   <button class="nav" onclick="showPage('pathway')"><span class="ico">⇄</span> Trocar modalidade</button>
+   <button class="nav" onclick="logout()"><span class="ico">↪</span> Sair</button>
+  </aside>
+
+  <main class="content">
+   <section id="page-overview" class="page active">
+    <div class="hero">
+     <div><div class="eyebrow" style="color:#e5c982">SUA JORNADA PARA A MEDICINA</div>
+      <h1>Conhecimento constrói caminhos.</h1>
+      <p id="welcome-user">Bem-vindo ao Dr. Robert Senna. Organize seus estudos, acompanhe sua evolução e prepare-se com estratégia.</p>
+      <button class="btn gold" onclick="showPage('vestibulares')">Explorar vestibulares</button>
+     </div>
+     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
     </div>
-  </div>
-</section>
-
-<!-- PLATAFORMA -->
-<div id="platform" class="screen hidden">
-<header>
-  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-  <div class="brand">
-    <div class="logo">✚</div>
-    <div><strong>DR. ROBERT SENNA</strong><small>PLATAFORMA DE PREPARAÇÃO</small></div>
-  </div>
-  <div class="header-actions">
-    <span class="mode-label" id="modeLabel">AMBIENTE</span>
-    <button class="secondary" onclick="showChooser()">TROCAR AMBIENTE</button>
-    <button class="secondary" onclick="logout()">SAIR</button>
-  </div>
-</header>
-
-<div class="layout">
-<aside id="sidebar">
-  <div class="menu-label">CENTRAL DE ESTUDOS</div>
-  <button class="nav-btn active" data-page="overview" onclick="showPage('overview')">⌂ Visão Geral</button>
-  <button class="nav-btn" data-page="library" onclick="showPage('library')">📚 Biblioteca de Estudos</button>
-  <button class="nav-btn" data-page="pdfs" onclick="showPage('pdfs')">📄 Biblioteca de PDFs</button>
-  <button class="nav-btn" data-page="questions" onclick="showPage('questions')">✍️ Banco de Questões</button>
-  <button class="nav-btn" data-page="simulations" onclick="showPage('simulations')">⏱️ Simulados</button>
-  <button class="nav-btn" data-page="essay" onclick="showPage('essay')">📝 Redação</button>
-  <div class="menu-label">ACOMPANHAMENTO</div>
-  <button class="nav-btn" data-page="performance" onclick="showPage('performance')">📈 Meu Desempenho</button>
-  <div class="side-note"><strong>🎯 FOCO: MEDICINA</strong><p>Consistência, estratégia e prática qualificada. Cada sessão de estudo aproxima você do seu objetivo.</p></div>
-</aside>
-
-<main>
-<!-- VISÃO GERAL: SOMENTE TÓPICOS E ATALHOS, SEM QUESTÕES -->
-<section class="page active" id="overview">
-  <div class="hero">
-    <div class="eyebrow" id="overviewTag">SUA CENTRAL DE PREPARAÇÃO</div>
-    <h1>SEU PRÓXIMO PASSO COMEÇA <span>AGORA.</span></h1>
-    <p class="subtitle" id="overviewText">Organize seus estudos, explore os conteúdos e acompanhe sua evolução rumo à Medicina.</p>
-    <button class="primary" onclick="showPage('library')">EXPLORAR CONTEÚDOS →</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><small>QUESTÕES RESPONDIDAS</small><strong id="totalQuestions">0</strong></div>
-    <div class="stat"><small>ACERTOS</small><strong id="totalCorrect">0</strong></div>
-    <div class="stat"><small>APROVEITAMENTO</small><strong id="totalRate">0%</strong></div>
-  </div>
-  <div class="section-heading"><h2>Mapa de estudos</h2><p>Selecione uma área para acessar as disciplinas e os assuntos.</p></div>
-  <div class="grid" id="overviewAreas"></div>
-  <div class="notice">A Visão Geral foi reservada para organização, tópicos e acompanhamento. As questões ficam exclusivamente no Banco de Questões.</div>
-</section>
-
-<!-- BIBLIOTECA DE ESTUDOS -->
-<section class="page" id="library">
-  <div class="eyebrow">CONTEÚDO ORGANIZADO</div>
-  <h1>BIBLIOTECA <span>DE ESTUDOS</span></h1>
-  <p class="subtitle">Escolha uma área, depois uma disciplina e avance pelos assuntos e subassuntos.</p>
-  <div id="studyAreas" class="grid" style="margin-top:20px"></div>
-  <div id="studyDetail" class="card hidden" style="margin-top:20px"></div>
-</section>
-
-<!-- PDFs -->
-<section class="page" id="pdfs">
-  <div class="eyebrow">MATERIAL DIDÁTICO</div>
-  <h1>BIBLIOTECA DE <span>PDFs</span></h1>
-  <p class="subtitle">Cadernos temáticos organizados por área, disciplina e assunto.</p>
-  <div class="pdf-cover">
-    <div class="cover-label">DR. ROBERT SENNA • CADERNO TEMÁTICO Nº 001</div>
-    <h2>CITOLOGIA</h2>
-    <p>Fundamentos celulares, membranas, organelas, metabolismo, divisão celular e aplicações em questões de vestibulares e ENEM.</p>
-    <div class="pdf-toolbar no-print">
-      <button class="primary" onclick="openPdf()">ABRIR CADERNO COMPLETO →</button>
+    <div class="section-head"><h2>Seu ambiente de preparação</h2></div>
+    <div class="grid">
+     <div class="card card-link" onclick="showPage('vestibulares')"><div class="card-icon">🎓</div><h3>Vestibulares</h3><p>Áreas específicas para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</p></div>
+     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos organizados por área, disciplina e assunto.</p></div>
+     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca temática</h3><p>Materiais aprofundados, organizados por assunto.</p></div>
+     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Aquecimento UNEB</h3><p>Seleção de provas reais por edição e dia, quando validadas.</p></div>
+     <div class="card card-link" onclick="showPage('questoes')"><div class="card-icon">✍️</div><h3>Banco de questões</h3><p>Questões individuais organizadas por disciplina e origem.</p></div>
+     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📈</div><h3>Meu desempenho</h3><p>Resultados e evolução das atividades registradas.</p></div>
     </div>
-  </div>
-  <div id="pdf-reader" class="hidden">
-    <div class="pdf-toolbar no-print">
-      <button class="secondary" onclick="closePdf()">← VOLTAR À BIBLIOTECA</button>
-      <button class="primary" onclick="window.print()">IMPRIMIR / SALVAR COMO PDF</button>
+    <div class="notice">O conteúdo desta versão é uma estrutura inicial. Provas oficiais, gabaritos e estatísticas só serão publicados após conferência das fontes e dos documentos correspondentes.</div>
+   </section>
+
+   <section id="page-vestibulares" class="page">
+    <div class="eyebrow">MODALIDADE VESTIBULAR</div><h1>Escolha sua universidade</h1>
+    <p class="muted">Cada instituição terá uma preparação própria, respeitando o formato de prova, os conteúdos e os critérios de seleção.</p>
+    <div class="grid">
+     <div class="card university card-link" onclick="showPage('uneb')"><div class="tag">PRIORIDADE DE DESENVOLVIMENTO</div><h2>UNEB</h2><p>Preparação específica, provas anteriores, aquecimento e análise.</p><button class="btn">Acessar UNEB</button></div>
+     <div class="card university"><h2>UESB</h2><p>Área reservada para organização de provas, conteúdos e recorrência.</p><span class="status wait">Conteúdo em preparação</span></div>
+     <div class="card university"><h2>FUVEST</h2><p>Área reservada para preparação específica e etapas do processo seletivo.</p><span class="status wait">Conteúdo em preparação</span></div>
+     <div class="card university"><h2>UEMG</h2><p>Área reservada para provas, conteúdos e estratégias.</p><span class="status wait">Conteúdo em preparação</span></div>
+     <div class="card university"><h2>UNIMONTES</h2><p>Área reservada para organização específica do vestibular.</p><span class="status wait">Conteúdo em preparação</span></div>
     </div>
-    <article class="pdf-content">
-      <div style="text-align:center;padding:15px 0 25px;border-bottom:2px solid #8e123d">
-        <p style="letter-spacing:3px;font-size:10px;color:#8e123d;font-weight:bold">DR. ROBERT SENNA</p>
-        <h1 style="color:#76283d;font-size:32px;margin:12px 0">CITOLOGIA</h1>
-        <p style="font-weight:bold">Caderno de estudo aprofundado • Biologia</p>
-        <p>Preparação para ENEM e vestibulares</p>
-      </div>
+   </section>
 
-      <h2>1. Introdução à Citologia</h2>
-      <p>A Citologia é a área da Biologia que estuda as células, suas estruturas, seu funcionamento e sua participação na organização dos seres vivos. A célula é considerada a unidade estrutural e funcional dos organismos celulares.</p>
-      <p>Os seres vivos podem ser unicelulares, formados por uma única célula, ou pluricelulares, constituídos por muitas células que podem apresentar especialização e atuar de maneira integrada.</p>
-      <div class="callout"><strong>Ideia central:</strong> compreender a célula exige relacionar estrutura e função. Em questões contextualizadas, uma alteração em uma organela ou membrana pode produzir consequências em todo o funcionamento celular.</div>
+   <section id="page-uneb" class="page">
+    <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
+    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></div>
+    <div class="grid two">
+     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Aquecimento</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
+     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Estudo aprofundado por disciplina e assunto.</p></div>
+     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca de PDFs</h3><p>Materiais temáticos organizados por assunto.</p></div>
+     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📊</div><h3>Meu desempenho</h3><p>Resultados, histórico e comparação de tentativas.</p></div>
+    </div>
+    <div class="notice">As provas serão identificadas por ano, edição e dia. A disponibilização depende da obtenção do caderno original e da verificação do gabarito e das permissões de reprodução.</div>
+   </section>
 
-      <h2>2. Teoria celular</h2>
-      <p>A teoria celular consolidou princípios fundamentais para a compreensão dos seres vivos. Em sua formulação clássica, estabelece que:</p>
-      <ul>
-        <li>os seres vivos são constituídos por uma ou mais células;</li>
-        <li>a célula é a unidade básica estrutural e funcional dos organismos;</li>
-        <li>novas células surgem a partir de células preexistentes.</li>
-      </ul>
-      <p>A teoria celular foi construída a partir do desenvolvimento da microscopia e das observações de diferentes pesquisadores. A compreensão moderna também reconhece que a célula contém informação hereditária e participa da transmissão dessa informação durante a divisão celular.</p>
+   <section id="page-aquecimento" class="page">
+    <div class="eyebrow">TREINO DE PROVA</div><h1>Aquecimento UNEB</h1>
+    <p class="muted">Selecione a edição e o dia da prova. A experiência digital será habilitada para cada caderno real validado.</p>
+    <div class="card">
+     <h3>Configurar sua prova</h3>
+     <div class="toolbar">
+      <select id="exam-year"><option value="">Selecione o ano</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
+      <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1</option><option value="2">Dia 2</option></select>
+      <button class="btn" onclick="checkExam()">Verificar disponibilidade</button>
+     </div>
+     <div id="exam-result" style="margin-top:18px"></div>
+    </div>
+    <div class="section-head"><h2>Como será a realização digital</h2></div>
+    <div class="grid two">
+     <div class="card"><h3>⏱️ Cronômetro</h3><p>Tempo total e registro do tempo utilizado em cada questão.</p></div>
+     <div class="card"><h3>📝 Cartão-resposta</h3><p>Marcação digital, revisão e navegação entre questões.</p></div>
+     <div class="card"><h3>✅ Correção automática</h3><p>Conferência com gabarito oficial validado após o envio.</p></div>
+     <div class="card"><h3>📈 Análise</h3><p>Acertos, erros, tempo por questão e comparação entre tentativas.</p></div>
+    </div>
+   </section>
 
-      <h2>3. Tipos celulares</h2>
-      <h3>3.1 Células procarióticas</h3>
-      <p>As células procarióticas não apresentam núcleo delimitado por membrana. Seu material genético encontra-se em uma região denominada nucleoide. Em geral, possuem membrana plasmática, citoplasma, ribossomos e podem apresentar parede celular.</p>
-      <p>Bactérias e arqueias são organismos procariontes. Não apresentam organelas membranosas como mitocôndrias, retículo endoplasmático e complexo golgiense.</p>
-      <h3>3.2 Células eucarióticas</h3>
-      <p>As células eucarióticas apresentam núcleo delimitado pela carioteca e compartimentos internos especializados. Estão presentes em animais, plantas, fungos e protistas.</p>
-      <table>
-        <tr><th>Característica</th><th>Procariótica</th><th>Eucariótica</th></tr>
-        <tr><td>Núcleo delimitado</td><td>Não.</td><td>Sim.</td></tr>
-        <tr><td>Organelas membranosas</td><td>Ausentes.</td><td>Presentes em geral.</td></tr>
-        <tr><td>Material genético</td><td>Região do nucleoide.</td><td>Principalmente no núcleo.</td></tr>
-        <tr><td>Exemplos</td><td>Bactérias e arqueias.</td><td>Animais, plantas, fungos e protistas.</td></tr>
-      </table>
+   <section id="page-materias" class="page">
+    <div class="eyebrow">CONTEÚDO ACADÊMICO</div><h1>Estudo por matéria</h1>
+    <p class="muted">Escolha a área, a disciplina e o assunto para organizar seu estudo.</p>
+    <div class="toolbar">
+     <select id="area-select" onchange="renderSubjects()"><option>Ciências da Natureza</option><option>Matemática</option><option>Linguagens</option><option>Ciências Humanas</option></select>
+     <select id="subject-select" onchange="renderTopics()"></select>
+    </div>
+    <div id="topics-list" class="grid two"></div>
+   </section>
 
-      <h2>4. Membrana plasmática</h2>
-      <p>A membrana plasmática delimita a célula e controla as trocas entre os meios intra e extracelular. Seu modelo estrutural é conhecido como mosaico fluido. A membrana é formada principalmente por uma bicamada de fosfolipídios, proteínas e, em determinadas células, carboidratos associados a lipídios e proteínas.</p>
-      <h3>4.1 Permeabilidade seletiva</h3>
-      <p>A membrana não permite a passagem irrestrita de todas as substâncias. A entrada e a saída de materiais dependem de fatores como tamanho, carga elétrica, solubilidade em lipídios, gradientes de concentração e presença de proteínas transportadoras.</p>
-      <h3>4.2 Transporte passivo</h3>
-      <ul>
-        <li><strong>Difusão simples:</strong> passagem de partículas a favor do gradiente de concentração, sem gasto direto de ATP.</li>
-        <li><strong>Difusão facilitada:</strong> passagem a favor do gradiente com auxílio de proteínas da membrana, sem gasto direto de ATP.</li>
-        <li><strong>Osmose:</strong> deslocamento de água através de uma membrana seletivamente permeável, em resposta a diferenças de potencial hídrico entre os meios.</li>
-      </ul>
-      <h3>4.3 Transporte ativo</h3>
-      <p>O transporte ativo ocorre contra um gradiente eletroquímico e requer energia, direta ou indiretamente. Um exemplo é a bomba de sódio e potássio, que participa da manutenção dos gradientes desses íons em muitas células animais.</p>
-      <h3>4.4 Meios hipotônico, isotônico e hipertônico</h3>
-      <table>
-        <tr><th>Meio externo</th><th>Movimento líquido de água</th><th>Possível efeito na célula animal</th></tr>
-        <tr><td>Hipotônico</td><td>Entrada de água.</td><td>Inchaço e possível lise.</td></tr>
-        <tr><td>Isotônico</td><td>Sem movimento líquido predominante.</td><td>Volume relativamente estável.</td></tr>
-        <tr><td>Hipertônico</td><td>Saída de água.</td><td>Encolhimento celular.</td></tr>
-      </table>
-      <div class="callout"><strong>Atenção:</strong> osmose é o movimento da água, não o transporte de sais. Em um meio externo hipertônico, a água tende a sair da célula animal.</div>
+   <section id="page-biblioteca" class="page">
+    <div class="eyebrow">BIBLIOTECA TEMÁTICA</div><h1>Materiais de estudo</h1>
+    <p class="muted">Cada assunto terá seu próprio material aprofundado, com identidade visual, explicações, ilustrações e questões de fixação.</p>
+    <div class="notice">Os materiais desta versão são prévias autorais de conteúdo. A coleção será ampliada em cadernos independentes. O botão de impressão permite salvar a página de leitura em PDF pelo navegador.</div>
+    <div class="section-head"><h2>Coleção de Citologia</h2></div>
+    <div id="pdf-list" class="grid two"></div>
+   </section>
 
-      <h2>5. Citoplasma e organelas</h2>
-      <p>O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Nele estão o citosol, estruturas celulares e organelas.</p>
-      <h3>5.1 Ribossomos</h3>
-      <p>São estruturas responsáveis pela síntese de proteínas. Podem estar livres no citosol ou associados ao retículo endoplasmático rugoso.</p>
-      <h3>5.2 Retículo endoplasmático rugoso</h3>
-      <p>Apresenta ribossomos aderidos à sua superfície e participa da síntese e do processamento inicial de proteínas destinadas à secreção, às membranas ou a determinados compartimentos celulares.</p>
-      <h3>5.3 Retículo endoplasmático liso</h3>
-      <p>Participa da síntese de lipídios, de processos de detoxificação celular e, em células especializadas, do armazenamento de cálcio.</p>
-      <h3>5.4 Complexo golgiense</h3>
-      <p>Modifica, organiza e direciona moléculas. Participa da formação de vesículas de secreção e da produção de estruturas como os lisossomos.</p>
-      <h3>5.5 Lisossomos</h3>
-      <p>Contêm enzimas que atuam na digestão intracelular. Participam da degradação de partículas incorporadas pela célula e da reciclagem de componentes celulares.</p>
-      <h3>5.6 Mitocôndrias</h3>
-      <p>Participam da respiração celular aeróbia e da produção de ATP. Apresentam dupla membrana, sendo a membrana interna dobrada em cristas. A matriz mitocondrial contém enzimas, DNA e ribossomos próprios.</p>
-      <h3>5.7 Cloroplastos</h3>
-      <p>Presentes em plantas e algas, participam da fotossíntese. Possuem clorofila organizada em membranas internas chamadas tilacoides, que formam pilhas denominadas grana.</p>
-      <h3>5.8 Peroxissomos</h3>
-      <p>Contêm enzimas envolvidas em reações de oxidação e na degradação do peróxido de hidrogênio, substância potencialmente prejudicial à célula.</p>
-      <h3>5.9 Centríolos e citoesqueleto</h3>
-      <p>Os centríolos participam da organização de estruturas relacionadas à divisão celular em muitos organismos. O citoesqueleto contribui para a forma, sustentação, movimentação e transporte intracelular.</p>
+   <section id="page-reader" class="page">
+    <div class="toolbar no-print"><button class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
+    <article id="reader-content" class="reader"></article>
+   </section>
 
-      <h2>6. Núcleo celular</h2>
-      <p>O núcleo das células eucarióticas abriga a maior parte do DNA celular. É envolvido pelo envelope nuclear, que apresenta poros responsáveis pela comunicação entre núcleo e citoplasma.</p>
-      <ul>
-        <li><strong>Cromatina:</strong> associação de DNA e proteínas.</li>
-        <li><strong>Cromossomos:</strong> estruturas de organização do material genético, especialmente evidentes durante a divisão celular.</li>
-        <li><strong>Nucléolo:</strong> região relacionada à produção de RNA ribossômico e à montagem inicial das subunidades ribossômicas.</li>
-      </ul>
+   <section id="page-questoes" class="page">
+    <div class="eyebrow">PRÁTICA INDIVIDUAL</div><h1>Banco de questões</h1>
+    <p class="muted">Questões avulsas não são simulados. Cada item terá identificação de origem, disciplina e assunto.</p>
+    <div class="toolbar">
+     <select id="question-filter" onchange="filterQuestions()"><option value="all">Todas as questões</option><option value="Biologia">Biologia</option><option value="Química">Química</option><option value="Física">Física</option></select>
+     <span class="status">Questões autorais de demonstração</span>
+    </div>
+    <div id="question-list"></div>
+   </section>
 
-      <h2>7. Metabolismo energético</h2>
-      <h3>7.1 ATP</h3>
-      <p>O ATP é uma molécula que participa da transferência de energia em processos celulares. Sua hidrólise pode fornecer energia para atividades como transporte ativo, síntese de moléculas e movimento.</p>
-      <h3>7.2 Respiração celular</h3>
-      <p>Na respiração aeróbia, moléculas orgânicas são degradadas e a energia liberada é utilizada na produção de ATP. A glicólise ocorre no citosol. Etapas posteriores ocorrem na mitocôndria em células eucarióticas.</p>
-      <h3>7.3 Fotossíntese</h3>
-      <p>Na fotossíntese, organismos autotróficos convertem energia luminosa em energia química. Nos cloroplastos, as reações dependentes de luz ocorrem nas membranas dos tilacoides, enquanto o ciclo de Calvin ocorre no estroma.</p>
+   <section id="page-simulados" class="page">
+    <div class="eyebrow">TREINO E CONSISTÊNCIA</div><h1>Simulados</h1>
+    <div class="card"><h3>Monte sua sessão de treino</h3><p>Esta área será integrada aos cadernos oficiais validados e aos conjuntos de questões autorais.</p><div class="toolbar"><select><option>Treino por disciplina</option><option>Treino misto</option><option>Prova completa</option></select><button class="btn" onclick="alert('A montagem de simulados será habilitada quando o banco de questões estiver cadastrado.')">Preparar simulado</button></div></div>
+   </section>
 
-      <h2>8. Divisão celular</h2>
-      <h3>8.1 Ciclo celular</h3>
-      <p>O ciclo celular compreende a intérfase e a fase de divisão. Na intérfase, a célula cresce, realiza atividades metabólicas e duplica seu DNA antes da divisão.</p>
-      <h3>8.2 Mitose</h3>
-      <p>A mitose é um processo de divisão nuclear que, em condições usuais, origina duas células-filhas com o mesmo número de cromossomos da célula inicial. É importante para crescimento, renovação e reparação de tecidos.</p>
-      <h3>8.3 Meiose</h3>
-      <p>A meiose envolve duas divisões celulares após uma única duplicação do DNA e, em geral, produz quatro células com metade do número de cromossomos da célula inicial. É fundamental para a formação de gametas em animais e contribui para a variabilidade genética.</p>
-      <table>
-        <tr><th>Aspecto</th><th>Mitose</th><th>Meiose</th></tr>
-        <tr><td>Número de divisões</td><td>Uma.</td><td>Duas.</td></tr>
-        <tr><td>Células resultantes</td><td>Geralmente duas.</td><td>Geralmente quatro.</td></tr>
-        <tr><td>Número de cromossomos</td><td>Conservado.</td><td>Reduzido à metade.</td></tr>
-        <tr><td>Função geral</td><td>Crescimento e renovação.</td><td>Formação de células reprodutivas e variabilidade.</td></tr>
-      </table>
-
-      <h2>9. Como o tema pode aparecer em provas</h2>
-      <p>Citologia pode ser explorada por meio de situações-problema que relacionem estruturas celulares a processos fisiológicos, ambientais e tecnológicos. Entre os formatos possíveis estão:</p>
-      <ul>
-        <li>interpretação de experimentos sobre osmose e permeabilidade de membranas;</li>
-        <li>relação entre organelas e suas funções metabólicas;</li>
-        <li>análise de alterações na produção de ATP e suas consequências;</li>
-        <li>comparação entre células procarióticas e eucarióticas;</li>
-        <li>interpretação de esquemas de mitose e meiose;</li>
-        <li>associação entre fotossíntese, respiração celular e fluxo de energia.</li>
-      </ul>
-      <div class="callout"><strong>Nota de rigor:</strong> esta seção apresenta possibilidades de abordagem didática. Não afirma frequência, incidência ou cobrança específica por instituição, ano ou banca. Essas informações só serão incluídas após análise de provas identificadas e verificadas.</div>
-
-      <h2>10. Síntese para revisão</h2>
-      <ul>
-        <li>A célula é a unidade estrutural e funcional dos seres vivos celulares.</li>
-        <li>Procariontes não possuem núcleo delimitado por membrana.</li>
-        <li>A membrana plasmática apresenta permeabilidade seletiva.</li>
-        <li>Osmose corresponde ao movimento de água através de uma membrana seletiva.</li>
-        <li>Mitocôndrias participam da respiração celular aeróbia.</li>
-        <li>Cloroplastos realizam fotossíntese em plantas e algas.</li>
-        <li>Mitose conserva o número de cromossomos; meiose o reduz à metade.</li>
-      </ul>
-
-      <h2>11. Glossário essencial</h2>
-      <p><strong>ATP:</strong> molécula envolvida na transferência de energia celular.</p>
-      <p><strong>Osmose:</strong> movimento de água através de membrana seletivamente permeável.</p>
-      <p><strong>Organelas:</strong> estruturas celulares especializadas em determinadas funções.</p>
-      <p><strong>Permeabilidade seletiva:</strong> propriedade de controlar a passagem de substâncias.</p>
-      <p><strong>Respiração celular:</strong> conjunto de processos metabólicos de obtenção de energia a partir de moléculas orgânicas.</p>
-
-      <h2>12. Referências de estudo</h2>
-      <p>Material didático autoral do Dr. Robert Senna, elaborado para fins educacionais. A organização conceitual deverá ser complementada, na versão final da biblioteca, por referências bibliográficas e alinhamento aos programas oficiais de cada processo seletivo.</p>
-      <div style="border-top:2px solid #8e123d;margin-top:25px;padding-top:15px;text-align:center">
-        <strong style="color:#76283d">DR. ROBERT SENNA</strong>
-        <p>Estude com estratégia. Avance com consistência.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- BANCO DE QUESTÕES: ÁREA EXCLUSIVA -->
-<section class="page" id="questions">
-  <div class="eyebrow">PRÁTICA E RESOLUÇÃO COMENTADA</div>
-  <h1>BANCO DE <span>QUESTÕES</span></h1>
-  <p class="subtitle">As questões abaixo são autorais e demonstrativas. Questões oficiais serão identificadas por instituição, ano e prova somente após verificação da origem.</p>
-  <div class="notice">As quatro questões desta versão foram preservadas do material anterior. Elas não são reproduções de provas oficiais.</div>
-
-  <div class="question" data-answer="B">
-    <h3>Questão 1 | Biologia | Citologia e osmose</h3>
-    <p class="origin">Autoria: Dr. Robert Senna. Questão autoral demonstrativa.</p>
-    <p>Uma célula animal foi colocada em uma solução cuja concentração de solutos é maior que a do meio intracelular. Após algum tempo, observou-se alteração em seu volume. Esse fenômeno ocorre porque:</p>
-    <button class="option" onclick="selectOption(this,'A')">A) a célula absorve água por transporte ativo.</button>
-    <button class="option" onclick="selectOption(this,'B')">B) a água sai da célula por osmose, em direção ao meio mais concentrado.</button>
-    <button class="option" onclick="selectOption(this,'C')">C) os sais saem da célula por difusão facilitada, aumentando seu volume.</button>
-    <button class="option" onclick="selectOption(this,'D')">D) a membrana celular impede qualquer movimentação de água.</button>
-    <button class="option" onclick="selectOption(this,'E')">E) a célula produz água por respiração celular para equilibrar as concentrações.</button>
-    <button class="primary" onclick="checkQuestion(this)">CONFERIR RESPOSTA</button>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-answer="B">
-    <h3>Questão 2 | Biologia | Metabolismo energético</h3>
-    <p class="origin">Autoria: Dr. Robert Senna. Questão autoral de treino.</p>
-    <p>Em uma célula eucariótica, a inibição da cadeia transportadora de elétrons localizada na membrana interna da mitocôndria compromete diretamente a produção de ATP por fosforilação oxidativa. Uma consequência esperada dessa inibição é</p>
-    <button class="option" onclick="selectOption(this,'A')">A) o aumento da produção de ATP pela cadeia respiratória.</button>
-    <button class="option" onclick="selectOption(this,'B')">B) a redução da disponibilidade de ATP para processos celulares.</button>
-    <button class="option" onclick="selectOption(this,'C')">C) a interrupção imediata da glicólise no citoplasma.</button>
-    <button class="option" onclick="selectOption(this,'D')">D) a transformação das mitocôndrias em organelas fotossintéticas.</button>
-    <button class="option" onclick="selectOption(this,'E')">E) o aumento da síntese de proteínas nos ribossomos.</button>
-    <button class="primary" onclick="checkQuestion(this)">CONFERIR RESPOSTA</button>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-answer="C">
-    <h3>Questão 3 | Química | Soluções e diluição</h3>
-    <p class="origin">Autoria: Dr. Robert Senna. Questão autoral de treino.</p>
-    <p>Em um laboratório, um estudante precisa preparar 500 mL de uma solução aquosa de concentração 0,20 mol/L, utilizando uma solução estoque de concentração 2,0 mol/L. Qual volume da solução estoque deve ser utilizado?</p>
-    <button class="option" onclick="selectOption(this,'A')">A) 10 mL.</button>
-    <button class="option" onclick="selectOption(this,'B')">B) 25 mL.</button>
-    <button class="option" onclick="selectOption(this,'C')">C) 50 mL.</button>
-    <button class="option" onclick="selectOption(this,'D')">D) 100 mL.</button>
-    <button class="option" onclick="selectOption(this,'E')">E) 250 mL.</button>
-    <button class="primary" onclick="checkQuestion(this)">CONFERIR RESPOSTA</button>
-    <div class="feedback"></div>
-  </div>
-
-  <div class="question" data-answer="A">
-    <h3>Questão 4 | Física | Ondulatória</h3>
-    <p class="origin">Autoria: Dr. Robert Senna. Questão autoral de treino.</p>
-    <p>Em um exame de ultrassonografia, ondas sonoras são emitidas em direção aos tecidos do corpo. Parte dessas ondas retorna ao aparelho após encontrar uma interface entre tecidos com propriedades diferentes. Esse fenômeno é denominado</p>
-    <button class="option" onclick="selectOption(this,'A')">A) reflexão.</button>
-    <button class="option" onclick="selectOption(this,'B')">B) difração.</button>
-    <button class="option" onclick="selectOption(this,'C')">C) polarização.</button>
-    <button class="option" onclick="selectOption(this,'D')">D) interferência destrutiva.</button>
-    <button class="option" onclick="selectOption(this,'E')">E) dispersão luminosa.</button>
-    <button class="primary" onclick="checkQuestion(this)">CONFERIR RESPOSTA</button>
-    <div class="feedback"></div>
-  </div>
-</section>
-
-<section class="page" id="simulations">
-  <div class="eyebrow">TREINO DE PROVA</div>
-  <h1>SIMULADOS <span id="simMode">DE PREPARAÇÃO</span></h1>
-  <p class="subtitle">Espaço reservado para simulados completos e por disciplina, com duração e formato ajustados ao processo seletivo escolhido.</p>
-  <div class="grid" style="margin-top:20px">
-    <div class="card"><div class="card-icon">📋</div><h3>Simulado completo</h3><p>Prova organizada conforme o edital e o formato oficial verificado.</p></div>
-    <div class="card"><div class="card-icon">🎯</div><h3>Treino por disciplina</h3><p>Prática direcionada para identificar lacunas de aprendizagem.</p></div>
-  </div>
-  <div class="notice">Os simulados oficiais ou inspirados em bancas serão identificados corretamente. A estrutura será confirmada antes da publicação.</div>
-</section>
-
-<section class="page" id="essay">
-  <div class="eyebrow">PRODUÇÃO TEXTUAL</div>
-  <h1>SALA DE <span>REDAÇÃO</span></h1>
-  <p class="subtitle">Organize suas ideias e produza seus textos.</p>
-  <div class="card" style="margin-top:20px">
-    <h3>Meu espaço de escrita</h3>
-    <textarea id="essayText" placeholder="Comece a escrever sua redação..."></textarea>
-    <button class="primary" style="margin-top:12px" onclick="saveEssay()">SALVAR RASCUNHO NESTE NAVEGADOR</button>
-    <p id="essayMessage" style="color:var(--gold);font-size:11px;margin-top:10px"></p>
-  </div>
-</section>
-
-<section class="page" id="performance">
-  <div class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</div>
-  <h1>MEU <span>DESEMPENHO</span></h1>
-  <p class="subtitle">Registre seus resultados e acompanhe sua evolução nesta versão demonstrativa.</p>
-  <div class="stats">
-    <div class="stat"><small>QUESTÕES</small><strong id="perfQuestions">0</strong></div>
-    <div class="stat"><small>ACERTOS</small><strong id="perfCorrect">0</strong></div>
-    <div class="stat"><small>APROVEITAMENTO</small><strong id="perfRate">0%</strong></div>
-  </div>
-  <div class="card">
-    <h3>Registrar uma sessão</h3>
-    <div class="field"><label for="answered">QUESTÕES RESPONDIDAS</label><input id="answered" type="number" min="1" placeholder="Ex.: 20"></div>
-    <div class="field"><label for="correct">QUESTÕES ACERTADAS</label><input id="correct" type="number" min="0" placeholder="Ex.: 14"></div>
-    <button class="primary" onclick="registerResults()">REGISTRAR RESULTADO</button>
-    <p id="resultMessage" style="color:var(--gold);font-size:11px;margin-top:10px"></p>
-  </div>
-  <div class="notice">Os registros desta versão ficam no navegador utilizado. A sincronização individual entre aparelhos será implementada com autenticação e banco de dados.</div>
-</section>
-</main>
+   <section id="page-desempenho" class="page">
+    <div class="eyebrow">ACOMPANHAMENTO</div><h1>Meu desempenho</h1>
+    <p class="muted">Nesta versão, os indicadores são demonstrativos e as tentativas ficam apenas neste navegador. A sincronização entre dispositivos virá com o banco de dados.</p>
+    <div class="grid">
+     <div class="card"><div class="small">Questões respondidas</div><div id="metric-total" class="metric">0</div></div>
+     <div class="card"><div class="small">Acertos</div><div id="metric-correct" class="metric">0</div></div>
+     <div class="card"><div class="small">Aproveitamento</div><div id="metric-rate" class="metric">0%</div></div>
+    </div>
+    <div class="card"><h3>Histórico de atividades</h3><div id="history-list" class="muted">Ainda não há atividades registradas.</div></div>
+   </section>
+   <div class="footer-note">Dr. Robert Senna · Conhecimento, disciplina e propósito.</div>
+  </main>
+ </div>
 </div>
-<footer>DR. ROBERT SENNA • SUA JORNADA RUMO À MEDICINA</footer>
+
+<!-- CENTRAL DO SENNINHA -->
+<button class="mascot-help hidden" id="mascot-button" onclick="toggleChat()" aria-label="Abrir dúvidas do Senninha">
+ <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+</button>
+<div id="chat-panel" class="chat-panel hidden">
+ <div class="chat-head">💬 Central de dúvidas do Senninha <button style="float:right;background:none;border:0;color:white" onclick="toggleChat()">✕</button></div>
+ <div class="chat-body" id="chat-body"><p>Oi! Sou o Senninha. 😊 Posso ajudar você a localizar materiais e revisar conceitos desta demonstração. Para respostas livres e personalizadas, ainda será necessário conectar uma inteligência artificial.</p></div>
+ <form class="chat-input" onsubmit="sendChat(event)"><input id="chat-message" placeholder="Escreva sua dúvida..." required><button class="btn">Enviar</button></form>
 </div>
 
 <script>
-const STORAGE_PREFIX='drRobertSennaDemo';
-let currentMode='vestibular';
-let studentEmail='';
-let selectedAnswers=new WeakMap();
-
-const content={
- vestibular:{
-  label:'AMBIENTE VESTIBULAR',
-  tag:'PREPARAÇÃO PARA VESTIBULARES',
-  description:'Estude de acordo com instituições, editais, conteúdos programáticos e características de cada processo seletivo.',
-  areas:[
-   ['Ciências da Natureza','Biologia, Química e Física.','🧬'],
-   ['Matemática','Fundamentos, funções, geometria e estatística.','➗'],
-   ['Linguagens','Português, Literatura e Língua Estrangeira.','📖'],
-   ['Ciências Humanas','História, Geografia, Filosofia e Sociologia.','🌎'],
-   ['Redação','Leitura, planejamento, argumentação e produção textual.','📝']
-  ]
- },
- enem:{
-  label:'AMBIENTE ENEM',
-  tag:'PREPARAÇÃO ENEM',
-  description:'Estude por áreas do conhecimento, competências, habilidades, temas integradores e prática contextualizada.',
-  areas:[
-   ['Ciências da Natureza','Biologia, Química e Física.','🧬'],
-   ['Matemática','Matemática e suas tecnologias.','➗'],
-   ['Linguagens','Língua Portuguesa, Literatura, Arte, Educação Física e idiomas.','📖'],
-   ['Ciências Humanas','História, Geografia, Filosofia e Sociologia.','🌎'],
-   ['Redação','Competências, repertório e produção textual.','📝']
-  ]
- }
+const $=id=>document.getElementById(id);
+let currentMode='Vestibular';
+let userEmail='';
+let timerInterval=null;
+let questions=[
+ {id:1,area:'Biologia',topic:'Respiração celular',origin:'Questão autoral de demonstração',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
+ {id:2,area:'Química',topic:'Soluções',origin:'Questão autoral de demonstração',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
+ {id:3,area:'Física',topic:'Ondulatória',origin:'Questão autoral de demonstração',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
+ {id:4,area:'Biologia',topic:'Membrana plasmática',origin:'Questão autoral de demonstração',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'}
+];
+let subjects={
+ 'Ciências da Natureza':{'Biologia':['Citologia','Bioquímica celular','Genética','Evolução','Ecologia','Fisiologia humana','Microbiologia'],'Química':['Estrutura atômica','Ligações químicas','Soluções','Estequiometria','Equilíbrio químico','Eletroquímica','Química orgânica'],'Física':['Mecânica','Termologia','Ondulatória','Óptica','Eletricidade','Física moderna']},
+ 'Matemática':{'Matemática':['Aritmética','Funções','Geometria plana','Geometria espacial','Probabilidade','Estatística','Matemática financeira']},
+ 'Linguagens':{'Língua Portuguesa':['Interpretação textual','Gêneros textuais','Gramática','Literatura'],'Língua Inglesa':['Reading','Vocabulary','Text comprehension']},
+ 'Ciências Humanas':{'História':['História do Brasil','História geral'],'Geografia':['Geografia física','Geografia humana'],'Filosofia':['Ética','Filosofia política'],'Sociologia':['Cultura','Sociedade e poder']}
 };
-
-const subjects={
- 'Ciências da Natureza':[
-  ['Biologia',['Citologia','Bioquímica','Genética','Ecologia','Fisiologia humana','Evolução','Botânica','Zoologia']],
-  ['Química',['Estrutura atômica','Tabela periódica','Ligações químicas','Estequiometria','Soluções','Termoquímica','Equilíbrio químico','Eletroquímica','Química orgânica']],
-  ['Física',['Mecânica','Termologia','Ondulatória','Óptica','Eletricidade','Magnetismo']]
- ],
- 'Matemática':[
-  ['Matemática',['Razão e proporção','Porcentagem','Matemática financeira','Funções','Geometria plana','Geometria espacial','Estatística','Probabilidade']]
- ],
- 'Linguagens':[
-  ['Língua Portuguesa',['Interpretação textual','Gêneros textuais','Coesão e coerência','Semântica','Morfologia','Sintaxe']],
-  ['Literatura',['Escolas literárias','Literatura brasileira','Análise de obras','Linguagem literária']],
-  ['Língua Estrangeira',['Interpretação','Vocabulário contextual','Gêneros discursivos']]
- ],
- 'Ciências Humanas':[
-  ['História',['Antiguidade','Idade Média','Idade Moderna','História do Brasil','História contemporânea']],
-  ['Geografia',['Cartografia','Geografia física','População','Urbanização','Geopolítica','Meio ambiente']],
-  ['Filosofia',['Filosofia antiga','Filosofia moderna','Ética','Política','Conhecimento']],
-  ['Sociologia',['Cultura','Trabalho','Desigualdade','Cidadania','Movimentos sociais']]
- ],
- 'Redação':[
-  ['Redação',['Leitura da proposta','Tese','Argumentação','Repertório sociocultural','Coesão','Conclusão','Revisão textual']]
- ]
-};
-
-function showScreen(id){
- ['welcome','login','choose'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.getElementById('platform').classList.add('hidden');
+let cytology=[
+ ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
+ ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
+ ['Membrana plasmática e modelo do mosaico fluido','A membrana plasmática é formada por uma bicamada de fosfolipídios, proteínas, colesterol e carboidratos associados. Os fosfolipídios são anfipáticos, com regiões hidrofílicas e hidrofóbicas. O modelo do mosaico fluido descreve a mobilidade de componentes e a organização dinâmica da membrana. Proteínas participam de transporte, reconhecimento, adesão e sinalização.'],
+ ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indiretamente.'],
+ ['Citoplasma e hialoplasma','O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Inclui o citosol ou hialoplasma, organelas, inclusões e citoesqueleto. O citosol é uma matriz aquosa com íons, proteínas, metabólitos e outras moléculas, onde ocorrem diversas reações, como etapas da glicólise. A composição e a organização citoplasmática variam conforme o tipo celular e sua atividade.'],
+ ['Citoesqueleto e movimentos celulares','O citoesqueleto é uma rede dinâmica de filamentos proteicos. Microfilamentos de actina participam da contração, movimentação e citocinese; filamentos intermediários conferem resistência mecânica; microtúbulos participam do transporte intracelular, da organização dos cromossomos e da formação de cílios e flagelos. Proteínas motoras, como miosinas, cinesinas e dineínas, deslocam cargas celulares.'],
+ ['Organelas citoplasmáticas','Organelas compartimentalizam funções. O retículo endoplasmático rugoso participa da síntese de proteínas destinadas à secreção, membranas ou compartimentos. O retículo liso atua na síntese de lipídios, metabolismo de substâncias e armazenamento de cálcio. O complexo golgiense modifica, concentra e direciona moléculas. Lisossomos participam da digestão intracelular e peroxissomos de reações oxidativas.'],
+ ['Mitocôndrias e respiração celular','Mitocôndrias apresentam dupla membrana, espaço intermembranar, matriz e DNA próprio. A matriz abriga etapas como o ciclo do ácido cítrico; a membrana interna contém a cadeia transportadora de elétrons e a ATP sintase. O gradiente eletroquímico de prótons impulsiona a síntese de ATP. A quantidade e a distribuição de mitocôndrias acompanham as demandas energéticas dos tecidos.'],
+ ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. Durante a divisão celular, a cromatina se condensa e os cromossomos tornam-se mais evidentes. O nucléolo participa da produção de componentes ribossômicos.'],
+ ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética por recombinação e segregação independente.']
+];
+function finishWelcome(){localStorage.setItem('senna_intro_seen','1');showScreen('login')}
+function showScreen(id){['welcome','login','pathway','app'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+window.addEventListener('load',()=>{
+ if(localStorage.getItem('senna_intro_seen'))showScreen('login');else showScreen('welcome');
+ renderSubjects();renderPdfList();renderQuestions();updateMetrics();
+});
+function loginDemo(e){e.preventDefault();userEmail=$('gmail').value.trim();if(!userEmail)return;showScreen('pathway')}
+function enterApp(mode){currentMode=mode;$('mode-label').textContent=mode;$('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';showScreen('app');showPage('overview');$('mascot-button').classList.remove('hidden')}
+function logout(){userEmail='';$('password').value='';showScreen('login');$('mascot-button').classList.add('hidden');$('chat-panel').classList.add('hidden')}
+function showPage(name){
+ if(name==='pathway'){showScreen('pathway');return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=$('page-'+name);if(page)page.classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
+ if(name==='desempenho')updateMetrics();
+ if(name==='materias')renderSubjects();
+ if(name==='biblioteca')renderPdfList();
+ if(name==='questoes')renderQuestions();
  window.scrollTo(0,0);
 }
-function finishWelcome(){
- localStorage.setItem(STORAGE_PREFIX+'_welcomed','yes');
- showScreen('login');
+function checkExam(){
+ const year=$('exam-year').value,day=$('exam-day').value;
+ if(!year||!day){$('exam-result').innerHTML='<div class="notice">Selecione o ano e o dia da prova.</div>';return}
+ $('exam-result').innerHTML='<div class="notice"><strong>Prova ainda não cadastrada.</strong><br>O caderno da UNEB '+year+', Dia '+day+', ainda não foi validado e inserido nesta biblioteca. Para preservar a autenticidade, não exibiremos questões ou gabaritos fictícios. Quando o documento real e seu gabarito forem conferidos, esta seleção abrirá a prova digital com cronômetro e cartão-resposta.</div>';
 }
-function demoLogin(event){
- event.preventDefault();
- studentEmail=document.getElementById('studentEmail').value.trim();
- if(!studentEmail)return;
- localStorage.setItem(STORAGE_PREFIX+'_student',studentEmail);
- showScreen('choose');
+function renderSubjects(){
+ const area=$('area-select').value;const select=$('subject-select');select.innerHTML='';
+ Object.keys(subjects[area]).forEach(s=>select.add(new Option(s,s)));
+ renderTopics();
 }
-function enterMode(mode){
- currentMode=mode;
- localStorage.setItem(STORAGE_PREFIX+'_mode',mode);
- document.getElementById('platform').classList.remove('hidden');
- ['welcome','login','choose'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById('modeLabel').textContent=content[mode].label;
- document.getElementById('overviewTag').textContent=content[mode].tag;
- document.getElementById('overviewText').textContent=content[mode].description;
- document.getElementById('simMode').textContent=mode==='enem'?'ENEM':'VESTIBULAR';
- renderAreas();
- renderStudyAreas();
- showPage('overview');
- updateStats();
+function renderTopics(){
+ const area=$('area-select').value,subject=$('subject-select').value;
+ const topics=subjects[area]?.[subject]||[];
+ $('topics-list').innerHTML=topics.map(t=>`<div class="card topic-card"><div class="small">${esc(subject)}</div><h3>${esc(t)}</h3><p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p><button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button></div>`).join('');
 }
-function showChooser(){
- document.getElementById('platform').classList.add('hidden');
- showScreen('choose');
+function openTopic(topic){
+ const found=cytology.find(x=>x[0].toLowerCase().includes(topic.toLowerCase()));
+ if(found){openReader(found[0],found[1]);return}
+ openReader(topic,'Este assunto está previsto na organização acadêmica da plataforma. O material aprofundado será desenvolvido e revisado antes de ser disponibilizado como conteúdo definitivo.');
 }
-function logout(){
- document.getElementById('platform').classList.add('hidden');
- showScreen('login');
+function renderPdfList(){
+ $('pdf-list').innerHTML=cytology.map((x,i)=>`<div class="card card-link topic-card" onclick="openReaderByIndex(${i})"><div class="small">COLEÇÃO DE CITOLOGIA · CADERNO ${String(i+1).padStart(2,'0')}</div><h3>${esc(x[0])}</h3><p>Material temático independente. Conteúdo de estudo e revisão.</p><span class="status">Abrir material</span></div>`).join('');
 }
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function showPage(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- const target=document.getElementById(page);
- if(target)target.classList.add('active');
- const nav=document.querySelector('[data-page="'+page+'"]');
- if(nav)nav.classList.add('active');
- document.getElementById('sidebar').classList.remove('open');
- window.scrollTo({top:0,behavior:'smooth'});
- updateStats();
+function openReaderByIndex(i){openReader(cytology[i][0],cytology[i][1])}
+function openReader(title,body){
+ $('reader-content').innerHTML=`<div class="cover"><div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div><h1>${esc(title)}</h1><p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p><p style="color:#e8d4a5">Conhecimento construído com profundidade.</p></div>
+ <div class="mascot-strip"><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"><div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div></div>
+ <h2>1. Introdução ao assunto</h2><p>${esc(body)}</p>
+ <h2>2. Conceitos que precisam estar claros</h2><p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
+ <h2>3. Relações e aplicações</h2><p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
+ <div class="tip"><strong>⚠️ Atenção às confusões conceituais</strong><br>Não confunda estrutura com função, transporte passivo com ativo, ampliação com resolução ou presença de uma organela com atividade exclusiva daquela organela.</div>
+ <h2>4. Estratégia de resolução</h2><ol><li>Leia o comando e identifique exatamente o que está sendo solicitado.</li><li>Localize os conceitos científicos envolvidos.</li><li>Analise cada alternativa e procure incompatibilidades conceituais.</li><li>Justifique a resposta com base no mecanismo biológico.</li></ol>
+ <h2>5. Síntese para revisão</h2><p>Retome as definições, as estruturas relacionadas, os mecanismos e as consequências funcionais. Elabore um esquema próprio e teste sua compreensão explicando o assunto sem consultar o texto.</p>
+ <div class="mascot-strip"><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"><div><strong>Continue avançando!</strong><br>Uma preparação consistente é construída com estudo ativo, revisão e prática.</div></div>
+ <p class="small">Material didático autoral de introdução. Esta prévia ainda não substitui um capítulo aprofundado e revisado por especialista. Novas versões serão ampliadas com diagramas, aprofundamento conceitual e referências.</p>`;
+ showPage('reader');
 }
-function renderAreas(){
- const target=document.getElementById('overviewAreas');
- target.innerHTML=content[currentMode].areas.map((a,i)=>`
- <div class="card">
-  <div class="card-icon">${a[2]}</div>
-  <h3>${a[0]}</h3><p>${a[1]}</p>
-  <button class="secondary" onclick="openArea('${a[0]}')">VER TÓPICOS →</button>
- </div>`).join('');
+function renderQuestions(){
+ const filter=$('question-filter')?.value||'all';
+ const items=questions.filter(q=>filter==='all'||q.area===filter);
+ $('question-list').innerHTML=items.map(q=>`<div class="question"><div class="small">${esc(q.area)} · ${esc(q.topic)} · ${esc(q.origin)}</div><h3>Questão ${q.id}</h3><p>${esc(q.text)}</p>${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}<button class="btn light" onclick="correctQuestion(${q.id})">Responder</button><div id="answer-${q.id}"></div></div>`).join('')||'<p>Nenhuma questão nesta categoria.</p>';
 }
-function renderStudyAreas(){
- const target=document.getElementById('studyAreas');
- target.innerHTML=content[currentMode].areas.map(a=>`
- <div class="card">
-  <div class="card-icon">${a[2]}</div><h3>${a[0]}</h3><p>${a[1]}</p>
-  <button class="secondary" onclick="openArea('${a[0]}')">ABRIR DISCIPLINAS →</button>
- </div>`).join('');
+function filterQuestions(){renderQuestions()}
+function correctQuestion(id){
+ const q=questions.find(x=>x.id===id),selected=document.querySelector(`input[name="q${id}"]:checked`);
+ if(!selected){alert('Selecione uma alternativa.');return}
+ const ok=Number(selected.value)===q.correct;
+ $('answer-'+id).innerHTML=`<div class="answer"><strong>${ok?'Resposta correta!':'Resposta incorreta.'}</strong><br>Gabarito: ${q.opts[q.correct]}<br>${esc(q.why)}<br><span class="small">Questão autoral de demonstração, não atribuída a uma prova oficial.</span></div>`;
+ recordAttempt(q,ok);
 }
-function openArea(area){
- showPage('library');
- const data=subjects[area]||[];
- const detail=document.getElementById('studyDetail');
- detail.classList.remove('hidden');
- detail.innerHTML=`<button class="secondary" onclick="closeArea()">← VOLTAR ÀS ÁREAS</button>
- <h2 style="margin:18px 0;color:var(--gold)">${area}</h2>
- <p class="subtitle">Selecione uma disciplina para visualizar seus assuntos e subassuntos.</p>
- <div class="grid" style="margin-top:16px">${data.map((s,i)=>`
- <div class="subject">
-  <strong>${s[0]}</strong>
-  <p>${s[1].length} grupos de assuntos organizados para estudo.</p>
-  <button class="secondary" onclick="openSubject('${area}','${s[0]}')">VER ASSUNTOS →</button>
- </div>`).join('')}</div>`;
- detail.scrollIntoView({behavior:'smooth'});
+function recordAttempt(q,ok){
+ let data=JSON.parse(localStorage.getItem('senna_attempts')||'[]');
+ data.push({topic:q.topic,area:q.area,correct:ok,date:new Date().toLocaleString('pt-BR')});
+ localStorage.setItem('senna_attempts',JSON.stringify(data));updateMetrics();
 }
-function openSubject(area,subject){
- const item=(subjects[area]||[]).find(x=>x[0]===subject);
- if(!item)return;
- const detail=document.getElementById('studyDetail');
- detail.classList.remove('hidden');
- detail.innerHTML=`<button class="secondary" onclick="openArea('${area}')">← VOLTAR ÀS DISCIPLINAS</button>
- <h2 style="color:var(--gold);margin:18px 0">${subject}</h2>
- <p class="subtitle">Assuntos e subassuntos para organizar a preparação.</p>
- ${item[1].map((topic,i)=>`<div class="topic-card"><h3>${i+1}. ${topic}</h3>
- <p>Estude os conceitos fundamentais, compreenda os processos, relacione o conteúdo a situações-problema e registre suas dúvidas para revisão.</p>
- <button class="secondary" onclick="showPage('pdfs')">CONSULTAR MATERIAL DISPONÍVEL</button></div>`).join('')}`;
- detail.scrollIntoView({behavior:'smooth'});
+function updateMetrics(){
+ const data=JSON.parse(localStorage.getItem('senna_attempts')||'[]'),correct=data.filter(x=>x.correct).length;
+ $('metric-total').textContent=data.length;$('metric-correct').textContent=correct;$('metric-rate').textContent=(data.length?Math.round(correct/data.length*100):0)+'%';
+ $('history-list').innerHTML=data.length?data.slice().reverse().map(x=>`<div class="list-row"><span>${esc(x.area)} · ${esc(x.topic)}<br><small>${esc(x.date)}</small></span><span class="status">${x.correct?'Acerto':'Erro'}</span></div>`).join(''):'Ainda não há atividades registradas.';
 }
-function closeArea(){document.getElementById('studyDetail').classList.add('hidden')}
-function openPdf(){document.getElementById('pdf-reader').classList.remove('hidden');document.getElementById('pdf-reader').scrollIntoView({behavior:'smooth'})}
-function closePdf(){document.getElementById('pdf-reader').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-
-function selectOption(button,letter){
- const question=button.closest('.question');
- selectedAnswers.set(question,letter);
- question.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
- button.classList.add('selected');
- const feedback=question.querySelector('.feedback');
- feedback.style.display='none';
+function toggleChat(){$('chat-panel').classList.toggle('hidden')}
+function sendChat(e){
+ e.preventDefault();const value=$('chat-message').value.trim();if(!value)return;
+ const body=$('chat-body');body.innerHTML+=`<p><strong>Você:</strong> ${esc(value)}</p>`;
+ body.innerHTML+='<p><strong>Senninha:</strong> Recebi sua dúvida! Nesta versão, minha central é demonstrativa. A conexão com uma IA permitirá responder perguntas abertas, explicar alternativas e aprofundar os conteúdos. Por enquanto, consulte os materiais da Biblioteca e as justificativas do Banco de Questões. ❤️</p>';
+ $('chat-message').value='';body.scrollTop=body.scrollHeight;
 }
-function checkQuestion(button){
- const question=button.closest('.question');
- const chosen=selectedAnswers.get(question);
- const feedback=question.querySelector('.feedback');
- if(!chosen){feedback.style.display='block';feedback.textContent='Selecione uma alternativa antes de conferir.';return}
- const answer=question.dataset.answer;
- const comments={
-  '1':{
-   A:'A osmose não é transporte ativo. A água se desloca em resposta à diferença de potencial hídrico.',
-   B:'O meio externo é hipertônico. A água sai da célula por osmose, reduzindo seu volume.',
-   C:'O fenômeno descrito é explicado pelo movimento da água, não pela saída de sais.',
-   D:'A membrana é seletivamente permeável e permite a movimentação de água.',
-   E:'A respiração celular não é o mecanismo responsável pelo equilíbrio osmótico.'
-  },
-  '2':{
-   A:'A inibição da cadeia reduz a produção de ATP por fosforilação oxidativa.',
-   B:'A cadeia transportadora participa da formação do gradiente de prótons utilizado na síntese de ATP.',
-   C:'A glicólise ocorre no citoplasma e não é necessariamente interrompida de forma imediata.',
-   D:'Mitocôndrias não se transformam em organelas fotossintéticas.',
-   E:'A síntese proteica não aumenta como consequência direta dessa inibição.'
-  },
-  '3':{
-   A:'A equação de diluição resulta em 50 mL.',
-   B:'A substituição dos valores na equação resulta em 50 mL.',
-   C:'Correto. C1 × V1 = C2 × V2. Então 2,0 × V1 = 0,20 × 500, logo V1 = 50 mL.',
-   D:'Esse volume produziria concentração final maior que a desejada.',
-   E:'Esse volume corresponde ao volume final, não ao volume da solução estoque.'
-  },
-  '4':{
-   A:'Correto. A reflexão ocorre quando parte da onda retorna após encontrar uma interface.',
-   B:'Difração é o espalhamento de ondas ao passar por aberturas ou contornar obstáculos.',
-   C:'Polarização está relacionada à orientação das oscilações de ondas transversais.',
-   D:'Interferência destrutiva ocorre quando ondas se superpõem com oposição de fase.',
-   E:'Dispersão luminosa envolve a separação de componentes da luz.'
-  }
- };
- const index=[...document.querySelectorAll('.question')].indexOf(question)+1;
- const explanation=comments[index][chosen];
- feedback.style.display='block';
- if(chosen===answer){
-  feedback.innerHTML='<strong>Resposta correta!</strong> '+explanation;
-  registerQuestionResult(true);
- }else{
-  feedback.innerHTML='<strong>Resposta incorreta.</strong> '+explanation+'<br><br><strong>Gabarito: '+answer+'.</strong> '+comments[index][answer];
-  registerQuestionResult(false);
- }
-}
-function getStats(){
- try{return JSON.parse(localStorage.getItem(STORAGE_PREFIX+'_stats')||'{"questions":0,"correct":0}')}
- catch(e){return {questions:0,correct:0}}
-}
-function saveStats(data){localStorage.setItem(STORAGE_PREFIX+'_stats',JSON.stringify(data))}
-function registerQuestionResult(isCorrect){
- const stats=getStats();stats.questions++;if(isCorrect)stats.correct++;saveStats(stats);updateStats();
-}
-function updateStats(){
- const stats=getStats();
- const rate=stats.questions?Math.round(stats.correct/stats.questions*100):0;
- document.getElementById('totalQuestions').textContent=stats.questions;
- document.getElementById('totalCorrect').textContent=stats.correct;
- document.getElementById('totalRate').textContent=rate+'%';
- document.getElementById('perfQuestions').textContent=stats.questions;
- document.getElementById('perfCorrect').textContent=stats.correct;
- document.getElementById('perfRate').textContent=rate+'%';
-}
-function registerResults(){
- const answered=Number(document.getElementById('answered').value);
- const correct=Number(document.getElementById('correct').value);
- const message=document.getElementById('resultMessage');
- if(!Number.isInteger(answered)||!Number.isInteger(correct)||answered<1||correct<0||correct>answered){
-  message.textContent='Confira os números. Os acertos não podem superar as questões respondidas.';return;
- }
- const stats=getStats();stats.questions+=answered;stats.correct+=correct;saveStats(stats);
- message.textContent='Resultado registrado neste navegador.';
- document.getElementById('answered').value='';document.getElementById('correct').value='';
- updateStats();
-}
-function saveEssay(){
- const text=document.getElementById('essayText').value;
- if(!text.trim()){document.getElementById('essayMessage').textContent='Escreva seu texto antes de salvar.';return}
- localStorage.setItem(STORAGE_PREFIX+'_essay',text);
- document.getElementById('essayMessage').textContent='Rascunho salvo neste navegador.';
-}
-function restoreEssay(){
- const saved=localStorage.getItem(STORAGE_PREFIX+'_essay');
- if(saved)document.getElementById('essayText').value=saved;
-}
-
-(function init(){
- const welcomed=localStorage.getItem(STORAGE_PREFIX+'_welcomed');
- const student=localStorage.getItem(STORAGE_PREFIX+'_student');
- restoreEssay();
- if(!welcomed){showScreen('welcome')}
- else{showScreen('login');if(student)document.getElementById('studentEmail').value=student}
-})();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
 </body>
 </html>
