@@ -1031,5 +1031,158 @@ function sennaCheck() {
 }
 </script>
 
+<section class="senna-zone" id="banco-uneb">
+  <div class="senna-header">
+    <div>
+      <span class="senna-tag">PREPARAÇÃO MEDICINA</span>
+      <h2>Banco de questões | UNEB</h2>
+      <p>Treine com questões comentadas pelo Senninha.</p>
+    </div>
+  </div>
+
+  <div class="senna-question">
+    <p><strong>Questão 1 | Biologia</strong></p>
+    <p class="senna-meta">Área: Ciências da Natureza. Tema: Citologia e metabolismo energético. Autoria: Dr. Robert Senna. Questão autoral de treino, não reproduzida de prova oficial.</p>
+    <p>Em uma célula eucariótica, a inibição da cadeia transportadora de elétrons localizada na membrana interna da mitocôndria compromete diretamente a produção de ATP por fosforilação oxidativa. Uma consequência esperada dessa inibição é</p>
+    <div class="senna-options">
+      <button class="senna-option" onclick="markQ(1,'A')">A) o aumento da produção de ATP pela cadeia respiratória.</button>
+      <button class="senna-option" onclick="markQ(1,'B')">B) a redução da disponibilidade de ATP para processos celulares.</button>
+      <button class="senna-option" onclick="markQ(1,'C')">C) a interrupção imediata da glicólise no citoplasma.</button>
+      <button class="senna-option" onclick="markQ(1,'D')">D) a transformação das mitocôndrias em organelas fotossintéticas.</button>
+      <button class="senna-option" onclick="markQ(1,'E')">E) o aumento da síntese de proteínas nos ribossomos.</button>
+    </div>
+    <button class="senna-submit" onclick="checkQ(1)">Conferir resposta</button>
+    <div class="senna-feedback" id="feedback-1"></div>
+  </div>
+
+  <div class="senna-question">
+    <p><strong>Questão 2 | Química</strong></p>
+    <p class="senna-meta">Área: Ciências da Natureza. Tema: Soluções e diluição. Autoria: Dr. Robert Senna. Questão autoral de treino, não reproduzida de prova oficial.</p>
+    <p>Em um laboratório, um estudante precisa preparar 500 mL de uma solução aquosa de concentração 0,20 mol/L, utilizando uma solução estoque de concentração 2,0 mol/L. Qual volume da solução estoque deve ser utilizado?</p>
+    <div class="senna-options">
+      <button class="senna-option" onclick="markQ(2,'A')">A) 10 mL.</button>
+      <button class="senna-option" onclick="markQ(2,'B')">B) 25 mL.</button>
+      <button class="senna-option" onclick="markQ(2,'C')">C) 50 mL.</button>
+      <button class="senna-option" onclick="markQ(2,'D')">D) 100 mL.</button>
+      <button class="senna-option" onclick="markQ(2,'E')">E) 250 mL.</button>
+    </div>
+    <button class="senna-submit" onclick="checkQ(2)">Conferir resposta</button>
+    <div class="senna-feedback" id="feedback-2"></div>
+  </div>
+
+  <div class="senna-question">
+    <p><strong>Questão 3 | Física</strong></p>
+    <p class="senna-meta">Área: Ciências da Natureza. Tema: Ondulatória e reflexão. Autoria: Dr. Robert Senna. Questão autoral de treino, não reproduzida de prova oficial.</p>
+    <p>Em um exame de ultrassonografia, ondas sonoras são emitidas em direção aos tecidos do corpo. Parte dessas ondas retorna ao aparelho após encontrar uma interface entre tecidos com propriedades diferentes. Esse fenômeno é denominado</p>
+    <div class="senna-options">
+      <button class="senna-option" onclick="markQ(3,'A')">A) reflexão.</button>
+      <button class="senna-option" onclick="markQ(3,'B')">B) difração.</button>
+      <button class="senna-option" onclick="markQ(3,'C')">C) polarização.</button>
+      <button class="senna-option" onclick="markQ(3,'D')">D) interferência destrutiva.</button>
+      <button class="senna-option" onclick="markQ(3,'E')">E) dispersão luminosa.</button>
+    </div>
+    <button class="senna-submit" onclick="checkQ(3)">Conferir resposta</button>
+    <div class="senna-feedback" id="feedback-3"></div>
+  </div>
+
+  <p class="senna-meta">
+    Identificação institucional: o caderno de referência de 2025 foi identificado como UNEB/IDCAP. Para o Vestibular UNEB 2027, a execução está vinculada ao CPS da própria UNEB. As questões desta seção são autorais e não devem ser confundidas com questões oficiais anteriores.
+  </p>
+</section>
+
+<script>
+const sennaAnswers = {
+  1: "B",
+  2: "C",
+  3: "A"
+};
+
+const sennaExplanations = {
+  1: {
+    correct: "Correto! A cadeia transportadora de elétrons participa da formação do gradiente de prótons que permite a síntese de ATP. Sua inibição reduz a produção de ATP por fosforilação oxidativa.",
+    wrong: {
+      A: "Incorreta. A inibição da cadeia reduz, e não aumenta, a produção de ATP por fosforilação oxidativa.",
+      C: "Incorreta. A glicólise ocorre no citoplasma e não é interrompida necessariamente de forma imediata.",
+      D: "Incorreta. Mitocôndrias não se transformam em organelas fotossintéticas.",
+      E: "Incorreta. A síntese proteica não aumenta como consequência direta da inibição da cadeia respiratória."
+    }
+  },
+  2: {
+    correct: "Correto! Aplicamos a equação de diluição: C1 × V1 = C2 × V2. Assim, 2,0 × V1 = 0,20 × 500. Portanto, V1 = 50 mL.",
+    wrong: {
+      A: "Incorreta. O volume não corresponde ao resultado da equação de diluição.",
+      B: "Incorreta. A substituição dos valores na equação resulta em 50 mL.",
+      D: "Incorreta. Esse volume produziria concentração final maior que a desejada.",
+      E: "Incorreta. Esse volume é igual ao volume final, não ao volume da solução estoque necessário."
+    }
+  },
+  3: {
+    correct: "Correto! A reflexão ocorre quando a onda encontra uma interface e parte de sua energia retorna ao meio de origem. Esse princípio é utilizado na formação das imagens de ultrassonografia.",
+    wrong: {
+      B: "Incorreta. Difração é o espalhamento de ondas ao passar por aberturas ou contornar obstáculos.",
+      C: "Incorreta. Polarização está relacionada à orientação das oscilações de ondas transversais.",
+      D: "Incorreta. Interferência destrutiva ocorre quando ondas se superpõem com oposição de fase.",
+      E: "Incorreta. Dispersão luminosa envolve a separação de componentes da luz conforme suas frequências ou comprimentos de onda."
+    }
+  }
+};
+
+const sennaSelected = {};
+
+function markQ(number, letter) {
+  sennaSelected[number] = letter;
+  const question = document.querySelectorAll("#banco-uneb .senna-question")[number - 1];
+  question.querySelectorAll(".senna-option").forEach(button => {
+    button.classList.remove("selected");
+    if (button.textContent.trim().startsWith(letter + ")")) {
+      button.classList.add("selected");
+    }
+  });
+  document.getElementById("feedback-" + number).textContent =
+    "Alternativa " + letter + " selecionada.";
+}
+
+function checkQ(number) {
+  const selected = sennaSelected[number];
+  const feedback = document.getElementById("feedback-" + number);
+
+  if (!selected) {
+    feedback.textContent = "Selecione uma alternativa antes de conferir.";
+    return;
+  }
+
+  const correct = sennaAnswers[number];
+  const explanation = sennaExplanations[number];
+
+  if (selected === correct) {
+    feedback.innerHTML = "<strong>Resposta correta!</strong> " + explanation.correct;
+  } else {
+    feedback.innerHTML =
+      "<strong>Resposta incorreta.</strong> " +
+      explanation.wrong[selected] +
+      "<br><br><strong>Gabarito: " + correct + ".</strong> " +
+      explanation.correct;
+  }
+}
+</script>
+
+<style>
+#banco-uneb .senna-option.selected {
+  border: 2px solid #d6ad55;
+  background: rgba(214,173,85,0.16);
+}
+#banco-uneb .senna-meta {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+#banco-uneb .senna-feedback {
+  margin-top: 14px;
+  padding: 12px;
+  line-height: 1.6;
+  border-radius: 10px;
+}
+</style>
+
 </body>
 </html>
