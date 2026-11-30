@@ -3,214 +3,219 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160b10">
-<title>Dr. Robert Senna | Preparação para Medicina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09060c">
+<title>Dr. Robert Senna | Medicina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --fundo:#10090d;
-  --painel:#211219;
-  --vinho:#641b32;
-  --vermelho:#bd344d;
-  --texto:#fff7f8;
-  --suave:#cbbcc2;
+:root{
+--bg:#09060c;--panel:#17101d;--red:#ff174f;
+--pink:#ff5485;--gold:#f5ca75;--white:#fff;
+--muted:#c2b2c0;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:linear-gradient(145deg,#10090d,#29101b);
-  color:var(--texto);
+margin:0;color:var(--white);font-family:Inter,Arial,sans-serif;
+background:radial-gradient(ellipse at 80% 5%,#54132c 0,transparent 35%),
+radial-gradient(ellipse at 5% 60%,#301037 0,transparent 35%),var(--bg);
 }
 header{
-  padding:28px 20px 38px;
-  text-align:center;
-  background:linear-gradient(120deg,#3d1023,#861f3c);
-  border-bottom:2px solid #b83a55;
+min-height:90vh;padding:110px 7% 65px;
+display:flex;align-items:center;position:relative;overflow:hidden;
+border-bottom:1px solid #76243f;
 }
-.marca{
-  font-size:13px;
-  letter-spacing:4px;
-  color:#f5cbd4;
-  text-transform:uppercase;
+header:before{
+content:"";position:absolute;width:380px;height:380px;
+right:-100px;top:20%;border:1px solid #ff174f66;
+border-radius:50%;box-shadow:0 0 100px #ff174f33,inset 0 0 90px #ff174f22;
 }
-h1{font-size:clamp(30px,7vw,48px);margin:14px 0 8px}
-header p{color:#f3dce2;line-height:1.6;margin:auto;max-width:650px}
-main{max-width:1050px;margin:auto;padding:24px 17px 45px}
-h2{font-size:23px;margin:28px 0 14px}
-.intro{color:var(--suave);line-height:1.6}
-.busca{
-  width:100%;padding:15px;border-radius:12px;
-  border:1px solid #754052;background:#1c1016;
-  color:white;font-size:16px;margin:15px 0 8px;
+.topo{
+position:absolute;top:25px;left:7%;right:7%;
+display:flex;justify-content:space-between;align-items:center;
 }
+.logo{font:800 14px Orbitron;letter-spacing:2px;color:var(--gold)}
+.selo{border:1px solid var(--pink);padding:9px 13px;border-radius:30px;font-size:10px;letter-spacing:2px;color:#ffc1d2}
+.hero{position:relative;z-index:1;max-width:780px}
+.mini{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:800}
+h1{font:800 clamp(38px,8vw,76px)/1.12 Orbitron;margin:22px 0;letter-spacing:-3px}
+h1 span{color:var(--red);text-shadow:0 0 30px #ff174f88}
+.hero p{font-size:17px;line-height:1.8;color:#dfced9;max-width:620px}
+.botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.botao{
+display:inline-block;padding:15px 22px;border-radius:10px;
+font-weight:800;font-size:12px;letter-spacing:1px;text-decoration:none;
+transition:.25s;
+}
+.primario{background:linear-gradient(120deg,#ff174f,#a20c42);color:white;box-shadow:0 0 25px #ff174f44}
+.secundario{border:1px solid #a94765;color:white;background:#ffffff08}
+.botao:hover{transform:translateY(-4px);box-shadow:0 0 28px #ff174f55}
+main{max-width:1150px;margin:auto;padding:35px 20px 65px}
+.etiqueta{font-size:10px;letter-spacing:3px;color:var(--pink);font-weight:800}
+h2{font:700 clamp(23px,5vw,34px) Orbitron;margin:12px 0}
+.subtitulo{color:var(--muted);line-height:1.7;max-width:700px}
 .grade{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;margin-top:15px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:17px;margin:25px 0 45px;
 }
 .card{
-  background:var(--painel);
-  border:1px solid #512638;
-  border-radius:15px;
-  padding:20px;
-  min-height:155px;
-  transition:.2s;
+position:relative;overflow:hidden;padding:23px;
+border:1px solid #57243d;border-radius:17px;
+background:linear-gradient(145deg,#211321,#120c16);
+min-height:175px;transition:.25s;
 }
-.card:hover{border-color:#d44b68;transform:translateY(-2px)}
-.card h3{margin:0 0 10px;font-size:19px}
-.card p{color:var(--suave);line-height:1.5;font-size:14px}
-.tag{
-  display:inline-block;
-  padding:6px 9px;
-  border-radius:20px;
-  background:#48182a;
-  color:#ffc6d2;
-  font-size:11px;
-  margin-top:7px;
+.card:after{
+content:"";position:absolute;width:110px;height:110px;
+right:-50px;bottom:-55px;border-radius:50%;
+background:#ff174f18;filter:blur(5px);
 }
-.destaque{
-  background:linear-gradient(130deg,#451629,#25121c);
-  border-color:#8c3450;
+.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 12px 35px #ff174f20}
+.card a{color:inherit;text-decoration:none}
+.icone{font-size:27px;margin-bottom:15px}
+.card h3{font-size:17px;margin:0 0 10px}
+.card p{font-size:13px;line-height:1.65;color:var(--muted)}
+.tag{font-size:9px;letter-spacing:1px;color:#ffc0d0;background:#641b36;padding:7px 10px;border-radius:20px;display:inline-block}
+.destaque{background:linear-gradient(145deg,#55132d,#21101d);border-color:#a93256}
+.busca{
+width:100%;padding:16px;border:1px solid #71334e;
+border-radius:12px;background:#160e19;color:white;font-size:15px;
+outline:none;margin:20px 0;
 }
+.busca:focus{border-color:var(--pink);box-shadow:0 0 15px #ff174f33}
 .mascote{
-  min-height:190px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  border:1px dashed #b65370;
-  border-radius:14px;
-  padding:20px;
-  color:#f4cbd5;
-  background:#1b1016;
-  line-height:1.6;
+padding:30px;border:1px dashed #a94765;border-radius:17px;
+text-align:center;color:#e9c9d6;line-height:1.8;
+background:linear-gradient(130deg,#24101e,#130d17);
 }
-a{color:inherit;text-decoration:none}
-footer{
-  text-align:center;
-  padding:25px 15px;
-  color:#bbaab1;
-  border-top:1px solid #432432;
-  font-size:13px;
+.mascote strong{color:var(--gold);display:block;font:700 20px Orbitron;margin-bottom:12px}
+.faixa{
+margin:35px 0;padding:28px;border-radius:18px;
+background:linear-gradient(110deg,#771b3d,#290e25);
+border:1px solid #a73a60;text-align:center;
 }
+.faixa h2{font-size:clamp(20px,5vw,30px)}
+footer{border-top:1px solid #55243c;text-align:center;padding:30px 15px;color:#bbaab8;font-size:12px;line-height:2}
 .oculto{display:none}
+@media(max-width:600px){
+header{min-height:82vh;padding:110px 23px 55px}
+.topo{left:20px;right:20px}
+.logo{font-size:11px}
+h1{letter-spacing:-2px}
+.hero p{font-size:15px}
+main{padding:30px 16px}
+.grade{grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:15px;min-height:175px}
+.card h3{font-size:14px}
+.card p{font-size:12px}
+}
+@media(max-width:370px){.grade{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="marca">Plataforma de estudos</div>
-  <h1>DR. ROBERT SENNA</h1>
-  <p>Seu projeto Medicina começa aqui. Estratégia, conhecimento e preparação para conquistar sua vaga.</p>
+<div class="topo">
+<div class="logo">DR. ROBERT SENNA</div>
+<div class="selo">PROJETO MEDICINA</div>
+</div>
+<div class="hero">
+<div class="mini">PREPARAÇÃO • ESTRATÉGIA • CONQUISTA</div>
+<h1>SUA HISTÓRIA<br>COMEÇA <span>NA MEDICINA.</span></h1>
+<p>Não estamos aqui apenas para estudar. Estamos aqui para construir uma trajetória de excelência, superar limites e conquistar a aprovação.</p>
+<div class="botoes">
+<a class="botao primario" href="#jornadas">COMEÇAR MINHA JORNADA ↗</a>
+<a class="botao secundario" href="#senninha">CONHECER O SENNINHA</a>
+</div>
+</div>
 </header>
 
 <main>
-  <h2>Escolha sua jornada</h2>
-  <p class="intro">Prepare-se para o ENEM e para os principais vestibulares, com organização e acompanhamento da sua evolução.</p>
+<section id="jornadas">
+<div class="etiqueta">ESCOLHA SEU CAMINHO</div>
+<h2>DUAS FRENTES. UM OBJETIVO.</h2>
+<p class="subtitulo">Prepare-se para o ENEM e para os vestibulares com uma experiência de estudos organizada e direcionada para Medicina.</p>
+<div class="grade">
+<a class="card destaque" href="#enem">
+<div class="icone">🔥</div><h3>BATER NA CARA DO SISU</h3>
+<p>Domine as competências do ENEM e prepare sua estratégia de aprovação.</p><span class="tag">JORNADA ENEM</span>
+</a>
+<a class="card destaque" href="#vestibulares">
+<div class="icone">⚡</div><h3>BATER NA CARA DA BANCA</h3>
+<p>Estude com foco nas características dos principais vestibulares.</p><span class="tag">JORNADA VESTIBULARES</span>
+</a>
+</div>
+</section>
 
-  <input class="busca" id="busca" type="search" placeholder="Pesquisar matérias, assuntos e módulos..." aria-label="Pesquisar conteúdos">
+<section id="enem">
+<div class="etiqueta">DOMÍNIO DE CONTEÚDO</div>
+<h2>OPERAÇÃO ENEM</h2>
+<div class="grade">
+<div class="card"><div class="icone">🧬</div><h3>Ciências da Natureza</h3><p>Biologia, química e física.</p></div>
+<div class="card"><div class="icone">📐</div><h3>Matemática</h3><p>Raciocínio, interpretação e resolução de problemas.</p></div>
+<div class="card"><div class="icone">🌎</div><h3>Ciências Humanas</h3><p>História, geografia, filosofia e sociologia.</p></div>
+<div class="card"><div class="icone">📖</div><h3>Linguagens</h3><p>Português, literatura e interpretação textual.</p></div>
+<div class="card"><div class="icone">✍️</div><h3>Redação</h3><p>Competências, repertório e prática argumentativa.</p></div>
+</div>
+</section>
 
-  <section class="grade" id="modulos">
-    <a class="card destaque" href="#enem">
-      <h3>🎯 BATER NA CARA DO SISU</h3>
-      <p>Preparação para o ENEM, competências, habilidades e conteúdos cobrados.</p>
-      <span class="tag">ENEM</span>
-    </a>
+<section id="vestibulares">
+<div class="etiqueta">ESTRATÉGIA POR INSTITUIÇÃO</div>
+<h2>MAPA DAS BANCAS</h2>
+<div class="grade">
+<div class="card"><div class="icone">🎓</div><h3>UESB</h3><p>Área de preparação para o vestibular.</p></div>
+<div class="card"><div class="icone">🏛️</div><h3>UNEB</h3><p>Área de preparação para o vestibular.</p></div>
+<div class="card"><div class="icone">📚</div><h3>UNIMONTES</h3><p>Área de preparação para o vestibular.</p></div>
+<div class="card"><div class="icone">⭐</div><h3>UEMG</h3><p>Área de preparação para o vestibular.</p></div>
+<div class="card"><div class="icone">🏆</div><h3>FUVEST</h3><p>Área de preparação para o vestibular.</p></div>
+</div>
+</section>
 
-    <a class="card destaque" href="#vestibulares">
-      <h3>📚 BATER NA CARA DA BANCA</h3>
-      <p>Preparação direcionada para vestibulares e provas específicas.</p>
-      <span class="tag">VESTIBULARES</span>
-    </a>
+<section id="ferramentas">
+<div class="etiqueta">SEU CENTRO DE COMANDO</div>
+<h2>FERRAMENTAS DE APROVAÇÃO</h2>
+<div class="grade">
+<div class="card"><div class="icone">🎯</div><h3>Banco de questões</h3><p>Questões organizadas por área, assunto e instituição.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
+<div class="card"><div class="icone">📊</div><h3>Simulador TRI</h3><p>Estimativas de desempenho e análise de respostas.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
+<div class="card"><div class="icone">📈</div><h3>Meu desempenho</h3><p>Acompanhe suas metas, resultados e evolução.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
+<div class="card"><div class="icone">🧠</div><h3>Central de estudos</h3><p>Conteúdos, revisões e organização da rotina.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
+</div>
+</section>
 
-    <a class="card" href="#questoes">
-      <h3>✍️ Banco de questões</h3>
-      <p>Espaço destinado a questões, resolução e comentários.</p>
-      <span class="tag">EM PREPARAÇÃO</span>
-    </a>
+<section id="senninha">
+<div class="etiqueta">SEU PARCEIRO DE ESTUDOS</div>
+<h2>O UNIVERSO DO SENNINHA</h2>
+<div class="mascote">
+<strong>SENNNINHA IA</strong>
+A imagem original do mascote será inserida aqui.
+<br>Este será o espaço do assistente de estudos e das resoluções comentadas.
+<br><span class="tag">EM DESENVOLVIMENTO</span>
+</div>
+</section>
 
-    <a class="card" href="#tri">
-      <h3>📊 Simulador TRI</h3>
-      <p>Espaço para acompanhar acertos e estimativas de desempenho.</p>
-      <span class="tag">EM PREPARAÇÃO</span>
-    </a>
-
-    <a class="card" href="#desempenho">
-      <h3>📈 Meu desempenho</h3>
-      <p>Organização dos resultados, evolução e rotina de estudos.</p>
-      <span class="tag">EM PREPARAÇÃO</span>
-    </a>
-
-    <a class="card" href="#senninha">
-      <h3>🤖 Senninha IA</h3>
-      <p>Espaço do assistente de estudos com explicações comentadas.</p>
-      <span class="tag">EM PREPARAÇÃO</span>
-    </a>
-  </section>
-
-  <section id="enem">
-    <h2>Preparação ENEM</h2>
-    <div class="grade">
-      <div class="card"><h3>Linguagens</h3><p>Português, literatura, língua estrangeira e interpretação.</p></div>
-      <div class="card"><h3>Ciências Humanas</h3><p>História, geografia, filosofia e sociologia.</p></div>
-      <div class="card"><h3>Ciências da Natureza</h3><p>Biologia, química e física.</p></div>
-      <div class="card"><h3>Matemática</h3><p>Conteúdos, habilidades e resolução de problemas.</p></div>
-      <div class="card"><h3>Redação</h3><p>Competências, repertório e prática de escrita.</p></div>
-    </div>
-  </section>
-
-  <section id="vestibulares">
-    <h2>Vestibulares</h2>
-    <div class="grade">
-      <div class="card"><h3>UESB</h3><p>Preparação direcionada para o processo seletivo.</p></div>
-      <div class="card"><h3>UNEB</h3><p>Conteúdos e provas para estudo.</p></div>
-      <div class="card"><h3>UNIMONTES</h3><p>Preparação para as etapas do vestibular.</p></div>
-      <div class="card"><h3>UEMG</h3><p>Organização dos conteúdos da seleção.</p></div>
-      <div class="card"><h3>FUVEST</h3><p>Estudo direcionado para as provas.</p></div>
-    </div>
-  </section>
-
-  <section id="questoes">
-    <h2>Banco de questões</h2>
-    <div class="card"><p>Área reservada para questões organizadas por disciplina, assunto, banca e nível de dificuldade.</p><span class="tag">EM PREPARAÇÃO</span></div>
-  </section>
-
-  <section id="tri">
-    <h2>Simulador TRI</h2>
-    <div class="card"><p>Área reservada para análise de acertos, coerência de respostas e estimativas de desempenho. As estimativas não substituem a nota oficial do ENEM.</p><span class="tag">EM PREPARAÇÃO</span></div>
-  </section>
-
-  <section id="desempenho">
-    <h2>Meu desempenho</h2>
-    <div class="card"><p>Área reservada para histórico de estudos, resultados, metas e evolução individual.</p><span class="tag">EM PREPARAÇÃO</span></div>
-  </section>
-
-  <section id="senninha">
-    <h2>Conheça o Senninha</h2>
-    <div class="mascote">
-      A imagem original do Senninha será inserida aqui na próxima etapa.<br>
-      Em breve, este espaço será dedicado ao assistente de estudos.
-    </div>
-  </section>
+<div class="faixa">
+<div class="etiqueta">O FUTURO É CONSTRUÍDO AGORA</div>
+<h2>SEU ESFORÇO TEM UM DESTINO.</h2>
+<p>Medicina. Vamos juntos nessa jornada.</p>
+</div>
 </main>
 
 <footer>
-  DR. ROBERT SENNA • Plataforma de preparação para Medicina.
-  <br>Conhecimento, disciplina e propósito.
+<strong>DR. ROBERT SENNA</strong><br>
+Uma comunidade de estudantes em busca da Medicina.<br>
+Conhecimento • Disciplina • Propósito
 </footer>
 
 <script>
-const busca = document.getElementById('busca');
-busca.addEventListener('input', function(){
-  const termo = this.value.toLocaleLowerCase('pt-BR');
-  document.querySelectorAll('#modulos .card').forEach(card=>{
-    card.classList.toggle('oculto',
-      !card.innerText.toLocaleLowerCase('pt-BR').includes(termo)
-    );
-  });
+const campo=document.getElementById('busca');
+if(campo){
+campo.addEventListener('input',function(){
+const termo=this.value.toLocaleLowerCase('pt-BR');
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('oculto',!card.innerText.toLocaleLowerCase('pt-BR').includes(termo));
 });
+});
+}
 </script>
 </body>
 </html>
- 
