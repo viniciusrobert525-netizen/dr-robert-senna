@@ -1184,5 +1184,342 @@ function checkQ(number) {
 }
 </style>
 
+<style>
+/* ORGANIZAÇÃO ACADÊMICA DR. ROBERT SENNA */
+#senna-academico {
+  color: inherit;
+  padding: 22px 14px;
+  max-width: 1100px;
+  margin: auto;
+}
+#senna-academico .sa-title {
+  color: #c69b45;
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+#senna-academico .sa-subtitle {
+  opacity: .78;
+  margin-bottom: 22px;
+}
+#senna-academico .sa-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+#senna-academico button {
+  cursor: pointer;
+  font: inherit;
+}
+#senna-academico .sa-tab,
+#senna-academico .sa-card,
+#senna-academico .sa-back {
+  border: 1px solid rgba(198,155,69,.45);
+  border-radius: 12px;
+  padding: 12px 15px;
+  background: rgba(120,80,60,.08);
+  color: inherit;
+}
+#senna-academico .sa-tab.active {
+  background: #7d2637;
+  color: white;
+  border-color: #c69b45;
+}
+#senna-academico .sa-panel {
+  display: none;
+}
+#senna-academico .sa-panel.active {
+  display: block;
+}
+#senna-academico .sa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+#senna-academico .sa-card {
+  text-align: left;
+  min-height: 105px;
+  width: 100%;
+  transition: .2s;
+}
+#senna-academico .sa-card:hover {
+  border-color: #c69b45;
+  transform: translateY(-2px);
+}
+#senna-academico .sa-card strong {
+  display: block;
+  color: #c69b45;
+  margin-bottom: 7px;
+}
+#senna-academico .sa-card span,
+#senna-academico .sa-note {
+  font-size: .88rem;
+  opacity: .8;
+}
+#senna-academico .sa-subject {
+  display: none;
+}
+#senna-academico .sa-subject.active {
+  display: block;
+}
+#senna-academico .sa-topic {
+  border-left: 3px solid #c69b45;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: rgba(120,80,60,.07);
+  border-radius: 0 10px 10px 0;
+}
+#senna-academico .sa-topic h4 {
+  margin: 0 0 5px;
+}
+#senna-academico .sa-empty {
+  padding: 18px;
+  border: 1px dashed rgba(198,155,69,.55);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+#senna-banco-destino {
+  margin-top: 18px;
+}
+#senna-banco-destino #banco-uneb {
+  display: block !important;
+}
+@media(max-width:480px) {
+  #senna-academico .sa-tab {
+    flex: 1 1 42%;
+  }
+}
+</style>
+
+<section id="senna-academico">
+  <h2 class="sa-title">Biblioteca de Estudos</h2>
+  <p class="sa-subtitle">
+    DR. ROBERT SENNA | Preparação aprofundada para Medicina.
+  </p>
+
+  <nav class="sa-tabs" aria-label="Áreas acadêmicas">
+    <button class="sa-tab active" onclick="sennaTab('estudos',this)">Matérias</button>
+    <button class="sa-tab" onclick="sennaTab('pdfs',this)">Biblioteca de PDFs</button>
+    <button class="sa-tab" onclick="sennaTab('questoes',this)">Banco de Questões</button>
+  </nav>
+
+  <div class="sa-panel active" id="sa-estudos">
+    <h3>Áreas do conhecimento</h3>
+    <div class="sa-grid">
+      <button class="sa-card" onclick="sennaArea('natureza')">
+        <strong>Ciências da Natureza</strong>
+        <span>Biologia, Química e Física.</span>
+      </button>
+      <button class="sa-card" onclick="sennaArea('matematica')">
+        <strong>Matemática</strong>
+        <span>Matemática e suas aplicações.</span>
+      </button>
+      <button class="sa-card" onclick="sennaArea('linguagens')">
+        <strong>Linguagens</strong>
+        <span>Português, Literatura e Língua Estrangeira.</span>
+      </button>
+      <button class="sa-card" onclick="sennaArea('humanas')">
+        <strong>Ciências Humanas</strong>
+        <span>História, Geografia, Filosofia e Sociologia.</span>
+      </button>
+      <button class="sa-card" onclick="sennaArea('redacao')">
+        <strong>Redação</strong>
+        <span>Repertório, estrutura e prática textual.</span>
+      </button>
+    </div>
+
+    <div id="sa-area-detalhe" class="sa-empty" style="display:none">
+      <button class="sa-back" onclick="sennaVoltarAreas()">← Voltar às áreas</button>
+      <div id="sa-area-conteudo"></div>
+    </div>
+  </div>
+
+  <div class="sa-panel" id="sa-pdfs">
+    <h3>Biblioteca exclusiva de PDFs</h3>
+    <p>Materiais próprios do Dr. Robert Senna, organizados por área, disciplina e assunto.</p>
+    <div class="sa-grid">
+      <div class="sa-card"><strong>Ciências da Natureza</strong><span>PDFs de Biologia, Química e Física.</span></div>
+      <div class="sa-card"><strong>Matemática</strong><span>Teoria, fórmulas e aplicações.</span></div>
+      <div class="sa-card"><strong>Linguagens</strong><span>Português, Literatura e idiomas.</span></div>
+      <div class="sa-card"><strong>Ciências Humanas</strong><span>História, Geografia, Filosofia e Sociologia.</span></div>
+      <div class="sa-card"><strong>Redação</strong><span>Guias, repertórios e modelos de planejamento.</span></div>
+    </div>
+    <div class="sa-empty">
+      <strong>Biblioteca em organização.</strong>
+      <p class="sa-note">Os arquivos serão adicionados por disciplina e assunto. Nenhum PDF será apresentado como disponível antes de ser efetivamente publicado.</p>
+    </div>
+  </div>
+
+  <div class="sa-panel" id="sa-questoes">
+    <h3>Banco de Questões</h3>
+    <p>Área exclusiva para resolver questões e acompanhar comentários.</p>
+    <div class="sa-grid">
+      <div class="sa-card"><strong>Por instituição</strong><span>UNEB, UESB, UEMG, UNIMONTES e FUVEST.</span></div>
+      <div class="sa-card"><strong>Por disciplina</strong><span>Selecione a matéria e o assunto.</span></div>
+      <div class="sa-card"><strong>Por dificuldade</strong><span>Treinamento progressivo.</span></div>
+    </div>
+    <div id="senna-banco-destino"></div>
+  </div>
+
+  <div id="sa-materias" style="display:none">
+    <div id="sa-biologia" class="sa-subject">
+      <h3>Biologia</h3>
+      <p class="sa-note">Estudo aprofundado dos processos e estruturas dos seres vivos.</p>
+      <div class="sa-topic"><h4>Citologia</h4><p>Membrana plasmática, organelas, metabolismo celular, núcleo e divisão celular.</p></div>
+      <div class="sa-topic"><h4>Bioquímica</h4><p>Água, sais minerais, carboidratos, lipídios, proteínas, enzimas e ácidos nucleicos.</p></div>
+      <div class="sa-topic"><h4>Genética</h4><p>Leis de Mendel, hereditariedade, genética molecular e biotecnologia.</p></div>
+      <div class="sa-topic"><h4>Ecologia</h4><p>Ecossistemas, relações ecológicas, ciclos biogeoquímicos e impactos ambientais.</p></div>
+      <div class="sa-topic"><h4>Fisiologia humana</h4><p>Sistemas digestório, respiratório, cardiovascular, nervoso, endócrino e excretor.</p></div>
+      <div class="sa-topic"><h4>Evolução e diversidade</h4><p>Seleção natural, especiação, classificação e grupos biológicos.</p></div>
+    </div>
+
+    <div id="sa-quimica" class="sa-subject">
+      <h3>Química</h3>
+      <div class="sa-topic"><h4>Química geral</h4><p>Matéria, propriedades, modelos atômicos, tabela periódica e ligações.</p></div>
+      <div class="sa-topic"><h4>Estequiometria</h4><p>Mol, massas, proporções, reagente limitante e rendimento.</p></div>
+      <div class="sa-topic"><h4>Soluções</h4><p>Concentração, diluição, mistura e propriedades coligativas.</p></div>
+      <div class="sa-topic"><h4>Físico-química</h4><p>Termoquímica, cinética, equilíbrio, eletroquímica e pH.</p></div>
+      <div class="sa-topic"><h4>Química orgânica</h4><p>Funções orgânicas, isomeria, reações e polímeros.</p></div>
+    </div>
+
+    <div id="sa-fisica" class="sa-subject">
+      <h3>Física</h3>
+      <div class="sa-topic"><h4>Mecânica</h4><p>Cinemática, dinâmica, energia, quantidade de movimento e gravitação.</p></div>
+      <div class="sa-topic"><h4>Termologia</h4><p>Temperatura, calor, dilatação e termodinâmica.</p></div>
+      <div class="sa-topic"><h4>Ondulatória</h4><p>Ondas, som, frequência, reflexão e fenômenos ondulatórios.</p></div>
+      <div class="sa-topic"><h4>Óptica</h4><p>Espelhos, lentes, refração e instrumentos ópticos.</p></div>
+      <div class="sa-topic"><h4>Eletricidade</h4><p>Eletrostática, circuitos, corrente e potência elétrica.</p></div>
+    </div>
+
+    <div id="sa-matematica-materia" class="sa-subject">
+      <h3>Matemática</h3>
+      <div class="sa-topic"><h4>Fundamentos</h4><p>Razão, proporção, porcentagem e matemática financeira.</p></div>
+      <div class="sa-topic"><h4>Funções</h4><p>Funções afim, quadrática, exponencial e logarítmica.</p></div>
+      <div class="sa-topic"><h4>Geometria</h4><p>Geometria plana, espacial e analítica.</p></div>
+      <div class="sa-topic"><h4>Estatística e probabilidade</h4><p>Medidas estatísticas, análise de dados e eventos.</p></div>
+    </div>
+
+    <div id="sa-portugues" class="sa-subject">
+      <h3>Língua Portuguesa</h3>
+      <div class="sa-topic"><h4>Interpretação textual</h4><p>Gêneros, tipologias, inferência, argumentação e efeitos de sentido.</p></div>
+      <div class="sa-topic"><h4>Gramática</h4><p>Morfologia, sintaxe, concordância, regência e pontuação.</p></div>
+      <div class="sa-topic"><h4>Semântica</h4><p>Sentido, ambiguidade, figuras de linguagem e coesão.</p></div>
+    </div>
+
+    <div id="sa-literatura" class="sa-subject">
+      <h3>Literatura</h3>
+      <div class="sa-topic"><h4>Escolas literárias</h4><p>Movimentos literários, contexto histórico e características.</p></div>
+      <div class="sa-topic"><h4>Literatura brasileira</h4><p>Autores, obras, estilos e análise literária.</p></div>
+    </div>
+
+    <div id="sa-idioma" class="sa-subject">
+      <h3>Língua Estrangeira</h3>
+      <div class="sa-topic"><h4>Leitura e interpretação</h4><p>Vocabulário contextual, gêneros e estratégias de leitura.</p></div>
+    </div>
+
+    <div id="sa-historia" class="sa-subject">
+      <h3>História</h3>
+      <div class="sa-topic"><h4>História Geral</h4><p>Antiguidade, medievo, modernidade e mundo contemporâneo.</p></div>
+      <div class="sa-topic"><h4>História do Brasil</h4><p>Colônia, Império, República e sociedade brasileira.</p></div>
+    </div>
+
+    <div id="sa-geografia" class="sa-subject">
+      <h3>Geografia</h3>
+      <div class="sa-topic"><h4>Geografia física</h4><p>Clima, relevo, vegetação, hidrografia e dinâmica ambiental.</p></div>
+      <div class="sa-topic"><h4>Geografia humana</h4><p>População, urbanização, economia e geopolítica.</p></div>
+    </div>
+
+    <div id="sa-filosofia" class="sa-subject">
+      <h3>Filosofia</h3>
+      <div class="sa-topic"><h4>História da Filosofia</h4><p>Filosofia antiga, medieval, moderna e contemporânea.</p></div>
+      <div class="sa-topic"><h4>Ética e política</h4><p>Conhecimento, moral, poder e organização social.</p></div>
+    </div>
+
+    <div id="sa-sociologia" class="sa-subject">
+      <h3>Sociologia</h3>
+      <div class="sa-topic"><h4>Fundamentos sociológicos</h4><p>Cultura, sociedade, instituições e pensamento clássico.</p></div>
+      <div class="sa-topic"><h4>Sociedade contemporânea</h4><p>Trabalho, desigualdade, cidadania e movimentos sociais.</p></div>
+    </div>
+
+    <div id="sa-redacao-materia" class="sa-subject">
+      <h3>Redação</h3>
+      <div class="sa-topic"><h4>Estrutura textual</h4><p>Introdução, desenvolvimento, argumentação e conclusão.</p></div>
+      <div class="sa-topic"><h4>Repertório e prática</h4><p>Repertório sociocultural, planejamento, revisão e reescrita.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const areas = {
+    natureza: [
+      ["Biologia","sa-biologia"],
+      ["Química","sa-quimica"],
+      ["Física","sa-fisica"]
+    ],
+    matematica: [
+      ["Matemática","sa-matematica-materia"]
+    ],
+    linguagens: [
+      ["Língua Portuguesa","sa-portugues"],
+      ["Literatura","sa-literatura"],
+      ["Língua Estrangeira","sa-idioma"]
+    ],
+    humanas: [
+      ["História","sa-historia"],
+      ["Geografia","sa-geografia"],
+      ["Filosofia","sa-filosofia"],
+      ["Sociologia","sa-sociologia"]
+    ],
+    redacao: [
+      ["Redação","sa-redacao-materia"]
+    ]
+  };
+
+  window.sennaTab = function(name,button){
+    document.querySelectorAll("#senna-academico .sa-panel")
+      .forEach(p=>p.classList.remove("active"));
+    document.querySelectorAll("#senna-academico .sa-tab")
+      .forEach(b=>b.classList.remove("active"));
+    document.getElementById("sa-"+name).classList.add("active");
+    button.classList.add("active");
+    document.getElementById("sa-materias").style.display="none";
+  };
+
+  window.sennaArea = function(name){
+    const detail=document.getElementById("sa-area-detalhe");
+    const content=document.getElementById("sa-area-conteudo");
+    content.innerHTML="<h3>Escolha uma disciplina</h3><div class='sa-grid'>"+
+      areas[name].map(item=>
+        "<button class='sa-card' onclick=\"sennaMateria('"+item[1]+"')\"><strong>"+item[0]+"</strong><span>Acessar assuntos e conteúdos</span></button>"
+      ).join("")+"</div>";
+    detail.style.display="block";
+    document.getElementById("sa-materias").style.display="block";
+  };
+
+  window.sennaMateria = function(id){
+    document.querySelectorAll("#sa-materias .sa-subject")
+      .forEach(s=>s.classList.remove("active"));
+    const subject=document.getElementById(id);
+    if(subject) subject.classList.add("active");
+    document.getElementById("sa-area-conteudo").appendChild(
+      document.getElementById("sa-materias")
+    );
+  };
+
+  window.sennaVoltarAreas = function(){
+    document.getElementById("sa-materias").style.display="none";
+    document.getElementById("sa-area-detalhe").style.display="none";
+  };
+
+  // Transfere as questões existentes para a aba exclusiva.
+  const banco=document.getElementById("banco-uneb");
+  const destino=document.getElementById("senna-banco-destino");
+  if(banco && destino){
+    destino.appendChild(banco);
+  }
+})();
+</script>
+
 </body>
 </html>
