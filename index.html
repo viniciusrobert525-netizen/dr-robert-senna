@@ -764,5 +764,120 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
   console.log('Atualização da plataforma carregada.');
 })();
 </script>
+ 
+<script>
+(function () {
+  function isVestibular() {
+    const label = document.getElementById('mode-label');
+    return !!label && label.textContent.toLowerCase().includes('vestibular');
+  }
+
+  function atualizarMenu() {
+    const vestibular = isVestibular();
+
+    document.querySelectorAll('.sidebar [data-page]').forEach(item => {
+      const page = item.getAttribute('data-page');
+      const paginasVestibular = ['vestibulares', 'uneb', 'aquecimento'];
+
+      item.style.display =
+        !vestibular && paginasVestibular.includes(page)
+          ? 'none'
+          : '';
+
+      if (page === 'aquecimento') {
+        item.innerHTML = '<span class="ico">🔥</span> Esquenta UNEB';
+      }
+    });
+
+    const pagina = document.getElementById('page-aquecimento');
+
+    if (pagina) {
+      const titulo = pagina.querySelector('h1');
+      if (titulo) titulo.textContent = 'Esquenta UNEB';
+
+      const subtitulo = pagina.querySelector('.eyebrow');
+      if (subtitulo) subtitulo.textContent = 'TREINO DE PROVA';
+    }
+
+    const paginaUNEB = document.getElementById('page-uneb');
+
+    if (paginaUNEB) {
+      paginaUNEB.querySelectorAll('.card-link').forEach(card => {
+        if (card.getAttribute('onclick')?.includes('aquecimento')) {
+          const titulo = card.querySelector('h3');
+          const texto = card.querySelector('p');
+          if (titulo) titulo.textContent = 'Esquenta UNEB';
+          if (texto) texto.textContent =
+            'Acesse as provas anteriores e prepare-se para a resolução digital.';
+        }
+      });
+    }
+
+    document.querySelectorAll('#page-overview .grid .card').forEach(card => {
+      const texto = card.innerText.toLowerCase();
+      const vestibularCard =
+        texto.includes('vestibular') ||
+        texto.includes('uneb') ||
+        texto.includes('universidade');
+
+      card.style.display = vestibular || !vestibularCard ? '' : 'none';
+    });
+  }
+
+  const enterAnterior = window.enterApp;
+
+  window.enterApp = function (mode) {
+    if (typeof enterAnterior === 'function') {
+      enterAnterior(mode);
+    }
+
+    const label = document.getElementById('mode-label');
+    if (label) {
+      label.textContent = mode === 'Vestibular'
+        ? 'Preparação para Vestibulares'
+        : 'Preparação para o ENEM';
+    }
+
+    atualizarMenu();
+    window.showPage('overview');
+  };
+
+  window.showPage = function (name) {
+    if (name === 'pathway') {
+      showScreen('pathway');
+      return;
+    }
+
+    const paginasVestibular = ['vestibulares', 'uneb', 'aquecimento'];
+
+    if (!isVestibular() && paginasVestibular.includes(name)) {
+      name = 'overview';
+    }
+
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+    });
+
+    const pagina = document.getElementById('page-' + name);
+    if (pagina) pagina.classList.add('active');
+
+    document.querySelectorAll('.nav').forEach(item => {
+      item.classList.toggle('active', item.dataset.page === name);
+    });
+
+    if (name === 'desempenho') updateMetrics();
+    if (name === 'materias') renderSubjects();
+    if (name === 'biblioteca') renderPdfList();
+    if (name === 'questoes') renderQuestions();
+
+    atualizarMenu();
+    window.scrollTo(0, 0);
+  };
+
+  atualizarMenu();
+  console.log('Acesso ao Esquenta UNEB restaurado.');
+})();
+</script>
+
 </body>
 </html>
