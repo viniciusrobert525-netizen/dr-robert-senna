@@ -1,221 +1,907 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09060c">
-<title>Dr. Robert Senna | Medicina</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10070d">
+<title>Dr. Robert Senna | Operação UNEB</title>
+
 <style>
-:root{
---bg:#09060c;--panel:#17101d;--red:#ff174f;
---pink:#ff5485;--gold:#f5ca75;--white:#fff;
---muted:#c2b2c0;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap');
+
+:root {
+  --bg:#10070d;
+  --panel:#1c0c16;
+  --panel2:#26101d;
+  --red:#ff244f;
+  --wine:#8e123d;
+  --gold:#f7c76b;
+  --white:#fff7fa;
+  --muted:#bba8b2;
+  --border:rgba(255,255,255,.09);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;color:var(--white);font-family:Inter,Arial,sans-serif;
-background:radial-gradient(ellipse at 80% 5%,#54132c 0,transparent 35%),
-radial-gradient(ellipse at 5% 60%,#301037 0,transparent 35%),var(--bg);
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background:
+    radial-gradient(circle at 85% 5%,rgba(142,18,61,.25),transparent 30%),
+    radial-gradient(circle at 0% 60%,rgba(255,36,79,.10),transparent 28%),
+    var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
 }
-header{
-min-height:90vh;padding:110px 7% 65px;
-display:flex;align-items:center;position:relative;overflow:hidden;
-border-bottom:1px solid #76243f;
+
+button { font:inherit; cursor:pointer; }
+
+.app { min-height:100vh; }
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 5%;
+  border-bottom:1px solid var(--border);
+  background:rgba(16,7,13,.9);
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(15px);
 }
-header:before{
-content:"";position:absolute;width:380px;height:380px;
-right:-100px;top:20%;border:1px solid #ff174f66;
-border-radius:50%;box-shadow:0 0 100px #ff174f33,inset 0 0 90px #ff174f22;
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
 }
-.topo{
-position:absolute;top:25px;left:7%;right:7%;
-display:flex;justify-content:space-between;align-items:center;
+
+.logo {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--red),var(--wine));
+  font-size:22px;
+  box-shadow:0 0 25px rgba(255,36,79,.3);
 }
-.logo{font:800 14px Orbitron;letter-spacing:2px;color:var(--gold)}
-.selo{border:1px solid var(--pink);padding:9px 13px;border-radius:30px;font-size:10px;letter-spacing:2px;color:#ffc1d2}
-.hero{position:relative;z-index:1;max-width:780px}
-.mini{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:800}
-h1{font:800 clamp(38px,8vw,76px)/1.12 Orbitron;margin:22px 0;letter-spacing:-3px}
-h1 span{color:var(--red);text-shadow:0 0 30px #ff174f88}
-.hero p{font-size:17px;line-height:1.8;color:#dfced9;max-width:620px}
-.botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.botao{
-display:inline-block;padding:15px 22px;border-radius:10px;
-font-weight:800;font-size:12px;letter-spacing:1px;text-decoration:none;
-transition:.25s;
+
+.brand strong {
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+  letter-spacing:1px;
 }
-.primario{background:linear-gradient(120deg,#ff174f,#a20c42);color:white;box-shadow:0 0 25px #ff174f44}
-.secundario{border:1px solid #a94765;color:white;background:#ffffff08}
-.botao:hover{transform:translateY(-4px);box-shadow:0 0 28px #ff174f55}
-main{max-width:1150px;margin:auto;padding:35px 20px 65px}
-.etiqueta{font-size:10px;letter-spacing:3px;color:var(--pink);font-weight:800}
-h2{font:700 clamp(23px,5vw,34px) Orbitron;margin:12px 0}
-.subtitulo{color:var(--muted);line-height:1.7;max-width:700px}
-.grade{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:17px;margin:25px 0 45px;
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
 }
-.card{
-position:relative;overflow:hidden;padding:23px;
-border:1px solid #57243d;border-radius:17px;
-background:linear-gradient(145deg,#211321,#120c16);
-min-height:175px;transition:.25s;
+
+.status {
+  border:1px solid rgba(247,199,107,.4);
+  color:var(--gold);
+  border-radius:30px;
+  padding:8px 12px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
 }
-.card:after{
-content:"";position:absolute;width:110px;height:110px;
-right:-50px;bottom:-55px;border-radius:50%;
-background:#ff174f18;filter:blur(5px);
+
+.layout {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  max-width:1450px;
+  margin:auto;
+  min-height:calc(100vh - 76px);
 }
-.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 12px 35px #ff174f20}
-.card a{color:inherit;text-decoration:none}
-.icone{font-size:27px;margin-bottom:15px}
-.card h3{font-size:17px;margin:0 0 10px}
-.card p{font-size:13px;line-height:1.65;color:var(--muted)}
-.tag{font-size:9px;letter-spacing:1px;color:#ffc0d0;background:#641b36;padding:7px 10px;border-radius:20px;display:inline-block}
-.destaque{background:linear-gradient(145deg,#55132d,#21101d);border-color:#a93256}
-.busca{
-width:100%;padding:16px;border:1px solid #71334e;
-border-radius:12px;background:#160e19;color:white;font-size:15px;
-outline:none;margin:20px 0;
+
+aside {
+  padding:27px 17px;
+  border-right:1px solid var(--border);
 }
-.busca:focus{border-color:var(--pink);box-shadow:0 0 15px #ff174f33}
-.mascote{
-padding:30px;border:1px dashed #a94765;border-radius:17px;
-text-align:center;color:#e9c9d6;line-height:1.8;
-background:linear-gradient(130deg,#24101e,#130d17);
+
+.menu-label {
+  color:#8f7b86;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin:15px 10px;
 }
-.mascote strong{color:var(--gold);display:block;font:700 20px Orbitron;margin-bottom:12px}
-.faixa{
-margin:35px 0;padding:28px;border-radius:18px;
-background:linear-gradient(110deg,#771b3d,#290e25);
-border:1px solid #a73a60;text-align:center;
+
+.nav-btn {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 12px;
+  margin:5px 0;
+  border:1px solid transparent;
+  background:transparent;
+  color:#cbb9c3;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
 }
-.faixa h2{font-size:clamp(20px,5vw,30px)}
-footer{border-top:1px solid #55243c;text-align:center;padding:30px 15px;color:#bbaab8;font-size:12px;line-height:2}
-.oculto{display:none}
-@media(max-width:600px){
-header{min-height:82vh;padding:110px 23px 55px}
-.topo{left:20px;right:20px}
-.logo{font-size:11px}
-h1{letter-spacing:-2px}
-.hero p{font-size:15px}
-main{padding:30px 16px}
-.grade{grid-template-columns:1fr 1fr;gap:10px}
-.card{padding:15px;min-height:175px}
-.card h3{font-size:14px}
-.card p{font-size:12px}
+
+.nav-btn:hover,.nav-btn.active {
+  background:linear-gradient(100deg,rgba(255,36,79,.18),rgba(142,18,61,.12));
+  border-color:rgba(255,36,79,.3);
+  color:white;
 }
-@media(max-width:370px){.grade{grid-template-columns:1fr}}
+
+.nav-btn.active { box-shadow:inset 3px 0 var(--red); }
+
+.nav-icon { font-size:18px; width:22px; }
+
+.side-note {
+  margin-top:30px;
+  padding:15px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#351023,#1b0b15);
+  border:1px solid rgba(247,199,107,.2);
+}
+
+.side-note strong {
+  color:var(--gold);
+  font-size:12px;
+}
+
+.side-note p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:8px;
+}
+
+main { padding:32px 4%; min-width:0; }
+
+.page { display:none; animation:appear .35s ease; }
+.page.active { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(24px,4vw,39px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+h1 span { color:var(--red); }
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  max-width:650px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:32px;
+  border-radius:23px;
+  border:1px solid rgba(255,36,79,.27);
+  background:
+    radial-gradient(circle at 90% 20%,rgba(255,36,79,.22),transparent 35%),
+    linear-gradient(120deg,#301021,#190b15 70%);
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.hero:after {
+  content:"✚";
+  position:absolute;
+  right:35px;
+  top:25px;
+  color:rgba(255,255,255,.055);
+  font-size:150px;
+  font-weight:900;
+}
+
+.hero-content { position:relative; z-index:1; }
+
+.tag {
+  display:inline-block;
+  border:1px solid rgba(247,199,107,.35);
+  color:var(--gold);
+  border-radius:30px;
+  padding:7px 11px;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.hero h1 { max-width:650px; }
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:23px;
+}
+
+.primary-btn,.secondary-btn {
+  border-radius:10px;
+  padding:12px 17px;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid transparent;
+}
+
+.primary-btn {
+  background:linear-gradient(110deg,var(--red),#b51246);
+  color:white;
+  box-shadow:0 8px 25px rgba(255,36,79,.2);
+}
+
+.secondary-btn {
+  background:rgba(255,255,255,.05);
+  color:white;
+  border-color:var(--border);
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin:30px 0 15px;
+}
+
+.section-heading h2 {
+  font-size:17px;
+  font-weight:800;
+}
+
+.section-heading p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:18px;
+}
+
+.stat,.card {
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:19px;
+}
+
+.stat small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:10px;
+}
+
+.stat strong {
+  font-family:Orbitron,sans-serif;
+  font-size:24px;
+}
+
+.stat span {
+  color:var(--red);
+  font-size:11px;
+  margin-left:5px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.card {
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:rgba(255,36,79,.4);
+  transform:translateY(-2px);
+}
+
+.card-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,36,79,.12);
+  font-size:21px;
+  margin-bottom:14px;
+}
+
+.card h3 {
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.card button {
+  margin-top:15px;
+  border:0;
+  background:transparent;
+  color:var(--gold);
+  font-weight:800;
+  font-size:11px;
+}
+
+.subject-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.subject {
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.subject strong { font-size:13px; }
+.subject p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:7px;
+  line-height:1.5;
+}
+
+.notice {
+  padding:14px 16px;
+  border-left:3px solid var(--gold);
+  background:rgba(247,199,107,.07);
+  border-radius:8px;
+  color:#e7d5b3;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:18px;
+}
+
+.empty {
+  padding:25px;
+  border:1px dashed rgba(255,255,255,.2);
+  border-radius:15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:17px;
+}
+
+.empty strong {
+  display:block;
+  color:white;
+  margin-bottom:6px;
+}
+
+.progress {
+  height:8px;
+  background:#3a2531;
+  border-radius:20px;
+  margin-top:12px;
+  overflow:hidden;
+}
+
+.progress div {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  border-radius:20px;
+}
+
+textarea,input,select {
+  width:100%;
+  background:#160a12;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  font:inherit;
+  font-size:12px;
+  margin-top:9px;
+}
+
+textarea { min-height:140px; resize:vertical; }
+
+footer {
+  padding:25px 5%;
+  text-align:center;
+  color:#8f7b86;
+  font-size:10px;
+  border-top:1px solid var(--border);
+}
+
+.mobile-menu { display:none; }
+
+@media(max-width:760px) {
+  .layout { display:block; }
+  aside {
+    display:none;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:10px 17px 17px;
+  }
+  aside.open { display:block; }
+  main { padding:23px 5%; }
+  header { padding:13px 5%; }
+  .mobile-menu {
+    display:block;
+    background:transparent;
+    border:1px solid var(--border);
+    color:white;
+    padding:8px 11px;
+    border-radius:9px;
+    margin-right:10px;
+  }
+  .brand { margin-right:auto; }
+  .brand strong { font-size:11px; }
+  .status { font-size:9px; padding:7px 9px; }
+  .hero { padding:24px 19px; }
+  .hero:after { font-size:90px; right:10px; top:10px; }
+  .stats { gap:8px; }
+  .stat { padding:13px 10px; }
+  .stat strong { font-size:19px; }
+  .stat small { font-size:9px; }
+  .grid,.subject-list { grid-template-columns:1fr; }
+  .section-heading { align-items:start; flex-direction:column; }
+}
+
+@media(max-width:380px) {
+  .status { display:none; }
+}
 </style>
 </head>
+
 <body>
+<div class="app">
 
 <header>
-<div class="topo">
-<div class="logo">DR. ROBERT SENNA</div>
-<div class="selo">PROJETO MEDICINA</div>
-</div>
-<div class="hero">
-<div class="mini">PREPARAÇÃO • ESTRATÉGIA • CONQUISTA</div>
-<h1>SUA HISTÓRIA<br>COMEÇA <span>NA MEDICINA.</span></h1>
-<p>Não estamos aqui apenas para estudar. Estamos aqui para construir uma trajetória de excelência, superar limites e conquistar a aprovação.</p>
-<div class="botoes">
-<a class="botao primario" href="#jornadas">COMEÇAR MINHA JORNADA ↗</a>
-<a class="botao secundario" href="#senninha">CONHECER O SENNINHA</a>
-</div>
-</div>
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div class="brand">
+    <div class="logo">✚</div>
+    <div>
+      <strong>DR. ROBERT SENNA</strong>
+      <small>PLATAFORMA DE PREPARAÇÃO</small>
+    </div>
+  </div>
+  <div class="status">OPERAÇÃO MEDICINA</div>
 </header>
 
+<div class="layout">
+
+<aside id="sidebar">
+  <div class="menu-label">CENTRAL DE ESTUDOS</div>
+
+  <button class="nav-btn active" data-page="inicio" onclick="showPage('inicio')">
+    <span class="nav-icon">⌂</span> Visão geral
+  </button>
+
+  <div class="menu-label">UNEB 2027</div>
+
+  <button class="nav-btn" data-page="revisao" onclick="showPage('revisao')">
+    <span class="nav-icon">📚</span> Revisão por disciplina
+  </button>
+
+  <button class="nav-btn" data-page="questoes" onclick="showPage('questoes')">
+    <span class="nav-icon">✍️</span> Banco de questões
+  </button>
+
+  <button class="nav-btn" data-page="simulados" onclick="showPage('simulados')">
+    <span class="nav-icon">⏱️</span> Simulados
+  </button>
+
+  <button class="nav-btn" data-page="redacao" onclick="showPage('redacao')">
+    <span class="nav-icon">📝</span> Redação
+  </button>
+
+  <div class="menu-label">ACOMPANHAMENTO</div>
+
+  <button class="nav-btn" data-page="desempenho" onclick="showPage('desempenho')">
+    <span class="nav-icon">📈</span> Meu desempenho
+  </button>
+
+  <div class="side-note">
+    <strong>🎯 FOCO: MEDICINA</strong>
+    <p>Uma rotina consistente, revisão inteligente e prática direcionada. Cada questão é uma oportunidade de evolução.</p>
+  </div>
+</aside>
+
 <main>
-<section id="jornadas">
-<div class="etiqueta">ESCOLHA SEU CAMINHO</div>
-<h2>DUAS FRENTES. UM OBJETIVO.</h2>
-<p class="subtitulo">Prepare-se para o ENEM e para os vestibulares com uma experiência de estudos organizada e direcionada para Medicina.</p>
-<div class="grade">
-<a class="card destaque" href="#enem">
-<div class="icone">🔥</div><h3>BATER NA CARA DO SISU</h3>
-<p>Domine as competências do ENEM e prepare sua estratégia de aprovação.</p><span class="tag">JORNADA ENEM</span>
-</a>
-<a class="card destaque" href="#vestibulares">
-<div class="icone">⚡</div><h3>BATER NA CARA DA BANCA</h3>
-<p>Estude com foco nas características dos principais vestibulares.</p><span class="tag">JORNADA VESTIBULARES</span>
-</a>
-</div>
+
+<!-- INÍCIO -->
+<section class="page active" id="inicio">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="tag">UNEB 2027 • MEDICINA • SALVADOR</div>
+      <h1>SUA APROVAÇÃO<br>COMEÇA <span>AGORA.</span></h1>
+      <p class="subtitle">
+        Bem-vindo à sua central de preparação. Organize seus estudos,
+        revise os conteúdos, pratique questões e acompanhe sua evolução
+        rumo à Medicina.
+      </p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="showPage('revisao')">COMEÇAR A REVISÃO →</button>
+        <button class="secondary-btn" onclick="showPage('questoes')">ACESSAR QUESTÕES</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>QUESTÕES RESPONDIDAS</small>
+      <strong id="totalQuestions">0</strong>
+      <span>registradas</span>
+    </div>
+    <div class="stat">
+      <small>ACERTOS</small>
+      <strong id="totalCorrect">0</strong>
+      <span>registrados</span>
+    </div>
+    <div class="stat">
+      <small>REVISÕES CONCLUÍDAS</small>
+      <strong id="totalReviews">0</strong>
+      <span>registradas</span>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Sua central de preparação</h2>
+      <p>Escolha a próxima etapa da sua jornada.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Revisão estratégica</h3>
+      <p>Organize os conteúdos por disciplina e assunto.</p>
+      <button onclick="showPage('revisao')">ABRIR REVISÕES →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">✍️</div>
+      <h3>Banco de questões</h3>
+      <p>Área destinada à prática e à resolução comentada.</p>
+      <button onclick="showPage('questoes')">ABRIR QUESTÕES →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h3>Simulados</h3>
+      <p>Prepare-se para administrar seu tempo de prova.</p>
+      <button onclick="showPage('simulados')">ABRIR SIMULADOS →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Acompanhamento</h3>
+      <p>Registre resultados e identifique pontos de melhoria.</p>
+      <button onclick="showPage('desempenho')">VER DESEMPENHO →</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Importante:</strong> esta é a primeira estrutura funcional da área UNEB.
+    Os materiais oficiais, questões verificadas e simulados serão inseridos
+    gradualmente. Nenhum conteúdo ilustrativo será apresentado como questão oficial.
+  </div>
 </section>
 
-<section id="enem">
-<div class="etiqueta">DOMÍNIO DE CONTEÚDO</div>
-<h2>OPERAÇÃO ENEM</h2>
-<div class="grade">
-<div class="card"><div class="icone">🧬</div><h3>Ciências da Natureza</h3><p>Biologia, química e física.</p></div>
-<div class="card"><div class="icone">📐</div><h3>Matemática</h3><p>Raciocínio, interpretação e resolução de problemas.</p></div>
-<div class="card"><div class="icone">🌎</div><h3>Ciências Humanas</h3><p>História, geografia, filosofia e sociologia.</p></div>
-<div class="card"><div class="icone">📖</div><h3>Linguagens</h3><p>Português, literatura e interpretação textual.</p></div>
-<div class="card"><div class="icone">✍️</div><h3>Redação</h3><p>Competências, repertório e prática argumentativa.</p></div>
-</div>
+<!-- REVISÃO -->
+<section class="page" id="revisao">
+  <div class="eyebrow">UNEB 2027 • CONTEÚDO</div>
+  <h1>REVISÃO <span>POR DISCIPLINA</span></h1>
+  <p class="subtitle">Entre na disciplina que deseja estudar. Os tópicos e materiais serão organizados em cada área.</p>
+
+  <div class="subject-list">
+    <div class="subject">
+      <strong>📖 Língua Portuguesa e Literatura</strong>
+      <p>Interpretação, análise textual, gêneros e literatura.</p>
+      <button class="secondary-btn" onclick="openSubject('Língua Portuguesa e Literatura')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>🌎 Língua Estrangeira</strong>
+      <p>Inglês ou Espanhol, conforme a opção de inscrição.</p>
+      <button class="secondary-btn" onclick="openSubject('Língua Estrangeira')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>🏛️ Ciências Humanas</strong>
+      <p>História, Geografia, Filosofia e Sociologia.</p>
+      <button class="secondary-btn" onclick="openSubject('Ciências Humanas')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>➗ Matemática</strong>
+      <p>Matemática básica, funções, geometria e estatística.</p>
+      <button class="secondary-btn" onclick="openSubject('Matemática')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>🧬 Biologia</strong>
+      <p>Citologia, genética, ecologia, fisiologia e evolução.</p>
+      <button class="secondary-btn" onclick="openSubject('Biologia')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>⚗️ Química</strong>
+      <p>Química geral, físico-química e química orgânica.</p>
+      <button class="secondary-btn" onclick="openSubject('Química')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>⚡ Física</strong>
+      <p>Mecânica, termologia, óptica, ondas e eletricidade.</p>
+      <button class="secondary-btn" onclick="openSubject('Física')">ACESSAR ÁREA</button>
+    </div>
+
+    <div class="subject">
+      <strong>📝 Redação</strong>
+      <p>Planejamento, argumentação e produção textual.</p>
+      <button class="secondary-btn" onclick="showPage('redacao')">ACESSAR ÁREA</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    A organização acima é uma estrutura inicial de estudo, não uma lista
+    oficial de incidência ou prioridade da UNEB. O alinhamento ao edital
+    e aos conteúdos programáticos será feito na alimentação dos materiais.
+  </div>
 </section>
 
-<section id="vestibulares">
-<div class="etiqueta">ESTRATÉGIA POR INSTITUIÇÃO</div>
-<h2>MAPA DAS BANCAS</h2>
-<div class="grade">
-<div class="card"><div class="icone">🎓</div><h3>UESB</h3><p>Área de preparação para o vestibular.</p></div>
-<div class="card"><div class="icone">🏛️</div><h3>UNEB</h3><p>Área de preparação para o vestibular.</p></div>
-<div class="card"><div class="icone">📚</div><h3>UNIMONTES</h3><p>Área de preparação para o vestibular.</p></div>
-<div class="card"><div class="icone">⭐</div><h3>UEMG</h3><p>Área de preparação para o vestibular.</p></div>
-<div class="card"><div class="icone">🏆</div><h3>FUVEST</h3><p>Área de preparação para o vestibular.</p></div>
-</div>
+<!-- QUESTÕES -->
+<section class="page" id="questoes">
+  <div class="eyebrow">PRÁTICA E APRENDIZAGEM</div>
+  <h1>BANCO DE <span>QUESTÕES</span></h1>
+  <p class="subtitle">Espaço reservado para questões verificadas de provas anteriores e itens inéditos no perfil da banca.</p>
+
+  <div class="card" style="margin-top:22px">
+    <div class="card-icon">🔎</div>
+    <h3>Pesquisar questões</h3>
+    <p>Em breve será possível filtrar por disciplina, assunto, ano e nível de dificuldade.</p>
+    <input id="questionSearch" placeholder="Digite uma disciplina ou assunto...">
+    <button class="primary-btn" onclick="searchQuestion()">PESQUISAR</button>
+    <p id="searchMessage" style="margin-top:12px"></p>
+  </div>
+
+  <div class="empty">
+    <strong>📚 Acervo em preparação</strong>
+    As questões serão cadastradas com identificação da origem,
+    ano da prova, alternativas, gabarito e resolução comentada.
+    Questões autorais serão identificadas separadamente.
+  </div>
 </section>
 
-<section id="ferramentas">
-<div class="etiqueta">SEU CENTRO DE COMANDO</div>
-<h2>FERRAMENTAS DE APROVAÇÃO</h2>
-<div class="grade">
-<div class="card"><div class="icone">🎯</div><h3>Banco de questões</h3><p>Questões organizadas por área, assunto e instituição.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
-<div class="card"><div class="icone">📊</div><h3>Simulador TRI</h3><p>Estimativas de desempenho e análise de respostas.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
-<div class="card"><div class="icone">📈</div><h3>Meu desempenho</h3><p>Acompanhe suas metas, resultados e evolução.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
-<div class="card"><div class="icone">🧠</div><h3>Central de estudos</h3><p>Conteúdos, revisões e organização da rotina.</p><span class="tag">EM DESENVOLVIMENTO</span></div>
-</div>
+<!-- SIMULADOS -->
+<section class="page" id="simulados">
+  <div class="eyebrow">TREINO DE PROVA</div>
+  <h1>SIMULADOS <span>UNEB</span></h1>
+  <p class="subtitle">Treine estratégia, concentração e administração do tempo.</p>
+
+  <div class="grid" style="margin-top:22px">
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Simulado completo</h3>
+      <p>Reprodução do formato de prova conforme o edital e a documentação oficial.</p>
+      <button onclick="alert('O simulado completo será disponibilizado após a validação do formato e cadastro das questões.')">EM PREPARAÇÃO</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Simulado por disciplina</h3>
+      <p>Treino direcionado para identificar dificuldades em cada área.</p>
+      <button onclick="showPage('questoes')">IR PARA QUESTÕES</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    Os simulados completos serão montados com quantidade de questões,
+    duração e distribuição conferidas no edital aplicável.
+  </div>
 </section>
 
-<section id="senninha">
-<div class="etiqueta">SEU PARCEIRO DE ESTUDOS</div>
-<h2>O UNIVERSO DO SENNINHA</h2>
-<div class="mascote">
-<strong>SENNNINHA IA</strong>
-A imagem original do mascote será inserida aqui.
-<br>Este será o espaço do assistente de estudos e das resoluções comentadas.
-<br><span class="tag">EM DESENVOLVIMENTO</span>
-</div>
+<!-- REDAÇÃO -->
+<section class="page" id="redacao">
+  <div class="eyebrow">PRODUÇÃO TEXTUAL</div>
+  <h1>SALA DE <span>REDAÇÃO</span></h1>
+  <p class="subtitle">Organize suas ideias, registre seus textos e acompanhe sua evolução na escrita.</p>
+
+  <div class="card" style="margin-top:22px">
+    <h3>Meu espaço de escrita</h3>
+    <p>Digite ou cole seu texto abaixo para manter um rascunho nesta sessão.</p>
+    <textarea id="essayText" placeholder="Comece a escrever sua redação aqui..."></textarea>
+    <button class="primary-btn" onclick="saveEssay()">SALVAR RASCUNHO</button>
+    <p id="essayMessage" style="margin-top:12px;color:var(--gold);font-size:11px"></p>
+  </div>
+
+  <div class="notice">
+    O armazenamento deste rascunho ainda é temporário, apenas nesta sessão.
+    A correção automatizada e o histórico pessoal serão implementados em uma
+    etapa posterior.
+  </div>
 </section>
 
-<div class="faixa">
-<div class="etiqueta">O FUTURO É CONSTRUÍDO AGORA</div>
-<h2>SEU ESFORÇO TEM UM DESTINO.</h2>
-<p>Medicina. Vamos juntos nessa jornada.</p>
-</div>
+<!-- DESEMPENHO -->
+<section class="page" id="desempenho">
+  <div class="eyebrow">ACOMPANHAMENTO INDIVIDUAL</div>
+  <h1>MEU <span>DESEMPENHO</span></h1>
+  <p class="subtitle">Registre seus resultados de estudo e acompanhe sua evolução.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <small>QUESTÕES RESPONDIDAS</small>
+      <strong id="performanceQuestions">0</strong>
+    </div>
+    <div class="stat">
+      <small>ACERTOS</small>
+      <strong id="performanceCorrect">0</strong>
+    </div>
+    <div class="stat">
+      <small>APROVEITAMENTO</small>
+      <strong id="performanceRate">0%</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Registrar uma sessão de questões</h3>
+    <p>Informe quantas questões resolveu e quantas acertou.</p>
+
+    <label for="answered">Questões respondidas</label>
+    <input id="answered" type="number" min="1" placeholder="Ex.: 20">
+
+    <label for="correct">Questões acertadas</label>
+    <input id="correct" type="number" min="0" placeholder="Ex.: 14">
+
+    <button class="primary-btn" style="margin-top:14px" onclick="registerResults()">REGISTRAR RESULTADO</button>
+    <p id="resultMessage" style="margin-top:12px;font-size:11px;color:var(--gold)"></p>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>Progresso de revisões</h3>
+    <p id="reviewText">Nenhuma revisão registrada ainda.</p>
+    <div class="progress"><div id="reviewProgress"></div></div>
+  </div>
+
+  <div class="notice">
+    Nesta versão, os registros ficam apenas no navegador e não estão
+    vinculados a uma conta. O histórico individual com login e banco de
+    dados será desenvolvido em outra etapa.
+  </div>
+</section>
+
 </main>
+</div>
 
 <footer>
-<strong>DR. ROBERT SENNA</strong><br>
-Uma comunidade de estudantes em busca da Medicina.<br>
-Conhecimento • Disciplina • Propósito
+  DR. ROBERT SENNA • SUA JORNADA RUMO À MEDICINA
 </footer>
 
+</div>
+
 <script>
-const campo=document.getElementById('busca');
-if(campo){
-campo.addEventListener('input',function(){
-const termo=this.value.toLocaleLowerCase('pt-BR');
-document.querySelectorAll('.card').forEach(card=>{
-card.classList.toggle('oculto',!card.innerText.toLocaleLowerCase('pt-BR').includes(termo));
-});
-});
+let questions = 0;
+let correctAnswers = 0;
+let reviews = 0;
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+  const target = document.getElementById(page);
+  if (target) target.classList.add('active');
+
+  const button = document.querySelector('[data-page="' + page + '"]');
+  if (button) button.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateStats();
+}
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function openSubject(subject) {
+  alert('Área selecionada: ' + subject + '. Os materiais desta disciplina serão cadastrados na próxima etapa.');
+}
+
+function searchQuestion() {
+  const value = document.getElementById('questionSearch').value.trim();
+  const message = document.getElementById('searchMessage');
+
+  if (!value) {
+    message.textContent = 'Digite uma disciplina ou assunto para pesquisar.';
+    return;
+  }
+
+  message.textContent = 'O filtro para "' + value + '" está preparado. O acervo será conectado quando as questões forem cadastradas.';
+}
+
+function saveEssay() {
+  const text = document.getElementById('essayText').value.trim();
+  const message = document.getElementById('essayMessage');
+
+  if (!text) {
+    message.textContent = 'Escreva algum conteúdo antes de salvar.';
+    return;
+  }
+
+  message.textContent = 'Rascunho registrado nesta sessão. Não feche ou atualize a página se quiser mantê-lo.';
+}
+
+function registerResults() {
+  const answered = Number(document.getElementById('answered').value);
+  const correct = Number(document.getElementById('correct').value);
+  const message = document.getElementById('resultMessage');
+
+  if (!Number.isInteger(answered) || !Number.isInteger(correct) ||
+      answered < 1 || correct < 0 || correct > answered) {
+    message.textContent = 'Confira os números informados. Os acertos não podem superar as questões respondidas.';
+    return;
+  }
+
+  questions += answered;
+  correctAnswers += correct;
+
+  message.textContent = 'Resultado registrado nesta sessão!';
+  document.getElementById('answered').value = '';
+  document.getElementById('correct').value = '';
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('totalQuestions').textContent = questions;
+  document.getElementById('totalCorrect').textContent = correctAnswers;
+  document.getElementById('totalReviews').textContent = reviews;
+
+  document.getElementById('performanceQuestions').textContent = questions;
+  document.getElementById('performanceCorrect').textContent = correctAnswers;
+
+  const rate = questions ? Math.round(correctAnswers / questions * 100) : 0;
+  document.getElementById('performanceRate').textContent = rate + '%';
+
+  document.getElementById('reviewText').textContent =
+    reviews + ' revisão(ões) registrada(s).';
+
+  document.getElementById('reviewProgress').style.width =
+    Math.min(reviews * 10,100) + '%';
 }
 </script>
+
 </body>
 </html>
