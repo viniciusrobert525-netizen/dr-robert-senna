@@ -2666,4 +2666,10 @@ window.addEventListener('load',()=>{
 window.addEventListener('beforeunload',()=>{
  if(studyInterval&&studyStartedAt){
   const seconds=Math.max(0,Math.floor((Date.now()-studyStartedAt)/1000));
-  const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date
+  const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date().toISOString(),seconds});
+  localStorage.setItem('senna_study_logs',JSON.stringify(logs));
+ }
+});
+</script>
+</body>
+</html>
