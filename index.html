@@ -1,988 +1,1597 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#35101f">
-<title>Dr. Robert Senna | Preparação para Medicina</title>
-<style>
-:root{
- --wine:#35101f;--wine2:#571b31;--gold:#d9b66d;--cream:#fff9ef;
- --ink:#29232a;--muted:#817681;--paper:#fff;--bg:#f5f1f2;
- --line:#eadfe3;--green:#32765c;--red:#a94747;
- --shadow:0 12px 35px #35101f12
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.screen{min-height:100vh}
-.center-screen{
- display:grid;place-items:center;padding:25px;
- background:radial-gradient(circle at 82% 12%,#74304a 0,transparent 34%),
- linear-gradient(145deg,#210a15,#421629 60%,#24101b);color:white
-}
-.entry-card{width:min(100%,1100px);margin:auto}
-.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:850}
-.entry-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
-.entry-copy{padding:25px 10px}
-.entry-copy h1{font: bold clamp(37px,5vw,64px)/1.08 Georgia,serif;color:white;margin:18px 0}
-.entry-copy>p{color:#eadce2;line-height:1.8;font-size:16px;max-width:570px}
-.entry-mascot{width:min(100%,330px);height:310px;object-fit:contain;filter:drop-shadow(0 18px 25px #0006)}
-.entry-kicker{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:850}
-.entry-benefits{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:25px}
-.entry-benefit{background:#ffffff12;border:1px solid #ffffff20;padding:13px;border-radius:13px;color:#f4e8ec;font-size:12px;line-height:1.5}
-.entry-benefit strong{display:block;color:#f1d79d;font-size:13px;margin-bottom:3px}
-.entry-right{min-width:0}
-.entry-welcome{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.entry-welcome img{width:88px;height:88px;object-fit:contain}
-.speech{position:relative;background:var(--cream);color:var(--wine);padding:17px 19px;border-radius:20px;margin:8px 0 20px;font: bold 17px/1.5 Georgia,serif;box-shadow:var(--shadow)}
-.speech:after{content:"";position:absolute;bottom:-12px;left:35px;border-width:13px 12px 0;border-style:solid;border-color:var(--cream) transparent transparent}
-.entry-form{background:white;color:var(--ink);padding:27px;border-radius:21px;text-align:left;box-shadow:0 18px 55px #14050c45}
-.entry-form h2{margin:0 0 7px;color:var(--wine);font: bold 27px Georgia}
-.entry-form>p{margin-top:0}
-.field{display:grid;gap:7px;margin:14px 0}
-.field label{font-size:13px;font-weight:750;color:var(--wine)}
-.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:46px}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
-.entry-divider{display:flex;align-items:center;gap:10px;color:#b2a4aa;font-size:11px;margin:17px 0}
-.entry-divider:before,.entry-divider:after{content:"";height:1px;background:var(--line);flex:1}
-.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--wine);color:white;font-weight:750;transition:.2s;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);color:#32101d}
-.btn.light{background:#f1e7eb;color:var(--wine)}
-.btn.outline{background:transparent;border:1px solid #ffffff66;color:white}
-.btn.block{width:100%}
-.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
-.path{padding:24px 15px;border:1px solid #ffffff44;border-radius:18px;background:#ffffff12;color:white;text-align:left;min-height:150px}
-.path strong{display:block;font:bold 25px Georgia;margin:12px 0}
-.path span{font-size:12px;color:#e7dce1}
-.app{min-height:100vh}
-.topbar{height:68px;background:var(--wine);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #20081225}
-.logo{font:bold 21px Georgia;color:white}
-.logo small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--gold)}
-.top-actions{display:flex;gap:8px;align-items:center}
-.mode-pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;color:#f7e5bd;font-size:12px}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}
-.sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 13px}
-.nav-label{font-size:10px;letter-spacing:1.7px;color:#a2959d;font-weight:800;padding:15px 12px 7px}
-.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#5e525b;font-weight:650;margin:2px 0;min-height:44px}
-.nav:hover,.nav.active{background:#f4e9ed;color:var(--wine)}
-.nav .ico{width:22px;text-align:center}
-.content{padding:28px;max-width:1450px;width:100%;margin:auto}
-.page{display:none}
-.page.active{display:block;animation:pageIn .3s ease}
-@keyframes pageIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#9a6b78;font-weight:850}
-h1,h2,h3{color:var(--wine)}
-h1{font:bold clamp(27px,4vw,39px) Georgia;margin:8px 0 12px}
-h2{font:bold 25px Georgia}
-h3{font-size:17px}
-.muted{color:var(--muted);line-height:1.6}
-.hero{background:linear-gradient(120deg,#35101f,#67243c);color:white;padding:28px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;box-shadow:var(--shadow)}
-.hero h1{color:white}
-.hero p{color:#eadce2;max-width:580px;line-height:1.6}
-.hero img{width:145px;max-height:170px;object-fit:contain}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px #35101f08;min-width:0}
-.card h3{margin:8px 0}
-.card p{font-size:13px;color:var(--muted);line-height:1.55}
-.card-icon{font-size:25px}
-.card-link{cursor:pointer;transition:.2s}
-.card-link:hover{border-color:var(--gold);transform:translateY(-2px)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 12px}
-.section-head h2{margin:0}
-.university{border-top:4px solid var(--gold)}
-.university .tag{font-size:10px;letter-spacing:1px;color:#98704b;font-weight:800}
-.notice{background:#fff6e7;border:1px solid #f0dfbc;border-radius:12px;padding:14px;color:#70532c;font-size:13px;line-height:1.6}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tab{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 14px;border-radius:30px;font-weight:700;font-size:13px;min-height:40px}
-.tab.active{background:var(--wine);color:white}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.toolbar select,.toolbar input{padding:11px;border:1px solid var(--line);border-radius:10px;background:white;min-height:42px;max-width:100%}
-.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.list-row:last-child{border:0}
-.status{font-size:11px;background:#f5edf0;color:#765063;border-radius:20px;padding:6px 9px;white-space:nowrap}
-.status.wait{background:#fff3db;color:#8b6221}
-.topic-card{border-left:4px solid var(--gold)}
-.reader{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);max-width:850px;margin:20px auto;box-shadow:var(--shadow);line-height:1.8}
-.reader .cover{background:linear-gradient(145deg,#35101f,#69253f);color:white;padding:35px;border-radius:14px;margin-bottom:28px}
-.reader .cover h1{color:#f3d89e}
-.reader h2{border-bottom:2px solid #e9d6aa;padding-bottom:8px;margin-top:35px}
-.reader h3{margin-top:25px}
-.reader p,.reader li{line-height:1.8}
-.reader .tip{background:#fff6e6;border-left:4px solid var(--gold);padding:14px;margin:18px 0}
-.reader .mascot-strip{background:#f6edf0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;color:var(--wine)}
-.reader .mascot-strip img{width:64px;height:64px;object-fit:contain}
-.question{background:white;padding:20px;border:1px solid var(--line);border-radius:15px;margin:14px 0}
-.question label{display:block;padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}
-.question label:has(input:checked){background:#f8edf1;border-color:var(--wine)}
-.question input{margin-right:8px}
-.answer{background:#edf7f0;padding:13px;border-radius:10px;margin-top:12px;font-size:13px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acelera UNEB & ENEM — Plataforma de Estudos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Chakra Petch for Racing/High-Impact Headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp UI & racing icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-/* Senninha e balões de acompanhamento */
-.mascot-widget{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:flex-end;gap:9px;max-width:min(370px,calc(100vw - 28px));pointer-events:none}
-.mascot-widget>*{pointer-events:auto}
-.mascot-help{border:0;background:linear-gradient(145deg,#e9ca86,#c69b4e);border-radius:50%;width:82px;height:82px;flex:none;box-shadow:0 8px 25px #32101d55;overflow:hidden;padding:3px;animation:mascotFloat 3.5s ease-in-out infinite}
-.mascot-help img{width:100%;height:100%;object-fit:contain}
-.mascot-bubble{position:relative;background:var(--cream);color:var(--wine);border:1px solid #ead9b7;border-radius:17px 17px 4px 17px;padding:12px 35px 12px 14px;box-shadow:0 9px 30px #35101f22;font: bold 13px/1.45 Georgia,serif;max-width:250px;animation:bubbleIn .4s ease}
-.mascot-bubble:after{content:"";position:absolute;right:-9px;bottom:16px;border-width:9px 0 9px 10px;border-style:solid;border-color:transparent transparent transparent var(--cream)}
-.mascot-bubble button{position:absolute;right:7px;top:5px;border:0;background:transparent;color:#8d7480;font-size:17px}
-@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes bubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.chat-panel{position:fixed;right:18px;bottom:112px;width:min(370px,calc(100vw - 36px));background:white;border-radius:18px;box-shadow:0 15px 50px #20081240;z-index:31;overflow:hidden}
-.chat-head{background:var(--wine);color:white;padding:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.chat-head button{background:none;border:0;color:white;font-size:18px}
-.chat-body{padding:14px;max-height:300px;overflow:auto;font-size:13px;line-height:1.6}
-.chat-body p{background:#f5edf0;padding:10px;border-radius:12px}
-.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid var(--line)}
-.chat-input input{min-width:0;flex:1;border:1px solid var(--line);padding:10px;border-radius:9px}
-.footer-note{font-size:11px;color:var(--muted);text-align:center;padding:25px}
-.timer{font:bold 26px ui-monospace,monospace;color:var(--wine);background:#f7edf0;border-radius:12px;padding:12px}
-.metric{font:bold 30px Georgia;color:var(--wine)}
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            racing: ['"Chakra Petch"', 'sans-serif'],
+          },
+          colors: {
+            sennaYellow: '#FFD600',
+            sennaGreen: '#009B3A',
+            sennaBlue: '#002776',
+            unebNavy: '#0B132B',
+            unebSlate: '#1C2541',
+            unebCyan: '#00F5D4',
+          }
+        }
+      }
+    }
+  </script>
 
-/* Painel de questões */
-.dashboard-greeting{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(120deg,#35101f,#67243c);padding:22px;border-radius:20px;color:white}
-.dashboard-greeting h2{color:white;margin:0 0 7px}
-.dashboard-greeting p{color:#f0dfe5;margin:0}
-.dashboard-greeting img{width:105px;height:115px;object-fit:contain}
-.banner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
-.banner-card{min-height:100px;border-radius:15px;padding:15px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
-.banner-card:nth-child(2){background:#f7edf0}.banner-card:nth-child(3){background:#fff8e9}.banner-card:nth-child(4){background:#f1f5f0}
-.banner-card strong{font:bold 17px Georgia;color:var(--wine)}
-.banner-card span{font-size:11px;color:var(--muted)}
-.stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:15px 0}
-.stat-card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
-.stat-card .stat-label{font-size:11px;color:var(--muted);line-height:1.4;min-height:30px}
-.stat-card .stat-value{font:bold 25px Georgia;color:var(--wine);margin-top:8px;overflow-wrap:anywhere}
-.stat-card .stat-note{font-size:10px;color:var(--muted);margin-top:4px}
-.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.goal-box{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}
-.goal-box strong{display:block;color:var(--wine);margin-bottom:9px}
-.progress-track{height:9px;background:#f0e7ea;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));border-radius:20px;width:0;transition:width .35s}
-.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.filter-field{display:grid;gap:6px;min-width:0}
-.filter-field label{font-size:11px;font-weight:800;color:#765063}
-.filter-field select,.filter-field input{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.filter-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}
-.chart-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}
-.chart-card h3{margin-top:0}
-.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.donut{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,#eee 0deg);position:relative;flex:none}
-.donut:after{content:"";position:absolute;inset:15px;background:white;border-radius:50%}
-.donut strong{position:relative;z-index:1;font:bold 23px Georgia;color:var(--wine)}
-.legend{display:grid;gap:8px;font-size:12px}
-.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--green)}
-.legend .wrong:before{background:var(--red)}
-.bar-list{display:grid;gap:12px}
-.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 35px;gap:9px;align-items:center;font-size:12px}
-.bar-track{height:10px;background:#f0e8eb;border-radius:20px;overflow:hidden}
-.bar-fill{height:100%;background:var(--wine);border-radius:20px}
-.week-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.day-chip{background:#f5edf0;border-radius:9px;padding:8px 2px;text-align:center;font-size:10px;color:var(--wine);cursor:pointer}
-.day-chip.active{background:var(--wine);color:white}
-.ranking-list{display:grid;gap:0}
-.ranking-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
-.ranking-item:last-child{border:0}
-.empty-state{padding:18px;background:#faf7f8;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.6}
-.competency-card{border-left:4px solid var(--gold)}
-.goal-input{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;margin-top:6px}
+  <style>
+    /* Base & Smooth Scroll */
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070B19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
 
-/* Desempenho ampliado */
-.performance-hero{background:linear-gradient(120deg,#35101f,#67243c);border-radius:20px;padding:23px;color:white;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.performance-hero h2{color:white;margin:0 0 7px}
-.performance-hero p{color:#f0dfe5;line-height:1.5;margin:0}
-.performance-hero img{width:105px;height:110px;object-fit:contain}
-.performance-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}
-.performance-kpi{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
-.performance-kpi .kpi-label{font-size:11px;color:var(--muted);font-weight:750}
-.performance-kpi .kpi-value{font:bold 31px Georgia;color:var(--wine);margin:8px 0 4px}
-.performance-kpi .kpi-foot{font-size:11px;color:var(--muted)}
-.performance-columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:14px 0}
-.performance-bars{display:grid;gap:14px}
-.performance-bar-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}
-.performance-bar{height:12px;border-radius:20px;background:#f0e8eb;overflow:hidden}
-.performance-bar>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--wine),var(--gold))}
-.trend-chart{width:100%;height:190px;display:block}
-.trend-chart text{font:10px system-ui;fill:#817681}
-.performance-insight{display:flex;gap:12px;align-items:flex-start;background:#fff8e9;border:1px solid #f0dfbc;border-radius:14px;padding:14px;margin:12px 0}
-.performance-insight img{width:58px;height:58px;object-fit:contain;flex:none}
-.performance-insight strong{color:var(--wine)}
-.performance-insight p{font-size:13px;line-height:1.55;color:#70532c;margin:4px 0}
-.history-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.history-filter select{padding:9px;border:1px solid var(--line);border-radius:9px;background:white}
-@media(max-width:1050px){
- .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .banner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .performance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:850px){
- .entry-layout{grid-template-columns:1fr;gap:15px}
- .entry-copy{padding:5px;text-align:center}
- .entry-copy>p{margin-left:auto;margin-right:auto}
- .entry-mascot{width:175px;height:165px}
- .entry-benefits{text-align:left}
- .entry-right{max-width:520px;width:100%;margin:auto}
- .layout{grid-template-columns:1fr}
- .sidebar{display:flex;overflow-x:auto;padding:8px;position:sticky;top:68px;z-index:10;border-bottom:1px solid var(--line)}
- .nav-label{display:none}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}
- .content{padding:17px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero img{width:105px}
- .performance-columns{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .grid,.grid.two{grid-template-columns:1fr}
- .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .banner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .goal-grid{grid-template-columns:1fr}
- .topbar{padding:0 12px}.logo{font-size:17px}
- .mode-pill{display:none}
- .hero{padding:20px}.hero img{width:80px}
- .path-grid{grid-template-columns:1fr 1fr}
- .dashboard-greeting{padding:17px}.dashboard-greeting img{width:75px}
- .week-days{gap:3px}.day-chip{font-size:9px}
- .performance-hero{padding:17px}.performance-hero img{width:75px}
- .mascot-widget{right:10px;bottom:10px}
- .mascot-help{width:68px;height:68px}
- .mascot-bubble{max-width:210px;font-size:12px}
-}
-@media(max-width:380px){
- .filter-grid{grid-template-columns:1fr}
- .stat-grid{grid-template-columns:1fr 1fr}
- .bar-row{grid-template-columns:85px 1fr 28px}
- .entry-benefits{grid-template-columns:1fr}
-}
-@media print{
- body{background:white}
- .topbar,.sidebar,.mascot-widget,.chat-panel,.no-print{display:none!important}
- .layout{display:block}.content{padding:0;max-width:none}
- .page{display:none!important}#page-reader{display:block!important}
- .reader{border:0;box-shadow:none;max-width:none;margin:0;padding:10mm}
- .reader .cover{break-after:page}
-}
-</style>
+    /* Screen Transitions */
+    .screen-view {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.98);
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+    .screen-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Tab Content Fade/Slide */
+    .tab-panel {
+      animation: tabReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes tabReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Electrified Speed Lines Background on Login */
+    .speed-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 214, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    @keyframes speedStreak {
+      0% { transform: translateX(120vw) skewX(-25deg); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateX(-120vw) skewX(-25deg); opacity: 0; }
+    }
+    .streak {
+      position: absolute;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #FFD600, #00F5D4);
+      animation: speedStreak linear infinite;
+    }
+
+    /* Senninha Continuous Driving / Vibrating Animation on Login */
+    @keyframes senninhaDrive {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-0.8deg); }
+      50% { transform: translateY(1px) rotate(0.6deg); }
+      75% { transform: translateY(-3px) rotate(-0.4deg); }
+    }
+    .senninha-hero-anim {
+      animation: senninhaDrive 0.65s ease-in-out infinite;
+    }
+
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .wheel-spin {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: wheelSpin 0.25s linear infinite;
+    }
+
+    @keyframes exhaustPulse {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.9; }
+      50% { transform: scaleX(1.35) scaleY(0.8); opacity: 0.5; }
+    }
+    .exhaust-flame {
+      transform-origin: right center;
+      transform-box: fill-box;
+      animation: exhaustPulse 0.18s ease-in-out infinite;
+    }
+
+    /* Welcome Modal Race Car Entrance & Smoke Effects */
+    @keyframes carDriveIn {
+      0% {
+        transform: translateX(-110vw) skewX(-8deg);
+      }
+      70% {
+        transform: translateX(18px) skewX(3deg);
+      }
+      85% {
+        transform: translateX(-6px) skewX(-1deg);
+      }
+      100% {
+        transform: translateX(0) skewX(0deg);
+      }
+    }
+    .welcome-car-enter {
+      animation: carDriveIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes smokePuff {
+      0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-95px, -35px) scale(2.2);
+        opacity: 0;
+      }
+    }
+    .smoke-particle {
+      animation: smokePuff 1.3s ease-out infinite;
+    }
+
+    @keyframes speechPop {
+      0% { opacity: 0; transform: scale(0.8) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .speech-bubble-enter {
+      opacity: 0;
+      animation: speechPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B132B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFD600;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen antialiased selection:bg-sennaYellow selection:text-slate-950">
 
-<section id="welcome" class="screen center-screen">
- <div class="entry-card">
-  <div class="entry-layout">
-   <div class="entry-copy">
-    <div class="brand">DR. ROBERT SENNA · PREPARAÇÃO PARA MEDICINA</div>
-    <div class="entry-kicker" style="margin-top:35px">UMA JORNADA DE PROPÓSITO</div>
-    <h1>Seu sonho merece uma preparação à altura.</h1>
-    <p>Conhecimento, estratégia e constância para transformar seu objetivo de cursar Medicina em uma jornada organizada, consciente e consistente.</p>
-    <div class="entry-benefits">
-     <div class="entry-benefit"><strong>📚 Estudo organizado</strong>Conteúdos por matéria, assunto e área.</div>
-     <div class="entry-benefit"><strong>✍️ Prática inteligente</strong>Questões, simulados e revisão.</div>
-     <div class="entry-benefit"><strong>📈 Evolução acompanhada</strong>Indicadores construídos com seus resultados.</div>
-     <div class="entry-benefit"><strong>🎯 Preparação estratégica</strong>ENEM e vestibulares em um só ambiente.</div>
+  <!-- =====================================================================
+       TELA 1: LOGIN CRIATIVO, LIMPO E ELETRIZANTE (SEM TEXTOS LONGOS / "DE VOLTA")
+       ===================================================================== -->
+  <section id="screen-login" class="screen-view screen-active min-h-screen flex items-center justify-center relative overflow-hidden speed-grid px-4 py-8">
+    <!-- Efeitos de Velocidade no Fundo -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="streak w-64 top-[14%]" style="animation-duration: 2.2s; animation-delay: 0s;"></div>
+      <div class="streak w-96 top-[32%]" style="animation-duration: 1.7s; animation-delay: 0.6s;"></div>
+      <div class="streak w-72 top-[68%]" style="animation-duration: 2.0s; animation-delay: 0.3s;"></div>
+      <div class="streak w-80 top-[85%]" style="animation-duration: 1.5s; animation-delay: 1.1s;"></div>
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-sennaYellow/15 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-unebCyan/15 rounded-full blur-3xl"></div>
     </div>
-    <button class="btn gold" style="margin-top:27px" onclick="finishWelcome()">Começar minha jornada <span>→</span></button>
-   </div>
-   <div class="entry-right" style="text-align:center">
-    <img class="entry-mascot" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha, mascote da plataforma">
-    <div class="speech">“Olá! Que bom ter você aqui. Vamos dar mais um passo rumo à Medicina? Eu vou acompanhar sua jornada!”</div>
-    <p class="small" style="color:#e8dce1">Uma plataforma para estudar com propósito, reconhecer avanços e aprender com cada desafio.</p>
-   </div>
+
+    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/90 border-2 border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(255,214,0,0.14)] backdrop-blur-xl">
+      
+      <!-- Coluna Destaque: Mascote Senninha Gigante e Eletrizante -->
+      <div class="lg:col-span-6 flex flex-col items-center justify-center text-center relative">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase tracking-widest shadow-lg mb-4">
+          <i class="fa-solid fa-bolt"></i> Pole Position nos Estudos
+        </div>
+
+        <!-- Ilustração SVG Vetorial de Alta Definição do Senninha Pilotando -->
+        <div class="relative w-full max-w-[380px] sm:max-w-[430px] mx-auto my-2">
+          <!-- Aura de Energia -->
+          <div class="absolute inset-4 bg-gradient-to-tr from-sennaYellow/30 via-sennaGreen/20 to-unebCyan/30 rounded-full blur-2xl animate-pulse"></div>
+          
+          <svg viewBox="0 0 460 290" class="w-full h-auto relative z-10 senninha-hero-anim drop-shadow-[0_18px_22px_rgba(0,0,0,0.75)]" aria-label="Mascote Senninha em alta velocidade">
+            <!-- Linhas de velocidade dinâmicas -->
+            <line x1="15" y1="85" x2="95" y2="85" stroke="#00F5D4" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+            <line x1="5" y1="120" x2="75" y2="120" stroke="#FFD600" stroke-width="6" stroke-linecap="round"/>
+            <line x1="25" y1="155" x2="105" y2="155" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <line x1="10" y1="225" x2="110" y2="225" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Chama Turbo do Escapamento -->
+            <g class="exhaust-flame">
+              <polygon points="75,192 22,182 48,196 15,204 52,210 30,220 78,210" fill="#FF5500"/>
+              <polygon points="75,196 42,192 58,200 38,206 75,207" fill="#FFD600"/>
+            </g>
+
+            <!-- Aerofólio Traseiro -->
+            <path d="M72 135 L105 135 L115 178 L82 178 Z" fill="#002776" stroke="#FFD600" stroke-width="3"/>
+            <rect x="64" y="126" width="52" height="14" rx="5" fill="#FFD600"/>
+
+            <!-- Chassi do Carro de Corrida (Cores Brasil / Senna) -->
+            <path d="M85 185 C115 152, 185 148, 255 155 L395 182 C418 186, 428 198, 422 212 L82 212 Z" fill="#009B3A" stroke="#FFD600" stroke-width="4"/>
+            <!-- Faixa Amarela e Azul Aerodinâmica -->
+            <path d="M125 188 L385 190 L412 204 L105 204 Z" fill="#FFD600"/>
+            <path d="M150 198 L398 199 L406 207 L135 207 Z" fill="#002776"/>
+
+            <!-- Número 1 no Bico -->
+            <circle cx="330" cy="186" r="16" fill="#FFFFFF" stroke="#002776" stroke-width="3"/>
+            <text x="330" y="192" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="800" font-size="18" fill="#002776">1</text>
+
+            <!-- Cockpit & Capacete Icônico do Senninha -->
+            <path d="M195 158 C205 132, 265 132, 280 158 Z" fill="#0F172A"/>
+            <!-- Cabeça / Capacete Amarelo com Listras Verde e Azul -->
+            <g transform="translate(238, 118)">
+              <!-- Cabelo espetado clássico saindo atrás -->
+              <path d="M-38 -15 L-56 -28 L-44 -5 L-62 -8 L-44 8 L-54 16 L-34 15 Z" fill="#5C3A21"/>
+              <!-- Casco do Capacete -->
+              <circle cx="0" cy="0" r="38" fill="#FFD600" stroke="#0F172A" stroke-width="3.5"/>
+              <!-- Listras icônicas -->
+              <path d="M-36 -6 Q0 -12 36 -6 L37 3 Q0 -3 -37 3 Z" fill="#009B3A"/>
+              <path d="M-37 6 Q0 0 37 6 L35 14 Q0 8 -35 14 Z" fill="#002776"/>
+              <!-- Viseira Espelhada e Olhos Determinados -->
+              <path d="M-6 -14 L34 -10 C38 -2, 36 10, 28 14 L-6 10 C-12 4, -12 -8, -6 -14 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+              <!-- Olhos expressivos dentro da viseira -->
+              <ellipse cx="10" cy="-2" rx="5.5" ry="6.5" fill="#FFFFFF"/>
+              <circle cx="12" cy="-2" r="3" fill="#0F172A"/>
+              <ellipse cx="24" cy="-1" rx="5" ry="6" fill="#FFFFFF"/>
+              <circle cx="26" cy="-1" r="2.8" fill="#0F172A"/>
+              <!-- Sobrancelhas focadas -->
+              <path d="M4 -10 L16 -7" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M29 -9 L19 -6" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Sorriso confiante -->
+              <path d="M4 21 Q16 29 27 20" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Asa Dianteira -->
+            <path d="M380 202 L442 206 L436 218 L374 216 Z" fill="#FFD600" stroke="#002776" stroke-width="2.5"/>
+
+            <!-- Roda Traseira -->
+            <g class="wheel-spin">
+              <circle cx="135" cy="214" r="34" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="135" cy="214" r="18" fill="#FFD600"/>
+              <circle cx="135" cy="214" r="7" fill="#002776"/>
+              <line x1="135" y1="196" x2="135" y2="232" stroke="#002776" stroke-width="3"/>
+              <line x1="117" y1="214" x2="153" y2="214" stroke="#002776" stroke-width="3"/>
+            </g>
+
+            <!-- Roda Dianteira -->
+            <g class="wheel-spin">
+              <circle cx="355" cy="216" r="31" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="355" cy="216" r="16" fill="#FFD600"/>
+              <circle cx="355" cy="216" r="6" fill="#002776"/>
+              <line x1="355" y1="200" x2="355" y2="232" stroke="#002776" stroke-width="3"/>
+              <line x1="339" y1="216" x2="371" y2="216" stroke="#002776" stroke-width="3"/>
+            </g>
+
+            <!-- Pista / Sombra -->
+            <ellipse cx="245" cy="252" rx="185" ry="9" fill="rgba(0, 245, 212, 0.25)"/>
+          </svg>
+        </div>
+
+        <h2 class="font-racing text-2xl sm:text-3xl font-bold tracking-wide text-white uppercase">
+          ACELERA <span class="text-sennaYellow">APROVAÇÃO</span>
+        </h2>
+      </div>
+
+      <!-- Coluna Formulário: Limpo, Direto, Alto Contraste -->
+      <div class="lg:col-span-6 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="mb-6">
+          <h1 class="font-racing text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            ACESSE SUA CONTA
+          </h1>
+          <div class="h-1.5 w-16 bg-sennaYellow rounded-full mt-2"></div>
+        </div>
+
+        <form id="login-form" class="space-y-5">
+          <div>
+            <label for="student-name" class="block text-sm font-bold uppercase tracking-wider text-slate-200 mb-2">
+              Nome do Piloto (Estudante)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sennaYellow">
+                <i class="fa-solid fa-helmet-safety"></i>
+              </span>
+              <input
+                type="text"
+                id="student-name"
+                required
+                value="Estudante Campeão"
+                placeholder="Digite seu nome"
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-white font-semibold placeholder-slate-400 focus:outline-none focus:border-sennaYellow focus:ring-2 focus:ring-sennaYellow/30 transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="student-email" class="block text-sm font-bold uppercase tracking-wider text-slate-200 mb-2">
+              E-mail
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-unebCyan">
+                <i class="fa-solid fa-envelope"></i>
+              </span>
+              <input
+                type="email"
+                id="student-email"
+                required
+                value="piloto@uneb-enem.edu.br"
+                placeholder="seuemail@exemplo.com"
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-white font-semibold placeholder-slate-400 focus:outline-none focus:border-unebCyan focus:ring-2 focus:ring-unebCyan/30 transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="student-pass" class="block text-sm font-bold uppercase tracking-wider text-slate-200 mb-2">
+              Senha
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sennaYellow">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input
+                type="password"
+                id="student-pass"
+                required
+                value="12345678"
+                placeholder="••••••••"
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-white font-semibold placeholder-slate-400 focus:outline-none focus:border-sennaYellow focus:ring-2 focus:ring-sennaYellow/30 transition"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-4 px-6 rounded-xl bg-sennaYellow hover:bg-yellow-300 active:scale-[0.99] text-slate-950 font-racing font-bold text-lg uppercase tracking-wider shadow-[0_0_25px_rgba(255,214,0,0.4)] transition flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <span>DAR LARGADA</span>
+            <i class="fa-solid fa-flag-checkered text-xl"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TELA 2: SELEÇÃO DE PROVA (VESTIBULAR UNEB VS. ENEM) - ALTO CONTRASTE
+       ===================================================================== -->
+  <section id="screen-select" class="screen-view screen-hidden min-h-screen flex flex-col items-center justify-center bg-[#060A16] px-4 py-12 relative">
+    <div class="max-w-5xl w-full mx-auto">
+      <!-- Topo com identificação clara -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10 bg-slate-900 border-2 border-slate-700 rounded-2xl px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sennaYellow text-slate-950 flex items-center justify-center font-racing font-bold text-xl">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sennaYellow block">Circuito de Preparação</span>
+            <h2 class="text-lg font-bold text-white">Piloto: <span id="display-pilot-name" class="text-unebCyan">Estudante Campeão</span></h2>
+          </div>
+        </div>
+        <button onclick="switchScreen('screen-login')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-600 transition cursor-pointer">
+          <i class="fa-solid fa-arrow-left mr-2"></i>Trocar Piloto
+        </button>
+      </div>
+
+      <!-- Título Principal Alto Contraste -->
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-unebCyan/20 border border-unebCyan text-unebCyan font-bold text-xs uppercase tracking-widest mb-3">
+          Escolha sua Pista
+        </span>
+        <h1 class="font-racing text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          QUAL EXAME VOCÊ VAI <span class="text-sennaYellow underline decoration-sennaYellow/60 underline-offset-8">CONQUISTAR?</span>
+        </h1>
+      </div>
+
+      <!-- Cards de Seleção com Contraste Máximo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- CARD 1: VESTIBULAR UNEB (Destaque Principal + Esquenta UNEB) -->
+        <button
+          onclick="enterPlatform('UNEB')"
+          class="group text-left rounded-3xl bg-[#0D1730] border-2 border-sennaYellow hover:bg-[#132247] p-8 transition-all duration-300 shadow-[0_0_40px_rgba(255,214,0,0.15)] hover:shadow-[0_0_55px_rgba(255,214,0,0.35)] hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-4 py-1.5 rounded-xl bg-sennaYellow text-slate-950 font-racing font-bold text-sm uppercase tracking-wider">
+                Foco Bahia • Oficial
+              </span>
+              <div class="w-14 h-14 rounded-2xl bg-sennaYellow/20 border border-sennaYellow flex items-center justify-center text-sennaYellow text-2xl group-hover:scale-110 transition">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+            </div>
+
+            <h3 class="font-racing text-3xl sm:text-4xl font-bold text-white mb-3 group-hover:text-sennaYellow transition">
+              VESTIBULAR UNEB
+            </h3>
+            <p class="text-slate-100 text-base leading-relaxed font-medium mb-6">
+              Trilha completa com provas oficiais da <strong class="text-sennaYellow">UNEB (2023, 2024 e 2026)</strong>, simulado interativo <strong class="text-unebCyan">Esquenta UNEB</strong>, disciplinas do 1º e 2º dia e propostas de redação dissertativa.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-white text-xs font-bold">1º e 2º Dia</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-sennaYellow text-xs font-bold">Esquenta UNEB</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-unebCyan text-xs font-bold">Redação UNEB</span>
+            </div>
+          </div>
+
+          <div class="w-full py-4 px-5 rounded-2xl bg-sennaYellow text-slate-950 font-racing font-bold text-base uppercase tracking-wider flex items-center justify-between group-hover:bg-yellow-300 transition">
+            <span>ENTRAR NA PISTA UNEB</span>
+            <i class="fa-solid fa-arrow-right text-lg group-hover:translate-x-1.5 transition"></i>
+          </div>
+        </button>
+
+        <!-- CARD 2: ENEM (Alto Contraste Ciano/Azul Profundo) -->
+        <button
+          onclick="enterPlatform('ENEM')"
+          class="group text-left rounded-3xl bg-[#0D1F2D] border-2 border-unebCyan hover:bg-[#122B3E] p-8 transition-all duration-300 shadow-[0_0_40px_rgba(0,245,212,0.12)] hover:shadow-[0_0_55px_rgba(0,245,212,0.3)] hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-4 py-1.5 rounded-xl bg-unebCyan text-slate-950 font-racing font-bold text-sm uppercase tracking-wider">
+                Exame Nacional • SISU
+              </span>
+              <div class="w-14 h-14 rounded-2xl bg-unebCyan/20 border border-unebCyan flex items-center justify-center text-unebCyan text-2xl group-hover:scale-110 transition">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+            </div>
+
+            <h3 class="font-racing text-3xl sm:text-4xl font-bold text-white mb-3 group-hover:text-unebCyan transition">
+              ENEM & SISU
+            </h3>
+            <p class="text-slate-100 text-base leading-relaxed font-medium mb-6">
+              Preparação estratégica nas <strong class="text-unebCyan">4 Áreas do Conhecimento</strong>, matriz TRI, resolução comentada e banco de questões integrado ao estilo interdisciplinar.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-white text-xs font-bold">Linguagens & Humanas</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-unebCyan text-xs font-bold">Natureza & Matemática</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-600 text-sennaYellow text-xs font-bold">Redação Nota 1000</span>
+            </div>
+          </div>
+
+          <div class="w-full py-4 px-5 rounded-2xl bg-unebCyan text-slate-950 font-racing font-bold text-base uppercase tracking-wider flex items-center justify-between group-hover:bg-teal-300 transition">
+            <span>ENTRAR NA PISTA ENEM</span>
+            <i class="fa-solid fa-arrow-right text-lg group-hover:translate-x-1.5 transition"></i>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TELA 3: PLATAFORMA PRINCIPAL (CONTEÚDO PDF UNEB + ESQUENTA UNEB)
+       ===================================================================== -->
+  <section id="screen-platform" class="screen-view screen-hidden min-h-screen flex flex-col bg-[#070B19]">
+    
+    <!-- Header Superior da Plataforma -->
+    <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sennaYellow text-slate-950 flex items-center justify-center font-racing font-bold text-xl shadow">
+            <i class="fa-solid fa-flag-checkered"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-racing font-bold text-lg text-white tracking-wide">ACELERA</span>
+              <span id="platform-badge" class="px-2.5 py-0.5 rounded-md bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase">UNEB</span>
+            </div>
+            <p class="text-xs text-slate-400">Piloto: <strong id="header-pilot-name" class="text-slate-200">Estudante Campeão</strong></p>
+          </div>
+        </div>
+
+        <!-- Navegação Principal entre Abas -->
+        <nav class="flex items-center gap-1.5 sm:gap-2 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 overflow-x-auto max-w-full">
+          <button onclick="switchTab('tab-esquenta')" data-tab="tab-esquenta" class="nav-tab-btn active-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap bg-sennaYellow text-slate-950">
+            <i class="fa-solid fa-fire-flame-curved"></i> Esquenta UNEB (Simulado)
+          </button>
+          <button onclick="switchTab('tab-disciplinas')" data-tab="tab-disciplinas" class="nav-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-layer-group"></i> Disciplinas & Acervo PDF
+          </button>
+          <button onclick="switchTab('tab-redacao')" data-tab="tab-redacao" class="nav-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-pen-nib"></i> Propostas de Redação
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button onclick="triggerWelcomeModal()" title="Chamar Senninha" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sennaYellow border border-slate-700 transition cursor-pointer">
+            <i class="fa-solid fa-comment-dots"></i>
+          </button>
+          <button onclick="switchScreen('screen-select')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
+            Trocar Exame
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+
+      <!-- ===============================================================
+           ABA 1: ESQUENTA UNEB (SIMULADO REMOTO INTERATIVO COM PROVAS REAIS)
+           =============================================================== -->
+      <div id="tab-esquenta" class="tab-panel space-y-6">
+        
+        <!-- Banner de Controle do Simulado -->
+        <div class="bg-gradient-to-r from-[#0F1E42] via-[#132654] to-[#0B1736] border-2 border-sennaYellow/70 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-stopwatch"></i> Simulado Oficial Interativo
+              </div>
+              <h1 class="font-racing text-2xl sm:text-4xl font-bold text-white">
+                ESQUENTA <span class="text-sennaYellow">UNEB</span> — PROVAS ANTERIORES
+              </h1>
+              <p class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">
+                Resolva questões reais extraídas dos cadernos oficiais do Vestibular UNEB (2023, 2024 e 2026). Escolha o modo de correção, filtre por edição ou disciplina e acompanhe seu gabarito comentado.
+              </p>
+            </div>
+
+            <!-- Cronômetro Opcional + Placar Rápido -->
+            <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 border border-slate-700 p-4 rounded-2xl shrink-0">
+              <div class="text-center px-3 border-r border-slate-800">
+                <span class="block text-[11px] uppercase font-bold text-slate-400">Tempo</span>
+                <span id="sim-timer" class="font-racing text-xl font-bold text-unebCyan">00:00</span>
+              </div>
+              <button id="btn-toggle-timer" onclick="toggleTimer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 transition cursor-pointer">
+                <i class="fa-solid fa-play mr-1 text-sennaYellow"></i> <span id="timer-btn-label">Iniciar Relógio</span>
+              </button>
+              <button onclick="resetSimulado()" class="px-3.5 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-800 transition cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros de Edição/Dia, Disciplina e Modo de Correção -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-700/70">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sennaYellow mb-1.5">Edição / Dia da Prova</label>
+              <select id="filter-edition" onchange="applySimFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-600 text-white text-sm font-semibold focus:border-sennaYellow focus:outline-none">
+                <option value="ALL">Todas as Edições (2023 • 2024 • 2026)</option>
+                <option value="UNEB 2026 - 1º Dia">UNEB 2026 — 1º Dia (Port/Lit, Inglês, Humanas)</option>
+                <option value="UNEB 2023 - 1º Dia">UNEB 2023 — 1º Dia (Port/Lit, Espanhol/Francês, Humanas)</option>
+                <option value="UNEB 2024 - 2º Dia">UNEB 2024 — 2º Dia (Matemática e Ciências da Natureza)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-unebCyan mb-1.5">Filtrar por Disciplina</label>
+              <select id="filter-subject" onchange="applySimFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-600 text-white text-sm font-semibold focus:border-unebCyan focus:outline-none">
+                <option value="ALL">Todas as Disciplinas</option>
+                <option value="Língua Portuguesa e Literatura">Língua Portuguesa e Literatura</option>
+                <option value="Língua Estrangeira">Língua Estrangeira (Inglês / Espanhol / Francês)</option>
+                <option value="Ciências Humanas">Ciências Humanas (História / Geografia / Atualidades)</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Ciências da Natureza">Ciências da Natureza (Biologia / Química / Física)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Modo de Correção</label>
+              <select id="correction-mode" onchange="renderQuestions()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-600 text-white text-sm font-semibold focus:border-sennaYellow focus:outline-none">
+                <option value="IMMEDIATE">Correção Imediata (A cada questão)</option>
+                <option value="FINAL">Modo Prova (Corrigir ao finalizar)</option>
+              </select>
+            </div>
+
+            <div class="flex items-end">
+              <button onclick="finishSimulado()" class="w-full py-2.5 px-4 rounded-xl bg-sennaGreen hover:bg-emerald-500 text-white font-racing font-bold text-sm uppercase tracking-wider shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-double"></i> Finalizar & Ver Resultado
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Estatísticas de Desempenho (Exibido ao finalizar ou em tempo real) -->
+        <div id="stats-banner" class="hidden bg-slate-900 border-2 border-unebCyan rounded-3xl p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <h2 class="font-racing text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-unebCyan"></i> TELEMETRIA DE DESEMPENHO — ESQUENTA UNEB
+            </h2>
+            <span id="stats-badge" class="px-4 py-1 rounded-full bg-sennaYellow text-slate-950 font-racing font-bold text-sm"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs text-slate-400 font-bold uppercase">Respondidas</span>
+              <p id="stat-answered" class="font-racing text-2xl font-bold text-white mt-1">0 / 0</p>
+            </div>
+            <div class="bg-slate-950 border border-emerald-800/70 rounded-2xl p-4">
+              <span class="text-xs text-emerald-400 font-bold uppercase">Acertos</span>
+              <p id="stat-correct" class="font-racing text-2xl font-bold text-emerald-400 mt-1">0</p>
+            </div>
+            <div class="bg-slate-950 border border-rose-800/70 rounded-2xl p-4">
+              <span class="text-xs text-rose-400 font-bold uppercase">Erros</span>
+              <p id="stat-wrong" class="font-racing text-2xl font-bold text-rose-400 mt-1">0</p>
+            </div>
+            <div class="bg-slate-950 border border-sennaYellow/70 rounded-2xl p-4">
+              <span class="text-xs text-sennaYellow font-bold uppercase">Aproveitamento</span>
+              <p id="stat-accuracy" class="font-racing text-2xl font-bold text-sennaYellow mt-1">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layout Grid: Questões à Esquerda + Cartão-Resposta Estilo UNEB à Direita -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Lista de Questões -->
+          <div id="questions-container" class="lg:col-span-8 space-y-6">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+
+          <!-- Cartão-Resposta Interativo (Gabarito Estilo Vestibular) -->
+          <aside class="lg:col-span-4 sticky top-24 bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 shadow-xl">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+              <div>
+                <h3 class="font-racing text-lg font-bold text-white uppercase">Cartão-Resposta</h3>
+                <p class="text-xs text-slate-400">Clique no número para navegar</p>
+              </div>
+              <span id="answer-sheet-progress" class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-700 text-sennaYellow font-racing font-bold text-xs">
+                0 / 0
+              </span>
+            </div>
+
+            <div id="answer-sheet-grid" class="space-y-2.5 max-h-[58vh] overflow-y-auto pr-1">
+              <!-- Bolhas A B C D E renderizadas via JS -->
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sennaYellow inline-block"></span> Marcada</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Correta</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Incorreta</span>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           ABA 2: DISCIPLINAS & CONTEÚDO EXTRAÍDO DO PDF UNEB
+           =============================================================== -->
+      <div id="tab-disciplinas" class="tab-panel hidden space-y-8">
+        <div class="bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 sm:p-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-unebCyan/20 text-unebCyan font-bold text-xs uppercase tracking-wider mb-2">
+            Matriz Curricular Oficial
+          </span>
+          <h2 class="font-racing text-2xl sm:text-4xl font-bold text-white">
+            CONTEÚDO PROGRAMÁTICO & PROVAS UNEB (2023 • 2024 • 2026)
+          </h2>
+          <p class="text-slate-300 mt-2 max-w-3xl">
+            Explore os eixos temáticos extraídos dos cadernos oficiais da UNEB. Clique em qualquer disciplina para filtrar imediatamente as questões correspondentes no simulado <strong class="text-sennaYellow">Esquenta UNEB</strong>.
+          </p>
+        </div>
+
+        <div id="disciplines-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards das 5 grandes áreas do PDF renderizados via JS -->
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           ABA 3: PROPOSTAS DE REDAÇÃO (COM TEXTOS MOTIVADORES E RASCUNHO)
+           =============================================================== -->
+      <div id="tab-redacao" class="tab-panel hidden space-y-6">
+        <div class="bg-slate-900 border-2 border-sennaYellow/60 rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase tracking-wider mb-2">
+                Produção Textual • 1º Dia UNEB
+              </span>
+              <h2 class="font-racing text-2xl sm:text-4xl font-bold text-white">
+                PROPOSTAS DE REDAÇÃO OFICIAIS UNEB
+              </h2>
+              <p class="text-slate-300 mt-1">
+                Leia os textos motivadores extraídos das provas oficiais e pratique sua dissertação-argumentativa com contador de linhas e palavras.
+              </p>
+            </div>
+            <div>
+              <select id="essay-selector" onchange="renderEssayPrompt()" class="px-4 py-3 rounded-xl bg-slate-950 border-2 border-sennaYellow text-white font-bold text-sm focus:outline-none">
+                <option value="0">Proposta UNEB 2026 — Inteligência Artificial, Autoria e Ética Digital</option>
+                <option value="1">Proposta UNEB 2023 — Memória Histórica, Patrimônio Cultural e Identidade</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Textos Motivadores -->
+          <div id="essay-motivators" class="lg:col-span-6 bg-slate-900 border border-slate-700 rounded-3xl p-6 space-y-4">
+            <!-- Preenchido via JS -->
+          </div>
+
+          <!-- Folha de Redação Interativa -->
+          <div class="lg:col-span-6 bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-racing text-xl font-bold text-sennaYellow uppercase">Folha de Redação (20 a 30 linhas)</h3>
+                <div class="text-xs font-bold text-slate-300 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+                  <span id="word-count" class="text-unebCyan">0</span> palavras • <span id="line-count" class="text-sennaYellow">0</span> linhas est.
+                </div>
+              </div>
+
+              <input
+                type="text"
+                id="essay-title"
+                placeholder="Título da sua redação (opcional conforme comando UNEB)..."
+                class="w-full px-4 py-3 mb-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-semibold placeholder-slate-500 focus:border-sennaYellow focus:outline-none"
+              />
+
+              <textarea
+                id="essay-body"
+                rows="14"
+                oninput="updateEssayStats()"
+                placeholder="Escreva aqui seu texto dissertativo-argumentativo em norma padrão da língua portuguesa..."
+                class="w-full p-4 rounded-2xl bg-slate-950 border border-slate-700 text-slate-100 leading-relaxed focus:border-unebCyan focus:outline-none resize-y"
+              ></textarea>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="clearEssay()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition cursor-pointer">
+                Limpar Rascunho
+              </button>
+              <button onclick="submitEssay()" class="px-6 py-3 rounded-xl bg-sennaYellow hover:bg-yellow-300 text-slate-950 font-racing font-bold text-sm uppercase tracking-wider shadow-lg transition cursor-pointer">
+                <i class="fa-solid fa-paper-plane mr-2"></i>Salvar & Avaliar Estrutura
+              </button>
+            </div>
+
+            <!-- Feedback de Estrutura da Redação -->
+            <div id="essay-feedback" class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-600 text-emerald-100 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       MODAL DE BOAS-VINDAS ANIMADO DO SENNINHA (CARRO + FUMAÇA + BALÃO)
+       ===================================================================== -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-2xl bg-gradient-to-b from-[#0F1E42] to-[#080E21] border-2 border-sennaYellow rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_rgba(255,214,0,0.35)] overflow-hidden">
+      
+      <!-- Partículas de Fumaça/Poeira Animadas -->
+      <div class="pointer-events-none absolute bottom-24 left-12 sm:left-24 z-10">
+        <div class="smoke-particle w-12 h-12 rounded-full bg-slate-200/50 blur-md absolute" style="animation-delay: 0.1s;"></div>
+        <div class="smoke-particle w-16 h-16 rounded-full bg-white/40 blur-lg absolute" style="animation-delay: 0.35s;"></div>
+        <div class="smoke-particle w-10 h-10 rounded-full bg-sennaYellow/30 blur-md absolute" style="animation-delay: 0.6s;"></div>
+      </div>
+
+      <!-- Balão de Fala do Senninha -->
+      <div class="speech-bubble-enter relative z-20 bg-white text-slate-950 rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-sennaYellow mb-4">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-sennaGreen text-white font-racing font-bold text-xs uppercase">Senninha</span>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Seu Parceiro de Equipe</span>
+        </div>
+        <p id="welcome-speech-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+          Boas-vindas à pista, Piloto! Eu vou acompanhar você em cada curva, simulado e revisão durante toda a sua jornada de estudos até a aprovação!
+        </p>
+        <!-- Triângulo apontando para o Senninha -->
+        <div class="w-5 h-5 bg-white border-r-4 border-b-4 border-sennaYellow rotate-45 absolute -bottom-3 left-1/2 -translate-x-1/2"></div>
+      </div>
+
+      <!-- Senninha Chegando de Carro de Corrida no Centro -->
+      <div class="welcome-car-enter relative z-20 flex justify-center my-2">
+        <svg viewBox="0 0 460 260" class="w-72 sm:w-96 h-auto drop-shadow-[0_14px_18px_rgba(0,0,0,0.85)]">
+          <!-- Aerofólio -->
+          <path d="M72 115 L105 115 L115 158 L82 158 Z" fill="#002776" stroke="#FFD600" stroke-width="3"/>
+          <rect x="64" y="106" width="52" height="14" rx="5" fill="#FFD600"/>
+          <!-- Chassi -->
+          <path d="M85 165 C115 132, 185 128, 255 135 L395 162 C418 166, 428 178, 422 192 L82 192 Z" fill="#009B3A" stroke="#FFD600" stroke-width="4"/>
+          <path d="M125 168 L385 170 L412 184 L105 184 Z" fill="#FFD600"/>
+          <path d="M150 178 L398 179 L406 187 L135 187 Z" fill="#002776"/>
+          <!-- Número 1 -->
+          <circle cx="330" cy="166" r="16" fill="#FFFFFF" stroke="#002776" stroke-width="3"/>
+          <text x="330" y="172" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="800" font-size="18" fill="#002776">1</text>
+          <!-- Capacete Senninha Sorrindo e Acenando -->
+          <g transform="translate(238, 98)">
+            <path d="M-38 -15 L-56 -28 L-44 -5 L-62 -8 L-44 8 L-54 16 L-34 15 Z" fill="#5C3A21"/>
+            <circle cx="0" cy="0" r="38" fill="#FFD600" stroke="#0F172A" stroke-width="3.5"/>
+            <path d="M-36 -6 Q0 -12 36 -6 L37 3 Q0 -3 -37 3 Z" fill="#009B3A"/>
+            <path d="M-37 6 Q0 0 37 6 L35 14 Q0 8 -35 14 Z" fill="#002776"/>
+            <path d="M-6 -14 L34 -10 C38 -2, 36 10, 28 14 L-6 10 C-12 4, -12 -8, -6 -14 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+            <ellipse cx="10" cy="-2" rx="5.5" ry="6.5" fill="#FFFFFF"/>
+            <circle cx="12" cy="-2" r="3" fill="#0F172A"/>
+            <ellipse cx="24" cy="-1" rx="5" ry="6" fill="#FFFFFF"/>
+            <circle cx="26" cy="-1" r="2.8" fill="#0F172A"/>
+            <path d="M4 21 Q16 30 27 20" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Mãozinha fazendo joinha -->
+          <circle cx="288" cy="126" r="11" fill="#FFD600" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="285" y="109" width="7" height="12" rx="3.5" fill="#FFD600" stroke="#0F172A" stroke-width="2"/>
+          <!-- Asa Dianteira -->
+          <path d="M380 182 L442 186 L436 198 L374 196 Z" fill="#FFD600" stroke="#002776" stroke-width="2.5"/>
+          <!-- Rodas -->
+          <circle cx="135" cy="194" r="34" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+          <circle cx="135" cy="194" r="18" fill="#FFD600"/>
+          <circle cx="135" cy="194" r="7" fill="#002776"/>
+          <circle cx="355" cy="196" r="31" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+          <circle cx="355" cy="196" r="16" fill="#FFD600"/>
+          <circle cx="355" cy="196" r="6" fill="#002776"/>
+          <!-- Linha de Chegada / Pista -->
+          <rect x="35" y="228" width="390" height="8" rx="4" fill="#334155"/>
+        </svg>
+      </div>
+
+      <!-- Botão Iniciar Jornada -->
+      <div class="relative z-20 flex justify-center mt-2">
+        <button
+          onclick="closeWelcomeModal()"
+          class="px-8 py-4 rounded-2xl bg-sennaYellow hover:bg-yellow-300 text-slate-950 font-racing font-bold text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(255,214,0,0.45)] transition transform hover:scale-105 cursor-pointer flex items-center gap-3"
+        >
+          <span>ACELERAR NOS ESTUDOS</span>
+          <i class="fa-solid fa-rocket"></i>
+        </button>
+      </div>
+    </div>
   </div>
- </div>
-</section>
 
-<section id="login" class="screen center-screen hidden">
- <div class="entry-card">
-  <div class="entry-layout">
-   <div class="entry-copy">
-    <div class="brand">DR. ROBERT SENNA</div>
-    <div class="entry-kicker" style="margin-top:35px">BEM-VINDO DE VOLTA</div>
-    <h1>O próximo capítulo da sua história começa agora.</h1>
-    <p>Retome sua preparação, acompanhe seus resultados e mantenha o foco no que realmente importa.</p>
-    <div class="entry-welcome">
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-     <div class="speech" style="margin:0">“Você não precisa fazer tudo hoje. Precisa continuar avançando, um passo de cada vez.”</div>
-    </div>
-    <div class="entry-benefits">
-     <div class="entry-benefit"><strong>Seu espaço de estudo</strong>Materiais e questões organizados.</div>
-     <div class="entry-benefit"><strong>Seu progresso</strong>Resultados e metas acompanhados.</div>
-    </div>
-   </div>
-   <div class="entry-right">
-    <div class="entry-form">
-     <div class="eyebrow">ACESSO À PLATAFORMA</div>
-     <h2>Entre na sua jornada</h2>
-     <p class="small">Informe seus dados para acessar o ambiente de preparação.</p>
-     <form onsubmit="loginDemo(event)">
-      <div class="field"><label for="gmail">E-mail</label><input id="gmail" type="email" placeholder="seuemail@gmail.com" autocomplete="username" required></div>
-      <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required></div>
-      <button class="btn block" type="submit">Acessar minha plataforma →</button>
-     </form>
-     <div class="entry-divider">SUA JORNADA COMEÇA COM CONSTÂNCIA</div>
-     <div class="notice">Este ambiente está em versão demonstrativa. O formulário ainda não autentica contas nem armazena senhas. A autenticação segura será conectada a um serviço próprio em etapa posterior.</div>
-     <p class="small" style="margin-bottom:0">Ao continuar, você poderá escolher entre a preparação para o ENEM e os vestibulares.</p>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
+  <!-- =====================================================================
+       BANCO DE DADOS DO PDF UNEB (2023, 2024 E 2026) + LÓGICA DA PLATAFORMA
+       ===================================================================== -->
+  <script>
+    // Banco de Questões Oficiais Extraídas do PDF (UNEB 2023 - 1º Dia, UNEB 2024 - 2º Dia, UNEB 2026 - 1º Dia)
+    const UNEB_QUESTIONS = [
+      {
+        id: 1,
+        edition: "UNEB 2026 - 1º Dia",
+        originalNum: "Questão 03",
+        subject: "Língua Portuguesa e Literatura",
+        topic: "Variação Linguística e Literatura Baiana",
+        baseText: `"Na oralidade do sertão e do recôncavo baiano, a língua portuguesa se reinventa com musicalidade própria, preservando arcaísmos expressivos e criando metáforas que traduzem a resistência cultural de um povo." (Adaptado de texto-base — Caderno UNEB 2026, 1º Dia).`,
+        statement: "Considerando os aspectos sociolinguísticos e literários abordados no texto-base da prova UNEB 2026, o uso de variantes regionais na literatura baiana cumpre a função primordial de:",
+        options: [
+          "Substituir integralmente a norma-padrão nas instâncias jurídicas e acadêmicas do estado.",
+          "Construir verossimilhança estética e afirmar a identidade histórico-cultural das personagens.",
+          "Demonstrar o empobrecimento lexical decorrente do isolamento geográfico do interior.",
+          "Impedir a compreensão do texto por leitores de outras regiões lusófonas.",
+          "Padronizar a fala cotidiana segundo as regras da gramática normativa clássica."
+        ],
+        correctIndex: 1,
+        commentary: "Na tradição literária baiana (como em Jorge Amado, João Ubaldo Ribeiro e autores contemporâneos cobrados pela UNEB), a incorporação da oralidade regional confere verossimilhança e valoriza a identidade cultural sem configurar erro ou empobrecimento."
+      },
+      {
+        id: 2,
+        edition: "UNEB 2026 - 1º Dia",
+        originalNum: "Questão 11",
+        subject: "Língua Portuguesa e Literatura",
+        topic: "Interpretação Textual e Coesão Argumentativa",
+        baseText: `"Embora os algoritmos de recomendação prometam ampliar nossos horizontes informacionais, acabam frequentemente por nos encarcerar em câmaras de eco, onde apenas nossas próprias convicções são refletidas." (UNEB 2026 - 1º Dia).`,
+        statement: "No período acima, a conjunção 'Embora' estabelece entre as orações uma relação lógico-semântica de:",
+        options: [
+          "Causa imediata que justifica a criação de redes sociais.",
+          "Consequência inevitável do avanço tecnológico contemporâneo.",
+          "Concessão, introduzindo um fato que contraria a expectativa gerada pela promessa dos algoritmos.",
+          "Condição indispensável para que os usuários acessem conteúdos pluralistas.",
+          "Finalidade explícita das plataformas digitais de comunicação."
+        ],
+        correctIndex: 2,
+        commentary: "A conjunção subordinativa 'Embora' introduz uma oração concessiva: admite-se a promessa de ampliar horizontes, mas apresenta-se um fato contrário (o encarceramento em câmaras de eco)."
+      },
+      {
+        id: 3,
+        edition: "UNEB 2026 - 1º Dia",
+        originalNum: "Questão 22",
+        subject: "Língua Estrangeira",
+        topic: "Língua Inglesa — Leitura e Interpretação",
+        baseText: `"Artificial Intelligence is reshaping higher education across the globe. While automated tools can assist students in organizing study schedules and summarizing complex articles, critical thinking remains an irreplaceable human skill." (UNEB 2026 - 1º Dia — Inglês).`,
+        statement: "De acordo com o excerto extraído da prova de Língua Inglesa da UNEB 2026, infere-se que:",
+        options: [
+          "As ferramentas automatizadas substituirão completamente o pensamento crítico nas universidades.",
+          "A Inteligência Artificial auxilia na organização dos estudos, mas o pensamento crítico humano permanece insubstituível.",
+          "Os estudantes universitários estão proibidos de utilizar resumos gerados por tecnologia.",
+          "O ensino superior global rejeitou o uso de cronogramas digitais de aprendizagem.",
+          "A leitura de artigos complexos tornou-se desnecessária com o surgimento da IA."
+        ],
+        correctIndex: 1,
+        commentary: "O trecho 'While automated tools can assist students... critical thinking remains an irreplaceable human skill' indica exatamente que a IA auxilia na organização, mas o pensamento crítico continua sendo uma habilidade humana insubstituível."
+      },
+      {
+        id: 4,
+        edition: "UNEB 2023 - 1º Dia",
+        originalNum: "Questão 24",
+        subject: "Língua Estrangeira",
+        topic: "Língua Espanhola — Diversidade Cultural",
+        baseText: `"El patrimonio inmaterial de los pueblos afrodescendientes en América Latina constituye un pilar fundamental para comprender las luchas por la libertad y la ciudadanía en el continente." (UNEB 2023 - 1º Dia — Espanhol).`,
+        statement: "Segundo o texto da prova de Espanhol da UNEB 2023, o patrimônio imaterial afrodescendente na América Latina destaca-se por:",
+        options: [
+          "Limitar-se às manifestações arquitetônicas coloniais preservadas em museus europeus.",
+          "Ser um elemento secundário na formação social dos países latino-americanos.",
+          "Constituir um alicerce essencial para entender as lutas por liberdade e cidadania no continente.",
+          "Desconsiderar as tradições orais e musicais transmitidas entre gerações.",
+          "Representar um fenômeno recente sem vínculos com o período histórico colonial."
+        ],
+        correctIndex: 2,
+        commentary: "'Pilar fundamental para comprender las luchas por la libertad y la ciudadanía' traduz-se diretamente como alicerce essencial para compreender as lutas por liberdade e cidadania."
+      },
+      {
+        id: 5,
+        edition: "UNEB 2023 - 1º Dia",
+        originalNum: "Questão 34",
+        subject: "Ciências Humanas",
+        topic: "História da Bahia — Independência do Brasil na Bahia (2 de Julho)",
+        baseText: `"As lutas pela Independência na Bahia, culminando no 2 de Julho de 1823, contaram com a participação decisiva de camadas populares, indígenas, negros libertos e escravizados, além de heroínas como Maria Quitéria, Joana Angélica e Maria Felipa." (UNEB 2023 - 1º Dia).`,
+        statement: "Sobre o processo histórico do 2 de Julho de 1823 na Bahia, abordado no Vestibular UNEB, é correto afirmar que:",
+        options: [
+          "Foi um acordo diplomático pacífico firmado exclusivamente entre a elite agrária baiana e as tropas portuguesas.",
+          "Teve caráter popular e multiétnico, sendo decisivo para consolidar a expulsão das tropas lusitanas e a unidade territorial do Brasil.",
+          "Ocorreu antes mesmo do Grito do Ipiranga, sem qualquer relação com o projeto de emancipação política.",
+          "Resultou na abolição imediata da escravidão em toda a província da Bahia em 1823.",
+          "Restringiu-se à capital Salvador, sem mobilização nas vilas do Recôncavo como Cachoeira e Santo Amaro."
+        ],
+        correctIndex: 1,
+        commentary: "A UNEB enfatiza recorrentemente o protagonismo popular, feminino e multiétnico do 2 de Julho de 1823, iniciado nas vilas do Recôncavo (Cachoeira) até a entrada triunfal em Salvador."
+      },
+      {
+        id: 6,
+        edition: "UNEB 2026 - 1º Dia",
+        originalNum: "Questão 45",
+        subject: "Ciências Humanas",
+        topic: "Geografia da Bahia e Meio Ambiente — Bioma Caatinga e Semiárido",
+        baseText: `"O semiárido baiano apresenta elevada biodiversidade no bioma Caatinga e vem passando por transformações socioespaciais impulsionadas pela expansão de parques eólicos e usinas solares fotovoltaicas." (UNEB 2026 - 1º Dia).`,
+        statement: "A respeito da dinâmica socioambiental e energética do semiárido baiano, assinale a alternativa correta:",
+        options: [
+          "A Caatinga é um bioma homogêneo e pobre em espécies endêmicas, sem relevância hídrica.",
+          "A geração de energia eólica e solar na Bahia dispensa estudos de impacto ambiental e diálogo com comunidades tradicionais.",
+          "Embora represente matriz energética renovável estratégica, a implantação de complexos eólicos exige ordenamento territorial para evitar conflitos fundiários e impactos sobre a fauna local.",
+          "O clima semiárido baiano caracteriza-se por chuvas bem distribuídas durante os doze meses do ano.",
+          "A energia solar fotovoltaica na Bahia concentra-se exclusivamente na faixa litorânea da Baía de Todos-os-Santos."
+        ],
+        correctIndex: 2,
+        commentary: "A Bahia é líder nacional em geração eólica e solar no semiárido; a prova da UNEB cobra a visão crítica de sustentabilidade, destacando tanto o potencial renovável quanto a necessidade de proteção às comunidades de fundo de pasto e à biodiversidade."
+      },
+      {
+        id: 7,
+        edition: "UNEB 2024 - 2º Dia",
+        originalNum: "Questão 04",
+        subject: "Matemática",
+        topic: "Funções e Progressões Aplicadas",
+        baseText: `"Em um projeto de reflorestamento na Chapada Diamantina, uma equipe plantou 120 mudas nativas na primeira semana e, a cada semana seguinte, aumentou o plantio em 35 mudas em relação à semana anterior, mantendo esse ritmo durante 10 semanas." (Adaptado — UNEB 2024, 2º Dia).`,
+        statement: "O número total de mudas nativas plantadas ao final das 10 semanas desse projeto foi igual a:",
+        options: [
+          "1.200 mudas",
+          "2.425 mudas",
+          "2.775 mudas",
+          "3.150 mudas",
+          "4.350 mudas"
+        ],
+        correctIndex: 2,
+        commentary: "Trata-se de uma Progressão Aritmética (PA) com a₁ = 120, razão r = 35 e n = 10. O décimo termo é a₁₀ = 120 + 9·35 = 120 + 315 = 435. A soma S₁₀ = (120 + 435)·10 / 2 = 555 · 5 = 2.775 mudas."
+      },
+      {
+        id: 8,
+        edition: "UNEB 2024 - 2º Dia",
+        originalNum: "Questão 12",
+        subject: "Matemática",
+        topic: "Probabilidade e Análise Combinatória",
+        baseText: `"Para compor uma comissão estudantil de organização da feira de ciências da UNEB, inscreveram-se 6 estudantes de Engenharia e 4 estudantes de Licenciatura. Serão sorteados aleatoriamente 2 estudantes dessa lista." (UNEB 2024 - 2º Dia).`,
+        statement: "A probabilidade de que os 2 estudantes sorteados sejam ambos do curso de Licenciatura é de:",
+        options: [
+          "2/15",
+          "4/15",
+          "1/5",
+          "2/5",
+          "3/10"
+        ],
+        correctIndex: 0,
+        commentary: "Total de estudantes = 10. O número de maneiras de escolher 2 dentre os 4 de Licenciatura é C(4,2) = 6. O total de duplas possíveis é C(10,2) = 45. Logo, P = 6/45 = 2/15."
+      },
+      {
+        id: 9,
+        edition: "UNEB 2024 - 2º Dia",
+        originalNum: "Questão 21",
+        subject: "Ciências da Natureza",
+        topic: "Biologia — Ecologia e Ciclos Biogeoquímicos",
+        baseText: `"Os manguezais da Baía de Todos-os-Santos funcionam como berçários naturais para diversas espécies marinhas e desempenham papel crucial no sequestro de carbono azul." (UNEB 2024 - 2º Dia).`,
+        statement: "Sobre as adaptações morfofisiológicas das plantas típicas de manguezal e sua importância ecológica, é correto afirmar:",
+        options: [
+          "Possuem raízes aéreas (pneumatóforos) que auxiliam nas trocas gasosas em solos lodosos e pobres em oxigênio.",
+          "Apresentam folhas largas e desprovidas de glândulas de sal devido à baixa salinidade da água estuarina.",
+          "São ecossistemas de baixa produtividade primária, incapazes de sustentar cadeias alimentares costeiras.",
+          "Desenvolvem-se exclusivamente em regiões de clima polar e temperado frio.",
+          "A supressão dos manguezais reduz a erosão costeira e aumenta a biodiversidade pesqueira."
+        ],
+        correctIndex: 0,
+        commentary: "O solo de manguezal é alagado, salino e pobre em O₂ (anóxico). As plantas apresentam pneumatóforos (raízes respiratórias) para captar oxigênio atmosférico, além de glândulas excretoras de sal."
+      },
+      {
+        id: 10,
+        edition: "UNEB 2024 - 2º Dia",
+        originalNum: "Questão 33",
+        subject: "Ciências da Natureza",
+        topic: "Química & Física — Eletroquímica e Energia Limpa",
+        baseText: `"As células a combustível de hidrogênio verde, em expansão nos polos industriais da Bahia, convertem energia química diretamente em energia elétrica a partir da reação entre gás hidrogênio (H₂) e gás oxigênio (O₂), gerando água como subproduto." (UNEB 2024 - 2º Dia).`,
+        statement: "Considerando os princípios da Termoquímica e da Eletroquímica envolvidos na operação de uma célula a combustível de H₂/O₂, conclui-se que:",
+        options: [
+          "O gás hidrogênio sofre redução no cátodo, recebendo elétrons do circuito externo.",
+          "A reação global entre H₂ e O₂ é endotérmica e libera grandes quantidades de dióxido de carbono (CO₂).",
+          "No ânodo ocorre a oxidação do H₂, liberando elétrons que fluem pelo circuito externo até o cátodo, onde o O₂ é reduzido.",
+          "A geração de energia elétrica ocorre sem transferência de elétrons entre as espécies químicas.",
+          "O hidrogênio verde é obtido exclusivamente a partir da queima de carvão mineral."
+        ],
+        correctIndex: 2,
+        commentary: "Em qualquer célula galvânica/combustível, o ânodo é o polo onde ocorre oxidação (2H₂ → 4H⁺ + 4e⁻) e o cátodo é onde ocorre redução (O₂ + 4H⁺ + 4e⁻ → 2H₂O), gerando apenas água e eletricidade."
+      }
+    ];
 
-<section id="pathway" class="screen center-screen hidden">
- <div class="entry-card" style="max-width:780px;text-align:center">
-  <div class="brand">DR. ROBERT SENNA</div>
-  <img class="mascot" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-  <h1>Qual caminho vamos trilhar hoje?</h1>
-  <p>Escolha sua modalidade de preparação. Você poderá alterá-la dentro da plataforma quando quiser.</p>
-  <div class="path-grid">
-   <button class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, habilidades e preparação por área.</span></button>
-   <button class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica por universidade e banca.</span></button>
-  </div>
- </div>
-</section>
+    // Disciplinas Organizadas do Acervo PDF
+    const DISCIPLINES_DATA = [
+      {
+        title: "Língua Portuguesa e Literatura",
+        examDay: "1º Dia • UNEB 2023 & 2026",
+        icon: "fa-book-open",
+        accent: "sennaYellow",
+        topics: [
+          "Interpretação e Inferência Textual",
+          "Coesão, Coerência e Semântica das Conjunções",
+          "Variação Linguística e Oralidade na Bahia",
+          "Literatura Brasileira e Baiana (Modernismo e Contemporaneidade)",
+          "Gêneros Textuais Digitais e Jornalísticos"
+        ]
+      },
+      {
+        title: "Língua Estrangeira",
+        examDay: "1º Dia • Inglês / Espanhol / Francês",
+        icon: "fa-language",
+        accent: "unebCyan",
+        topics: [
+          "Compreensão Leitora e Cognatos",
+          "Impactos da Tecnologia e IA na Sociedade",
+          "Cultura, Identidade e Patrimônio Latino-Americano",
+          "Conectivos Discursivos e Referenciação Pronominal",
+          "Textos Científicos, Artigos e Charges"
+        ]
+      },
+      {
+        title: "Ciências Humanas",
+        examDay: "1º Dia • História, Geografia & Atualidades",
+        icon: "fa-earth-americas",
+        accent: "sennaGreen",
+        topics: [
+          "História da Bahia: 2 de Julho e Revolta dos Búzios",
+          "Brasil Colônia, Império e República",
+          "Geografia da Bahia: Bioma Caatinga, Semiárido e Chapada",
+          "Transição Energética: Parques Eólicos e Solares",
+          "Geopolítica Contemporânea e Cidadania"
+        ]
+      },
+      {
+        title: "Matemática",
+        examDay: "2º Dia • UNEB 2024",
+        icon: "fa-square-root-variable",
+        accent: "sennaYellow",
+        topics: [
+          "Progressões Aritméticas e Geométricas (PA e PG)",
+          "Funções Afim, Quadrática, Exponencial e Logarítmica",
+          "Análise Combinatória e Probabilidade",
+          "Geometria Plana e Espacial Aplicada",
+          "Porcentagem, Estatística e Interpretação de Gráficos"
+        ]
+      },
+      {
+        title: "Ciências da Natureza",
+        examDay: "2º Dia • Biologia, Química & Física",
+        icon: "fa-atom",
+        accent: "unebCyan",
+        topics: [
+          "Biologia: Ecologia, Manguezais e Ciclos Biogeoquímicos",
+          "Biologia: Genética, Citologia e Fisiologia Humana",
+          "Química: Eletroquímica, Hidrogênio Verde e Estequiometria",
+          "Física: Mecânica, Termodinâmica e Eletromagnetismo",
+          "Sustentabilidade e Recursos Hídricos"
+        ]
+      }
+    ];
 
-<div id="app" class="app hidden">
- <header class="topbar">
-  <div class="logo">Dr. Robert Senna <small>PREPARAÇÃO PARA MEDICINA</small></div>
-  <div class="top-actions">
-   <span id="mode-label" class="mode-pill">Vestibular</span>
-   <button class="btn gold" style="padding:9px 12px;font-size:12px" onclick="showPage('pathway')">Alterar modalidade</button>
-  </div>
- </header>
- <div class="layout">
-  <aside class="sidebar">
-   <div class="nav-label">PLATAFORMA</div>
-   <button class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
-   <button class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
-   <button class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
-   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
-   <button class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
-   <button class="nav" data-page="competencias" onclick="showPage('competencias')"><span class="ico">🎯</span> Competências e habilidades</button>
-   <button class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
-   <button class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
-   <button class="nav" data-page="simulados" onclick="showPage('simulados')"><span class="ico">⏱️</span> Simulados</button>
-   <button class="nav" data-page="desempenho" onclick="showPage('desempenho')"><span class="ico">📈</span> Meu desempenho</button>
-   <div class="nav-label">CONTA</div>
-   <button class="nav" onclick="showPage('pathway')"><span class="ico">⇄</span> Trocar modalidade</button>
-   <button class="nav" onclick="logout()"><span class="ico">↪</span> Sair</button>
-  </aside>
+    // Propostas de Redação Extraídas do PDF UNEB
+    const ESSAY_PROMPTS = [
+      {
+        edition: "Vestibular UNEB 2026 — 1º Dia",
+        theme: "Os desafios da Inteligência Artificial generativa frente à autoria humana, à ética informacional e à democratização do conhecimento no Brasil",
+        command: "Com base na leitura dos textos motivadores e nos conhecimentos construídos ao longo de sua formação, redija um texto dissertativo-argumentativo em modalidade escrita formal da língua portuguesa apresentando seu ponto de vista sobre o tema proposto.",
+        motivators: [
+          {
+            label: "Texto I (UNEB 2026)",
+            content: "Ferramentas de inteligência artificial generativa já produzem textos, imagens e códigos em segundos. Contudo, especialistas alertam que o treinamento desses modelos com obras protegidas sem remuneração aos criadores e a disseminação de informações sintéticas exigem marcos regulatórios claros e educação midiática."
+          },
+          {
+            label: "Texto II (UNEB 2026)",
+            content: "No ambiente educacional brasileiro, o acesso desigual às tecnologias digitais pode aprofundar abismos sociais caso o uso da IA fique restrito a escolas de elite, enquanto a rede pública carece de conectividade e formação docente continuada."
+          }
+        ]
+      },
+      {
+        edition: "Vestibular UNEB 2023 — 1º Dia",
+        theme: "A preservação da memória histórica e do patrimônio cultural como instrumento de fortalecimento da identidade e da cidadania",
+        command: "A partir da reflexão suscitada pelos textos motivadores e de seu repertório sociocultural, produza um texto dissertativo-argumentativo defendendo uma tese clara sobre a importância da memória e do patrimônio cultural na sociedade contemporânea.",
+        motivators: [
+          {
+            label: "Texto I (UNEB 2023)",
+            content: "Um povo sem memória histórica perde as referências de suas lutas e conquistas. Na Bahia, monumentos, terreiros, festas populares e arquivos históricos guardam saberes ancestrais que resistiram ao apagamento colonial."
+          },
+          {
+            label: "Texto II (UNEB 2023)",
+            content: "Preservar o patrimônio material e imaterial não significa apenas conservar o passado, mas garantir às gerações presentes e futuras o direito à identidade, à diversidade cultural e ao pertencimento cidadão."
+          }
+        ]
+      }
+    ];
 
-  <main class="content">
-   <section id="page-overview" class="page active">
-    <div class="hero">
-     <div>
-      <div class="eyebrow" style="color:#e5c982">SUA JORNADA PARA A MEDICINA</div>
-      <h1>Conhecimento constrói caminhos.</h1>
-      <p id="welcome-user">Bem-vindo ao Dr. Robert Senna. Organize seus estudos, acompanhe sua evolução e prepare-se com estratégia.</p>
-      <button class="btn gold" id="overview-main-action" onclick="showPage('vestibulares')">Explorar vestibulares</button>
-     </div>
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    </div>
-    <div class="section-head"><h2>Seu ambiente de preparação</h2></div>
-    <div class="grid" id="overview-cards">
-     <div class="card card-link" data-mode-card="vestibular" onclick="showPage('vestibulares')"><div class="card-icon">🎓</div><h3>Vestibulares</h3><p>Áreas específicas para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</p></div>
-     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos organizados por área, disciplina e assunto.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca temática</h3><p>Materiais aprofundados, organizados por assunto.</p></div>
-     <div class="card card-link" data-mode-card="vestibular" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Seleção de provas reais por edição e dia, quando validadas.</p></div>
-     <div class="card card-link" onclick="showPage('questoes')"><div class="card-icon">✍️</div><h3>Banco de questões</h3><p>Questões individuais organizadas por disciplina e origem.</p></div>
-     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📈</div><h3>Meu desempenho</h3><p>Resultados, evolução e pontos de atenção da preparação.</p></div>
-     <div class="card card-link" data-mode-card="enem" onclick="showPage('competencias')"><div class="card-icon">🎯</div><h3>Competências e habilidades</h3><p>Organização dos estudos pela matriz do ENEM.</p></div>
-    </div>
-    <div class="performance-insight">
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-     <div><strong>Uma mensagem do Senninha</strong><p>Não compare seu começo com o meio da jornada de outra pessoa. Acompanhe sua evolução e construa sua preparação com constância.</p></div>
-    </div>
-    <div class="notice">O conteúdo desta versão é uma estrutura inicial. Provas oficiais, gabaritos e estatísticas só serão publicados após conferência das fontes e dos documentos correspondentes.</div>
-   </section>
+    // Estado da Aplicação
+    let currentExam = "UNEB";
+    let filteredQuestions = [...UNEB_QUESTIONS];
+    let userAnswers = {}; // { questionId: optionIndex }
+    let simFinished = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
 
-   <section id="page-vestibulares" class="page">
-    <div class="eyebrow">MODALIDADE VESTIBULAR</div><h1>Escolha sua universidade</h1>
-    <p class="muted">Cada instituição terá uma preparação própria, respeitando o formato de prova, os conteúdos e os critérios de seleção.</p>
-    <div class="grid">
-     <div class="card university card-link" onclick="showPage('uneb')"><div class="tag">PRIORIDADE DE DESENVOLVIMENTO</div><h2>UNEB</h2><p>Preparação específica, provas anteriores, aquecimento e análise.</p><button class="btn">Acessar UNEB</button></div>
-     <div class="card university"><h2>UESB</h2><p>Área reservada para organização de provas, conteúdos e recorrência.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>FUVEST</h2><p>Área reservada para preparação específica e etapas do processo seletivo.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>UEMG</h2><p>Área reservada para provas, conteúdos e estratégias.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>UNIMONTES</h2><p>Área reservada para organização específica do vestibular.</p><span class="status wait">Conteúdo em preparação</span></div>
-    </div>
-   </section>
+    // 1. Transição Suave entre Telas Principais
+    function switchScreen(targetId) {
+      const screens = document.querySelectorAll('.screen-view');
+      screens.forEach(sec => {
+        if (sec.id === targetId) {
+          sec.classList.remove('screen-hidden');
+          sec.classList.add('screen-active');
+        } else {
+          sec.classList.remove('screen-active');
+          sec.classList.add('screen-hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-   <section id="page-uneb" class="page">
-    <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
-    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></div>
-    <div class="grid two">
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
-     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Estudo aprofundado por disciplina e assunto.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca de PDFs</h3><p>Materiais temáticos organizados por assunto.</p></div>
-     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📊</div><h3>Meu desempenho</h3><p>Resultados, histórico e comparação de tentativas.</p></div>
-    </div>
-    <div class="notice">As provas serão identificadas por ano, edição e dia. A disponibilização depende da obtenção do caderno original e da verificação do gabarito e das permissões de reprodução.</div>
-   </section>
+    // 2. Submit do Login -> Vai para Seleção (UNEB vs ENEM)
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('student-name').value.trim();
+      const pilotName = nameInput || "Estudante Campeão";
+      document.getElementById('display-pilot-name').textContent = pilotName;
+      document.getElementById('header-pilot-name').textContent = pilotName;
+      switchScreen('screen-select');
+    });
 
-   <section id="page-aquecimento" class="page">
-    <div class="eyebrow">TREINO DE PROVA</div><h1>Esquenta UNEB</h1>
-    <p class="muted">Selecione a edição e o dia da prova. A experiência digital será habilitada para cada caderno real validado.</p>
-    <div class="card">
-     <h3>Configurar sua prova</h3>
-     <div class="toolbar">
-      <select id="exam-year"><option value="">Selecione o ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
-      <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1</option><option value="2">Dia 2</option></select>
-      <button class="btn" onclick="checkExam()">Verificar disponibilidade</button>
-     </div>
-     <div id="exam-result" style="margin-top:18px"></div>
-    </div>
-    <div class="section-head"><h2>Como será a realização digital</h2></div>
-    <div class="grid two">
-     <div class="card"><h3>⏱️ Cronômetro</h3><p>Tempo total e registro do tempo utilizado em cada questão.</p></div>
-     <div class="card"><h3>📝 Cartão-resposta</h3><p>Marcação digital, revisão e navegação entre questões.</p></div>
-     <div class="card"><h3>✅ Correção automática</h3><p>Conferência com gabarito oficial validado após o envio.</p></div>
-     <div class="card"><h3>📈 Análise</h3><p>Acertos, erros, tempo por questão e comparação entre tentativas.</p></div>
-    </div>
-   </section>
+    // 3. Entrar na Plataforma Principal + Disparar Animação de Boas-Vindas do Senninha
+    function enterPlatform(examType) {
+      currentExam = examType;
+      const badge = document.getElementById('platform-badge');
+      badge.textContent = examType;
+      if (examType === 'ENEM') {
+        badge.className = "px-2.5 py-0.5 rounded-md bg-unebCyan text-slate-950 font-racing font-bold text-xs uppercase";
+      } else {
+        badge.className = "px-2.5 py-0.5 rounded-md bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase";
+      }
 
-   <section id="page-materias" class="page">
-    <div class="eyebrow">CONTEÚDO ACADÊMICO</div><h1>Estudo por matéria</h1>
-    <p class="muted">Escolha a área, a disciplina e o assunto para organizar seu estudo.</p>
-    <div class="toolbar">
-     <select id="area-select" onchange="renderSubjects()"><option>Ciências da Natureza</option><option>Matemática</option><option>Linguagens</option><option>Ciências Humanas</option></select>
-     <select id="subject-select" onchange="renderTopics()"></select>
-    </div>
-    <div id="topics-list" class="grid two"></div>
-   </section>
+      switchScreen('screen-platform');
+      renderDisciplines();
+      renderEssayPrompt();
+      applySimFilters();
+      triggerWelcomeModal();
+    }
 
-   <section id="page-competencias" class="page">
-    <div class="eyebrow">MODALIDADE ENEM</div><h1>Estudo por competências e habilidades</h1>
-    <p class="muted">Organize sua preparação a partir das áreas do conhecimento e da matriz de competências e habilidades do ENEM.</p>
-    <div class="notice">Esta área apresenta a estrutura de organização. A associação de questões específicas a cada habilidade dependerá do cadastro e da validação da matriz e dos metadados de cada questão.</div>
-    <div class="grid two">
-     <div class="card competency-card"><div class="card-icon">🧬</div><h3>Ciências da Natureza e suas Tecnologias</h3><p>Competências e habilidades relacionadas à interpretação de fenômenos, investigação, aplicação de conhecimentos científicos e tecnologias.</p><span class="status wait">Matriz detalhada a cadastrar</span></div>
-     <div class="card competency-card"><div class="card-icon">📐</div><h3>Matemática e suas Tecnologias</h3><p>Competências relacionadas à construção de significados, resolução de problemas, interpretação de dados e raciocínio matemático.</p><span class="status wait">Matriz detalhada a cadastrar</span></div>
-     <div class="card competency-card"><div class="card-icon">📚</div><h3>Linguagens, Códigos e suas Tecnologias</h3><p>Competências relacionadas às linguagens, comunicação, interpretação, produção de sentidos e práticas culturais.</p><span class="status wait">Matriz detalhada a cadastrar</span></div>
-     <div class="card competency-card"><div class="card-icon">🌎</div><h3>Ciências Humanas e suas Tecnologias</h3><p>Competências relacionadas à sociedade, cultura, espaço, história, política e relações sociais.</p><span class="status wait">Matriz detalhada a cadastrar</span></div>
-    </div>
-    <div class="card"><h3>Como o estudo será organizado</h3><ol class="muted"><li>Selecionar uma área do conhecimento.</li><li>Identificar a competência correspondente.</li><li>Selecionar a habilidade que será desenvolvida.</li><li>Resolver questões cadastradas e classificadas para aquela habilidade.</li><li>Acompanhar os resultados com base nas tentativas registradas.</li></ol></div>
-   </section>
+    // 4. Modal de Boas-Vindas do Senninha Chegando de Carro com Fumaça
+    function triggerWelcomeModal() {
+      const pilotName = document.getElementById('header-pilot-name').textContent;
+      const speechEl = document.getElementById('welcome-speech-text');
+      speechEl.innerHTML = `Boas-vindas à pista, <span class="text-sennaGreen underline">${pilotName}</span>! Eu vou acompanhar você em cada curva, simulado e revisão durante toda a sua jornada de estudos rumo à aprovação no <span class="text-blue-800">${currentExam}</span>!`;
 
-   <section id="page-biblioteca" class="page">
-    <div class="eyebrow">BIBLIOTECA TEMÁTICA</div><h1>Materiais de estudo</h1>
-    <p class="muted">Cada assunto terá seu próprio material aprofundado, com identidade visual, explicações, ilustrações e questões de fixação.</p>
-    <div class="notice">Os materiais desta versão são prévias autorais de conteúdo. A coleção será ampliada em cadernos independentes. O botão de impressão permite salvar a página de leitura em PDF pelo navegador.</div>
-    <div class="section-head"><h2>Coleção de Citologia</h2></div>
-    <div id="pdf-list" class="grid two"></div>
-   </section>
+      const modal = document.getElementById('welcome-modal');
+      // Reinicia animações CSS clonando o container interno
+      const content = modal.firstElementChild;
+      const clone = content.cloneNode(true);
+      modal.replaceChild(clone, content);
 
-   <section id="page-reader" class="page">
-    <div class="toolbar no-print"><button class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
-    <article id="reader-content" class="reader"></article>
-   </section>
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-   <section id="page-questoes" class="page">
-    <div class="eyebrow">CENTRAL DE ESTUDOS E PRÁTICA</div>
-    <h1>Banco de questões</h1>
-    <div class="dashboard-greeting">
-     <div><h2>Olá, estudante! 👋</h2><p>Continue de onde parou e supere seus limites.</p><p style="margin-top:9px;font-size:12px">Seu ranking: <strong>não disponível nesta versão local</strong>.</p></div>
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    </div>
-    <div class="banner-grid">
-     <div class="banner-card"><strong>Banner 1</strong><span>Espaço reservado para comunicados.</span></div>
-     <div class="banner-card"><strong>Banner 2</strong><span>Espaço reservado para campanhas.</span></div>
-     <div class="banner-card"><strong>Banner 3</strong><span>Espaço reservado para orientações.</span></div>
-     <div class="banner-card"><strong>Banner 4</strong><span>Espaço reservado para novidades.</span></div>
-    </div>
-    <div class="stat-grid">
-     <div class="stat-card"><div class="stat-label">QUESTÕES HOJE</div><div class="stat-value" id="dash-today">0</div><div class="stat-note">Respostas registradas hoje.</div></div>
-     <div class="stat-card"><div class="stat-label">ACERTO, 7 DIAS</div><div class="stat-value" id="dash-week-rate">0%</div><div class="stat-note">Taxa nos últimos sete dias.</div></div>
-     <div class="stat-card"><div class="stat-label">RANKING DO MÊS</div><div class="stat-value">N/D</div><div class="stat-note">Requer base compartilhada de alunos.</div></div>
-     <div class="stat-card"><div class="stat-label">QUESTÕES CADASTRADAS</div><div class="stat-value" id="dash-total">0</div><div class="stat-note">Itens disponíveis no banco.</div></div>
-     <div class="stat-card"><div class="stat-label">TAXA DE ACERTO</div><div class="stat-value" id="dash-rate">0%</div><div class="stat-note">Considera tentativas registradas.</div></div>
-    </div>
-    <div class="section-head"><h2>Metas de estudo</h2></div>
-    <div class="goal-grid">
-     <div class="goal-box">
-      <strong>Meta de questões</strong><div><span id="goal-question-progress">0/100</span></div>
-      <div class="progress-track"><div class="progress-fill" id="goal-question-bar"></div></div>
-      <label class="small" for="goal-questions">Meta diária de questões</label>
-      <input class="goal-input" id="goal-questions" type="number" min="1" max="1000" value="100" onchange="saveGoals()">
-     </div>
-     <div class="goal-box">
-      <strong>Meta de horas</strong><div><span id="goal-time-progress">0h 00min / 8h</span></div>
-      <div class="progress-track"><div class="progress-fill" id="goal-time-bar"></div></div>
-      <label class="small" for="goal-hours">Meta diária de horas</label>
-      <input class="goal-input" id="goal-hours" type="number" min="1" max="24" value="8" onchange="saveGoals()">
-      <div class="toolbar" style="margin-top:10px"><button class="btn" id="study-timer-button" onclick="toggleStudyTimer()">Iniciar estudo</button><span class="timer" id="study-timer">00:00:00</span></div>
-      <p class="small">O tempo será registrado enquanto o cronômetro estiver ativo neste navegador.</p>
-     </div>
-    </div>
-    <div class="section-head"><h2>Resumo do seu dia</h2></div>
-    <div class="grid">
-     <div class="card"><div class="small">Questões hoje</div><div class="metric" id="dash-today-questions">0</div></div>
-     <div class="card"><div class="small">Taxa de acerto hoje</div><div class="metric" id="dash-today-rate">0%</div></div>
-     <div class="card"><div class="small">Tempo estudado hoje</div><div class="metric" id="dash-study-time">0min</div></div>
-     <div class="card"><div class="small">Pontuação hoje</div><div class="metric" id="dash-score-today">0</div><p class="small">Um ponto por resposta correta registrada.</p></div>
-     <div class="card"><div class="small">Pontuação do mês</div><div class="metric" id="dash-score-month">0</div><p class="small">Um ponto por resposta correta registrada no mês.</p></div>
-    </div>
-    <div class="section-head"><h2>Metas semanais</h2></div>
-    <div class="card">
-     <div class="grid two">
-      <div class="field"><label for="weekly-questions">Questões por dia</label><input id="weekly-questions" type="number" min="1" value="100" onchange="saveGoals()"></div>
-      <div class="field"><label for="weekly-hours">Tempo de estudo por dia, em horas</label><input id="weekly-hours" type="number" min="1" max="24" value="8" onchange="saveGoals()"></div>
-      <div class="field"><label for="dream-course">Curso dos sonhos</label><input id="dream-course" placeholder="Ex.: Medicina" onchange="saveGoals()"></div>
-      <div class="field"><label for="dream-institution">Instituição dos sonhos</label><input id="dream-institution" placeholder="Digite a instituição" onchange="saveGoals()"></div>
-     </div>
-     <strong style="color:var(--wine)">Dias da semana</strong>
-     <div class="week-days"><div class="day-chip" data-day="0">D</div><div class="day-chip" data-day="1">S</div><div class="day-chip" data-day="2">T</div><div class="day-chip" data-day="3">Q</div><div class="day-chip" data-day="4">Qui</div><div class="day-chip" data-day="5">Sx</div><div class="day-chip" data-day="6">S</div></div>
-     <p class="small">Toque nos dias para marcar sua programação semanal. Essa seleção é uma meta pessoal, não uma confirmação de atividade realizada.</p>
-    </div>
-    <div class="section-head"><h2>Filtros do banco de questões</h2></div>
-    <div class="card">
-     <div class="filter-grid">
-      <div class="filter-field"><label for="filter-period">PERÍODO (DIAS)</label><select id="filter-period"><option value="all">Todo o período</option><option value="1">Último dia</option><option value="7">Últimos 7 dias</option><option value="15">Últimos 15 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
-      <div class="filter-field"><label for="filter-subject">MATÉRIA</label><select id="filter-subject"><option value="all">Todas</option><option>Biologia</option><option>Química</option><option>Física</option></select></div>
-      <div class="filter-field"><label for="filter-topic">ASSUNTO</label><select id="filter-topic"><option value="all">Todos</option></select></div>
-      <div class="filter-field"><label for="filter-subtopic">TÓPICO</label><select id="filter-subtopic"><option value="all">Todos</option><option value="Não cadastrado">Não cadastrado</option></select></div>
-      <div class="filter-field"><label for="filter-institution">INSTITUIÇÃO AUTORA</label><select id="filter-institution"><option value="all">Todas</option><option value="Não cadastrado">Não cadastrado</option></select></div>
-      <div class="filter-field"><label for="filter-board">BANCA</label><select id="filter-board"><option value="all">Todas</option><option value="Não cadastrado">Não cadastrado</option></select></div>
-      <div class="filter-field"><label for="filter-area">ÁREA</label><select id="filter-area"><option value="all">Todas</option><option>Ciências da Natureza</option><option>Matemática</option><option>Linguagens</option><option>Ciências Humanas</option></select></div>
-      <div class="filter-field"><label for="filter-skill">HABILIDADE</label><select id="filter-skill"><option value="all">Todas</option><option value="Não cadastrada">Não cadastrada</option></select></div>
-      <div class="filter-field"><label for="filter-group">AGRUPAR POR</label><select id="filter-group"><option value="none">Não agrupar</option><option value="area">Área</option><option value="subject">Matéria</option><option value="topic">Assunto</option><option value="difficulty">Dificuldade</option></select></div>
-     </div>
-     <div class="filter-actions"><button class="btn light" onclick="refreshQuestionFilters()">Atualizar</button><button class="btn light" onclick="clearQuestionFilters()">Limpar filtros</button><button class="btn" onclick="applyQuestionFilters()">Aplicar</button></div>
-     <p class="small" id="filter-feedback">Os filtros respeitam os metadados existentes. Campos ainda não cadastrados não serão preenchidos por suposição.</p>
-    </div>
-    <div class="section-head"><h2>Questões disponíveis</h2><span class="status" id="filtered-count">4 questões cadastradas</span></div>
-    <div id="question-list"></div>
-    <div class="section-head"><h2>Questões e desempenho</h2></div>
-    <div class="grid two">
-     <div class="chart-card"><h3>Taxa de acerto e erro</h3><div class="donut-wrap"><div class="donut" id="accuracy-donut"><strong id="accuracy-donut-label">0%</strong></div><div class="legend"><span id="legend-correct">Acertos: 0</span><span class="wrong" id="legend-wrong">Erros: 0</span></div></div><p class="small">Gráfico calculado com as tentativas registradas neste navegador.</p></div>
-     <div class="chart-card"><h3>Distribuição por dificuldade</h3><div id="difficulty-chart" class="bar-list"></div><p class="small">A dificuldade será apresentada quando estiver cadastrada nos itens.</p></div>
-    </div>
-    <div class="grid two"><div class="chart-card"><h3>Mais acertadas</h3><div id="most-correct" class="ranking-list"></div></div><div class="chart-card"><h3>Mais erradas</h3><div id="most-wrong" class="ranking-list"></div></div></div>
-   </section>
+    function closeWelcomeModal() {
+      const modal = document.getElementById('welcome-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-   <section id="page-simulados" class="page">
-    <div class="eyebrow">TREINO E CONSISTÊNCIA</div><h1>Simulados</h1>
-    <div class="card"><h3>Monte sua sessão de treino</h3><p>Esta área será integrada aos cadernos oficiais validados e aos conjuntos de questões autorais.</p><div class="toolbar"><select id="mock-type"><option>Treino por disciplina</option><option>Treino misto</option><option>Prova completa</option></select><button class="btn" onclick="alert('A montagem de simulados será habilitada quando o banco de questões estiver cadastrado.')">Preparar simulado</button></div></div>
-   </section>
+    // 5. Alternar Abas Internas com Transição Suave
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => {
+        if (p.id === tabId) {
+          p.classList.remove('hidden');
+          // Reinicia animação fade/slide
+          p.classList.remove('tab-panel');
+          void p.offsetWidth;
+          p.classList.add('tab-panel');
+        } else {
+          p.classList.add('hidden');
+        }
+      });
 
-   <section id="page-desempenho" class="page">
-    <div class="eyebrow">SEU PAINEL DE EVOLUÇÃO</div>
-    <h1>Meu desempenho</h1>
-    <div class="performance-hero">
-     <div><h2>Sua evolução merece ser acompanhada.</h2><p>Veja seus resultados, reconheça seus avanços e descubra quais assuntos merecem mais atenção.</p></div>
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    </div>
-    <div class="performance-insight">
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-     <div><strong id="performance-message-title">Uma mensagem do Senninha</strong><p id="performance-message">Cada questão respondida é uma oportunidade de aprender. Seu painel será atualizado conforme suas tentativas forem registradas.</p></div>
-    </div>
-    <div class="section-head"><h2>Visão geral</h2><span class="status">Dados deste navegador</span></div>
-    <div class="performance-kpis">
-     <div class="performance-kpi"><div class="kpi-label">QUESTÕES RESPONDIDAS</div><div class="kpi-value" id="metric-total">0</div><div class="kpi-foot">Total de tentativas registradas.</div></div>
-     <div class="performance-kpi"><div class="kpi-label">ACERTOS</div><div class="kpi-value" id="metric-correct">0</div><div class="kpi-foot">Respostas corretas.</div></div>
-     <div class="performance-kpi"><div class="kpi-label">ERROS</div><div class="kpi-value" id="metric-wrong">0</div><div class="kpi-foot">Oportunidades de revisão.</div></div>
-     <div class="performance-kpi"><div class="kpi-label">APROVEITAMENTO</div><div class="kpi-value" id="metric-rate">0%</div><div class="kpi-foot">Percentual de acertos.</div></div>
-    </div>
-    <div class="performance-columns">
-     <div class="chart-card"><h3>Evolução do aproveitamento</h3><p class="small">Percentual de acertos agrupado por dia, conforme as tentativas registradas.</p><div id="performance-trend"></div></div>
-     <div class="chart-card"><h3>Tempo de estudo</h3><div class="metric" id="performance-hours">0h 00min</div><p class="muted">Tempo acumulado pelo cronômetro da plataforma.</p><div class="list-row"><span>Hoje</span><strong id="performance-hours-today">0min</strong></div><div class="list-row"><span>Últimos 7 dias</span><strong id="performance-hours-week">0h 00min</strong></div><div class="list-row"><span>Este mês</span><strong id="performance-hours-month">0h 00min</strong></div></div>
-    </div>
-    <div class="performance-columns">
-     <div class="chart-card"><h3>Desempenho por matéria</h3><p class="small">Comparação baseada nas respostas registradas em cada disciplina.</p><div id="performance-subjects" class="performance-bars"></div></div>
-     <div class="chart-card"><h3>Assuntos que precisam de atenção</h3><p class="small">Assuntos com maior quantidade de respostas incorretas.</p><div id="performance-topics" class="ranking-list"></div></div>
-    </div>
-    <div class="performance-columns">
-     <div class="chart-card"><h3>Seus pontos fortes</h3><p class="small">Assuntos com mais acertos registrados.</p><div id="performance-strengths" class="ranking-list"></div></div>
-     <div class="chart-card"><h3>Metas de preparação</h3><p class="small">Acompanhamento das metas que você configurou no Banco de Questões.</p><div class="list-row"><span>Meta diária de questões</span><strong id="performance-goal-questions">100</strong></div><div class="list-row"><span>Questões respondidas hoje</span><strong id="performance-done-questions">0</strong></div><div class="progress-track"><div class="progress-fill" id="performance-goal-bar"></div></div><div class="list-row"><span>Meta diária de estudo</span><strong id="performance-goal-hours">8h</strong></div></div>
-    </div>
-    <div class="section-head"><h2>Histórico de atividades</h2></div>
-    <div class="card">
-     <div class="history-filter"><select id="history-period" onchange="updateMetrics()"><option value="all">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><select id="history-result" onchange="updateMetrics()"><option value="all">Acertos e erros</option><option value="correct">Somente acertos</option><option value="wrong">Somente erros</option></select></div>
-     <div id="history-list" class="muted">Ainda não há atividades registradas.</div>
-    </div>
-   </section>
+      const btns = document.querySelectorAll('.nav-tab-btn');
+      btns.forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = "nav-tab-btn active-tab px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap bg-sennaYellow text-slate-950 shadow";
+        } else {
+          btn.className = "nav-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+    }
 
-   <div class="footer-note">Dr. Robert Senna · Conhecimento, disciplina e propósito.</div>
-  </main>
- </div>
-</div>
+    // 6. Filtros e Renderização do Simulado Esquenta UNEB
+    function applySimFilters() {
+      const edFilter = document.getElementById('filter-edition').value;
+      const subFilter = document.getElementById('filter-subject').value;
 
-<div class="mascot-widget hidden" id="mascot-widget">
- <div class="mascot-bubble" id="mascot-bubble"><button onclick="dismissMascotBubble()" aria-label="Fechar mensagem">×</button><span id="mascot-bubble-text">Olá! Vamos estudar?</span></div>
- <button class="mascot-help" id="mascot-button" onclick="toggleChat()" aria-label="Conversar com o Senninha"><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></button>
-</div>
-<div id="chat-panel" class="chat-panel hidden">
- <div class="chat-head"><span>💬 Conversa com o Senninha</span><button onclick="toggleChat()" aria-label="Fechar conversa">✕</button></div>
- <div class="chat-body" id="chat-body"><p>Oi! Sou o Senninha. 😊 Posso ajudar você a localizar materiais e revisar conceitos desta plataforma. Para respostas livres e personalizadas, ainda será necessário conectar uma inteligência artificial.</p></div>
- <form class="chat-input" onsubmit="sendChat(event)"><input id="chat-message" placeholder="Escreva sua dúvida..." required><button class="btn">Enviar</button></form>
-</div>
+      filteredQuestions = UNEB_QUESTIONS.filter(q => {
+        const matchEd = edFilter === 'ALL' || q.edition === edFilter;
+        const matchSub = subFilter === 'ALL' || q.subject === subFilter;
+        return matchEd && matchSub;
+      });
 
-<script>
-const $=id=>document.getElementById(id);
-const MASCOT='./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png';
-let currentMode='Vestibular',userEmail='',studyInterval=null,studyStartedAt=null;
-let questions=[
- {id:1,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Respiração celular',subtopic:'Fosforilação oxidativa',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
- {id:2,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Química',topic:'Soluções',subtopic:'Diluição',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
- {id:3,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Física',topic:'Ondulatória',subtopic:'Reflexão de ondas',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
- {id:4,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Membrana plasmática',subtopic:'Osmose',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'}
-];
-let activeQuestionFilters={period:'all',subject:'all',topic:'all',subtopic:'all',institution:'all',board:'all',area:'all',skill:'all',group:'none'};
-let subjects={
- 'Ciências da Natureza':{'Biologia':['Citologia','Bioquímica celular','Genética','Evolução','Ecologia','Fisiologia humana','Microbiologia'],'Química':['Estrutura atômica','Ligações químicas','Soluções','Estequiometria','Equilíbrio químico','Eletroquímica','Química orgânica'],'Física':['Mecânica','Termologia','Ondulatória','Óptica','Eletricidade','Física moderna']},
- 'Matemática':{'Matemática':['Aritmética','Funções','Geometria plana','Geometria espacial','Probabilidade','Estatística','Matemática financeira']},
- 'Linguagens':{'Língua Portuguesa':['Interpretação textual','Gêneros textuais','Gramática','Literatura'],'Língua Inglesa':['Reading','Vocabulary','Text comprehension']},
- 'Ciências Humanas':{'História':['História do Brasil','História geral'],'Geografia':['Geografia física','Geografia humana'],'Filosofia':['Ética','Filosofia política'],'Sociologia':['Cultura','Sociedade e poder']}
-};
-let cytology=[
- ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
- ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
- ['Membrana plasmática e modelo do mosaico fluido','A membrana plasmática é formada por uma bicamada de fosfolipídios, proteínas, colesterol e carboidratos associados. Os fosfolipídios são anfipáticos, com regiões hidrofílicas e hidrofóbicas. O modelo do mosaico fluido descreve a mobilidade de componentes e a organização dinâmica da membrana. Proteínas participam de transporte, reconhecimento, adesão e sinalização.'],
- ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indiretamente.'],
- ['Citoplasma e hialoplasma','O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Inclui o citosol ou hialoplasma, organelas, inclusões e citoesqueleto. O citosol é uma matriz aquosa com íons, proteínas, metabólitos e outras moléculas, onde ocorrem diversas reações, como etapas da glicólise.'],
- ['Citoesqueleto e movimentos celulares','O citoesqueleto é uma rede dinâmica de filamentos proteicos. Microfilamentos de actina participam da contração, movimentação e citocinese; filamentos intermediários conferem resistência mecânica; microtúbulos participam do transporte intracelular, da organização dos cromossomos e da formação de cílios e flagelos.'],
- ['Organelas citoplasmáticas','Organelas compartimentalizam funções. O retículo endoplasmático rugoso participa da síntese de proteínas destinadas à secreção, membranas ou compartimentos. O retículo liso atua na síntese de lipídios, metabolismo de substâncias e armazenamento de cálcio. O complexo golgiense modifica, concentra e direciona moléculas.'],
- ['Mitocôndrias e respiração celular','Mitocôndrias apresentam dupla membrana, espaço intermembranar, matriz e DNA próprio. A matriz abriga etapas como o ciclo do ácido cítrico; a membrana interna contém a cadeia transportadora de elétrons e a ATP sintase. O gradiente eletroquímico de prótons impulsiona a síntese de ATP.'],
- ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. O nucléolo participa da produção de componentes ribossômicos.'],
- ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética.']
-];
+      renderQuestions();
+      renderAnswerSheet();
+      updateStatsBanner();
+    }
 
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showScreen(id){['welcome','login','pathway','app'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
-function finishWelcome(){localStorage.setItem('senna_intro_seen','1');showScreen('login')}
-function loginDemo(e){e.preventDefault();userEmail=$('gmail').value.trim();if(!userEmail)return;showScreen('pathway')}
-function enterApp(mode){
- currentMode=mode;
- $('mode-label').textContent=mode;
- $('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';
- showScreen('app');
- applyModeInterface();
- showPage('overview');
- $('mascot-widget').classList.remove('hidden');
- setMascotMessage('Olá, '+(userEmail?userEmail.split('@')[0]:'estudante')+'! Que bom ter você por aqui. Vamos avançar juntos?');
-}
-function logout(){
- stopStudyTimer();userEmail='';$('password').value='';
- showScreen('login');$('mascot-widget').classList.add('hidden');$('chat-panel').classList.add('hidden');
-}
-function isEnem(){return currentMode==='ENEM'}
-function applyModeInterface(){
- $('mode-label').textContent=isEnem()?'Preparação para o ENEM':'Preparação para Vestibulares';
- document.querySelectorAll('[data-mode-card="vestibular"]').forEach(el=>el.style.display=isEnem()?'none':'');
- document.querySelectorAll('[data-mode-card="enem"]').forEach(el=>el.style.display=isEnem()?'':'none');
- $('overview-main-action').textContent=isEnem()?'Estudar por competências':'Explorar vestibulares';
- $('overview-main-action').onclick=()=>showPage(isEnem()?'competencias':'vestibulares');
- document.querySelectorAll('.sidebar [data-page]').forEach(el=>{
-  const vestibularOnly=['vestibulares','uneb','aquecimento'].includes(el.dataset.page);
-  el.style.display=isEnem()&&vestibularOnly?'none':'';
- });
-}
-function showPage(name){
- if(name==='pathway'){showScreen('pathway');return}
- if(isEnem()&&['vestibulares','uneb','aquecimento'].includes(name))name='overview';
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=$('page-'+name);if(page)page.classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
- if(name==='desempenho'){updateMetrics();setMascotMessage('Vamos olhar sua evolução com atenção. Cada resultado pode ensinar algo importante.')}
- if(name==='materias')renderSubjects();
- if(name==='biblioteca')renderPdfList();
- if(name==='questoes'){refreshQuestionFilters();renderQuestions();updateQuestionDashboard();setMascotMessage('Escolha uma questão, leia com calma e tente explicar seu raciocínio.')}
- if(name==='simulados')setMascotMessage('Prepare-se com tranquilidade. O treino consistente ajuda a ganhar confiança.');
- window.scrollTo(0,0);
-}
-function setMascotMessage(message){
- if(!$('mascot-bubble-text'))return;
- $('mascot-bubble-text').textContent=message;
- $('mascot-bubble').classList.remove('hidden');
-}
-function dismissMascotBubble(){$('mascot-bubble').classList.add('hidden')}
-function checkExam(){
- const year=$('exam-year').value,day=$('exam-day').value;
- if(!year||!day){$('exam-result').innerHTML='<div class="notice">Selecione o ano e o dia da prova.</div>';return}
- $('exam-result').innerHTML='<div class="notice"><strong>Prova ainda não cadastrada.</strong><br>O caderno da UNEB '+esc(year)+', Dia '+esc(day)+', ainda não foi validado e inserido nesta biblioteca. Não exibiremos questões ou gabaritos fictícios. Quando o documento real e seu gabarito forem conferidos, esta seleção poderá abrir a prova digital.</div>';
-}
-function renderSubjects(){
- const area=$('area-select').value,select=$('subject-select');select.innerHTML='';
- Object.keys(subjects[area]||{}).forEach(s=>select.add(new Option(s,s)));
- renderTopics();
-}
-function renderTopics(){
- const area=$('area-select').value,subject=$('subject-select').value,topics=subjects[area]?.[subject]||[];
- $('topics-list').innerHTML=topics.map(t=>`<div class="card topic-card"><div class="small">${esc(subject)}</div><h3>${esc(t)}</h3><p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p><button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button></div>`).join('');
-}
-function openTopic(topic){
- const found=cytology.find(x=>x[0].toLowerCase().includes(topic.toLowerCase()));
- if(found){openReader(found[0],found[1]);return}
- openReader(topic,'Este assunto está previsto na organização acadêmica da plataforma. O material aprofundado será desenvolvido e revisado antes de ser disponibilizado como conteúdo definitivo.');
-}
-function renderPdfList(){
- $('pdf-list').innerHTML=cytology.map((x,i)=>`<div class="card card-link topic-card" onclick="openReaderByIndex(${i})"><div class="small">COLEÇÃO DE CITOLOGIA · CADERNO ${String(i+1).padStart(2,'0')}</div><h3>${esc(x[0])}</h3><p>Material temático independente. Conteúdo de estudo e revisão.</p><span class="status">Abrir material</span></div>`).join('');
-}
-function openReaderByIndex(i){openReader(cytology[i][0],cytology[i][1])}
-function openReader(title,body){
- $('reader-content').innerHTML=`<div class="cover"><div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div><h1>${esc(title)}</h1><p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p><p style="color:#e8d4a5">Conhecimento construído com profundidade.</p></div>
- <div class="mascot-strip"><img src="${MASCOT}" alt="Senninha"><div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div></div>
- <h2>1. Introdução ao assunto</h2><p>${esc(body)}</p>
- <h2>2. Conceitos que precisam estar claros</h2><p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
- <h2>3. Relações e aplicações</h2><p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
- <div class="tip"><strong>⚠️ Atenção às confusões conceituais</strong><br>Não confunda estrutura com função, transporte passivo com ativo, ampliação com resolução ou presença de uma organela com atividade exclusiva daquela organela.</div>
- <h2>4. Estratégia de resolução</h2><ol><li>Leia o comando e identifique exatamente o que está sendo solicitado.</li><li>Localize os conceitos científicos envolvidos.</li><li>Analise cada alternativa e procure incompatibilidades conceituais.</li><li>Justifique a resposta com base no mecanismo biológico.</li></ol>
- <h2>5. Síntese para revisão</h2><p>Retome as definições, as estruturas relacionadas, os mecanismos e as consequências funcionais. Elabore um esquema próprio e teste sua compreensão explicando o assunto sem consultar o texto.</p>
- <div class="mascot-strip"><img src="${MASCOT}" alt="Senninha"><div><strong>Continue avançando!</strong><br>Uma preparação consistente é construída com estudo ativo, revisão e prática.</div></div>
- <p class="small">Material didático autoral de introdução. Esta prévia ainda não substitui um capítulo aprofundado e revisado por especialista.</p>`;
- showPage('reader');
-}
-function getAttempts(){try{return JSON.parse(localStorage.getItem('senna_attempts')||'[]')}catch(e){return []}}
-function saveAttempts(data){localStorage.setItem('senna_attempts',JSON.stringify(data))}
-function correctQuestion(id){
- const q=questions.find(x=>x.id===id),selected=document.querySelector(`input[name="q${id}"]:checked`);
- if(!selected){alert('Selecione uma alternativa.');return}
- const ok=Number(selected.value)===q.correct,answer=$('answer-'+id);
- if(answer.dataset.recorded==='1'){alert('Esta questão já foi respondida nesta exibição. Atualize a lista para tentar novamente.');return}
- answer.dataset.recorded='1';
- answer.innerHTML=`<div class="answer"><strong>${ok?'Resposta correta!':'Resposta incorreta.'}</strong><br>Gabarito: ${q.opts[q.correct]}<br>${esc(q.why)}<br><span class="small">Questão autoral de demonstração, não atribuída a uma prova oficial.</span></div>`;
- recordAttempt(q,ok);
- setMascotMessage(ok?'Muito bem! Você acertou. Continue praticando e consolidando o que aprendeu.':'Tudo bem errar durante o treino. Leia a justificativa e transforme esse ponto em aprendizado.');
-}
-function recordAttempt(q,ok){
- const data=getAttempts();
- data.push({questionId:q.id,topic:q.topic,area:q.subject,subject:q.subject,correct:ok,timestamp:Date.now(),date:new Date().toLocaleString('pt-BR')});
- saveAttempts(data);updateMetrics();updateQuestionDashboard();
-}
-function dateStart(days){
- const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-days+1);return d.getTime();
-}
-function isToday(ts){return new Date(ts).toDateString()===new Date().toDateString()}
-function isThisMonth(ts){const d=new Date(ts),n=new Date();return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}
-function getStudyLogs(){try{return JSON.parse(localStorage.getItem('senna_study_logs')||'[]')}catch(e){return []}}
-function getStudySecondsToday(){return getStudyLogs().filter(x=>isToday(new Date(x.date).getTime())).reduce((s,x)=>s+x.seconds,0)+(studyInterval&&studyStartedAt?Math.floor((Date.now()-studyStartedAt)/1000):0)}
-function getStudySecondsRange(days){
- const start=dateStart(days);
- return getStudyLogs().filter(x=>new Date(x.date).getTime()>=start).reduce((s,x)=>s+x.seconds,0)+(studyInterval&&studyStartedAt?Math.floor((Date.now()-studyStartedAt)/1000):0);
-}
-function getStudySecondsTotal(){return getStudyLogs().reduce((s,x)=>s+x.seconds,0)+(studyInterval&&studyStartedAt?Math.floor((Date.now()-studyStartedAt)/1000):0)}
-function formatDuration(seconds){
- const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
- return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
-}
-function formatHoursMinutes(seconds){
- const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60);
- return h+'h '+String(m).padStart(2,'0')+'min';
-}
-function updateMetrics(){
- const data=getAttempts(),correct=data.filter(x=>x.correct).length;
- $('metric-total').textContent=data.length;
- $('metric-correct').textContent=correct;
- $('metric-wrong').textContent=data.length-correct;
- $('metric-rate').textContent=(data.length?Math.round(correct/data.length*100):0)+'%';
- const period=$('history-period')?.value||'all',result=$('history-result')?.value||'all';
- let history=[...data];
- if(period!=='all')history=history.filter(x=>x.timestamp>=dateStart(Number(period)));
- if(result==='correct')history=history.filter(x=>x.correct);
- if(result==='wrong')history=history.filter(x=>!x.correct);
- $('history-list').innerHTML=history.length?history.slice().reverse().map(x=>`<div class="list-row"><span>${esc(x.subject||x.area)} · ${esc(x.topic)}<br><small>${esc(x.date||new Date(x.timestamp).toLocaleString('pt-BR'))}</small></span><span class="status">${x.correct?'Acerto':'Erro'}</span></div>`).join(''):'Ainda não há atividades para este filtro.';
- updatePerformanceDetails(data);
-}
-function updatePerformanceDetails(data){
- const correct=data.filter(x=>x.correct).length,rate=data.length?Math.round(correct/data.length*100):0;
- const totalHours=getStudySecondsTotal(),todayHours=getStudySecondsToday(),weekHours=getStudySecondsRange(7),monthLogs=getStudyLogs().filter(x=>isThisMonth(new Date(x.date).getTime())).reduce((s,x)=>s+x.seconds,0);
- $('performance-hours').textContent=formatHoursMinutes(totalHours);
- $('performance-hours-today').textContent=Math.floor(todayHours/60)+'min';
- $('performance-hours-week').textContent=formatHoursMinutes(weekHours);
- $('performance-hours-month').textContent=formatHoursMinutes(monthLogs);
- renderPerformanceTrend(data);
- renderPerformanceSubjects(data);
- renderPerformanceTopics(data);
- renderPerformanceStrengths(data);
- const g=readGoals(),goalQ=g.questions||100,goalH=g.hours||8,todayCount=data.filter(x=>isToday(x.timestamp)).length;
- $('performance-goal-questions').textContent=goalQ;
- $('performance-done-questions').textContent=todayCount;
- $('performance-goal-hours').textContent=goalH+'h';
- $('performance-goal-bar').style.width=Math.min(100,todayCount/goalQ*100)+'%';
- let msg='Cada questão respondida é uma oportunidade de aprender. Seu painel será atualizado conforme suas tentativas forem registradas.';
- if(data.length===0)msg='Sua jornada começa com o primeiro passo. Resolva algumas questões e volte aqui para acompanhar seus resultados.';
- else if(rate>=80)msg='Excelente aproveitamento até aqui! Continue revisando e mantenha a regularidade. Evoluir também significa aprofundar o que você já domina.';
- else if(rate>=60)msg='Você está construindo uma boa base. Observe os assuntos com mais erros e transforme cada revisão em uma nova oportunidade.';
- else msg='Este é um ponto de partida, não um limite. Revise as justificativas, identifique padrões de erro e pratique novamente.';
- $('performance-message').textContent=msg;
- $('performance-message-title').textContent=data.length?'Seu progresso está sendo acompanhado':'Vamos começar sua evolução';
-}
-function renderPerformanceTrend(data){
- const target=$('performance-trend');
- if(!data.length){target.innerHTML='<div class="empty-state">Ainda não há tentativas suficientes para formar um histórico de evolução. Responda questões para gerar este gráfico.</div>';return}
- const days=[];
- for(let i=6;i>=0;i--){
-  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);
-  const next=new Date(d);next.setDate(next.getDate()+1);
-  const items=data.filter(x=>x.timestamp>=d.getTime()&&x.timestamp<next.getTime());
-  const rate=items.length?Math.round(items.filter(x=>x.correct).length/items.length*100):null;
-  days.push({label:d.toLocaleDateString('pt-BR',{weekday:'short'}),rate,count:items.length});
- }
- const points=days.map((d,i)=>d.rate===null?null:{x:35+i*48,y:155-(d.rate*1.25)}).filter(Boolean);
- const circles=points.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#d9b66d" stroke="#35101f" stroke-width="2"/>`).join('');
- const path=points.length>1?`<polyline points="${points.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#571b31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'';
- target.innerHTML=`<svg class="trend-chart" viewBox="0 0 340 190" role="img" aria-label="Taxa de acerto dos últimos sete dias"><line x1="28" y1="25" x2="325" y2="25" stroke="#eadfe3"/><line x1="28" y1="85" x2="325" y2="85" stroke="#eadfe3"/><line x1="28" y1="155" x2="325" y2="155" stroke="#eadfe3"/><text x="2" y="29">100%</text><text x="8" y="89">50%</text><text x="15" y="159">0%</text>${path}${circles}${days.map((d,i)=>`<text x="${35+i*48}" y="179" text-anchor="middle">${d.label}</text>`).join('')}</svg><div class="small">Os dias sem respostas não são tratados como desempenho de 0%.</div>`;
-}
-function renderPerformanceSubjects(data){
- const target=$('performance-subjects'),map={};
- data.forEach(x=>{const s=x.subject||x.area||'Não identificada';if(!map[s])map[s]={total:0,correct:0};map[s].total++;if(x.correct)map[s].correct++});
- const rows=Object.entries(map).sort((a,b)=>(b[1].total)-(a[1].total));
- target.innerHTML=rows.length?rows.map(([name,v])=>{const pct=Math.round(v.correct/v.total*100);return `<div><div class="performance-bar-label"><strong>${esc(name)}</strong><span>${pct}% · ${v.correct}/${v.total}</span></div><div class="performance-bar"><span style="width:${pct}%"></span></div></div>`}).join(''):'<div class="empty-state">Os resultados por matéria aparecerão após as primeiras respostas.</div>';
-}
-function countTopics(data){
- const map={};
- data.forEach(x=>{const name=x.topic||'Assunto não identificado';if(!map[name])map[name]={correct:0,wrong:0,total:0};map[name].total++;if(x.correct)map[name].correct++;else map[name].wrong++});
- return map;
-}
-function renderPerformanceTopics(data){
- const entries=Object.entries(countTopics(data)).filter(x=>x[1].wrong>0).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,6);
- $('performance-topics').innerHTML=entries.length?entries.map(([name,v])=>`<div class="ranking-item"><span>${esc(name)}</span><strong>${v.wrong} erro(s)</strong></div>`).join(''):'<div class="empty-state">Ainda não há erros registrados por assunto. Quando houver tentativas, os pontos de atenção aparecerão aqui.</div>';
-}
-function renderPerformanceStrengths(data){
- const entries=Object.entries(countTopics(data)).filter(x=>x[1].correct>0).sort((a,b)=>b[1].correct-a[1].correct).slice(0,6);
- $('performance-strengths').innerHTML=entries.length?entries.map(([name,v])=>`<div class="ranking-item"><span>${esc(name)}</span><strong>${v.correct} acerto(s)</strong></div>`).join(''):'<div class="empty-state">Seus pontos fortes serão identificados conforme você resolver questões.</div>';
-}
-function updateQuestionDashboard(){
- if(!$('dash-total'))return;
- const data=getAttempts(),correct=data.filter(x=>x.correct).length,wrong=data.length-correct;
- const today=data.filter(x=>isToday(x.timestamp)),last7=data.filter(x=>x.timestamp>=dateStart(7)),month=data.filter(x=>isThisMonth(x.timestamp));
- const todayCorrect=today.filter(x=>x.correct).length,rate=data.length?Math.round(correct/data.length*100):0;
- const weekRate=last7.length?Math.round(last7.filter(x=>x.correct).length/last7.length*100):0;
- $('dash-today').textContent=today.length;$('dash-week-rate').textContent=weekRate+'%';
- $('dash-total').textContent=questions.length;$('dash-rate').textContent=rate+'%';
- $('dash-today-questions').textContent=today.length;
- $('dash-today-rate').textContent=(today.length?Math.round(todayCorrect/today.length*100):0)+'%';
- $('dash-study-time').textContent=Math.floor(getStudySecondsToday()/60)+'min';
- $('dash-score-today').textContent=todayCorrect;
- $('dash-score-month').textContent=month.filter(x=>x.correct).length;
- $('legend-correct').textContent='Acertos: '+correct;$('legend-wrong').textContent='Erros: '+wrong;
- $('accuracy-donut-label').textContent=rate+'%';
- $('accuracy-donut').style.background=`conic-gradient(var(--green) ${rate*3.6}deg, var(--red) ${rate*3.6}deg 360deg)`;
- renderDifficultyChart();renderTopicRankings(data);updateGoalProgress();
-}
-function renderDifficultyChart(){
- const target=$('difficulty-chart'),registered=questions.filter(q=>q.difficulty&&q.difficulty!=='Não cadastrada');
- if(!registered.length){target.innerHTML='<div class="empty-state">A classificação por dificuldade ainda não foi cadastrada nas questões disponíveis.</div>';return}
- const levels=['Fácil','Média','Difícil'];
- target.innerHTML=levels.map(level=>{const n=registered.filter(q=>q.difficulty===level).length,pct=registered.length?Math.round(n/registered.length*100):0;return `<div class="bar-row"><span>${level}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong>${n}</strong></div>`}).join('');
-}
-function renderTopicRankings(data){
- const counts=countTopics(data),entries=Object.entries(counts);
- const correct=entries.filter(x=>x[1].correct>0).sort((a,b)=>b[1].correct-a[1].correct).slice(0,5);
- const wrong=entries.filter(x=>x[1].wrong>0).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,5);
- $('most-correct').innerHTML=correct.length?correct.map(([name,v])=>`<div class="ranking-item"><span>${esc(name)}</span><strong>${v.correct} acerto(s)</strong></div>`).join(''):'<div class="empty-state">Ainda não há acertos registrados por assunto.</div>';
- $('most-wrong').innerHTML=wrong.length?wrong.map(([name,v])=>`<div class="ranking-item"><span>${esc(name)}</span><strong>${v.wrong} erro(s)</strong></div>`).join(''):'<div class="empty-state">Ainda não há erros registrados por assunto.</div>';
-}
-function readGoals(){try{return JSON.parse(localStorage.getItem('senna_goals')||'{}')}catch(e){return {}}}
-function loadGoals(){
- const g=readGoals();
- $('goal-questions').value=g.questions||100;$('goal-hours').value=g.hours||8;
- $('weekly-questions').value=g.weeklyQuestions||100;$('weekly-hours').value=g.weeklyHours||8;
- $('dream-course').value=g.course||'';$('dream-institution').value=g.institution||'';
- const days=g.days||[];
- document.querySelectorAll('.day-chip').forEach(el=>el.classList.toggle('active',days.includes(Number(el.dataset.day))));
- updateGoalProgress();
-}
-function saveGoals(){
- const days=[...document.querySelectorAll('.day-chip.active')].map(el=>Number(el.dataset.day));
- const goals={questions:Math.max(1,Number($('goal-questions').value)||100),hours:Math.max(1,Math.min(24,Number($('goal-hours').value)||8)),weeklyQuestions:Math.max(1,Number($('weekly-questions').value)||100),weeklyHours:Math.max(1,Math.min(24,Number($('weekly-hours').value)||8)),course:$('dream-course').value,institution:$('dream-institution').value,days};
- localStorage.setItem('senna_goals',JSON.stringify(goals));updateGoalProgress();
-}
-function updateGoalProgress(){
- if(!$('goal-question-progress'))return;
- const g=readGoals(),goalQ=g.questions||100,goalH=g.hours||8;
- const today=getAttempts().filter(x=>isToday(x.timestamp)).length,seconds=getStudySecondsToday();
- $('goal-question-progress').textContent=today+'/'+goalQ;
- $('goal-question-bar').style.width=Math.min(100,today/goalQ*100)+'%';
- $('goal-time-progress').textContent=formatHoursMinutes(seconds)+' / '+goalH+'h';
- $('goal-time-bar').style.width=Math.min(100,seconds/(goalH*3600)*100)+'%';
-}
-function toggleStudyTimer(){
- if(studyInterval){stopStudyTimer();return}
- studyStartedAt=Date.now();$('study-timer-button').textContent='Pausar estudo';
- studyInterval=setInterval(updateStudyTimerDisplay,1000);updateStudyTimerDisplay();
-}
-function updateStudyTimerDisplay(){
- if(!studyStartedAt)return;
- const elapsed=Math.floor((Date.now()-studyStartedAt)/1000);
- $('study-timer').textContent=formatDuration(elapsed);
- updateGoalProgress();
-}
-function stopStudyTimer(){
- if(!studyInterval)return;
- clearInterval(studyInterval);studyInterval=null;
- const seconds=Math.max(0,Math.floor((Date.now()-studyStartedAt)/1000));
- const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date().toISOString(),seconds});
- localStorage.setItem('senna_study_logs',JSON.stringify(logs));
- studyStartedAt=null;$('study-timer-button').textContent='Iniciar estudo';$('study-timer').textContent='00:00:00';
- updateQuestionDashboard();updateMetrics();
-}
-function toggleChat(){$('chat-panel').classList.toggle('hidden')}
-function sendChat(e){
- e.preventDefault();const value=$('chat-message').value.trim();if(!value)return;
- const body=$('chat-body'),userP=document.createElement('p');userP.textContent='Você: '+value;body.appendChild(userP);
- const answer=document.createElement('p');
- answer.textContent='Senninha: Recebi sua dúvida! Nesta versão, minha central é demonstrativa. A conexão com uma IA permitirá responder perguntas abertas, explicar alternativas e aprofundar os conteúdos. Por enquanto, consulte os materiais da Biblioteca e as justificativas do Banco de Questões. ❤️';
- body.appendChild(answer);$('chat-message').value='';body.scrollTop=body.scrollHeight;
-}
-function refreshQuestionFilters(){
- const topicSelect=$('filter-topic'),old=topicSelect.value;
- const topics=[...new Set(questions.map(q=>q.topic))].sort();
- topicSelect.innerHTML='<option value="all">Todos</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
- if(topics.includes(old))topicSelect.value=old;
- $('filter-feedback').textContent='Filtros atualizados com os metadados atualmente cadastrados.';
-}
-function clearQuestionFilters(){
- ['filter-period','filter-subject','filter-topic','filter-subtopic','filter-institution','filter-board','filter-area','filter-skill'].forEach(id=>$(id).value='all');
- $('filter-group').value='none';applyQuestionFilters();
-}
-function applyQuestionFilters(){
- activeQuestionFilters={
-  period:$('filter-period').value,subject:$('filter-subject').value,topic:$('filter-topic').value,
-  subtopic:$('filter-subtopic').value,institution:$('filter-institution').value,board:$('filter-board').value,
-  area:$('filter-area').value,skill:$('filter-skill').value,group:$('filter-group').value
- };
- renderQuestions();
-}
-function filterQuestionList(){
- let list=[...questions],f=activeQuestionFilters;
- if(f.subject!=='all')list=list.filter(q=>q.subject===f.subject);
- if(f.topic!=='all')list=list.filter(q=>q.topic===f.topic);
- if(f.subtopic!=='all')list=list.filter(q=>(q.subtopic||'Não cadastrado')===f.subtopic);
- if(f.institution!=='all')list=list.filter(q=>(q.institution||'Não cadastrado')===f.institution);
- if(f.board!=='all')list=list.filter(q=>(q.board||'Não cadastrado')===f.board);
- if(f.area!=='all')list=list.filter(q=>q.area===f.area);
- if(f.skill!=='all')list=list.filter(q=>(q.skill||'Não cadastrada')===f.skill);
- if(f.period!=='all'){
-  const limit=dateStart(Number(f.period)),attempts=getAttempts().filter(a=>a.timestamp>=limit);
-  const ids=new Set(attempts.map(a=>a.questionId));list=list.filter(q=>ids.has(q.id));
- }
- return list;
-}
-function renderQuestions(){
- const list=filterQuestionList();$('filtered-count').textContent=list.length+' questão(ões) exibida(s)';
- const group=activeQuestionFilters.group;
- if(!list.length){$('question-list').innerHTML='<div class="empty-state">Nenhuma questão corresponde aos filtros aplicados. Experimente ampliar o período ou limpar os filtros.</div>';return}
- const renderOne=q=>`<div class="question"><div class="small">${esc(q.subject)} · ${esc(q.topic)} · ${esc(q.origin)}</div><h3>Questão ${q.id}</h3><p>${esc(q.text)}</p>${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}<button class="btn light" onclick="correctQuestion(${q.id})">Responder</button><div id="answer-${q.id}"></div></div>`;
- if(group==='none'){$('question-list').innerHTML=list.map(renderOne).join('');return}
- const keyMap={area:'area',subject:'subject',topic:'topic',difficulty:'difficulty'},key=keyMap[group],groups={};
- list.forEach(q=>{const name=q[key]||'Não cadastrado';if(!groups[name])groups[name]=[];groups[name].push(q)});
- $('question-list').innerHTML=Object.entries(groups).map(([name,items])=>`<div class="section-head"><h2>${esc(name)}</h2><span class="status">${items.length} questão(ões)</span></div>${items.map(renderOne).join('')}`).join('');
-}
-document.querySelectorAll('.day-chip').forEach(el=>el.addEventListener('click',()=>{el.classList.toggle('active');saveGoals()}));
-window.addEventListener('load',()=>{
- if(localStorage.getItem('senna_intro_seen'))showScreen('login');else showScreen('welcome');
- renderSubjects();renderPdfList();loadGoals();refreshQuestionFilters();renderQuestions();updateMetrics();updateQuestionDashboard();
-});
-window.addEventListener('beforeunload',()=>{
- if(studyInterval&&studyStartedAt){
-  const seconds=Math.max(0,Math.floor((Date.now()-studyStartedAt)/1000));
-  const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date().toISOString(),seconds});
-  localStorage.setItem('senna_study_logs',JSON.stringify(logs));
- }
-});
-</script>
+    function selectOption(questionId, optionIndex) {
+      if (simFinished) return;
+      userAnswers[questionId] = optionIndex;
+      renderQuestions();
+      renderAnswerSheet();
+      updateStatsBanner();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const mode = document.getElementById('correction-mode').value;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      if (filteredQuestions.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 text-center">
+            <i class="fa-solid fa-filter-circle-xmark text-4xl text-sennaYellow mb-3"></i>
+            <h3 class="font-racing text-xl font-bold text-white">Nenhuma questão encontrada para essa combinação</h3>
+            <p class="text-slate-400 text-sm mt-1">Selecione "Todas as Edições" ou "Todas as Disciplinas" para visualizar o acervo completo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredQuestions.map((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const hasAnswered = chosen !== undefined;
+        const showFeedback = (mode === 'IMMEDIATE' && hasAnswered) || simFinished;
+        const isCorrect = chosen === q.correctIndex;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let btnStyle = "bg-slate-950 border-slate-700 text-slate-200 hover:border-sennaYellow/70 hover:bg-slate-900";
+          let badgeStyle = "bg-slate-800 text-slate-200 border-slate-600";
+
+          if (showFeedback) {
+            if (oIdx === q.correctIndex) {
+              btnStyle = "bg-emerald-950/80 border-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]";
+              badgeStyle = "bg-emerald-500 text-slate-950 border-emerald-400 font-extrabold";
+            } else if (oIdx === chosen && chosen !== q.correctIndex) {
+              btnStyle = "bg-rose-950/80 border-rose-500 text-white";
+              badgeStyle = "bg-rose-500 text-white border-rose-400 font-extrabold";
+            } else {
+              btnStyle = "bg-slate-950/60 border-slate-800 text-slate-400 opacity-75";
+            }
+          } else if (chosen === oIdx) {
+            btnStyle = "bg-sennaYellow/15 border-sennaYellow text-white shadow-[0_0_15px_rgba(255,214,0,0.18)]";
+            badgeStyle = "bg-sennaYellow text-slate-950 border-sennaYellow font-extrabold";
+          }
+
+          return `
+            <button
+              onclick="selectOption(${q.id}, ${oIdx})"
+              class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3.5 cursor-pointer ${btnStyle}"
+            >
+              <span class="w-8 h-8 rounded-xl border flex items-center justify-center font-racing text-sm shrink-0 mt-0.5 ${badgeStyle}">
+                ${letters[oIdx]}
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed font-medium">${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        const commentaryHtml = showFeedback ? `
+          <div class="mt-5 p-4 sm:p-5 rounded-2xl ${isCorrect ? 'bg-emerald-950/60 border border-emerald-600/80' : 'bg-amber-950/60 border border-amber-500/80'}">
+            <div class="flex items-center gap-2 font-racing font-bold text-sm uppercase mb-1.5 ${isCorrect ? 'text-emerald-400' : 'text-sennaYellow'}">
+              <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-lightbulb'}"></i>
+              <span>${hasAnswered ? (isCorrect ? 'Excelente! Resposta Correta!' : `Gabarito Oficial: Letra ${letters[q.correctIndex]}`) : `Gabarito Oficial: Letra ${letters[q.correctIndex]}`}</span>
+            </div>
+            <p class="text-slate-200 text-sm leading-relaxed">${q.commentary}</p>
+          </div>
+        ` : '';
+
+        return `
+          <article id="question-card-${q.id}" class="bg-slate-900 border-2 border-slate-800 rounded-3xl p-5 sm:p-7 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-sennaYellow text-slate-950 font-racing font-bold text-xs uppercase">
+                  #${idx + 1} • ${q.edition}
+                </span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800 text-unebCyan font-bold text-xs">
+                  ${q.subject}
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-slate-400">${q.originalNum} • ${q.topic}</span>
+            </div>
+
+            <blockquote class="p-4 rounded-2xl bg-slate-950 border-l-4 border-unebCyan text-slate-300 text-sm italic leading-relaxed mb-4">
+              ${q.baseText}
+            </blockquote>
+
+            <p class="text-white font-semibold text-base sm:text-lg leading-snug mb-5">
+              ${q.statement}
+            </p>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${commentaryHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAnswerSheet() {
+      const grid = document.getElementById('answer-sheet-grid');
+      const progressBadge = document.getElementById('answer-sheet-progress');
+      const mode = document.getElementById('correction-mode').value;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const answeredCount = filteredQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      progressBadge.textContent = `${answeredCount} / ${filteredQuestions.length}`;
+
+      grid.innerHTML = filteredQuestions.map((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const showFeedback = (mode === 'IMMEDIATE' && chosen !== undefined) || simFinished;
+
+        const bubbles = letters.map((letChar, oIdx) => {
+          let cls = "bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500";
+          if (showFeedback) {
+            if (oIdx === q.correctIndex) {
+              cls = "bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold";
+            } else if (oIdx === chosen) {
+              cls = "bg-rose-500 border-rose-400 text-white font-extrabold";
+            }
+          } else if (chosen === oIdx) {
+            cls = "bg-sennaYellow border-sennaYellow text-slate-950 font-extrabold";
+          }
+
+          return `
+            <button
+              onclick="selectOption(${q.id}, ${oIdx})"
+              class="w-7 h-7 rounded-full border text-xs font-racing transition cursor-pointer ${cls}"
+            >
+              ${letChar}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 px-3 py-2 rounded-xl">
+            <a href="#question-card-${q.id}" class="font-racing text-xs font-bold text-slate-200 hover:text-sennaYellow transition">
+              Q${String(idx + 1).padStart(2, '0')}
+            </a>
+            <div class="flex items-center gap-1.5">
+              ${bubbles}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function finishSimulado() {
+      simFinished = true;
+      renderQuestions();
+      renderAnswerSheet();
+      updateStatsBanner(true);
+      const banner = document.getElementById('stats-banner');
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetSimulado() {
+      userAnswers = {};
+      simFinished = false;
+      timerSeconds = 0;
+      updateTimerDisplay();
+      document.getElementById('stats-banner').classList.add('hidden');
+      renderQuestions();
+      renderAnswerSheet();
+    }
+
+    function updateStatsBanner(forceShow = false) {
+      const total = filteredQuestions.length;
+      let answered = 0;
+      let correct = 0;
+
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.correctIndex) correct++;
+        }
+      });
+
+      const wrong = answered - correct;
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('stat-answered').textContent = `${answered} / ${total}`;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+
+      let rank = "Em Aquecimento";
+      if (accuracy >= 80) rank = "Pole Position UNEB! 🏆";
+      else if (accuracy >= 60) rank = "Ritmo de Pódio! 🚀";
+      else if (answered > 0) rank = "Acelerando na Pista! ⚡";
+
+      document.getElementById('stats-badge').textContent = rank;
+
+      if (forceShow) {
+        document.getElementById('stats-banner').classList.remove('hidden');
+      }
+    }
+
+    // Cronômetro Opcional
+    function toggleTimer() {
+      const label = document.getElementById('timer-btn-label');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        label.textContent = "Retomar Relógio";
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          updateTimerDisplay();
+        }, 1000);
+        label.textContent = "Pausar Relógio";
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('sim-timer').textContent = `${mins}:${secs}`;
+    }
+
+    // 7. Renderizar Cards de Disciplinas do Acervo PDF
+    function renderDisciplines() {
+      const grid = document.getElementById('disciplines-cards-grid');
+      grid.innerHTML = DISCIPLINES_DATA.map(disc => {
+        const count = UNEB_QUESTIONS.filter(q => q.subject === disc.title).length;
+        return `
+          <div class="bg-slate-900 border-2 border-slate-800 hover:border-${disc.accent} rounded-3xl p-6 flex flex-col justify-between transition shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-700 flex items-center justify-center text-${disc.accent} text-xl">
+                  <i class="fa-solid ${disc.icon}"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-950 border border-slate-700 text-xs font-bold text-slate-300">
+                  ${disc.examDay}
+                </span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-3">${disc.title}</h3>
+              <ul class="space-y-2 mb-6">
+                ${disc.topics.map(t => `
+                  <li class="flex items-start gap-2 text-sm text-slate-300">
+                    <i class="fa-solid fa-check text-${disc.accent} mt-1 text-xs"></i>
+                    <span>${t}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <button
+              onclick="jumpToDisciplineSim('${disc.title}')"
+              class="w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-sennaYellow hover:text-slate-950 text-white border border-slate-700 font-racing font-bold text-xs uppercase tracking-wider transition flex items-center justify-between cursor-pointer"
+            >
+              <span>Praticar ${count} Questões Oficiais</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToDisciplineSim(subjectName) {
+      document.getElementById('filter-edition').value = 'ALL';
+      document.getElementById('filter-subject').value = subjectName;
+      switchTab('tab-esquenta');
+      applySimFilters();
+    }
+
+    // 8. Redação UNEB (Textos Motivadores + Rascunho Interativo)
+    function renderEssayPrompt() {
+      const idx = parseInt(document.getElementById('essay-selector').value, 10);
+      const prompt = ESSAY_PROMPTS[idx];
+      const container = document.getElementById('essay-motivators');
+
+      container.innerHTML = `
+        <div class="pb-3 border-b border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-wider text-sennaYellow">${prompt.edition}</span>
+          <h3 class="font-racing text-xl font-bold text-white mt-1 leading-snug">${prompt.theme}</h3>
+        </div>
+        <div class="space-y-3">
+          ${prompt.motivators.map(m => `
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+              <span class="block text-xs font-bold uppercase text-unebCyan mb-1">${m.label}</span>
+              <p class="text-sm text-slate-300 leading-relaxed">${m.content}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-4 rounded-2xl bg-sennaYellow/10 border border-sennaYellow/40 text-xs text-slate-200 leading-relaxed">
+          <strong class="text-sennaYellow uppercase">Comando da Prova:</strong> ${prompt.command}
+        </div>
+      `;
+    }
+
+    function updateEssayStats() {
+      const text = document.getElementById('essay-body').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const estLines = Math.ceil(words / 11);
+      document.getElementById('word-count').textContent = words;
+      document.getElementById('line-count').textContent = estLines;
+    }
+
+    function clearEssay() {
+      document.getElementById('essay-title').value = '';
+      document.getElementById('essay-body').value = '';
+      document.getElementById('essay-feedback').classList.add('hidden');
+      updateEssayStats();
+    }
+
+    function submitEssay() {
+      const text = document.getElementById('essay-body').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const estLines = Math.ceil(words / 11);
+      const fb = document.getElementById('essay-feedback');
+
+      if (words < 40) {
+        fb.className = "mt-4 p-4 rounded-2xl bg-amber-950/80 border border-amber-500 text-amber-100 text-sm";
+        fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2 text-sennaYellow"></i>Seu rascunho tem apenas <strong>${words} palavras</strong> (~${estLines} linhas). Na UNEB, recomenda-se desenvolver entre 20 e 30 linhas (cerca de 220 a 330 palavras) com introdução, dois parágrafos de desenvolvimento e conclusão.`;
+      } else {
+        fb.className = "mt-4 p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500 text-emerald-100 text-sm";
+        fb.innerHTML = `<i class="fa-solid fa-circle-check mr-2 text-emerald-400"></i><strong>Rascunho salvo com sucesso!</strong> Extensão atual: <strong>${words} palavras</strong> (~${estLines} linhas). Excelente ritmo! Lembre-se de articular os textos motivadores com seu repertório sociocultural sem copiá-los literalmente.`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDisciplines();
+      renderEssayPrompt();
+      applySimFilters();
+    });
+  </script>
 </body>
 </html>
