@@ -446,7 +446,7 @@ h3{font-size:17px}
       <div class="field">
        <label for="password">Senha</label>
        <div class="password-wrap">
-        <input id="password" name="password" type="password" placeholder="Digite sua senha (mín. 4 caracteres)" autocomplete="current-password" required onfocus="reactAuthSenninha('pensativo','Foco na senha! Lembre-se de usar pelo menos 4 caracteres.')" onblur="reactAuthSenninha('incentivador')">
+        <input id="password" name="password" type="password" placeholder="Digite sua senha (mín. 4 caracteres)" autocomplete="current-password" required onfocus="reactAuthSenninha('pensativo','Foco na senha! Lembre-se de usar pelo menos 4 caracteres.')" onblur="reactAuthSenninha('incentivo')">
         <button type="button" class="password-toggle" id="toggle-login-password" aria-label="Mostrar senha" aria-pressed="false" onclick="togglePasswordVisibility('password','toggle-login-password')">👁️ Mostrar</button>
        </div>
       </div>
@@ -528,8 +528,8 @@ h3{font-size:17px}
   <h1>Qual caminho vamos trilhar hoje?</h1>
   <p>Escolha sua modalidade de preparação. Você poderá alterá-la dentro da plataforma quando quiser.</p>
   <div class="path-grid">
-   <button class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, habilidades e preparação por área.</span></button>
-   <button class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica por universidade e banca.</span></button>
+   <button type="button" class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, habilidades e preparação por área.</span></button>
+   <button type="button" class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica por universidade e banca.</span></button>
   </div>
  </div>
 </section>
@@ -539,29 +539,29 @@ h3{font-size:17px}
   <div class="logo">Dr. Robert Senna <small>PREPARAÇÃO PARA MEDICINA</small></div>
   <div class="top-actions">
    <span id="mode-label" class="mode-pill">Vestibular</span>
-   <button class="notif-bell" onclick="showPage('notificacoes')" aria-label="Abrir Central de notificações">🔔 Notificações <span class="notif-badge" id="topbar-notif-badge">0</span></button>
-   <button class="btn gold" style="padding:9px 12px;font-size:12px" onclick="showPage('pathway')">Alterar modalidade</button>
+   <button type="button" class="notif-bell" onclick="showPage('notificacoes')" aria-label="Abrir Central de notificações">🔔 Notificações <span class="notif-badge" id="topbar-notif-badge">0</span></button>
+   <button type="button" class="btn gold" style="padding:9px 12px;font-size:12px" onclick="showPage('pathway')">Alterar modalidade</button>
   </div>
  </header>
  <div class="layout">
   <aside class="sidebar" aria-label="Menu principal">
    <div class="nav-label">PLATAFORMA</div>
-   <button class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
-   <button class="nav" data-page="jornada" onclick="showPage('jornada')"><span class="ico">🩺</span> Minha jornada até Medicina</button>
-   <button class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
-   <button class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
-   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
-   <button class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
-   <button class="nav" data-page="competencias" onclick="showPage('competencias')"><span class="ico">🎯</span> Competências e habilidades</button>
-   <button class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
-   <button class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
-   <button class="nav" data-page="simulados" onclick="showPage('simulados')"><span class="ico">⏱️</span> Simulados</button>
-   <button class="nav" data-page="desempenho" onclick="showPage('desempenho')"><span class="ico">📈</span> Meu desempenho</button>
-   <button class="nav" data-page="gamificacao" onclick="showPage('gamificacao')"><span class="ico">🏆</span> Conquistas e desafios</button>
-   <button class="nav" data-page="notificacoes" onclick="showPage('notificacoes')"><span class="ico">🔔</span> Central de notificações <span class="nav-pill-count" id="sidebar-notif-count">0</span></button>
+   <button type="button" class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
+   <button type="button" class="nav" data-page="jornada" onclick="showPage('jornada')"><span class="ico">🩺</span> Minha jornada até Medicina</button>
+   <button type="button" class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
+   <button type="button" class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
+   <button type="button" class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
+   <button type="button" class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
+   <button type="button" class="nav" data-page="competencias" onclick="showPage('competencias')"><span class="ico">🎯</span> Competências e habilidades</button>
+   <button type="button" class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
+   <button type="button" class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
+   <button type="button" class="nav" data-page="simulados" onclick="showPage('simulados')"><span class="ico">⏱️</span> Simulados</button>
+   <button type="button" class="nav" data-page="desempenho" onclick="showPage('desempenho')"><span class="ico">📈</span> Meu desempenho</button>
+   <button type="button" class="nav" data-page="gamificacao" onclick="showPage('gamificacao')"><span class="ico">🏆</span> Conquistas e desafios</button>
+   <button type="button" class="nav" data-page="notificacoes" onclick="showPage('notificacoes')"><span class="ico">🔔</span> Central de notificações <span class="nav-pill-count" id="sidebar-notif-count">0</span></button>
    <div class="nav-label">CONTA</div>
-   <button class="nav" onclick="showPage('pathway')"><span class="ico">⇄</span> Trocar modalidade</button>
-   <button class="nav" onclick="logout()"><span class="ico">↪</span> Sair</button>
+   <button type="button" class="nav" onclick="showPage('pathway')"><span class="ico">⇄</span> Trocar modalidade</button>
+   <button type="button" class="nav" onclick="logout()"><span class="ico">↪</span> Sair</button>
   </aside>
 
   <main class="content">
@@ -572,9 +572,9 @@ h3{font-size:17px}
       <h1>Conhecimento constrói caminhos.</h1>
       <p id="welcome-user">Bem-vindo ao Dr. Robert Senna. Organize seus estudos, acompanhe sua evolução e prepare-se com estratégia.</p>
       <div class="toolbar" style="margin-top:14px">
-       <button class="btn gold" id="overview-main-action" onclick="showPage('vestibulares')">Explorar vestibulares</button>
-       <button class="btn outline" onclick="showPage('jornada')">Minha jornada até Medicina</button>
-       <button class="btn outline" onclick="showPage('gamificacao')">Nível e conquistas</button>
+       <button type="button" class="btn gold" id="overview-main-action" onclick="showPage('vestibulares')">Explorar vestibulares</button>
+       <button type="button" class="btn outline" onclick="showPage('jornada')">Minha jornada até Medicina</button>
+       <button type="button" class="btn outline" onclick="showPage('gamificacao')">Nível e conquistas</button>
       </div>
      </div>
      <div id="overview-senninha-slot"></div>
@@ -678,7 +678,7 @@ h3{font-size:17px}
     <div class="eyebrow">MODALIDADE VESTIBULAR</div><h1>Escolha sua universidade</h1>
     <p class="muted">Cada instituição terá uma preparação própria, respeitando o formato de prova, os conteúdos e os critérios de seleção.</p>
     <div class="grid">
-     <div class="card university card-link" onclick="showPage('uneb')"><div class="tag">PRIORIDADE DE DESENVOLVIMENTO</div><h2>UNEB</h2><p>Preparação específica, provas anteriores, aquecimento e análise.</p><button class="btn">Acessar UNEB</button></div>
+     <div class="card university card-link" onclick="showPage('uneb')"><div class="tag">PRIORIDADE DE DESENVOLVIMENTO</div><h2>UNEB</h2><p>Preparação específica, provas anteriores, aquecimento e análise.</p><button type="button" class="btn">Acessar UNEB</button></div>
      <div class="card university"><h2>UESB</h2><p>Área reservada para organização de provas, conteúdos e recorrência.</p><span class="status wait">Conteúdo em preparação</span></div>
      <div class="card university"><h2>FUVEST</h2><p>Área reservada para preparação específica e etapas do processo seletivo.</p><span class="status wait">Conteúdo em preparação</span></div>
      <div class="card university"><h2>UEMG</h2><p>Área reservada para provas, conteúdos e estratégias.</p><span class="status wait">Conteúdo em preparação</span></div>
@@ -706,7 +706,7 @@ h3{font-size:17px}
      <div class="toolbar">
       <select id="exam-year"><option value="">Selecione o ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
       <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1</option><option value="2">Dia 2</option></select>
-      <button class="btn" onclick="checkExam()">Verificar disponibilidade</button>
+      <button type="button" class="btn" onclick="checkExam()">Verificar disponibilidade</button>
      </div>
      <div id="exam-result" style="margin-top:18px"></div>
     </div>
@@ -751,7 +751,7 @@ h3{font-size:17px}
    </section>
 
    <section id="page-reader" class="page">
-    <div class="toolbar no-print"><button class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
+    <div class="toolbar no-print"><button type="button" class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button type="button" class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
     <article id="reader-content" class="reader"></article>
    </section>
 
@@ -788,7 +788,7 @@ h3{font-size:17px}
       <div class="progress-track"><div class="progress-fill" id="goal-time-bar"></div></div>
       <label class="small" for="goal-hours">Meta diária de horas</label>
       <input class="goal-input" id="goal-hours" type="number" min="1" max="24" value="8" onchange="saveGoals()">
-      <div class="toolbar" style="margin-top:10px"><button class="btn" id="study-timer-button" onclick="toggleStudyTimer()">Iniciar estudo</button><span class="timer" id="study-timer">00:00:00</span></div>
+      <div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="study-timer-button" onclick="toggleStudyTimer()">Iniciar estudo</button><span class="timer" id="study-timer">00:00:00</span></div>
       <p class="small">O tempo será registrado enquanto o cronômetro estiver ativo neste navegador.</p>
      </div>
     </div>
@@ -816,7 +816,7 @@ h3{font-size:17px}
     <div class="card">
      <div class="filter-grid">
       <div class="filter-field"><label for="filter-period">PERÍODO (DIAS)</label><select id="filter-period"><option value="all">Todo o período</option><option value="1">Último dia</option><option value="7">Últimos 7 dias</option><option value="15">Últimos 15 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
-      <div class="filter-field"><label for="filter-subject">MATÉRIA</label><select id="filter-subject"><option value="all">Todas</option><option>Biologia</option><option>Química</option><option>Física</option></select></div>
+      <div class="filter-field"><label for="filter-subject">MATÉRIA</label><select id="filter-subject"><option value="all">Todas</option><option>Biologia</option><option>Química</option><option>Física</option><option>Matemática</option><option>Língua Portuguesa</option><option>História</option><option>Geografia</option></select></div>
       <div class="filter-field"><label for="filter-topic">ASSUNTO</label><select id="filter-topic"><option value="all">Todos</option></select></div>
       <div class="filter-field"><label for="filter-subtopic">TÓPICO</label><select id="filter-subtopic"><option value="all">Todos</option><option value="Não cadastrado">Não cadastrado</option></select></div>
       <div class="filter-field"><label for="filter-institution">INSTITUIÇÃO AUTORA</label><select id="filter-institution"><option value="all">Todas</option><option value="Não cadastrado">Não cadastrado</option></select></div>
@@ -825,7 +825,7 @@ h3{font-size:17px}
       <div class="filter-field"><label for="filter-skill">HABILIDADE</label><select id="filter-skill"><option value="all">Todas</option><option value="Não cadastrada">Não cadastrada</option></select></div>
       <div class="filter-field"><label for="filter-group">AGRUPAR POR</label><select id="filter-group"><option value="none">Não agrupar</option><option value="area">Área</option><option value="subject">Matéria</option><option value="topic">Assunto</option><option value="difficulty">Dificuldade</option></select></div>
      </div>
-     <div class="filter-actions"><button class="btn light" onclick="refreshQuestionFilters()">Atualizar</button><button class="btn light" onclick="clearQuestionFilters()">Limpar filtros</button><button class="btn" onclick="applyQuestionFilters()">Aplicar</button></div>
+     <div class="filter-actions"><button type="button" class="btn light" onclick="refreshQuestionFilters()">Atualizar</button><button type="button" class="btn light" onclick="clearQuestionFilters()">Limpar filtros</button><button type="button" class="btn" onclick="applyQuestionFilters()">Aplicar</button></div>
      <p class="small" id="filter-feedback">Os filtros respeitam os metadados existentes. Campos ainda não cadastrados não serão preenchidos por suposição.</p>
     </div>
     <div class="section-head"><h2>Questões disponíveis</h2><span class="status" id="filtered-count">16 questões cadastradas</span></div>
@@ -840,7 +840,7 @@ h3{font-size:17px}
 
    <section id="page-simulados" class="page">
     <div class="eyebrow">TREINO E CONSISTÊNCIA</div><h1>Simulados</h1>
-    <div class="card"><h3>Monte sua sessão de treino</h3><p>Esta área será integrada aos cadernos oficiais validados e aos conjuntos de questões autorais. Você também pode registrar aqui uma sessão de simulado/treino cronometrado para acompanhar no seu painel avançado de desempenho.</p><div class="toolbar"><select id="mock-type"><option>Treino por disciplina</option><option>Treino misto</option><option>Prova completa</option></select><button class="btn" onclick="prepareMockInfo()">Preparar simulado</button></div><div id="mock-feedback"></div></div>
+    <div class="card"><h3>Monte sua sessão de treino</h3><p>Esta área será integrada aos cadernos oficiais validados e aos conjuntos de questões autorais. Você também pode registrar aqui uma sessão de simulado/treino cronometrado para acompanhar no seu painel avançado de desempenho.</p><div class="toolbar"><select id="mock-type"><option>Treino por disciplina</option><option>Treino misto</option><option>Prova completa</option></select><button type="button" class="btn" onclick="prepareMockInfo()">Preparar simulado</button></div><div id="mock-feedback"></div></div>
 
     <div class="card" style="margin-top:16px">
      <h3>Registrar sessão de simulado / treino cronometrado</h3>
@@ -911,7 +911,7 @@ h3{font-size:17px}
      <div id="adv-topic-breakdown"></div>
     </div>
 
-    <div class="section-head"><h2>Histórico de simulados</h2><button class="btn light" onclick="showPage('simulados')">+ Registrar simulado</button></div>
+    <div class="section-head"><h2>Histórico de simulados</h2><button type="button" class="btn light" onclick="showPage('simulados')">+ Registrar simulado</button></div>
     <div class="chart-card" id="adv-simulados-history"></div>
 
     <div class="section-head"><h2>Histórico de atividades</h2></div>
@@ -955,7 +955,7 @@ h3{font-size:17px}
      <div class="chart-card">
       <div class="section-head" style="margin:0 0 10px">
        <h3 style="margin:0">Ranking opcional (demonstração local)</h3>
-       <button class="btn light" style="padding:7px 12px;min-height:36px;font-size:12px" id="toggle-ranking-btn" onclick="toggleOptionalRanking()">Exibir ranking opcional</button>
+       <button type="button" class="btn light" style="padding:7px 12px;min-height:36px;font-size:12px" id="toggle-ranking-btn" onclick="toggleOptionalRanking()">Exibir ranking opcional</button>
       </div>
       <p class="small">Sem base compartilhada de alunos: o ranking é opcional e usa referência local/simulada apenas para comparação pessoal.</p>
       <div id="gamif-ranking-panel" class="empty-state">Ranking opcional oculto. Clique em "Exibir ranking opcional" para simular uma referência comparativa local.</div>
@@ -975,8 +975,8 @@ h3{font-size:17px}
        <p class="small" style="margin:4px 0 0">Ative ou desative cada categoria de aviso. Suas preferências ficam salvas automaticamente.</p>
       </div>
       <div class="toolbar">
-       <button class="btn light" onclick="markAllNotificationsRead()">Marcar todas como lidas</button>
-       <button class="btn" onclick="refreshSmartNotifications()">Atualizar avisos do Senninha</button>
+       <button type="button" class="btn light" onclick="markAllNotificationsRead()">Marcar todas como lidas</button>
+       <button type="button" class="btn" onclick="refreshSmartNotifications()">Atualizar avisos do Senninha</button>
       </div>
      </div>
      <div class="pref-grid" id="notif-preferences-grid"></div>
@@ -985,15 +985,15 @@ h3{font-size:17px}
     <div class="section-head">
      <h2>Feed de notificações</h2>
      <div class="tabs" style="margin:0" id="notif-filter-tabs">
-      <button class="tab active" data-nfilter="all" onclick="setNotifFilter('all')">Todas</button>
-      <button class="tab" data-nfilter="unread" onclick="setNotifFilter('unread')">Não lidas</button>
-      <button class="tab" data-nfilter="revisoes" onclick="setNotifFilter('revisoes')">Revisões</button>
-      <button class="tab" data-nfilter="simulados" onclick="setNotifFilter('simulados')">Simulados</button>
-      <button class="tab" data-nfilter="redacoes" onclick="setNotifFilter('redacoes')">Redações</button>
-      <button class="tab" data-nfilter="metas" onclick="setNotifFilter('metas')">Metas</button>
-      <button class="tab" data-nfilter="conquistas" onclick="setNotifFilter('conquistas')">Conquistas</button>
-      <button class="tab" data-nfilter="cronograma" onclick="setNotifFilter('cronograma')">Cronograma</button>
-      <button class="tab" data-nfilter="vestibulares" onclick="setNotifFilter('vestibulares')">Vestibulares</button>
+      <button type="button" class="tab active" data-nfilter="all" onclick="setNotifFilter('all')">Todas</button>
+      <button type="button" class="tab" data-nfilter="unread" onclick="setNotifFilter('unread')">Não lidas</button>
+      <button type="button" class="tab" data-nfilter="revisoes" onclick="setNotifFilter('revisoes')">Revisões</button>
+      <button type="button" class="tab" data-nfilter="simulados" onclick="setNotifFilter('simulados')">Simulados</button>
+      <button type="button" class="tab" data-nfilter="redacoes" onclick="setNotifFilter('redacoes')">Redações</button>
+      <button type="button" class="tab" data-nfilter="metas" onclick="setNotifFilter('metas')">Metas</button>
+      <button type="button" class="tab" data-nfilter="conquistas" onclick="setNotifFilter('conquistas')">Conquistas</button>
+      <button type="button" class="tab" data-nfilter="cronograma" onclick="setNotifFilter('cronograma')">Cronograma</button>
+      <button type="button" class="tab" data-nfilter="vestibulares" onclick="setNotifFilter('vestibulares')">Vestibulares</button>
      </div>
     </div>
     <div id="notifications-feed"></div>
@@ -1006,16 +1006,16 @@ h3{font-size:17px}
 
 <div class="mascot-widget hidden" id="mascot-widget">
  <div class="mascot-bubble" id="mascot-bubble">
-  <button onclick="dismissMascotBubble()" aria-label="Fechar mensagem">×</button>
+  <button type="button" onclick="dismissMascotBubble()" aria-label="Fechar mensagem">×</button>
   <span id="mascot-bubble-text">Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?</span>
   <span class="mascot-meta" id="mascot-context-tag">Senninha · Assistente de Estudos</span>
  </div>
- <button class="mascot-help" id="mascot-button" onclick="toggleChat()" aria-label="Conversar com o Senninha">
+ <button type="button" class="mascot-help" id="mascot-button" onclick="toggleChat()" aria-label="Conversar com o Senninha">
   <span id="floating-senninha-slot"></span>
  </button>
 </div>
 <div id="chat-panel" class="chat-panel hidden" role="dialog" aria-label="Conversa com o Senninha">
- <div class="chat-head"><span>💬 Conversa com o Senninha</span><button onclick="toggleChat()" aria-label="Fechar conversa">✕</button></div>
+ <div class="chat-head"><span>💬 Conversa com o Senninha</span><button type="button" onclick="toggleChat()" aria-label="Fechar conversa">✕</button></div>
  <div class="chat-body" id="chat-body">
   <p class="chat-senninha">Oi! Sou o Senninha. 😊 Analiso seu histórico local, dificuldades, metas e página atual para orientar seus estudos. Para respostas abertas e personalizadas em larga escala, ainda será necessário conectar uma inteligência artificial.</p>
  </div>
@@ -1302,7 +1302,7 @@ function togglePasswordVisibility(inputId,btnId){
  btn.setAttribute('aria-pressed',String(isHidden));
  btn.setAttribute('aria-label',isHidden?'Ocultar senha':'Mostrar senha');
  btn.textContent=isHidden?'🙈 Ocultar':'👁️ Mostrar';
- reactAuthSenninha(isHidden?'foco':'incentivador',isHidden?'Senha visível para conferência. Lembre-se de ocultá-la após digitar.':'Senha ocultada com segurança.');
+ reactAuthSenninha(isHidden?'foco':'incentivo',isHidden?'Senha visível para conferência. Lembre-se de ocultá-la após digitar.':'Senha ocultada com segurança.');
 }
 
 function validateEmailAddress(email){
@@ -2116,7 +2116,7 @@ function renderNotificationsPage(){
      <h3 style="margin:4px 0">${esc(n.title)}</h3>
      <p class="muted" style="margin:0;font-size:13px">${esc(n.body)}</p>
     </div>
-    ${n.read?'':'<button class="btn light" onclick="markNotificationRead(\''+esc(n.id)+'\')">Marcar como lida</button>'}
+    ${n.read?'':'<button type="button" class="btn light" onclick="markNotificationRead(\''+esc(n.id)+'\')">Marcar como lida</button>'}
    </div>`).join('')
   :'<div class="empty-state">Nenhuma notificação disponível para o filtro ou preferências atuais. Clique em "Atualizar avisos do Senninha" para gerar recomendações.</div>';
  updateNotificationBadges();
@@ -2246,7 +2246,7 @@ function renderSubjects(){
 }
 function renderTopics(){
  const area=$('area-select').value,subject=$('subject-select').value,topics=subjects[area]?.[subject]||[];
- $('topics-list').innerHTML=topics.map(t=>`<div class="card topic-card"><div class="small">${esc(subject)}</div><h3>${esc(t)}</h3><p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p><button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button></div>`).join('');
+ $('topics-list').innerHTML=topics.map(t=>`<div class="card topic-card"><div class="small">${esc(subject)}</div><h3>${esc(t)}</h3><p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p><button type="button" class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button></div>`).join('');
 }
 function openTopic(topic){
  recordOpenedMaterial(topic);
@@ -2630,7 +2630,7 @@ function renderQuestions(){
  const list=filterQuestionList();$('filtered-count').textContent=list.length+' questão(ões) exibida(s)';
  const group=activeQuestionFilters.group;
  if(!list.length){$('question-list').innerHTML='<div class="empty-state">Nenhuma questão corresponde aos filtros aplicados. Experimente ampliar o período ou limpar os filtros.</div>';return}
- const renderOne=q=>`<div class="question"><div class="small">${esc(q.subject)} · ${esc(q.topic)} · ${esc(q.origin)}</div><h3>Questão ${q.id}</h3><p>${esc(q.text)}</p>${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}<button class="btn light" onclick="correctQuestion(${q.id})">Responder</button><div id="answer-${q.id}"></div></div>`;
+ const renderOne=q=>`<div class="question"><div class="small">${esc(q.subject)} · ${esc(q.topic)} · ${esc(q.origin)}</div><h3>Questão ${q.id}</h3><p>${esc(q.text)}</p>${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}<button type="button" class="btn light" onclick="correctQuestion(${q.id})">Responder</button><div id="answer-${q.id}"></div></div>`;
  if(group==='none'){$('question-list').innerHTML=list.map(renderOne).join('');return}
  const keyMap={area:'area',subject:'subject',topic:'topic',difficulty:'difficulty'},key=keyMap[group],groups={};
  list.forEach(q=>{const name=q[key]||'Não cadastrado';if(!groups[name])groups[name]=[];groups[name].push(q)});
