@@ -21,7 +21,7 @@ button{cursor:pointer}
 .center-screen{display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 15%,#74304a 0,transparent 34%),linear-gradient(145deg,#210a15,#421629 60%,#24101b);color:white}
 .entry-card{width:min(100%,520px);text-align:center}
 .brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}
-.entry-card h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,52px);margin:12px 0}
+.entry-card h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,52px);margin:12px 0;color:white}
 .entry-card p{color:#e8dce1;line-height:1.65}
 .mascot{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 15px 25px #0005)}
 .speech{position:relative;background:var(--cream);color:var(--wine);padding:20px;border-radius:22px;margin:8px auto 22px;max-width:440px;font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:var(--shadow)}
@@ -115,6 +115,12 @@ h3{font-size:17px}
 .footer-note{font-size:11px;color:var(--muted);text-align:center;padding:25px}
 .timer{font: bold 26px ui-monospace,monospace;color:var(--wine);background:#f7edf0;border-radius:12px;padding:12px}
 .metric{font: bold 30px Georgia;color:var(--wine)}
+.mode-update-card{background:#fff;border:1px solid #eadde2;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #3c142310}
+.mode-update-card h3{color:#70243d;margin:0 0 8px}
+.mode-update-card p{line-height:1.6;margin:0 0 12px}
+.mode-update-card button{background:#70243d;color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.uneb-status{background:#fff8e9;border:1px solid #ead8ad;border-radius:12px;padding:16px;margin-top:16px;color:#513b20;line-height:1.6}
+.uneb-status strong{color:#70243d}
 @media(max-width:850px){
  .layout{grid-template-columns:1fr}
  .sidebar{display:flex;overflow-x:auto;padding:8px;position:sticky;top:68px;z-index:10;border-bottom:1px solid var(--line)}
@@ -142,7 +148,6 @@ h3{font-size:17px}
 </head>
 <body>
 
-<!-- BOAS-VINDAS: exibida apenas no primeiro acesso deste navegador -->
 <section id="welcome" class="screen center-screen">
  <div class="entry-card">
   <div class="brand">DR. ROBERT SENNA</div>
@@ -153,7 +158,6 @@ h3{font-size:17px}
  </div>
 </section>
 
-<!-- LOGIN -->
 <section id="login" class="screen center-screen hidden">
  <div class="entry-card">
   <div class="brand">DR. ROBERT SENNA</div>
@@ -172,7 +176,6 @@ h3{font-size:17px}
  </div>
 </section>
 
-<!-- ESCOLHA DA MODALIDADE -->
 <section id="pathway" class="screen center-screen hidden">
  <div class="entry-card">
   <div class="brand">DR. ROBERT SENNA</div>
@@ -186,7 +189,6 @@ h3{font-size:17px}
  </div>
 </section>
 
-<!-- APLICAÇÃO -->
 <div id="app" class="app hidden">
  <header class="topbar">
   <div class="logo">Dr. Robert Senna <small>PREPARAÇÃO PARA MEDICINA</small></div>
@@ -201,7 +203,7 @@ h3{font-size:17px}
    <button class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
    <button class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
    <button class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
-   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Aquecimento</button>
+   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
    <button class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
    <button class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
    <button class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
@@ -215,7 +217,8 @@ h3{font-size:17px}
   <main class="content">
    <section id="page-overview" class="page active">
     <div class="hero">
-     <div><div class="eyebrow" style="color:#e5c982">SUA JORNADA PARA A MEDICINA</div>
+     <div>
+      <div class="eyebrow" style="color:#e5c982">SUA JORNADA PARA A MEDICINA</div>
       <h1>Conhecimento constrói caminhos.</h1>
       <p id="welcome-user">Bem-vindo ao Dr. Robert Senna. Organize seus estudos, acompanhe sua evolução e prepare-se com estratégia.</p>
       <button class="btn gold" onclick="showPage('vestibulares')">Explorar vestibulares</button>
@@ -227,7 +230,7 @@ h3{font-size:17px}
      <div class="card card-link" onclick="showPage('vestibulares')"><div class="card-icon">🎓</div><h3>Vestibulares</h3><p>Áreas específicas para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</p></div>
      <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos organizados por área, disciplina e assunto.</p></div>
      <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca temática</h3><p>Materiais aprofundados, organizados por assunto.</p></div>
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Aquecimento UNEB</h3><p>Seleção de provas reais por edição e dia, quando validadas.</p></div>
+     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Seleção de provas reais por edição e dia, quando validadas.</p></div>
      <div class="card card-link" onclick="showPage('questoes')"><div class="card-icon">✍️</div><h3>Banco de questões</h3><p>Questões individuais organizadas por disciplina e origem.</p></div>
      <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📈</div><h3>Meu desempenho</h3><p>Resultados e evolução das atividades registradas.</p></div>
     </div>
@@ -250,7 +253,7 @@ h3{font-size:17px}
     <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
     <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></div>
     <div class="grid two">
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Aquecimento</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
+     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
      <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Estudo aprofundado por disciplina e assunto.</p></div>
      <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca de PDFs</h3><p>Materiais temáticos organizados por assunto.</p></div>
      <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📊</div><h3>Meu desempenho</h3><p>Resultados, histórico e comparação de tentativas.</p></div>
@@ -259,13 +262,23 @@ h3{font-size:17px}
    </section>
 
    <section id="page-aquecimento" class="page">
-    <div class="eyebrow">TREINO DE PROVA</div><h1>Aquecimento UNEB</h1>
+    <div class="eyebrow">TREINO DE PROVA</div><h1>Esquenta UNEB</h1>
     <p class="muted">Selecione a edição e o dia da prova. A experiência digital será habilitada para cada caderno real validado.</p>
     <div class="card">
      <h3>Configurar sua prova</h3>
      <div class="toolbar">
-      <select id="exam-year"><option value="">Selecione o ano</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
-      <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1</option><option value="2">Dia 2</option></select>
+      <select id="exam-year">
+       <option value="">Selecione o ano</option>
+       <option value="2026">2026</option>
+       <option value="2025">2025</option>
+       <option value="2024">2024</option>
+       <option value="2023">2023</option>
+      </select>
+      <select id="exam-day">
+       <option value="">Selecione o dia</option>
+       <option value="1">Dia 1</option>
+       <option value="2">Dia 2</option>
+      </select>
       <button class="btn" onclick="checkExam()">Verificar disponibilidade</button>
      </div>
      <div id="exam-result" style="margin-top:18px"></div>
@@ -332,7 +345,6 @@ h3{font-size:17px}
  </div>
 </div>
 
-<!-- CENTRAL DO SENNINHA -->
 <button class="mascot-help hidden" id="mascot-button" onclick="toggleChat()" aria-label="Abrir dúvidas do Senninha">
  <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
 </button>
@@ -347,18 +359,21 @@ const $=id=>document.getElementById(id);
 let currentMode='Vestibular';
 let userEmail='';
 let timerInterval=null;
+
 let questions=[
  {id:1,area:'Biologia',topic:'Respiração celular',origin:'Questão autoral de demonstração',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
  {id:2,area:'Química',topic:'Soluções',origin:'Questão autoral de demonstração',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
  {id:3,area:'Física',topic:'Ondulatória',origin:'Questão autoral de demonstração',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
  {id:4,area:'Biologia',topic:'Membrana plasmática',origin:'Questão autoral de demonstração',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'}
 ];
+
 let subjects={
  'Ciências da Natureza':{'Biologia':['Citologia','Bioquímica celular','Genética','Evolução','Ecologia','Fisiologia humana','Microbiologia'],'Química':['Estrutura atômica','Ligações químicas','Soluções','Estequiometria','Equilíbrio químico','Eletroquímica','Química orgânica'],'Física':['Mecânica','Termologia','Ondulatória','Óptica','Eletricidade','Física moderna']},
  'Matemática':{'Matemática':['Aritmética','Funções','Geometria plana','Geometria espacial','Probabilidade','Estatística','Matemática financeira']},
  'Linguagens':{'Língua Portuguesa':['Interpretação textual','Gêneros textuais','Gramática','Literatura'],'Língua Inglesa':['Reading','Vocabulary','Text comprehension']},
  'Ciências Humanas':{'História':['História do Brasil','História geral'],'Geografia':['Geografia física','Geografia humana'],'Filosofia':['Ética','Filosofia política'],'Sociologia':['Cultura','Sociedade e poder']}
 };
+
 let cytology=[
  ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
  ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
@@ -371,513 +386,412 @@ let cytology=[
  ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. Durante a divisão celular, a cromatina se condensa e os cromossomos tornam-se mais evidentes. O nucléolo participa da produção de componentes ribossômicos.'],
  ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética por recombinação e segregação independente.']
 ];
-function finishWelcome(){localStorage.setItem('senna_intro_seen','1');showScreen('login')}
-function showScreen(id){['welcome','login','pathway','app'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+
+function finishWelcome(){
+ localStorage.setItem('senna_intro_seen','1');
+ showScreen('login');
+}
+
+function showScreen(id){
+ ['welcome','login','pathway','app'].forEach(x=>$(x).classList.add('hidden'));
+ $(id).classList.remove('hidden');
+}
+
 window.addEventListener('load',()=>{
- if(localStorage.getItem('senna_intro_seen'))showScreen('login');else showScreen('welcome');
- renderSubjects();renderPdfList();renderQuestions();updateMetrics();
+ if(localStorage.getItem('senna_intro_seen'))showScreen('login');
+ else showScreen('welcome');
+ renderSubjects();
+ renderPdfList();
+ renderQuestions();
+ updateMetrics();
 });
-function loginDemo(e){e.preventDefault();userEmail=$('gmail').value.trim();if(!userEmail)return;showScreen('pathway')}
-function enterApp(mode){currentMode=mode;$('mode-label').textContent=mode;$('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';showScreen('app');showPage('overview');$('mascot-button').classList.remove('hidden')}
-function logout(){userEmail='';$('password').value='';showScreen('login');$('mascot-button').classList.add('hidden');$('chat-panel').classList.add('hidden')}
+
+function loginDemo(e){
+ e.preventDefault();
+ userEmail=$('gmail').value.trim();
+ if(!userEmail)return;
+ showScreen('pathway');
+}
+
+function enterApp(mode){
+ currentMode=mode;
+ $('mode-label').textContent=mode;
+ $('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';
+ showScreen('app');
+ $('mascot-button').classList.remove('hidden');
+ updateModeInterface();
+ showPage('overview');
+}
+
+function logout(){
+ userEmail='';
+ $('password').value='';
+ showScreen('login');
+ $('mascot-button').classList.add('hidden');
+ $('chat-panel').classList.add('hidden');
+}
+
+function isVestibular(){
+ return currentMode==='Vestibular';
+}
+
 function showPage(name){
- if(name==='pathway'){showScreen('pathway');return}
+ if(name==='pathway'){
+  showScreen('pathway');
+  return;
+ }
+
+ const restricted=['vestibulares','uneb','aquecimento'];
+
+ if(!isVestibular()&&restricted.includes(name)){
+  name='overview';
+ }
+
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=$('page-'+name);if(page)page.classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
+ const page=$('page-'+name);
+ if(page)page.classList.add('active');
+
+ document.querySelectorAll('.nav').forEach(n=>{
+  n.classList.toggle('active',n.dataset.page===name);
+ });
+
  if(name==='desempenho')updateMetrics();
  if(name==='materias')renderSubjects();
  if(name==='biblioteca')renderPdfList();
  if(name==='questoes')renderQuestions();
+
  window.scrollTo(0,0);
 }
-function checkExam(){
- const year=$('exam-year').value,day=$('exam-day').value;
- if(!year||!day){$('exam-result').innerHTML='<div class="notice">Selecione o ano e o dia da prova.</div>';return}
- $('exam-result').innerHTML='<div class="notice"><strong>Prova ainda não cadastrada.</strong><br>O caderno da UNEB '+year+', Dia '+day+', ainda não foi validado e inserido nesta biblioteca. Para preservar a autenticidade, não exibiremos questões ou gabaritos fictícios. Quando o documento real e seu gabarito forem conferidos, esta seleção abrirá a prova digital com cronômetro e cartão-resposta.</div>';
+
+function updateModeInterface(){
+ const vestibular=isVestibular();
+ const label=$('mode-label');
+
+ if(label){
+  label.textContent=vestibular?'Preparação para Vestibulares':'Preparação para o ENEM';
+ }
+
+ document.querySelectorAll('.sidebar [data-page]').forEach(item=>{
+  const page=item.dataset.page;
+  const restricted=['vestibulares','uneb','aquecimento'];
+  item.style.display=(!vestibular&&restricted.includes(page))?'none':'';
+  if(page==='aquecimento'){
+   item.innerHTML='<span class="ico">🔥</span> Esquenta UNEB';
+  }
+ });
+
+ const overview=$('page-overview');
+ if(overview){
+  const heroButton=overview.querySelector('.hero button');
+  if(heroButton){
+   heroButton.textContent=vestibular?'Explorar vestibulares':'Começar estudos';
+   heroButton.onclick=()=>showPage(vestibular?'vestibulares':'materias');
+  }
+
+  overview.querySelectorAll('.grid .card').forEach(card=>{
+   const text=(card.innerText||'').toLowerCase();
+   const isVestibularCard=
+    text.includes('vestibular')||
+    text.includes('uneb')||
+    text.includes('universidade');
+
+   card.style.display=(!vestibular&&isVestibularCard)?'none':'';
+  });
+
+  let modeCard=$('mode-overview-card');
+  if(modeCard)modeCard.remove();
+
+  modeCard=document.createElement('section');
+  modeCard.id='mode-overview-card';
+  modeCard.className='mode-update-card';
+
+  if(vestibular){
+   modeCard.innerHTML=`
+    <h3>Preparação para vestibulares</h3>
+    <p>Organize seus estudos por universidade, conheça os processos seletivos e pratique com foco nas provas que deseja realizar.</p>
+    <button onclick="showPage('vestibulares')">Ver universidades</button>
+    <button onclick="showPage('aquecimento')">Acessar Esquenta UNEB</button>
+   `;
+  }else{
+   modeCard.innerHTML=`
+    <h3>Preparação para o ENEM</h3>
+    <p>Um ambiente dedicado à estrutura do ENEM, com estudos por área do conhecimento, questões, simulados e acompanhamento do desempenho.</p>
+    <button onclick="showPage('materias')">Acessar conteúdos</button>
+    <button onclick="showPage('simulados')">Ver simulados</button>
+   `;
+  }
+  overview.appendChild(modeCard);
+ }
+
+ const aquecimento=$('page-aquecimento');
+ if(aquecimento){
+  const title=aquecimento.querySelector('h1');
+  if(title)title.textContent='Esquenta UNEB';
+ }
+
+ const uneb=$('page-uneb');
+ if(uneb){
+  uneb.querySelectorAll('.card-link').forEach(card=>{
+   if((card.getAttribute('onclick')||'').includes('aquecimento')){
+    const title=card.querySelector('h3');
+    if(title)title.textContent='Esquenta UNEB';
+   }
+  });
+ }
 }
+
+const unebExamBank={
+ 2023:{1:null,2:null},
+ 2024:{1:null,2:null},
+ 2025:{1:null,2:null},
+ 2026:{1:null,2:null}
+};
+
+window.unebExamBank=unebExamBank;
+
+function checkExam(){
+ const year=$('exam-year').value;
+ const day=$('exam-day').value;
+ const result=$('exam-result');
+
+ if(!year||!day){
+  result.innerHTML='<div class="notice">Selecione o ano e o dia da prova.</div>';
+  return;
+ }
+
+ const yearNumber=Number(year);
+ const dayNumber=Number(day);
+
+ if(!unebExamBank[yearNumber]||![1,2].includes(dayNumber)){
+  result.innerHTML='<div class="notice">Seleção não reconhecida. Escolha um ano disponível e um dos dois dias de prova.</div>';
+  return;
+ }
+
+ localStorage.setItem('senna_last_exam_selection',JSON.stringify({
+  year:yearNumber,
+  day:dayNumber
+ }));
+
+ const exam=unebExamBank[yearNumber][dayNumber];
+
+ if(!exam){
+  result.innerHTML=`
+   <div class="uneb-status">
+    <strong>Esquenta UNEB ${yearNumber}, Dia ${dayNumber}</strong>
+    <p>A seleção foi identificada. Entretanto, o caderno oficial desta sessão ainda não foi importado e validado na plataforma.</p>
+    <p>Quando o caderno e o gabarito oficial correspondente forem conferidos, esta área poderá receber as questões, o cartão-resposta, o cronômetro e a correção comentada.</p>
+    <strong>Nenhuma questão fictícia será apresentada como prova oficial.</strong>
+   </div>
+  `;
+  return;
+ }
+
+ window.startUNEBExam(yearNumber,dayNumber);
+}
+
+window.startUNEBExam=function(year,day){
+ const exam=unebExamBank[year]&&unebExamBank[year][day];
+
+ if(!exam||!Array.isArray(exam.questions)||!exam.questions.length){
+  $('exam-result').innerHTML='<div class="notice">O conteúdo desta prova ainda não está disponível para resolução.</div>';
+  return false;
+ }
+
+ $('exam-result').innerHTML=`
+  <div class="uneb-status">
+   <strong>${esc(exam.title||`UNEB ${year}, Dia ${day}`)}</strong>
+   <p>O caderno foi identificado. A implementação da tela de resolução será ativada após a importação e validação de todas as questões.</p>
+  </div>
+ `;
+ return true;
+};
+
 function renderSubjects(){
- const area=$('area-select').value;const select=$('subject-select');select.innerHTML='';
+ const area=$('area-select').value;
+ const select=$('subject-select');
+ select.innerHTML='';
+
  Object.keys(subjects[area]).forEach(s=>select.add(new Option(s,s)));
  renderTopics();
 }
+
 function renderTopics(){
- const area=$('area-select').value,subject=$('subject-select').value;
+ const area=$('area-select').value;
+ const subject=$('subject-select').value;
  const topics=subjects[area]?.[subject]||[];
- $('topics-list').innerHTML=topics.map(t=>`<div class="card topic-card"><div class="small">${esc(subject)}</div><h3>${esc(t)}</h3><p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p><button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button></div>`).join('');
+
+ $('topics-list').innerHTML=topics.map(t=>`
+  <div class="card topic-card">
+   <div class="small">${esc(subject)}</div>
+   <h3>${esc(t)}</h3>
+   <p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p>
+   <button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button>
+  </div>
+ `).join('');
 }
+
 function openTopic(topic){
  const found=cytology.find(x=>x[0].toLowerCase().includes(topic.toLowerCase()));
- if(found){openReader(found[0],found[1]);return}
+
+ if(found){
+  openReader(found[0],found[1]);
+  return;
+ }
+
  openReader(topic,'Este assunto está previsto na organização acadêmica da plataforma. O material aprofundado será desenvolvido e revisado antes de ser disponibilizado como conteúdo definitivo.');
 }
+
 function renderPdfList(){
- $('pdf-list').innerHTML=cytology.map((x,i)=>`<div class="card card-link topic-card" onclick="openReaderByIndex(${i})"><div class="small">COLEÇÃO DE CITOLOGIA · CADERNO ${String(i+1).padStart(2,'0')}</div><h3>${esc(x[0])}</h3><p>Material temático independente. Conteúdo de estudo e revisão.</p><span class="status">Abrir material</span></div>`).join('');
+ $('pdf-list').innerHTML=cytology.map((x,i)=>`
+  <div class="card card-link topic-card" onclick="openReaderByIndex(${i})">
+   <div class="small">COLEÇÃO DE CITOLOGIA · CADERNO ${String(i+1).padStart(2,'0')}</div>
+   <h3>${esc(x[0])}</h3>
+   <p>Material temático independente. Conteúdo de estudo e revisão.</p>
+   <span class="status">Abrir material</span>
+  </div>
+ `).join('');
 }
-function openReaderByIndex(i){openReader(cytology[i][0],cytology[i][1])}
+
+function openReaderByIndex(i){
+ openReader(cytology[i][0],cytology[i][1]);
+}
+
 function openReader(title,body){
- $('reader-content').innerHTML=`<div class="cover"><div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div><h1>${esc(title)}</h1><p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p><p style="color:#e8d4a5">Conhecimento construído com profundidade.</p></div>
- <div class="mascot-strip"><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"><div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div></div>
- <h2>1. Introdução ao assunto</h2><p>${esc(body)}</p>
- <h2>2. Conceitos que precisam estar claros</h2><p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
- <h2>3. Relações e aplicações</h2><p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
- <div class="tip"><strong>⚠️ Atenção às confusões conceituais</strong><br>Não confunda estrutura com função, transporte passivo com ativo, ampliação com resolução ou presença de uma organela com atividade exclusiva daquela organela.</div>
- <h2>4. Estratégia de resolução</h2><ol><li>Leia o comando e identifique exatamente o que está sendo solicitado.</li><li>Localize os conceitos científicos envolvidos.</li><li>Analise cada alternativa e procure incompatibilidades conceituais.</li><li>Justifique a resposta com base no mecanismo biológico.</li></ol>
- <h2>5. Síntese para revisão</h2><p>Retome as definições, as estruturas relacionadas, os mecanismos e as consequências funcionais. Elabore um esquema próprio e teste sua compreensão explicando o assunto sem consultar o texto.</p>
- <div class="mascot-strip"><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"><div><strong>Continue avançando!</strong><br>Uma preparação consistente é construída com estudo ativo, revisão e prática.</div></div>
- <p class="small">Material didático autoral de introdução. Esta prévia ainda não substitui um capítulo aprofundado e revisado por especialista. Novas versões serão ampliadas com diagramas, aprofundamento conceitual e referências.</p>`;
+ $('reader-content').innerHTML=`
+  <div class="cover">
+   <div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div>
+   <h1>${esc(title)}</h1>
+   <p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p>
+   <p style="color:#e8d4a5">Conhecimento construído com profundidade.</p>
+  </div>
+  <div class="mascot-strip">
+   <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+   <div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div>
+  </div>
+  <h2>1. Introdução ao assunto</h2>
+  <p>${esc(body)}</p>
+  <h2>2. Conceitos que precisam estar claros</h2>
+  <p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
+  <h2>3. Relações e aplicações</h2>
+  <p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
+  <div class="tip"><strong>⚠️ Atenção às confusões conceituais</strong><br>Não confunda estrutura com função, transporte passivo com ativo, ampliação com resolução ou presença de uma organela com atividade exclusiva daquela organela.</div>
+  <h2>4. Estratégia de resolução</h2>
+  <ol>
+   <li>Leia o comando e identifique exatamente o que está sendo solicitado.</li>
+   <li>Localize os conceitos científicos envolvidos.</li>
+   <li>Analise cada alternativa e procure incompatibilidades conceituais.</li>
+   <li>Justifique a resposta com base no mecanismo biológico.</li>
+  </ol>
+  <h2>5. Síntese para revisão</h2>
+  <p>Retome as definições, as estruturas relacionadas, os mecanismos e as consequências funcionais. Elabore um esquema próprio e teste sua compreensão explicando o assunto sem consultar o texto.</p>
+  <div class="mascot-strip">
+   <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+   <div><strong>Continue avançando!</strong><br>Uma preparação consistente é construída com estudo ativo, revisão e prática.</div>
+  </div>
+  <p class="small">Material didático autoral de introdução. Esta prévia ainda não substitui um capítulo aprofundado e revisado por especialista. Novas versões serão ampliadas com diagramas, aprofundamento conceitual e referências.</p>
+ `;
  showPage('reader');
 }
+
 function renderQuestions(){
  const filter=$('question-filter')?.value||'all';
  const items=questions.filter(q=>filter==='all'||q.area===filter);
- $('question-list').innerHTML=items.map(q=>`<div class="question"><div class="small">${esc(q.area)} · ${esc(q.topic)} · ${esc(q.origin)}</div><h3>Questão ${q.id}</h3><p>${esc(q.text)}</p>${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}<button class="btn light" onclick="correctQuestion(${q.id})">Responder</button><div id="answer-${q.id}"></div></div>`).join('')||'<p>Nenhuma questão nesta categoria.</p>';
+
+ $('question-list').innerHTML=items.map(q=>`
+  <div class="question">
+   <div class="small">${esc(q.area)} · ${esc(q.topic)} · ${esc(q.origin)}</div>
+   <h3>Questão ${q.id}</h3>
+   <p>${esc(q.text)}</p>
+   ${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}
+   <button class="btn light" onclick="correctQuestion(${q.id})">Responder</button>
+   <div id="answer-${q.id}"></div>
+  </div>
+ `).join('')||'<p>Nenhuma questão nesta categoria.</p>';
 }
-function filterQuestions(){renderQuestions()}
+
+function filterQuestions(){
+ renderQuestions();
+}
+
 function correctQuestion(id){
- const q=questions.find(x=>x.id===id),selected=document.querySelector(`input[name="q${id}"]:checked`);
- if(!selected){alert('Selecione uma alternativa.');return}
+ const q=questions.find(x=>x.id===id);
+ const selected=document.querySelector(`input[name="q${id}"]:checked`);
+
+ if(!selected){
+  alert('Selecione uma alternativa.');
+  return;
+ }
+
  const ok=Number(selected.value)===q.correct;
- $('answer-'+id).innerHTML=`<div class="answer"><strong>${ok?'Resposta correta!':'Resposta incorreta.'}</strong><br>Gabarito: ${q.opts[q.correct]}<br>${esc(q.why)}<br><span class="small">Questão autoral de demonstração, não atribuída a uma prova oficial.</span></div>`;
+
+ $('answer-'+id).innerHTML=`
+  <div class="answer">
+   <strong>${ok?'Resposta correta!':'Resposta incorreta.'}</strong><br>
+   Gabarito: ${q.opts[q.correct]}<br>
+   ${esc(q.why)}<br>
+   <span class="small">Questão autoral de demonstração, não atribuída a uma prova oficial.</span>
+  </div>
+ `;
+
  recordAttempt(q,ok);
 }
+
 function recordAttempt(q,ok){
  let data=JSON.parse(localStorage.getItem('senna_attempts')||'[]');
- data.push({topic:q.topic,area:q.area,correct:ok,date:new Date().toLocaleString('pt-BR')});
- localStorage.setItem('senna_attempts',JSON.stringify(data));updateMetrics();
+ data.push({
+  topic:q.topic,
+  area:q.area,
+  correct:ok,
+  date:new Date().toLocaleString('pt-BR')
+ });
+ localStorage.setItem('senna_attempts',JSON.stringify(data));
+ updateMetrics();
 }
+
 function updateMetrics(){
- const data=JSON.parse(localStorage.getItem('senna_attempts')||'[]'),correct=data.filter(x=>x.correct).length;
- $('metric-total').textContent=data.length;$('metric-correct').textContent=correct;$('metric-rate').textContent=(data.length?Math.round(correct/data.length*100):0)+'%';
- $('history-list').innerHTML=data.length?data.slice().reverse().map(x=>`<div class="list-row"><span>${esc(x.area)} · ${esc(x.topic)}<br><small>${esc(x.date)}</small></span><span class="status">${x.correct?'Acerto':'Erro'}</span></div>`).join(''):'Ainda não há atividades registradas.';
+ const data=JSON.parse(localStorage.getItem('senna_attempts')||'[]');
+ const correct=data.filter(x=>x.correct).length;
+
+ $('metric-total').textContent=data.length;
+ $('metric-correct').textContent=correct;
+ $('metric-rate').textContent=(data.length?Math.round(correct/data.length*100):0)+'%';
+
+ $('history-list').innerHTML=data.length
+  ?data.slice().reverse().map(x=>`
+   <div class="list-row">
+    <span>${esc(x.area)} · ${esc(x.topic)}<br><small>${esc(x.date)}</small></span>
+    <span class="status">${x.correct?'Acerto':'Erro'}</span>
+   </div>
+  `).join('')
+  :'Ainda não há atividades registradas.';
 }
-function toggleChat(){$('chat-panel').classList.toggle('hidden')}
+
+function toggleChat(){
+ $('chat-panel').classList.toggle('hidden');
+}
+
 function sendChat(e){
- e.preventDefault();const value=$('chat-message').value.trim();if(!value)return;
- const body=$('chat-body');body.innerHTML+=`<p><strong>Você:</strong> ${esc(value)}</p>`;
+ e.preventDefault();
+ const value=$('chat-message').value.trim();
+ if(!value)return;
+
+ const body=$('chat-body');
+ body.innerHTML+=`<p><strong>Você:</strong> ${esc(value)}</p>`;
  body.innerHTML+='<p><strong>Senninha:</strong> Recebi sua dúvida! Nesta versão, minha central é demonstrativa. A conexão com uma IA permitirá responder perguntas abertas, explicar alternativas e aprofundar os conteúdos. Por enquanto, consulte os materiais da Biblioteca e as justificativas do Banco de Questões. ❤️</p>';
- $('chat-message').value='';body.scrollTop=body.scrollHeight;
+
+ $('chat-message').value='';
+ body.scrollTop=body.scrollHeight;
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
 </script>
-<script>
-(function () {
-  'use strict';
-
-  const style = document.createElement('style');
-  style.textContent = `
-    #pathway h1,
-    #pathway .path h1,
-    .center-screen h1 {
-      color: #ffffff !important;
-    }
-
-    #pathway .entry-card > p,
-    .center-screen .entry-card > p {
-      color: #f5eaf0 !important;
-    }
-
-    .mode-update-card {
-      background: #fff;
-      border: 1px solid #eadde2;
-      border-radius: 16px;
-      padding: 20px;
-      margin: 16px 0;
-      box-shadow: 0 5px 18px rgba(60, 20, 35, .06);
-    }
-
-    .mode-update-card h3 {
-      color: #70243d;
-      margin: 0 0 8px;
-    }
-
-    .mode-update-card p {
-      line-height: 1.6;
-      margin: 0 0 12px;
-    }
-
-    .mode-update-card button {
-      background: #70243d;
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .uneb-status {
-      background: #fff8e9;
-      border: 1px solid #ead8ad;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 16px;
-      color: #513b20;
-      line-height: 1.6;
-    }
-
-    .uneb-status strong {
-      color: #70243d;
-    }
-  `;
-  document.head.appendChild(style);
-
-  const unebExamBank = {
-    2024: { 1: null, 2: null },
-    2025: { 1: null, 2: null }
-  };
-
-  function isVestibular() {
-    return String(window.currentMode || '')
-      .toLowerCase()
-      .includes('vestibular');
-  }
-
-  function updateEsquentaLabels() {
-    const page = document.getElementById('page-aquecimento');
-
-    if (page) {
-      page.querySelectorAll('h1, h2, h3').forEach(el => {
-        el.textContent = el.textContent
-          .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
-          .replace(/Aquecimento/gi, 'Esquenta');
-      });
-
-      page.querySelectorAll('p, span, button, label').forEach(el => {
-        if (el.children.length === 0) {
-          el.textContent = el.textContent
-            .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
-            .replace(/Aquecimento/gi, 'Esquenta');
-        }
-      });
-    }
-
-    const unebPage = document.getElementById('page-uneb');
-
-    if (unebPage) {
-      unebPage.querySelectorAll('h1, h2, h3, p, span, a, button').forEach(el => {
-        if (el.children.length === 0) {
-          el.textContent = el.textContent
-            .replace(/Aquecimento UNEB/gi, 'Esquenta UNEB')
-            .replace(/Aquecimento/gi, 'Esquenta');
-        }
-      });
-    }
-  }
-
-  function updateOverview(mode) {
-    const page = document.getElementById('page-overview');
-    if (!page) return;
-
-    const heroButton = page.querySelector('.hero button');
-
-    if (heroButton) {
-      heroButton.textContent = isVestibular()
-        ? 'Explorar vestibulares'
-        : 'Começar estudos';
-
-      heroButton.onclick = function () {
-        showPage(isVestibular() ? 'vestibulares' : 'materias');
-      };
-    }
-
-    const oldModeCard = page.querySelector('#mode-overview-card');
-    if (oldModeCard) oldModeCard.remove();
-
-    const card = document.createElement('section');
-    card.id = 'mode-overview-card';
-    card.className = 'mode-update-card';
-
-    if (isVestibular()) {
-      card.innerHTML = `
-        <h3>Preparação para vestibulares</h3>
-        <p>Organize seus estudos por universidade, conheça os processos seletivos e pratique com foco nas provas que deseja realizar.</p>
-        <button onclick="showPage('vestibulares')">Ver universidades</button>
-        <button onclick="showPage('aquecimento')" style="margin-left:8px">Acessar Esquenta UNEB</button>
-      `;
-    } else {
-      card.innerHTML = `
-        <h3>Preparação para o ENEM</h3>
-        <p>Um ambiente dedicado à estrutura do ENEM, com estudos por área do conhecimento, questões, simulados e acompanhamento do desempenho.</p>
-        <button onclick="showPage('materias')">Acessar conteúdos</button>
-        <button onclick="showPage('simulados')" style="margin-left:8px">Ver simulados</button>
-      `;
-    }
-
-    page.appendChild(card);
-
-    page.querySelectorAll('a, button, .card, .grid-item').forEach(el => {
-      const text = (el.innerText || '').toLowerCase();
-
-      if (!isVestibular() &&
-          (text.includes('uneb') || text.includes('vestibular') ||
-           text.includes('universidade'))) {
-        if (!el.closest('#mode-overview-card')) {
-          el.style.display = 'none';
-        }
-      } else {
-        el.style.display = '';
-      }
-    });
-  }
-
-  function updateNavigation() {
-    const vestibularPages = ['vestibulares', 'uneb', 'aquecimento'];
-
-    document.querySelectorAll('.sidebar [data-page]').forEach(item => {
-      const page = item.getAttribute('data-page');
-      item.style.display =
-        !isVestibular() && vestibularPages.includes(page)
-          ? 'none'
-          : '';
-    });
-
-    document.querySelectorAll('.sidebar').forEach(sidebar => {
-      sidebar.querySelectorAll('.nav-label').forEach(label => {
-        const next = label.nextElementSibling;
-        if (next && next.classList.contains('nav-label')) return;
-
-        let current = next;
-        let hasVisibleItem = false;
-
-        while (current && !current.classList.contains('nav-label')) {
-          if (current.style.display !== 'none') hasVisibleItem = true;
-          current = current.nextElementSibling;
-        }
-
-        label.style.display = hasVisibleItem ? '' : 'none';
-      });
-    });
-
-    updateEsquentaLabels();
-  }
-
-  function updateModeInterface(mode) {
-    updateNavigation();
-    updateOverview(mode);
-    updateEsquentaLabels();
-
-    const modeLabel = document.getElementById('mode-label');
-    if (modeLabel) {
-      modeLabel.textContent = isVestibular()
-        ? 'Preparação para Vestibulares'
-        : 'Preparação para o ENEM';
-    }
-  }
-
-  const originalEnterApp = window.enterApp;
-
-  if (typeof originalEnterApp === 'function') {
-    window.enterApp = function (mode) {
-      originalEnterApp(mode);
-      updateModeInterface(mode);
-    };
-  }
-
-  const originalShowPage = window.showPage;
-
-  if (typeof originalShowPage === 'function') {
-    window.showPage = function (name) {
-      if (!isVestibular() &&
-          ['vestibulares', 'uneb', 'aquecimento'].includes(name)) {
-        name = 'overview';
-      }
-
-      originalShowPage(name);
-      updateNavigation();
-    };
-  }
-
-  window.checkExam = function () {
-    const page = document.getElementById('page-aquecimento');
-    if (!page) return;
-
-    const selects = page.querySelectorAll('select');
-    const yearSelect = page.querySelector('#exam-year') || selects[0];
-    const daySelect = page.querySelector('#exam-day') || selects[1];
-
-    const year = yearSelect ? Number(yearSelect.value) : 2025;
-    const day = daySelect ? Number(daySelect.value) : 1;
-
-    let status = page.querySelector('#uneb-exam-status');
-
-    if (!status) {
-      status = document.createElement('div');
-      status.id = 'uneb-exam-status';
-      status.className = 'uneb-status';
-
-      const target = page.querySelector('.container') || page;
-      target.appendChild(status);
-    }
-
-    if (![2024, 2025].includes(year) || ![1, 2].includes(day)) {
-      status.innerHTML = `
-        <strong>Seleção não reconhecida.</strong>
-        Escolha uma das sessões disponíveis: 2024 ou 2025, Dia 1 ou Dia 2.
-      `;
-      return;
-    }
-
-    const exam = unebExamBank[year][day];
-
-    if (!exam) {
-      status.innerHTML = `
-        <strong>Esquenta UNEB ${year}, Dia ${day}</strong>
-        <p>A sessão foi identificada e sua área digital está preparada.</p>
-        <p>O caderno oficial e o gabarito validado desta sessão ainda precisam ser importados para liberar a resolução.</p>
-        <p>Assim que o conteúdo oficial for inserido, esta área poderá apresentar as questões, registrar as respostas, receber o envio e exibir a correção comentada.</p>
-        <strong>Nenhuma questão fictícia será apresentada como prova oficial.</strong>
-      `;
-      return;
-    }
-
-    status.innerHTML = `
-      <strong>Prova disponível.</strong>
-      O caderno oficial foi carregado para esta sessão.
-    `;
-
-    if (typeof window.startUNEBExam === 'function') {
-      window.startUNEBExam(year, day);
-    }
-  };
-
-  window.startUNEBExam = function (year, day) {
-    const exam = unebExamBank[year] && unebExamBank[year][day];
-
-    if (!exam || !Array.isArray(exam.questions) || !exam.questions.length) {
-      return;
-    }
-
-    const page = document.getElementById('page-aquecimento');
-    const status = page.querySelector('#uneb-exam-status');
-
-    status.innerHTML = `
-      <strong>${exam.title || `UNEB ${year}, Dia ${day}`}</strong>
-      <p>O caderno está carregado. A área de resolução será exibida aqui.</p>
-    `;
-  };
-
-  window.unebExamBank = unebExamBank;
-
-  updateEsquentaLabels();
-
-  console.log('Atualização da plataforma carregada.');
-})();
-</script>
- 
-<script>
-(function () {
-  function isVestibular() {
-    const label = document.getElementById('mode-label');
-    return !!label && label.textContent.toLowerCase().includes('vestibular');
-  }
-
-  function atualizarMenu() {
-    const vestibular = isVestibular();
-
-    document.querySelectorAll('.sidebar [data-page]').forEach(item => {
-      const page = item.getAttribute('data-page');
-      const paginasVestibular = ['vestibulares', 'uneb', 'aquecimento'];
-
-      item.style.display =
-        !vestibular && paginasVestibular.includes(page)
-          ? 'none'
-          : '';
-
-      if (page === 'aquecimento') {
-        item.innerHTML = '<span class="ico">🔥</span> Esquenta UNEB';
-      }
-    });
-
-    const pagina = document.getElementById('page-aquecimento');
-
-    if (pagina) {
-      const titulo = pagina.querySelector('h1');
-      if (titulo) titulo.textContent = 'Esquenta UNEB';
-
-      const subtitulo = pagina.querySelector('.eyebrow');
-      if (subtitulo) subtitulo.textContent = 'TREINO DE PROVA';
-    }
-
-    const paginaUNEB = document.getElementById('page-uneb');
-
-    if (paginaUNEB) {
-      paginaUNEB.querySelectorAll('.card-link').forEach(card => {
-        if (card.getAttribute('onclick')?.includes('aquecimento')) {
-          const titulo = card.querySelector('h3');
-          const texto = card.querySelector('p');
-          if (titulo) titulo.textContent = 'Esquenta UNEB';
-          if (texto) texto.textContent =
-            'Acesse as provas anteriores e prepare-se para a resolução digital.';
-        }
-      });
-    }
-
-    document.querySelectorAll('#page-overview .grid .card').forEach(card => {
-      const texto = card.innerText.toLowerCase();
-      const vestibularCard =
-        texto.includes('vestibular') ||
-        texto.includes('uneb') ||
-        texto.includes('universidade');
-
-      card.style.display = vestibular || !vestibularCard ? '' : 'none';
-    });
-  }
-
-  const enterAnterior = window.enterApp;
-
-  window.enterApp = function (mode) {
-    if (typeof enterAnterior === 'function') {
-      enterAnterior(mode);
-    }
-
-    const label = document.getElementById('mode-label');
-    if (label) {
-      label.textContent = mode === 'Vestibular'
-        ? 'Preparação para Vestibulares'
-        : 'Preparação para o ENEM';
-    }
-
-    atualizarMenu();
-    window.showPage('overview');
-  };
-
-  window.showPage = function (name) {
-    if (name === 'pathway') {
-      showScreen('pathway');
-      return;
-    }
-
-    const paginasVestibular = ['vestibulares', 'uneb', 'aquecimento'];
-
-    if (!isVestibular() && paginasVestibular.includes(name)) {
-      name = 'overview';
-    }
-
-    document.querySelectorAll('.page').forEach(page => {
-      page.classList.remove('active');
-    });
-
-    const pagina = document.getElementById('page-' + name);
-    if (pagina) pagina.classList.add('active');
-
-    document.querySelectorAll('.nav').forEach(item => {
-      item.classList.toggle('active', item.dataset.page === name);
-    });
-
-    if (name === 'desempenho') updateMetrics();
-    if (name === 'materias') renderSubjects();
-    if (name === 'biblioteca') renderPdfList();
-    if (name === 'questoes') renderQuestions();
-
-    atualizarMenu();
-    window.scrollTo(0, 0);
-  };
-
-  atualizarMenu();
-  console.log('Acesso ao Esquenta UNEB restaurado.');
-})();
-</script>
-
 </body>
 </html>
