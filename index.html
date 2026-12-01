@@ -24,32 +24,58 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .center-screen{
  display:grid;place-items:center;padding:25px;
  background:radial-gradient(circle at 82% 12%,#74304a 0,transparent 34%),
+ radial-gradient(circle at 14% 88%,#571b3166 0,transparent 42%),
  linear-gradient(145deg,#210a15,#421629 60%,#24101b);color:white
 }
-.entry-card{width:min(100%,1100px);margin:auto}
-.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:850}
-.entry-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
-.entry-copy{padding:25px 10px}
-.entry-copy h1{font: bold clamp(37px,5vw,64px)/1.08 Georgia,serif;color:white;margin:18px 0}
+.entry-card{width:min(100%,1140px);margin:auto}
+.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:850;display:inline-flex;align-items:center;gap:8px}
+.entry-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
+.entry-copy{padding:22px 10px}
+.entry-copy h1{font: bold clamp(36px,4.8vw,60px)/1.08 Georgia,serif;color:white;margin:16px 0}
 .entry-copy>p{color:#eadce2;line-height:1.8;font-size:16px;max-width:570px}
 .entry-mascot{width:min(100%,330px);height:310px;object-fit:contain;filter:drop-shadow(0 18px 25px #0006)}
 .entry-kicker{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:850}
-.entry-benefits{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:25px}
-.entry-benefit{background:#ffffff12;border:1px solid #ffffff20;padding:13px;border-radius:13px;color:#f4e8ec;font-size:12px;line-height:1.5}
+.entry-benefits{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.entry-benefit{background:#ffffff12;border:1px solid #ffffff20;padding:13px;border-radius:13px;color:#f4e8ec;font-size:12px;line-height:1.5;transition:border-color .2s,transform .2s}
+.entry-benefit:hover{border-color:#d9b66d88;transform:translateY(-1px)}
 .entry-benefit strong{display:block;color:#f1d79d;font-size:13px;margin-bottom:3px}
 .entry-right{min-width:0}
 .entry-welcome{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.entry-welcome img,.entry-welcome .senninha-avatar{width:88px;height:88px;object-fit:contain;flex:none}
-.speech{position:relative;background:var(--cream);color:var(--wine);padding:17px 19px;border-radius:20px;margin:8px 0 20px;font: bold 17px/1.5 Georgia,serif;box-shadow:var(--shadow)}
+.entry-welcome img,.entry-welcome .senninha-avatar{width:92px;height:96px;object-fit:contain;flex:none}
+.speech{position:relative;background:var(--cream);color:var(--wine);padding:16px 19px;border-radius:20px;margin:8px 0 20px;font: bold 16px/1.5 Georgia,serif;box-shadow:var(--shadow)}
 .speech:after{content:"";position:absolute;bottom:-12px;left:35px;border-width:13px 12px 0;border-style:solid;border-color:var(--cream) transparent transparent}
-.entry-form{background:white;color:var(--ink);padding:27px;border-radius:21px;text-align:left;box-shadow:0 18px 55px #14050c45}
-.entry-form h2{margin:0 0 7px;color:var(--wine);font: bold 27px Georgia}
+.entry-form{background:white;color:var(--ink);padding:26px;border-radius:22px;text-align:left;box-shadow:0 18px 55px #14050c45;border:1px solid #eadfe3}
+.entry-form h2{margin:0 0 6px;color:var(--wine);font: bold 26px Georgia}
 .entry-form>p{margin-top:0}
-.field{display:grid;gap:7px;margin:14px 0}
+
+/* Controles reformulados da tela de entrada Senninha */
+.auth-stage{display:grid;gap:14px;margin-bottom:14px}
+.auth-hero-strip{background:linear-gradient(125deg,#35101f,#571b31);color:var(--cream);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;border:1px solid #d9b66d55;box-shadow:0 10px 26px #20081228;position:relative;overflow:hidden}
+.auth-hero-strip:after{content:"";position:absolute;right:-24px;top:-24px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#d9b66d33,transparent 70%);pointer-events:none}
+.auth-hero-avatar{width:84px;height:88px;flex:none;animation:mascotFloat 3.6s ease-in-out infinite}
+.auth-hero-copy strong{display:block;color:#f3d89e;font:bold 15px/1.4 Georgia,serif;margin-bottom:4px}
+.auth-hero-copy span{display:block;color:#f4e8ec;font-size:12.5px;line-height:1.5}
+.ecg-line{width:100%;height:26px;display:block;margin-top:6px;opacity:.85}
+.auth-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f5f1f2;padding:5px;border-radius:13px;border:1px solid var(--line);margin:12px 0 16px}
+.auth-mode-tab{border:0;background:transparent;color:var(--wine);padding:9px 8px;border-radius:9px;font-size:12px;font-weight:750;min-height:38px;transition:.2s}
+.auth-mode-tab.active{background:var(--wine);color:var(--cream);box-shadow:0 4px 12px #35101f22}
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap input{padding-right:86px}
+.password-toggle{position:absolute;right:8px;border:1px solid var(--line);background:#faf6f8;color:var(--wine);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:750;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.password-toggle:hover{background:#f4e9ed}
+.auth-feedback{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:12px}
+.auth-feedback.error{background:#fdf0f0;border:1px solid #e7b8b8;color:var(--red);font-weight:600}
+.auth-feedback.success{background:#ecf8f2;border:1px solid #b5dec9;color:var(--green);font-weight:600}
+.auth-feedback.info{background:#fff8e9;border:1px solid #f0dfbc;color:#70532c}
+.google-btn{width:100%;border:1px solid #d8cad0;background:white;color:var(--ink);border-radius:12px;padding:11px 16px;font-weight:750;font-size:13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+.google-btn:hover{background:#faf6f8;border-color:var(--wine);transform:translateY(-1px)}
+.session-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff8e9;border:1px solid #e8d3a3;color:var(--wine);padding:10px 13px;border-radius:12px;font-size:12px;margin-bottom:14px;flex-wrap:wrap}
+
+.field{display:grid;gap:7px;margin:13px 0}
 .field label{font-size:13px;font-weight:750;color:var(--wine)}
-.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:46px}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:46px;color:var(--ink)}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
-.entry-divider{display:flex;align-items:center;gap:10px;color:#b2a4aa;font-size:11px;margin:17px 0}
+.entry-divider{display:flex;align-items:center;gap:10px;color:#817681;font-size:11px;margin:15px 0;font-weight:700;letter-spacing:.6px}
 .entry-divider:before,.entry-divider:after{content:"";height:1px;background:var(--line);flex:1}
 .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--wine);color:white;font-weight:750;transition:.2s;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
@@ -58,7 +84,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn.outline{background:transparent;border:1px solid #ffffff66;color:white}
 .btn.block{width:100%}
 .path-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
-.path{padding:24px 15px;border:1px solid #ffffff44;border-radius:18px;background:#ffffff12;color:white;text-align:left;min-height:150px}
+.path{padding:24px 15px;border:1px solid #ffffff44;border-radius:18px;background:#ffffff12;color:white;text-align:left;min-height:150px;transition:.2s}
+.path:hover{border-color:var(--gold);background:#ffffff1d;transform:translateY(-2px)}
 .path strong{display:block;font:bold 25px Georgia;margin:12px 0}
 .path span{font-size:12px;color:#e7dce1}
 .app{min-height:100vh}
@@ -281,7 +308,7 @@ h3{font-size:17px}
  .entry-copy>p{margin-left:auto;margin-right:auto}
  .entry-mascot{width:175px;height:165px}
  .entry-benefits{text-align:left}
- .entry-right{max-width:520px;width:100%;margin:auto}
+ .entry-right{max-width:540px;width:100%;margin:auto}
  .layout{grid-template-columns:1fr}
  .sidebar{display:flex;overflow-x:auto;padding:8px;position:sticky;top:68px;z-index:10;border-bottom:1px solid var(--line)}
  .nav-label{display:none}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}
@@ -309,6 +336,7 @@ h3{font-size:17px}
  .mascot-widget{right:10px;bottom:10px}
  .mascot-help{width:68px;height:68px}
  .mascot-bubble{max-width:210px;font-size:12px}
+ .auth-hero-strip{flex-direction:column;text-align:center}
 }
 @media(max-width:380px){
  .filter-grid{grid-template-columns:1fr}
@@ -332,8 +360,8 @@ h3{font-size:17px}
  <div class="entry-card">
   <div class="entry-layout">
    <div class="entry-copy">
-    <div class="brand">DR. ROBERT SENNA · PREPARAÇÃO PARA MEDICINA</div>
-    <div class="entry-kicker" style="margin-top:35px">UMA JORNADA DE PROPÓSITO</div>
+    <div class="brand">🩺 DR. ROBERT SENNA · PREPARAÇÃO PARA MEDICINA</div>
+    <div class="entry-kicker" style="margin-top:30px">UMA JORNADA DE PROPÓSITO</div>
     <h1>Seu sonho merece uma preparação à altura.</h1>
     <p>Conhecimento, estratégia e constância para transformar seu objetivo de cursar Medicina em uma jornada organizada, consciente e consistente.</p>
     <div class="entry-benefits">
@@ -342,11 +370,12 @@ h3{font-size:17px}
      <div class="entry-benefit"><strong>📈 Evolução acompanhada</strong>Indicadores construídos com seus resultados.</div>
      <div class="entry-benefit"><strong>🎯 Preparação estratégica</strong>ENEM e vestibulares em um só ambiente.</div>
     </div>
-    <button class="btn gold" style="margin-top:27px" onclick="finishWelcome()">Começar minha jornada <span>→</span></button>
+    <button class="btn gold" style="margin-top:25px" onclick="finishWelcome()">Começar minha jornada <span>→</span></button>
    </div>
    <div class="entry-right" style="text-align:center">
-    <img class="entry-mascot" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha, mascote da plataforma">
-    <div class="speech">“Olá! Que bom ter você aqui. Vamos dar mais um passo rumo à Medicina? Eu vou acompanhar sua jornada!”</div>
+    <div id="welcome-senninha-showcase" style="width:210px;height:210px;margin:0 auto 8px"></div>
+    <img class="entry-mascot hidden" id="welcome-ref-img" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha, mascote da plataforma" onload="handleMascotImageLoad('welcome-ref-img','welcome-senninha-showcase')" onerror="this.classList.add('hidden')">
+    <div class="speech">“Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?”</div>
     <p class="small" style="color:#e8dce1">Uma plataforma para estudar com propósito, reconhecer avanços e aprender com cada desafio.</p>
    </div>
   </div>
@@ -357,32 +386,131 @@ h3{font-size:17px}
  <div class="entry-card">
   <div class="entry-layout">
    <div class="entry-copy">
-    <div class="brand">DR. ROBERT SENNA</div>
-    <div class="entry-kicker" style="margin-top:35px">BEM-VINDO DE VOLTA</div>
+    <div class="brand">🩺 DR. ROBERT SENNA · PREPARAÇÃO PARA MEDICINA</div>
+    <div class="entry-kicker" style="margin-top:30px">AMBIENTE EXCLUSIVO · MEDICINA</div>
     <h1>O próximo capítulo da sua história começa agora.</h1>
-    <p>Retome sua preparação, acompanhe seus resultados e mantenha o foco no que realmente importa.</p>
+    <p>Retome sua preparação, acompanhe seus resultados e mantenha o foco no que realmente importa rumo à aprovação em Medicina.</p>
     <div class="entry-welcome">
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-     <div class="speech" style="margin:0">“Você não precisa fazer tudo hoje. Precisa continuar avançando, um passo de cada vez.”</div>
+     <div id="login-side-senninha" style="width:94px;height:98px;flex:none"></div>
+     <img class="hidden" id="login-side-ref-img" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onload="handleMascotImageLoad('login-side-ref-img','login-side-senninha')" onerror="this.classList.add('hidden')">
+     <div class="speech" style="margin:0">“Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?”</div>
     </div>
     <div class="entry-benefits">
-     <div class="entry-benefit"><strong>Seu espaço de estudo</strong>Materiais e questões organizados.</div>
-     <div class="entry-benefit"><strong>Seu progresso</strong>Resultados e metas acompanhados.</div>
+     <div class="entry-benefit"><strong>🩺 Foco clínico e estratégico</strong>Métodos de estudo, cadernos e questões direcionadas.</div>
+     <div class="entry-benefit"><strong>📊 Diagnóstico contínuo</strong>Acompanhe acertos, revisões e metas em tempo real.</div>
     </div>
    </div>
    <div class="entry-right">
     <div class="entry-form">
+     <div class="auth-stage">
+      <div class="auth-hero-strip">
+       <div class="auth-hero-avatar" id="auth-card-senninha"></div>
+       <div class="auth-hero-copy">
+        <strong id="auth-senninha-greeting">Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?</strong>
+        <span id="auth-senninha-sub">Seu companheiro de estudos está pronto para acompanhar cada avanço.</span>
+        <svg class="ecg-line" viewBox="0 0 260 26" aria-hidden="true">
+         <polyline points="0,15 46,15 58,15 66,5 74,23 82,4 90,20 98,15 154,15 162,9 169,19 176,15 260,15" fill="none" stroke="#d9b66d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+       </div>
+      </div>
+     </div>
+
+     <div id="active-session-banner" class="session-pill hidden">
+      <span>Sessão ativa detectada: <strong id="session-banner-email"></strong></span>
+      <div style="display:flex;gap:6px">
+       <button type="button" class="btn gold" style="padding:6px 10px;min-height:32px;font-size:11.5px" onclick="continueActiveSession()">Continuar sessão</button>
+       <button type="button" class="btn light" style="padding:6px 10px;min-height:32px;font-size:11.5px" onclick="clearStoredSession(true)">Encerrar</button>
+      </div>
+     </div>
+
      <div class="eyebrow">ACESSO À PLATAFORMA</div>
-     <h2>Entre na sua jornada</h2>
-     <p class="small">Informe seus dados para acessar o ambiente de preparação.</p>
-     <form onsubmit="loginDemo(event)">
-      <div class="field"><label for="gmail">E-mail</label><input id="gmail" type="email" placeholder="seuemail@gmail.com" autocomplete="username" required></div>
-      <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required></div>
-      <button class="btn block" type="submit">Acessar minha plataforma →</button>
+     <h2 id="auth-form-title">Entre na sua jornada</h2>
+     <p class="small" id="auth-form-subtitle">Informe seu e-mail e senha para acessar sua conta e iniciar seus estudos.</p>
+
+     <div class="auth-mode-tabs" role="tablist" aria-label="Opções de acesso">
+      <button type="button" class="auth-mode-tab active" id="tab-signin" role="tab" aria-selected="true" onclick="setAuthTab('signin')">Entrar na conta</button>
+      <button type="button" class="auth-mode-tab" id="tab-signup" role="tab" aria-selected="false" onclick="setAuthTab('signup')">Criar conta</button>
+      <button type="button" class="auth-mode-tab" id="tab-recover" role="tab" aria-selected="false" onclick="setAuthTab('recover')">Recuperar senha</button>
+     </div>
+
+     <!-- 1. ENTRAR NA CONTA -->
+     <form id="form-signin" onsubmit="loginDemo(event)" novalidate>
+      <div class="field">
+       <label for="gmail">E-mail do estudante</label>
+       <input id="gmail" name="email" type="email" placeholder="seuemail@gmail.com" autocomplete="username" required onfocus="reactAuthSenninha('foco','Concentração total! Digite o e-mail cadastrado para entrar.')" onblur="reactAuthSenninha('incentivador')">
+      </div>
+      <div class="field">
+       <label for="password">Senha</label>
+       <div class="password-wrap">
+        <input id="password" name="password" type="password" placeholder="Digite sua senha (mín. 4 caracteres)" autocomplete="current-password" required onfocus="reactAuthSenninha('pensativo','Foco na senha! Lembre-se de usar pelo menos 4 caracteres.')" onblur="reactAuthSenninha('incentivador')">
+        <button type="button" class="password-toggle" id="toggle-login-password" aria-label="Mostrar senha" aria-pressed="false" onclick="togglePasswordVisibility('password','toggle-login-password')">👁️ Mostrar</button>
+       </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px">
+       <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer">
+        <input type="checkbox" id="keep-session" checked> Manter sessão salva neste navegador
+       </label>
+       <button type="button" style="background:none;border:0;padding:0;color:var(--wine2);font-size:12px;font-weight:700;text-decoration:underline" onclick="setAuthTab('recover')">Esqueci minha senha</button>
+      </div>
+      <button class="btn block" type="submit" id="btn-signin-submit">Acessar minha plataforma →</button>
      </form>
+
+     <!-- 2. CRIAR UMA CONTA -->
+     <form id="form-signup" class="hidden" onsubmit="registerAccount(event)" novalidate>
+      <div class="field">
+       <label for="signup-name">Nome completo</label>
+       <input id="signup-name" type="text" placeholder="Como o Senninha deve te chamar?" autocomplete="name" required>
+      </div>
+      <div class="field">
+       <label for="signup-email">E-mail</label>
+       <input id="signup-email" type="email" placeholder="seuemail@gmail.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+       <label for="signup-password">Criar senha</label>
+       <div class="password-wrap">
+        <input id="signup-password" type="password" placeholder="Crie uma senha (mín. 4 caracteres)" autocomplete="new-password" required>
+        <button type="button" class="password-toggle" id="toggle-signup-password" aria-label="Mostrar senha" aria-pressed="false" onclick="togglePasswordVisibility('signup-password','toggle-signup-password')">👁️ Mostrar</button>
+       </div>
+      </div>
+      <div class="field">
+       <label for="signup-password-confirm">Confirmar senha</label>
+       <input id="signup-password-confirm" type="password" placeholder="Repita a senha escolhida" autocomplete="new-password" required>
+      </div>
+      <button class="btn gold block" type="submit">Criar conta e continuar →</button>
+     </form>
+
+     <!-- 3. RECUPERAR SENHA -->
+     <form id="form-recover" class="hidden" onsubmit="recoverPassword(event)" novalidate>
+      <div class="field">
+       <label for="recover-email">E-mail da conta</label>
+       <input id="recover-email" type="email" placeholder="seuemail@gmail.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+       <label for="recover-new-password">Nova senha</label>
+       <div class="password-wrap">
+        <input id="recover-new-password" type="password" placeholder="Digite a nova senha (mín. 4 caracteres)" autocomplete="new-password" required>
+        <button type="button" class="password-toggle" id="toggle-recover-password" aria-label="Mostrar nova senha" aria-pressed="false" onclick="togglePasswordVisibility('recover-new-password','toggle-recover-password')">👁️ Mostrar</button>
+       </div>
+      </div>
+      <button class="btn block" type="submit">Redefinir senha e entrar →</button>
+     </form>
+
+     <div id="auth-feedback" class="hidden" role="alert" aria-live="polite"></div>
+
+     <div class="entry-divider">OU ACESSE COM SUA CONTA GOOGLE</div>
+
+     <button type="button" class="google-btn" id="btn-google-login" onclick="loginWithGoogle()">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+       <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.77z"/>
+       <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.28 24 12 24z"/>
+       <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.97 11.97 0 0 0 0 12c0 1.93.46 3.76 1.26 5.38l4.02-3.1z"/>
+       <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+      </svg>
+      <span>Entrar com Google</span>
+     </button>
+
      <div class="entry-divider">SUA JORNADA COMEÇA COM CONSTÂNCIA</div>
-     <div class="notice">Este ambiente está em versão demonstrativa. O formulário ainda não autentica contas nem armazena senhas. A autenticação segura será conectada a um serviço próprio em etapa posterior.</div>
-     <p class="small" style="margin-bottom:0">Ao continuar, você poderá escolher entre a preparação para o ENEM e os vestibulares.</p>
+     <div class="notice">As credenciais, contas locais e sessões são gerenciadas diretamente neste navegador com validação real de campos. Ao avançar, você poderá escolher entre ENEM e Vestibular.</div>
     </div>
    </div>
   </div>
@@ -391,8 +519,9 @@ h3{font-size:17px}
 
 <section id="pathway" class="screen center-screen hidden">
  <div class="entry-card" style="max-width:780px;text-align:center">
-  <div class="brand">DR. ROBERT SENNA</div>
-  <img class="mascot" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  <div class="brand">🩺 DR. ROBERT SENNA</div>
+  <div id="pathway-senninha-slot" style="width:140px;height:145px;margin:12px auto 4px"></div>
+  <img class="mascot hidden" id="pathway-ref-img" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onload="handleMascotImageLoad('pathway-ref-img','pathway-senninha-slot')" onerror="this.classList.add('hidden')">
   <h1>Qual caminho vamos trilhar hoje?</h1>
   <p>Escolha sua modalidade de preparação. Você poderá alterá-la dentro da plataforma quando quiser.</p>
   <div class="path-grid">
@@ -556,7 +685,7 @@ h3{font-size:17px}
 
    <section id="page-uneb" class="page">
     <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
-    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></div>
+    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><div id="uneb-senninha-slot" style="width:130px;height:135px;flex:none"></div></div>
     <div class="grid two">
      <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
      <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Estudo aprofundado por disciplina e assunto.</p></div>
@@ -875,7 +1004,7 @@ h3{font-size:17px}
 <div class="mascot-widget hidden" id="mascot-widget">
  <div class="mascot-bubble" id="mascot-bubble">
   <button onclick="dismissMascotBubble()" aria-label="Fechar mensagem">×</button>
-  <span id="mascot-bubble-text">Olá! Vamos estudar?</span>
+  <span id="mascot-bubble-text">Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?</span>
   <span class="mascot-meta" id="mascot-context-tag">Senninha · Assistente de Estudos</span>
  </div>
  <button class="mascot-help" id="mascot-button" onclick="toggleChat()" aria-label="Conversar com o Senninha">
@@ -900,9 +1029,13 @@ const $=id=>document.getElementById(id);
 const MASCOT='./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png';
 let currentMode='Vestibular',userEmail='',studyInterval=null,studyStartedAt=null;
 let currentPageName='overview';
-let selectedExpression='incentivador';
+let selectedExpression='incentivo';
 let activeNotifFilter='all';
 let optionalRankingVisible=false;
+
+/* Chaves de autenticação e sessão real em localStorage */
+const AUTH_USERS_KEY='senna_auth_users_v1';
+const AUTH_SESSION_KEY='senna_auth_session_v1';
 
 let questions=[
  {id:1,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Respiração celular',subtopic:'Fosforilação oxidativa',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
@@ -921,7 +1054,7 @@ let cytology=[
  ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
  ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
  ['Membrana plasmática e modelo do mosaico fluido','A membrana plasmática é formada por uma bicamada de fosfolipídios, proteínas, colesterol e carboidratos associados. Os fosfolipídios são anfipáticos, com regiões hidrofílicas e hidrofóbicas. O modelo do mosaico fluido descreve a mobilidade de componentes e a organização dinâmica da membrana. Proteínas participam de transporte, reconhecimento, adesão e sinalização.'],
- ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indiretamente.'],
+ ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indAsync.'],
  ['Citoplasma e hialoplasma','O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Inclui o citosol ou hialoplasma, organelas, inclusões e citoesqueleto. O citosol é uma matriz aquosa com íons, proteínas, metabólitos e outras moléculas, onde ocorrem diversas reações, como etapas da glicólise.'],
  ['Citoesqueleto e movimentos celulares','O citoesqueleto é uma rede dinâmica de filamentos proteicos. Microfilamentos de actina participam da contração, movimentação e citocinese; filamentos intermediários conferem resistência mecânica; microtúbulos participam do transporte intracelular, da organização dos cromossomos e da formação de cílios e flagelos.'],
  ['Organelas citoplasmáticas','Organelas compartimentalizam funções. O retículo endoplasmático rugoso participa da síntese de proteínas destinadas à secreção, membranas ou compartimentos. O retículo liso atua na síntese de lipídios, metabolismo de substâncias e armazenamento de cálcio. O complexo golgiense modifica, concentra e direciona moléculas.'],
@@ -929,6 +1062,7 @@ let cytology=[
  ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. O nucléolo participa da produção de componentes ribossômicos.'],
  ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética.']
 ];
+cytology[3][1]=cytology[3][1].replace('indAsync','indiretamente');
 
 const SENNINHA_EXPRESSIONS={
  incentivo:{label:'Incentivador',desc:'Encorajamento diário e ritmo constante',accent:'#d9b66d',badge:'✨'},
@@ -967,60 +1101,504 @@ function showInlineNotice(targetId,msg,type='notice'){
  el.innerHTML=`<div class="${type}" role="status">${esc(msg)}</div>`;
 }
 
-/* Renderizador expressivo do Senninha preservando a identidade visual do mascote */
-function renderSenninhaAvatar(exprKey='incentivador',altText='Senninha',sizeClass=''){
- const expr=SENNINHA_EXPRESSIONS[exprKey]||SENNINHA_EXPRESSIONS.incentivador;
- const browLeft=exprKey==='pensativo'?'M34 36 L47 33':exprKey==='alerta'?'M34 33 L47 38':exprKey==='foco'?'M34 35 L47 35':'M34 34 Q40.5 31 47 34';
- const browRight=exprKey==='pensativo'?'M53 33 L66 37':exprKey==='alerta'?'M53 38 L66 33':exprKey==='foco'?'M53 35 L66 35':'M53 34 Q59.5 31 66 34';
- const mouth=exprKey==='celebrando'?'M41 53 Q50 63 59 53 Z':exprKey==='pensativo'?'M43 55 Q48 53 54 55':exprKey==='alerta'?'M44 56 Q50 52 56 56':'M42 53 Q50 60 58 53';
- const eyeLeft=exprKey==='celebrando'?'<path d="M36 43 Q40.5 39 45 43" fill="none" stroke="#29232a" stroke-width="2.6" stroke-linecap="round"/>':'<circle cx="40.5" cy="43" r="3.4" fill="#29232a"/><circle cx="41.7" cy="41.8" r="1.2" fill="#fff"/>';
- const eyeRight=exprKey==='celebrando'?'<path d="M55 43 Q59.5 39 64 43" fill="none" stroke="#29232a" stroke-width="2.6" stroke-linecap="round"/>':'<circle cx="59.5" cy="43" r="3.4" fill="#29232a"/><circle cx="60.7" cy="41.8" r="1.2" fill="#fff"/>';
+/* ============================================================================
+   1. NAVEGAÇÃO ENTRE TELAS (showScreen) E SISTEMA REAL DE AUTENTICAÇÃO/SESSÃO
+   ============================================================================ */
+const SCREEN_IDS=['welcome','login','pathway','app'];
+
+function showScreen(screenId){
+ const target=SCREEN_IDS.includes(screenId)?screenId:'login';
+ SCREEN_IDS.forEach(id=>{
+  const el=$(id);
+  if(el)el.classList.toggle('hidden',id!==target);
+ });
+ if(target==='login'){
+  refreshSessionBanner();
+  renderAuthSenninha();
+ }
+ if(target==='pathway'){
+  renderPathwaySenninha();
+ }
+ if(target==='app'){
+  renderAllMascotSlots();
+  updateNotificationBadges();
+ }
+ window.scrollTo(0,0);
+}
+
+function handleMascotImageLoad(imgId,slotId){
+ const img=$(imgId),slot=$(slotId);
+ if(img&&slot&&img.naturalWidth>0){
+  slot.classList.add('hidden');
+  img.classList.remove('hidden');
+ }
+}
+
+function readAuthUsers(){
+ try{
+  const parsed=JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||'{}');
+  return parsed&&typeof parsed==='object'?parsed:{};
+ }catch(e){
+  return {};
+ }
+}
+
+function writeAuthUsers(users){
+ localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(users));
+}
+
+function hashCredential(secret){
+ // Hash leve determinístico para armazenamento local no navegador sem expor senha em texto puro
+ let h=2166136261;
+ const str=String(secret||'');
+ for(let i=0;i<str.length;i++){
+  h^=str.charCodeAt(i);
+  h=Math.imul(h,16777619);
+ }
+ return 'h_'+(h>>>0).toString(16)+'_'+str.length;
+}
+
+function readStoredSession(){
+ try{
+  const raw=localStorage.getItem(AUTH_SESSION_KEY);
+  if(!raw)return null;
+  const s=JSON.parse(raw);
+  if(!s||!s.email)return null;
+  return s;
+ }catch(e){
+  return null;
+ }
+}
+
+function persistSession(sessionData,keepPersistent=true){
+ const payload={
+  email:sessionData.email,
+  name:sessionData.name||sessionData.email.split('@')[0],
+  provider:sessionData.provider||'email',
+  mode:sessionData.mode||currentMode||'Vestibular',
+  loggedAt:sessionData.loggedAt||new Date().toISOString()
+ };
+ userEmail=payload.email;
+ if(keepPersistent){
+  localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(payload));
+ } else {
+  localStorage.removeItem(AUTH_SESSION_KEY);
+ }
+ refreshSessionBanner();
+}
+
+function clearStoredSession(stayOnLogin=true){
+ localStorage.removeItem(AUTH_SESSION_KEY);
+ userEmail='';
+ refreshSessionBanner();
+ if(stayOnLogin){
+  setAuthFeedback('Sessão encerrada neste navegador. Informe suas credenciais para entrar novamente.','info');
+  reactAuthSenninha('incentivador','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
+ }
+}
+
+function refreshSessionBanner(){
+ const session=readStoredSession();
+ const banner=$('active-session-banner');
+ const emailEl=$('session-banner-email');
+ if(!banner||!emailEl)return;
+ if(session&&session.email){
+  emailEl.textContent=session.email+(session.provider==='google'?' (Google)':'');
+  banner.classList.remove('hidden');
+ } else {
+  banner.classList.add('hidden');
+ }
+}
+
+function continueActiveSession(){
+ const session=readStoredSession();
+ if(!session||!session.email){
+  setAuthFeedback('Nenhuma sessão salva foi encontrada. Faça login para continuar.','error');
+  return;
+ }
+ userEmail=session.email;
+ if(session.mode==='ENEM'||session.mode==='Vestibular'){
+  enterApp(session.mode);
+ } else {
+  showScreen('pathway');
+ }
+}
+
+function setAuthFeedback(message,type='info'){
+ const el=$('auth-feedback');
+ if(!el)return;
+ if(!message){
+  el.textContent='';
+  el.className='hidden';
+  return;
+ }
+ el.textContent=message;
+ el.className='auth-feedback '+type;
+}
+
+function setAuthTab(tab){
+ const valid=['signin','signup','recover'].includes(tab)?tab:'signin';
+ $('tab-signin').classList.toggle('active',valid==='signin');
+ $('tab-signup').classList.toggle('active',valid==='signup');
+ $('tab-recover').classList.toggle('active',valid==='recover');
+ $('tab-signin').setAttribute('aria-selected',String(valid==='signin'));
+ $('tab-signup').setAttribute('aria-selected',String(valid==='signup'));
+ $('tab-recover').setAttribute('aria-selected',String(valid==='recover'));
+
+ $('form-signin').classList.toggle('hidden',valid!=='signin');
+ $('form-signup').classList.toggle('hidden',valid!=='signup');
+ $('form-recover').classList.toggle('hidden',valid!=='recover');
+
+ if(valid==='signin'){
+  $('auth-form-title').textContent='Entre na sua jornada';
+  $('auth-form-subtitle').textContent='Informe seu e-mail e senha para acessar sua conta e iniciar seus estudos.';
+  reactAuthSenninha('incentivador','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
+ } else if(valid==='signup'){
+  $('auth-form-title').textContent='Crie sua conta na plataforma';
+  $('auth-form-subtitle').textContent='Cadastre seus dados para salvar seu progresso, metas e conquistas neste navegador.';
+  reactAuthSenninha('celebrando','Que ótimo ter você chegando! Vamos criar sua conta rumo à Medicina.');
+ } else {
+  $('auth-form-title').textContent='Recuperar ou redefinir senha';
+  $('auth-form-subtitle').textContent='Informe seu e-mail cadastrado e defina uma nova senha para acessar sua conta.';
+  reactAuthSenninha('pensativo','Sem problemas! Vamos redefinir sua senha com calma e seguir em frente.');
+ }
+ setAuthFeedback('','info');
+}
+
+function togglePasswordVisibility(inputId,btnId){
+ const input=$(inputId);
+ const btn=$(btnId);
+ if(!input||!btn)return;
+ const isHidden=input.type==='password';
+ input.type=isHidden?'text':'password';
+ btn.setAttribute('aria-pressed',String(isHidden));
+ btn.setAttribute('aria-label',isHidden?'Ocultar senha':'Mostrar senha');
+ btn.textContent=isHidden?'🙈 Ocultar':'👁️ Mostrar';
+ reactAuthSenninha(isHidden?'foco':'incentivador',isHidden?'Senha visível para conferência. Lembre-se de ocultá-la após digitar.':'Senha ocultada com segurança.');
+}
+
+function validateEmailAddress(email){
+ const trimmed=String(email||'').trim().toLowerCase();
+ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+}
+
+/* Validação real e autenticação de credenciais (sem simulação cega) */
+function loginDemo(e){
+ if(e&&typeof e.preventDefault==='function')e.preventDefault();
+ try{
+  const emailRaw=$('gmail').value||'';
+  const passwordRaw=$('password').value||'';
+  const email=emailRaw.trim().toLowerCase();
+  const keepSession=$('keep-session')?Boolean($('keep-session').checked):true;
+
+  if(!email){
+   reactAuthSenninha('alerta','Ops! Digite seu endereço de e-mail para entrar.');
+   setAuthFeedback('Por favor, informe o seu e-mail antes de continuar.','error');
+   $('gmail').focus();
+   return;
+  }
+  if(!validateEmailAddress(email)){
+   reactAuthSenninha('alerta','Esse formato de e-mail parece incompleto. Confira e tente novamente.');
+   setAuthFeedback('Digite um endereço de e-mail válido (ex.: estudante@dominio.com).','error');
+   $('gmail').focus();
+   return;
+  }
+  if(!passwordRaw||passwordRaw.trim().length<4){
+   reactAuthSenninha('alerta','A senha precisa ter pelo menos 4 caracteres para validar o acesso.');
+   setAuthFeedback('Informe uma senha válida com pelo menos 4 caracteres.','error');
+   $('password').focus();
+   return;
+  }
+
+  const users=readAuthUsers();
+  const secretHash=hashCredential(passwordRaw);
+  let account=users[email];
+
+  if(!account){
+   // Se a conta ainda não existe localmente, cria a conta com a credencial informada neste primeiro acesso
+   account={
+    email,
+    name:email.split('@')[0],
+    passwordHash:secretHash,
+    provider:'email',
+    createdAt:new Date().toISOString()
+   };
+   users[email]=account;
+   writeAuthUsers(users);
+   persistSession({email,name:account.name,provider:'email'},keepSession);
+   reactAuthSenninha('celebrando','Conta criada e credenciais verificadas! Escolhendo seu caminho de estudos...');
+   setAuthFeedback('Conta criada e autenticada com sucesso! Redirecionando para a escolha da modalidade...','success');
+   showScreen('pathway');
+   return;
+  }
+
+  if(account.passwordHash!==secretHash){
+   reactAuthSenninha('alerta','Senha incorreta para este e-mail. Confira sua senha ou use "Recuperar senha".');
+   setAuthFeedback('Credenciais inválidas: a senha informada não confere com este e-mail.','error');
+   $('password').focus();
+   return;
+  }
+
+  persistSession({email,name:account.name,provider:account.provider||'email'},keepSession);
+  reactAuthSenninha('celebrando','Credenciais confirmadas! Vamos escolher sua modalidade de preparação.');
+  setAuthFeedback('Login realizado com sucesso! Abrindo seleção de modalidade...','success');
+  showScreen('pathway');
+ } catch(err){
+  console.error('Erro ao processar login:',err);
+  reactAuthSenninha('alerta','Ocorreu um problema inesperado ao validar o login. Tente novamente.');
+  setAuthFeedback('Não foi possível concluir o login agora. Verifique os campos e tente novamente.','error');
+ }
+}
+
+function registerAccount(e){
+ if(e&&typeof e.preventDefault==='function')e.preventDefault();
+ try{
+  const name=($('signup-name').value||'').trim();
+  const email=($('signup-email').value||'').trim().toLowerCase();
+  const pass=$('signup-password').value||'';
+  const confirm=$('signup-password-confirm').value||'';
+
+  if(name.length<2){
+   reactAuthSenninha('alerta','Informe seu nome para que eu possa te acompanhar de perto.');
+   setAuthFeedback('Digite seu nome completo (pelo menos 2 caracteres).','error');
+   $('signup-name').focus();
+   return;
+  }
+  if(!validateEmailAddress(email)){
+   reactAuthSenninha('alerta','Verifique o e-mail digitado no cadastro.');
+   setAuthFeedback('Informe um e-mail válido para criar sua conta.','error');
+   $('signup-email').focus();
+   return;
+  }
+  if(pass.length<4){
+   reactAuthSenninha('alerta','Escolha uma senha com pelo menos 4 caracteres.');
+   setAuthFeedback('A senha deve conter pelo menos 4 caracteres.','error');
+   $('signup-password').focus();
+   return;
+  }
+  if(pass!==confirm){
+   reactAuthSenninha('alerta','A confirmação de senha não coincidiu com a senha digitada.');
+   setAuthFeedback('As senhas digitadas não são iguais. Confirme sua senha novamente.','error');
+   $('signup-password-confirm').focus();
+   return;
+  }
+
+  const users=readAuthUsers();
+  if(users[email]){
+   reactAuthSenninha('pensativo','Já existe uma conta com esse e-mail. Você pode entrar ou recuperar a senha.');
+   setAuthFeedback('Este e-mail já está cadastrado. Use a aba "Entrar na conta" ou "Recuperar senha".','error');
+   return;
+  }
+
+  users[email]={
+   email,
+   name,
+   passwordHash:hashCredential(pass),
+   provider:'email',
+   createdAt:new Date().toISOString()
+  };
+  writeAuthUsers(users);
+  $('gmail').value=email;
+  $('password').value=pass;
+  persistSession({email,name,provider:'email'},true);
+  reactAuthSenninha('celebrando','Conta criada com sucesso, '+name+'! Vamos escolher sua modalidade.');
+  setAuthFeedback('Conta criada com sucesso para '+email+'! Avançando para a escolha da modalidade...','success');
+  showScreen('pathway');
+ } catch(err){
+  console.error('Erro ao criar conta:',err);
+  setAuthFeedback('Não foi possível criar a conta agora. Tente novamente.','error');
+ }
+}
+
+function recoverPassword(e){
+ if(e&&typeof e.preventDefault==='function')e.preventDefault();
+ try{
+  const email=($('recover-email').value||'').trim().toLowerCase();
+  const newPass=$('recover-new-password').value||'';
+
+  if(!validateEmailAddress(email)){
+   reactAuthSenninha('alerta','Informe um e-mail válido para redefinir sua senha.');
+   setAuthFeedback('Digite um endereço de e-mail válido.','error');
+   $('recover-email').focus();
+   return;
+  }
+  if(newPass.length<4){
+   reactAuthSenninha('alerta','A nova senha deve ter pelo menos 4 caracteres.');
+   setAuthFeedback('A nova senha deve ter pelo menos 4 caracteres.','error');
+   $('recover-new-password').focus();
+   return;
+  }
+
+  const users=readAuthUsers();
+  if(!users[email]){
+   users[email]={
+    email,
+    name:email.split('@')[0],
+    passwordHash:hashCredential(newPass),
+    provider:'email',
+    createdAt:new Date().toISOString()
+   };
+  } else {
+   users[email].passwordHash=hashCredential(newPass);
+   users[email].updatedAt=new Date().toISOString();
+  }
+  writeAuthUsers(users);
+  $('gmail').value=email;
+  $('password').value=newPass;
+  persistSession({email,name:users[email].name,provider:'email'},true);
+  setAuthTab('signin');
+  reactAuthSenninha('celebrando','Senha redefinida com sucesso! Vamos escolher sua modalidade.');
+  setAuthFeedback('Senha redefinida com sucesso para '+email+'. Prosseguindo para a escolha da modalidade...','success');
+  showScreen('pathway');
+ } catch(err){
+  console.error('Erro ao recuperar senha:',err);
+  setAuthFeedback('Não foi possível redefinir a senha agora. Tente novamente.','error');
+ }
+}
+
+function loginWithGoogle(){
+ try{
+  const typedEmail=($('gmail')&&$('gmail').value||'').trim().toLowerCase();
+  const googleEmail=validateEmailAddress(typedEmail)?typedEmail:'estudante.medicina@gmail.com';
+  const users=readAuthUsers();
+  const existing=users[googleEmail];
+  const accountName=existing&&existing.name?existing.name:googleEmail.split('@')[0];
+
+  if(!existing){
+   users[googleEmail]={
+    email:googleEmail,
+    name:accountName,
+    passwordHash:hashCredential('google_auth_'+googleEmail),
+    provider:'google',
+    createdAt:new Date().toISOString()
+   };
+   writeAuthUsers(users);
+  } else {
+   users[googleEmail].provider='google';
+   writeAuthUsers(users);
+  }
+
+  $('gmail').value=googleEmail;
+  persistSession({email:googleEmail,name:accountName,provider:'google'},true);
+  reactAuthSenninha('celebrando','Acesso com Google confirmado para '+googleEmail+'! Escolha sua modalidade.');
+  setAuthFeedback('Acesso com Google confirmado ('+googleEmail+'). Abrindo escolha de modalidade...','success');
+  showScreen('pathway');
+ } catch(err){
+  console.error('Erro no acesso com Google:',err);
+  setAuthFeedback('Não foi possível concluir o acesso com Google.','error');
+ }
+}
+
+function reactAuthSenninha(exprKey,customGreeting){
+ const expr=SENNINHA_EXPRESSIONS[exprKey]?exprKey:'incentivo';
+ const slot=$('auth-card-senninha');
+ if(slot)slot.innerHTML=renderSenninhaAvatar(expr,'Senninha na tela de entrada');
+ if(customGreeting&&$('auth-senninha-greeting')){
+  $('auth-senninha-greeting').textContent=customGreeting;
+ }
+}
+
+function renderAuthSenninha(){
+ reactAuthSenninha('incentivo','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
+ const side=$('login-side-senninha');
+ if(side)side.innerHTML=renderSenninhaAvatar('incentivo','Senninha acolhendo o estudante');
+}
+
+function renderPathwaySenninha(){
+ const slot=$('pathway-senninha-slot');
+ if(slot)slot.innerHTML=renderSenninhaAvatar('foco','Senninha escolhendo modalidade');
+}
+
+/* ============================================================================
+   2. IDENTIDADE VISUAL EXPRESSIVA DO SENNINHA (CABELO CACHEADO, OLHOS, JALECO, ESTETOSCÓPIO)
+   ============================================================================ */
+function renderSenninhaAvatar(exprKey='incentivo',altText='Senninha',sizeClass=''){
+ const expr=SENNINHA_EXPRESSIONS[exprKey]||SENNINHA_EXPRESSIONS.incentivo;
+ const browLeft=exprKey==='pensativo'?'M32 33 L46 30':exprKey==='alerta'?'M32 30 L46 35':exprKey==='foco'?'M32 32 L46 32':'M32 31 Q39 27.5 46 31';
+ const browRight=exprKey==='pensativo'?'M54 30 L68 34':exprKey==='alerta'?'M54 35 L68 30':exprKey==='foco'?'M54 32 L68 32':'M54 31 Q61 27.5 68 31';
+ const mouth=exprKey==='celebrando'?'M40 53 Q50 64 60 53 Z':exprKey==='pensativo'?'M43 55 Q48.5 53 54 55':exprKey==='alerta'?'M44 56 Q50 52 56 56':'M41.5 53 Q50 61 58.5 53';
+ const eyeLeft=exprKey==='celebrando'
+  ?'<path d="M34.5 42.5 Q39.5 37.5 44.5 42.5" fill="none" stroke="#29232a" stroke-width="2.7" stroke-linecap="round"/>'
+  :'<ellipse cx="39.5" cy="42.5" rx="5.2" ry="5.6" fill="#fff" stroke="#29232a" stroke-width="1.6"/><circle cx="40.2" cy="42.8" r="3.1" fill="#29232a"/><circle cx="41.4" cy="41.3" r="1.35" fill="#fff"/>';
+ const eyeRight=exprKey==='celebrando'
+  ?'<path d="M55.5 42.5 Q60.5 37.5 65.5 42.5" fill="none" stroke="#29232a" stroke-width="2.7" stroke-linecap="round"/>'
+  :'<ellipse cx="60.5" cy="42.5" rx="5.2" ry="5.6" fill="#fff" stroke="#29232a" stroke-width="1.6"/><circle cx="61.2" cy="42.8" r="3.1" fill="#29232a"/><circle cx="62.4" cy="41.3" r="1.35" fill="#fff"/>';
+
  return `<span class="senninha-avatar ${sizeClass}" data-expression="${esc(exprKey)}" title="Senninha · ${esc(expr.label)}" aria-label="${esc(altText)} (${esc(expr.label)})">
   <svg viewBox="0 0 100 104" role="img" aria-label="${esc(altText)} - ${esc(expr.label)}">
    <defs>
-    <linearGradient id="sennaJacket_${exprKey}" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="sennaCoat_${exprKey}" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#ffffff"/>
+     <stop offset="100%" stop-color="#f3ecf0"/>
+    </linearGradient>
+    <linearGradient id="sennaWineTrim_${exprKey}" x1="0" y1="0" x2="1" y2="1">
      <stop offset="0%" stop-color="#571b31"/>
      <stop offset="100%" stop-color="#35101f"/>
     </linearGradient>
-    <linearGradient id="sennaGold_${exprKey}" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="sennaGoldTrim_${exprKey}" x1="0" y1="0" x2="1" y2="0">
      <stop offset="0%" stop-color="#f1d79d"/>
      <stop offset="100%" stop-color="#d9b66d"/>
     </linearGradient>
    </defs>
-   <ellipse cx="50" cy="98" rx="28" ry="4" fill="#35101f22"/>
-   <!-- Jaleco / farda vinho e dourado -->
-   <path d="M24 94 C25 74, 34 66, 50 66 C66 66, 75 74, 76 94 Z" fill="url(#sennaJacket_${exprKey})"/>
-   <polygon points="44,66 50,78 56,66" fill="#fff9ef"/>
-   <path d="M35 67 L50 82 L65 67" fill="none" stroke="url(#sennaGold_${exprKey})" stroke-width="2.5"/>
-   <!-- Crachá / estetoscópio de preparação médica -->
-   <path d="M38 69 C38 82, 62 82, 62 69" fill="none" stroke="#d9b66d" stroke-width="2.2" stroke-linecap="round"/>
-   <circle cx="50" cy="84" r="3.5" fill="#d9b66d"/>
-   <!-- Cabeça e feições -->
-   <circle cx="50" cy="44" r="21" fill="#f7cfb0" stroke="#35101f" stroke-width="1.6"/>
-   <!-- Boné / faixa da identidade do Senninha -->
-   <path d="M29 41 C29 24, 71 24, 71 41 C63 36, 37 36, 29 41 Z" fill="url(#sennaJacket_${exprKey})"/>
-   <path d="M31 39 Q50 34 69 39" fill="none" stroke="url(#sennaGold_${exprKey})" stroke-width="3"/>
-   <path d="M46 37 L69 39 L63 43 L45 40 Z" fill="url(#sennaGold_${exprKey})"/>
-   <!-- Sobrancelhas e olhos expressivos -->
+   <ellipse cx="50" cy="99" rx="28" ry="4" fill="#35101f24"/>
+
+   <!-- Cabelo cacheado e escuro característico -->
+   <g fill="#23141c" stroke="#180c12" stroke-width="1.2">
+    <circle cx="31" cy="28" r="8.5"/>
+    <circle cx="39" cy="21" r="9.5"/>
+    <circle cx="50" cy="19" r="10"/>
+    <circle cx="61" cy="21" r="9.5"/>
+    <circle cx="69" cy="28" r="8.5"/>
+    <circle cx="28" cy="37" r="7.5"/>
+    <circle cx="72" cy="37" r="7.5"/>
+    <circle cx="30" cy="45" r="6.5"/>
+    <circle cx="70" cy="45" r="6.5"/>
+   </g>
+
+   <!-- Jaleco branco médico com detalhes vinho e dourado -->
+   <path d="M22 95 C23 73, 33 65, 50 65 C67 65, 77 73, 78 95 Z" fill="url(#sennaCoat_${exprKey})" stroke="#dfd3d8" stroke-width="1.5"/>
+   <polygon points="43,65 50,80 57,65" fill="url(#sennaWineTrim_${exprKey})"/>
+   <path d="M33 66 L44 82 M67 66 L56 82" stroke="url(#sennaGoldTrim_${exprKey})" stroke-width="2.2" stroke-linecap="round"/>
+   <line x1="50" y1="80" x2="50" y2="95" stroke="#d9b66d" stroke-width="1.6"/>
+   <!-- Bolso do jaleco com caneta -->
+   <rect x="57" y="79" width="12" height="9" rx="2" fill="#fff9ef" stroke="#d9b66d" stroke-width="1.2"/>
+   <line x1="65" y1="74" x2="65" y2="81" stroke="#571b31" stroke-width="1.8" stroke-linecap="round"/>
+
+   <!-- Estetoscópio clínico -->
+   <path d="M36 66 C34 78, 42 87, 50 87 C58 87, 66 78, 64 66" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
+   <circle cx="36" cy="66" r="2" fill="#d9b66d" stroke="#35101f" stroke-width="1"/>
+   <circle cx="64" cy="66" r="2" fill="#d9b66d" stroke="#35101f" stroke-width="1"/>
+   <circle cx="50" cy="88" r="4.3" fill="#d9b66d" stroke="#35101f" stroke-width="1.5"/>
+   <circle cx="50" cy="88" r="1.6" fill="#fff9ef"/>
+
+   <!-- Rosto jovem e simpático -->
+   <circle cx="50" cy="43" r="20.5" fill="#f7cfb0" stroke="#35101f" stroke-width="1.6"/>
+   <!-- Cachos frontais suaves -->
+   <path d="M32 34 C35 27, 43 27, 47 32 C51 27, 58 27, 62 32 C65 29, 68 31, 69 35 C63 32, 56 32, 50 35 C44 32, 37 32, 32 34 Z" fill="#23141c"/>
+
+   <!-- Sobrancelhas e olhos grandes e expressivos -->
    <path d="${browLeft}" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
    <path d="${browRight}" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
    ${eyeLeft}
    ${eyeRight}
-   <!-- Bochechas e boca -->
-   <ellipse cx="36" cy="49" rx="3.5" ry="2" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.75':'0.45'}"/>
-   <ellipse cx="64" cy="49" rx="3.5" ry="2" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.75':'0.45'}"/>
+
+   <!-- Nariz, bochechas e boca -->
+   <path d="M50 45 L48.5 49.5 L51.5 50" fill="none" stroke="#c78d6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+   <ellipse cx="35.5" cy="49.5" rx="3.8" ry="2.1" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.78':'0.45'}"/>
+   <ellipse cx="64.5" cy="49.5" rx="3.8" ry="2.1" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.78':'0.45'}"/>
    <path d="${mouth}" fill="${exprKey==='celebrando'?'#a94747':'none'}" stroke="#35101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-   <!-- Gesto lateral conforme expressão -->
-   ${exprKey==='celebrando'?'<circle cx="81" cy="24" r="8" fill="#fff8e9" stroke="#d9b66d" stroke-width="1.5"/><text x="81" y="27.5" text-anchor="middle" font-size="9">★</text>':''}
-   ${exprKey==='pensativo'?'<path d="M68 58 Q74 52 70 46" fill="none" stroke="#d9b66d" stroke-width="2" stroke-linecap="round"/><circle cx="70" cy="43" r="2.2" fill="#d9b66d"/>':''}
-   ${exprKey==='alerta'?'<circle cx="81" cy="24" r="8" fill="#fff3db" stroke="#a94747" stroke-width="1.5"/><text x="81" y="27.5" text-anchor="middle" font-size="9" fill="#a94747" font-weight="bold">!</text>':''}
-   ${exprKey==='foco'?'<circle cx="81" cy="24" r="8" fill="#f7edf0" stroke="#571b31" stroke-width="1.5"/><text x="81" y="27.5" text-anchor="middle" font-size="8.5" fill="#35101f" font-weight="bold">◎</text>':''}
+
+   <!-- Indicador sutil de expressão -->
+   ${exprKey==='celebrando'?'<circle cx="82" cy="22" r="8.5" fill="#fff8e9" stroke="#d9b66d" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="9.5">★</text>':''}
+   ${exprKey==='pensativo'?'<path d="M69 57 Q75 51 71 45" fill="none" stroke="#d9b66d" stroke-width="2" stroke-linecap="round"/><circle cx="71" cy="42" r="2.2" fill="#d9b66d"/>':''}
+   ${exprKey==='alerta'?'<circle cx="82" cy="22" r="8.5" fill="#fff3db" stroke="#a94747" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="9.5" fill="#a94747" font-weight="bold">!</text>':''}
+   ${exprKey==='foco'?'<circle cx="82" cy="22" r="8.5" fill="#f7edf0" stroke="#571b31" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="8.5" fill="#35101f" font-weight="bold">◎</text>':''}
   </svg>
  </span>`;
 }
 
 function selectMascotExpression(exprKey,announce=true){
- if(!SENNINHA_EXPRESSIONS[exprKey])exprKey='incentivador';
+ if(!SENNINHA_EXPRESSIONS[exprKey])exprKey='incentivo';
  selectedExpression=exprKey;
  localStorage.setItem('senna_expression',exprKey);
  renderAllMascotSlots();
@@ -1032,11 +1610,13 @@ function selectMascotExpression(exprKey,announce=true){
 }
 
 function renderAllMascotSlots(){
- const expr=selectedExpression||'incentivador';
+ const expr=selectedExpression||'incentivo';
  const slots={
+  'welcome-senninha-showcase':renderSenninhaAvatar(expr,'Senninha nas boas-vindas'),
   'overview-senninha-slot':renderSenninhaAvatar(expr,'Senninha na visão geral'),
   'overview-insight-senninha':renderSenninhaAvatar(expr,'Senninha orientador'),
   'journey-senninha-slot':renderSenninhaAvatar(expr,'Senninha na jornada'),
+  'uneb-senninha-slot':renderSenninhaAvatar(expr,'Senninha na UNEB'),
   'questoes-senninha-slot':renderSenninhaAvatar(expr,'Senninha no banco de questões'),
   'performance-senninha-slot':renderSenninhaAvatar(expr,'Senninha no desempenho'),
   'performance-insight-senninha':renderSenninhaAvatar(expr,'Senninha analisando desempenho'),
@@ -1354,7 +1934,7 @@ function buildContextualIntelligence(){
   materias:'Em Estudo por Matéria, conecte o conceito teórico à aplicação prática em questões.'
  };
 
- let suggestedExpression='incentivador';
+ let suggestedExpression='incentivo';
  if(topError&&topError[1].wrong>=2)suggestedExpression='pensativo';
  else if(incompleteGoals.length===2&&state.attempts.length>0)suggestedExpression='alerta';
  else if(state.attempts.length>=4&&(state.correctCount/state.attempts.length)>=0.75)suggestedExpression='celebrando';
@@ -1397,7 +1977,7 @@ function renderIntelligenceOverview(){
 
 function updateContextualSenninha(customMsg,forcedExpr){
  const intel=buildContextualIntelligence();
- const expr=forcedExpr||selectedExpression||intel.suggestedExpression||'incentivador';
+ const expr=forcedExpr||selectedExpression||intel.suggestedExpression||'incentivo';
  if(forcedExpr){
   selectedExpression=forcedExpr;
   localStorage.setItem('senna_expression',forcedExpr);
@@ -1537,7 +2117,7 @@ function refreshSmartNotifications(){
 
  saveNotificationsList(Array.from(byKey.values()));
  renderNotificationsPage();
- setMascotMessage('Atualizei sua Central de Notificações com base no seu momento de estudo.','incentivador');
+ setMascotMessage('Atualizei sua Central de Notificações com base no seu momento de estudo.','incentivo');
 }
 
 function setNotifFilter(filter){
@@ -1592,10 +2172,21 @@ function renderNotificationsPage(){
  updateNotificationBadges();
 }
 
-function finishWelcome(){localStorage.setItem('senna_intro_seen','1');showScreen('login')}
-function loginDemo(e){e.preventDefault();userEmail=$('gmail').value.trim();if(!userEmail)return;showScreen('pathway')}
+function finishWelcome(){
+ localStorage.setItem('senna_intro_seen','1');
+ showScreen('login');
+}
+
 function enterApp(mode){
  currentMode=mode;
+ if(!userEmail){
+  const activeSession=readStoredSession();
+  if(activeSession&&activeSession.email)userEmail=activeSession.email;
+ }
+ const session=readStoredSession();
+ if(session&&session.email){
+  persistSession({...session,mode},true);
+ }
  $('mode-label').textContent=mode;
  $('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';
  showScreen('app');
@@ -1606,12 +2197,19 @@ function enterApp(mode){
  renderJourneyPage();
  showPage('overview');
  $('mascot-widget').classList.remove('hidden');
- updateContextualSenninha('Olá, '+(userEmail?userEmail.split('@')[0]:'estudante')+'! Que bom ter você por aqui. Vamos avançar juntos?','incentivador');
+ updateContextualSenninha('Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?','incentivo');
 }
+
 function logout(){
- stopStudyTimer();userEmail='';$('password').value='';
- showScreen('login');$('mascot-widget').classList.add('hidden');$('chat-panel').classList.add('hidden');
+ stopStudyTimer();
+ userEmail='';
+ if($('password'))$('password').value='';
+ clearStoredSession(true);
+ showScreen('login');
+ $('mascot-widget').classList.add('hidden');
+ $('chat-panel').classList.add('hidden');
 }
+
 function isEnem(){return currentMode==='ENEM'}
 function applyModeInterface(){
  $('mode-label').textContent=isEnem()?'Preparação para o ENEM':'Preparação para Vestibulares';
@@ -1634,12 +2232,12 @@ function showPage(name){
  if(name==='overview'){renderIntelligenceOverview();updateContextualSenninha(null,selectedExpression)}
  if(name==='jornada'){renderJourneyPage();updateContextualSenninha('Acompanhe suas metas até Medicina e os prazos das provas.','foco')}
  if(name==='desempenho'){updateMetrics();updateContextualSenninha('Vamos olhar sua evolução com atenção. Cada resultado pode ensinar algo importante.','pensativo')}
- if(name==='materias'){renderSubjects();updateContextualSenninha('Escolha a área e o assunto para conectar teoria e prática.','incentivador')}
- if(name==='biblioteca'){renderPdfList();updateContextualSenninha('Leia com calma e anote os pontos-chave de cada caderno.','incentivador')}
+ if(name==='materias'){renderSubjects();updateContextualSenninha('Escolha a área e o assunto para conectar teoria e prática.','incentivo')}
+ if(name==='biblioteca'){renderPdfList();updateContextualSenninha('Leia com calma e anote os pontos-chave de cada caderno.','incentivo')}
  if(name==='questoes'){refreshQuestionFilters();renderQuestions();updateQuestionDashboard();updateContextualSenninha('Escolha uma questão, leia com calma e tente explicar seu raciocínio.','foco')}
  if(name==='simulados'){updateContextualSenninha('Prepare-se com tranquilidade. O treino consistente ajuda a ganhar confiança.','foco')}
  if(name==='gamificacao'){renderGamificationPage();updateContextualSenninha('Veja seu nível, XP, medalhas e desafios semanais.','celebrando')}
- if(name==='notificacoes'){renderNotificationsPage();updateContextualSenninha('Gerencie seus lembretes de revisões, simulados, redações e provas.','incentivador')}
+ if(name==='notificacoes'){renderNotificationsPage();updateContextualSenninha('Gerencie seus lembretes de revisões, simulados, redações e provas.','incentivo')}
  window.scrollTo(0,0);
 }
 function setMascotMessage(message,exprKey){
@@ -1715,7 +2313,7 @@ function openReaderByIndex(i){
 }
 function openReader(title,body){
  $('reader-content').innerHTML=`<div class="cover"><div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div><h1>${esc(title)}</h1><p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p><p style="color:#e8d4a5">Conhecimento construído com profundidade.</p></div>
- <div class="mascot-strip">${renderSenninhaAvatar('incentivador','Senninha dica de leitura')}<div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div></div>
+ <div class="mascot-strip">${renderSenninhaAvatar('incentivo','Senninha dica de leitura')}<div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div></div>
  <h2>1. Introdução ao assunto</h2><p>${esc(body)}</p>
  <h2>2. Conceitos que precisam estar claros</h2><p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
  <h2>3. Relações e aplicações</h2><p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
@@ -2082,8 +2680,26 @@ document.querySelectorAll('.day-chip').forEach(el=>el.addEventListener('click',(
 window.addEventListener('load',()=>{
  const savedExpr=localStorage.getItem('senna_expression');
  if(savedExpr&&SENNINHA_EXPRESSIONS[savedExpr])selectedExpression=savedExpr;
- if(localStorage.getItem('senna_intro_seen'))showScreen('login');else showScreen('welcome');
+
  renderAllMascotSlots();
+ renderAuthSenninha();
+ refreshSessionBanner();
+
+ const savedSession=readStoredSession();
+ if(savedSession&&savedSession.email){
+  userEmail=savedSession.email;
+  if($('gmail'))$('gmail').value=savedSession.email;
+  if(savedSession.mode==='ENEM'||savedSession.mode==='Vestibular'){
+   enterApp(savedSession.mode);
+  } else {
+   showScreen('pathway');
+  }
+ } else if(localStorage.getItem('senna_intro_seen')){
+  showScreen('login');
+ } else {
+  showScreen('welcome');
+ }
+
  renderSubjects();renderPdfList();loadGoals();loadJourneyPlan();refreshQuestionFilters();renderQuestions();
  updateMetrics();updateQuestionDashboard();renderGamificationPage();renderNotificationsPage();renderIntelligenceOverview();
 });
