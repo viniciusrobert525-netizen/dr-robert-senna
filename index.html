@@ -1,797 +1,2001 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#35101f">
+<meta name="theme-color" content="#641d2b">
 <title>Dr. Robert Senna | Preparação para Medicina</title>
+
 <style>
-:root{
- --wine:#35101f;--wine2:#571b31;--gold:#d9b66d;--cream:#fff9ef;
- --ink:#29232a;--muted:#817681;--paper:#fff;--bg:#f5f1f2;
- --line:#eadfe3;--green:#32765c;--shadow:0 12px 35px #35101f12
+:root {
+  --wine: #641d2b;
+  --wine-dark: #42121d;
+  --wine-light: #87394a;
+  --gold: #c9a45c;
+  --cream: #f8f5ef;
+  --white: #ffffff;
+  --ink: #28242a;
+  --muted: #817981;
+  --line: #e9e3df;
+  --green: #39866b;
+  --red: #bd5151;
+  --shadow: 0 8px 25px rgba(43, 22, 27, .07);
+  --radius: 16px;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.screen{min-height:100vh}
-.center-screen{display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 15%,#74304a 0,transparent 34%),linear-gradient(145deg,#210a15,#421629 60%,#24101b);color:white}
-.entry-card{width:min(100%,520px);text-align:center}
-.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}
-.entry-card h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,52px);margin:12px 0;color:white}
-.entry-card p{color:#e8dce1;line-height:1.65}
-.mascot{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 15px 25px #0005)}
-.speech{position:relative;background:var(--cream);color:var(--wine);padding:20px;border-radius:22px;margin:8px auto 22px;max-width:440px;font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:var(--shadow)}
-.speech:after{content:"";position:absolute;bottom:-13px;left:48%;border-width:14px 12px 0;border-style:solid;border-color:var(--cream) transparent transparent}
-.btn{border:0;border-radius:12px;padding:13px 18px;background:var(--wine);color:white;font-weight:750;transition:.2s}
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);color:#32101d}
-.btn.light{background:#f1e7eb;color:var(--wine)}
-.btn.outline{background:transparent;border:1px solid #ffffff66;color:white}
-.btn.block{width:100%}
-.entry-form{background:white;color:var(--ink);padding:25px;border-radius:20px;text-align:left;box-shadow:var(--shadow)}
-.entry-form h2{margin-top:0;color:var(--wine)}
-.field{display:grid;gap:7px;margin:14px 0}
-.field label{font-size:13px;font-weight:750}
-.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
-.path{padding:24px 12px;border:1px solid #ffffff44;border-radius:18px;background:#ffffff12;color:white;text-align:left}
-.path strong{display:block;font: bold 25px Georgia;margin:12px 0}
-.path span{font-size:12px;color:#e7dce1}
-.app{min-height:100vh}
-.topbar{height:68px;background:var(--wine);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #20081225}
-.logo{font: bold 21px Georgia;color:white}
-.logo small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--gold)}
-.top-actions{display:flex;gap:8px;align-items:center}
-.mode-pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;color:#f7e5bd;font-size:12px}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}
-.sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 13px}
-.nav-label{font-size:10px;letter-spacing:1.7px;color:#a2959d;font-weight:800;padding:15px 12px 7px}
-.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#5e525b;font-weight:650;margin:2px 0}
-.nav:hover,.nav.active{background:#f4e9ed;color:var(--wine)}
-.nav .ico{width:22px;text-align:center}
-.content{padding:28px;max-width:1250px;width:100%;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#9a6b78;font-weight:850}
-h1,h2,h3{color:var(--wine)}
-h1{font: bold clamp(27px,4vw,39px) Georgia;margin:8px 0 12px}
-h2{font: bold 25px Georgia}
-h3{font-size:17px}
-.muted{color:var(--muted);line-height:1.6}
-.hero{background:linear-gradient(120deg,#35101f,#67243c);color:white;padding:28px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;box-shadow:var(--shadow)}
-.hero h1{color:white}
-.hero p{color:#eadce2;max-width:580px;line-height:1.6}
-.hero img{width:145px;max-height:170px;object-fit:contain}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px #35101f08}
-.card h3{margin:8px 0}
-.card p{font-size:13px;color:var(--muted);line-height:1.55}
-.card-icon{font-size:25px}
-.card-link{cursor:pointer;transition:.2s}
-.card-link:hover{border-color:var(--gold);transform:translateY(-2px)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 12px}
-.section-head h2{margin:0}
-.university{border-top:4px solid var(--gold)}
-.university .tag{font-size:10px;letter-spacing:1px;color:#98704b;font-weight:800}
-.notice{background:#fff6e7;border:1px solid #f0dfbc;border-radius:12px;padding:14px;color:#70532c;font-size:13px;line-height:1.6}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tab{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 14px;border-radius:30px;font-weight:700;font-size:13px}
-.tab.active{background:var(--wine);color:white}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.toolbar select,.toolbar input{padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
-.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.list-row:last-child{border:0}
-.status{font-size:11px;background:#f5edf0;color:#765063;border-radius:20px;padding:6px 9px}
-.status.wait{background:#fff3db;color:#8b6221}
-.topic-card{border-left:4px solid var(--gold)}
-.reader{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);max-width:850px;margin:20px auto;box-shadow:var(--shadow);line-height:1.8}
-.reader .cover{background:linear-gradient(145deg,#35101f,#69253f);color:white;padding:35px;border-radius:14px;margin-bottom:28px}
-.reader .cover h1{color:#f3d89e}
-.reader h2{border-bottom:2px solid #e9d6aa;padding-bottom:8px;margin-top:35px}
-.reader h3{margin-top:25px}
-.reader p,.reader li{line-height:1.8}
-.reader .tip{background:#fff6e6;border-left:4px solid var(--gold);padding:14px;margin:18px 0}
-.reader .mascot-strip{background:#f6edf0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;color:var(--wine)}
-.reader .mascot-strip img{width:64px;height:64px;object-fit:contain}
-.question{background:white;padding:20px;border:1px solid var(--line);border-radius:15px;margin:14px 0}
-.question label{display:block;padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}
-.question label:has(input:checked){background:#f8edf1;border-color:var(--wine)}
-.question input{margin-right:8px}
-.answer{background:#edf7f0;padding:13px;border-radius:10px;margin-top:12px;font-size:13px}
-.mascot-help{position:fixed;right:19px;bottom:18px;z-index:30;border:0;background:var(--gold);border-radius:50%;width:70px;height:70px;box-shadow:0 8px 25px #32101d55;overflow:hidden}
-.mascot-help img{width:100%;height:100%;object-fit:contain}
-.chat-panel{position:fixed;right:18px;bottom:100px;width:min(350px,calc(100vw - 36px));background:white;border-radius:18px;box-shadow:0 15px 50px #20081240;z-index:31;overflow:hidden}
-.chat-head{background:var(--wine);color:white;padding:14px;font-weight:800}
-.chat-body{padding:14px;max-height:300px;overflow:auto;font-size:13px;line-height:1.6}
-.chat-body p{background:#f5edf0;padding:10px;border-radius:12px}
-.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid var(--line)}
-.chat-input input{min-width:0;flex:1;border:1px solid var(--line);padding:10px;border-radius:9px}
-.footer-note{font-size:11px;color:var(--muted);text-align:center;padding:25px}
-.timer{font: bold 26px ui-monospace,monospace;color:var(--wine);background:#f7edf0;border-radius:12px;padding:12px}
-.metric{font: bold 30px Georgia;color:var(--wine)}
-.mode-update-card{background:#fff;border:1px solid #eadde2;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #3c142310}
-.mode-update-card h3{color:#70243d;margin:0 0 8px}
-.mode-update-card p{line-height:1.6;margin:0 0 12px}
-.mode-update-card button{background:#70243d;color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
-.uneb-status{background:#fff8e9;border:1px solid #ead8ad;border-radius:12px;padding:16px;margin-top:16px;color:#513b20;line-height:1.6}
-.uneb-status strong{color:#70243d}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{display:flex;overflow-x:auto;padding:8px;position:sticky;top:68px;z-index:10;border-bottom:1px solid var(--line)}
- .nav-label{display:none}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}
- .content{padding:17px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero img{width:105px}
+
+* {
+  box-sizing: border-box;
 }
-@media(max-width:520px){
- .grid,.grid.two{grid-template-columns:1fr}
- .topbar{padding:0 12px}.logo{font-size:17px}
- .mode-pill{display:none}
- .hero{padding:20px}.hero img{width:80px}
- .path-grid{grid-template-columns:1fr 1fr}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
 }
-@media print{
- body{background:white}
- .topbar,.sidebar,.mascot-help,.chat-panel,.no-print{display:none!important}
- .layout{display:block}.content{padding:0;max-width:none}
- .page{display:none!important}#page-reader{display:block!important}
- .reader{border:0;box-shadow:none;max-width:none;margin:0;padding:10mm}
- .reader .cover{break-after:page}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+.topbar {
+  min-height: 68px;
+  background: var(--wine-dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--wine-dark);
+  font-weight: 900;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-pill {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 68px);
+}
+
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 20px 14px;
+}
+
+.sidebar-title {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 12px 12px 8px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  color: #5d555c;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  margin: 3px 0;
+  transition: .15s;
+}
+
+.nav-item:hover {
+  background: #f8f1f2;
+  color: var(--wine);
+}
+
+.nav-item.active {
+  background: var(--wine);
+  color: white;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.page {
+  display: none;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--wine);
+}
+
+.metric-foot {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: var(--wine);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .15s;
+}
+
+.btn:hover {
+  background: var(--wine-dark);
+}
+
+.btn.secondary {
+  background: #f4ecee;
+  color: var(--wine);
+}
+
+.btn.outline {
+  background: white;
+  color: var(--wine);
+  border: 1px solid var(--wine);
+}
+
+.btn.gold {
+  background: var(--gold);
+  color: var(--wine-dark);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--wine-dark), var(--wine-light));
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: rgba(255,255,255,.78);
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.hero img {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.banner-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.banner {
+  min-height: 100px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #641d2b, #9c5966);
+  color: white;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.banner:nth-child(2) {
+  background: linear-gradient(135deg, #9c7440, #c9a45c);
+  color: #321c12;
+}
+
+.banner:nth-child(3) {
+  background: linear-gradient(135deg, #315d57, #659b8a);
+}
+
+.banner:nth-child(4) {
+  background: linear-gradient(135deg, #34354f, #777a9e);
+}
+
+.banner strong {
+  font-size: 14px;
+}
+
+.banner span {
+  font-size: 11px;
+  opacity: .85;
+}
+
+.progress {
+  width: 100%;
+  height: 9px;
+  border-radius: 20px;
+  background: #eee8e8;
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5d555c;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ddd4d5;
+  border-radius: 9px;
+  padding: 11px 12px;
+  background: white;
+  color: var(--ink);
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(100,29,43,.08);
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.question-card {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+
+.question-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tag {
+  background: #f5eeee;
+  color: var(--wine);
+  padding: 5px 9px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alternative {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.alternative:hover {
+  border-color: var(--gold);
+  background: #fffcf5;
+}
+
+.alternative input {
+  margin-top: 2px;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  height: 160px;
+  padding: 15px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart-column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 7px;
+}
+
+.chart-bar {
+  width: min(44px, 80%);
+  min-height: 2px;
+  border-radius: 7px 7px 0 0;
+  background: var(--green);
+}
+
+.chart-bar.error {
+  background: var(--red);
+}
+
+.chart-column small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table th,
+.table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  background: #f8f5f2;
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+
+.day-choice input {
+  accent-color: var(--wine);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.notice {
+  background: #fff8e9;
+  border: 1px solid #efdfb8;
+  color: #71572a;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top right, #9a5965, var(--wine-dark) 65%);
+}
+
+.login-card {
+  width: min(440px, 100%);
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.login-card img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+
+.login-card h1,
+.login-card p {
+  text-align: center;
+}
+
+.login-card .field {
+  margin: 14px 0;
+}
+
+.mode-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mode-choice button {
+  min-height: 60px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 950px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .user-pill {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 10px;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .main {
+    padding: 18px 13px;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .hero {
+    padding: 21px;
+  }
+
+  .hero img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .page-heading {
+    flex-direction: column;
+  }
+
+  .metric-value {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 16px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<section id="welcome" class="screen center-screen">
- <div class="entry-card">
-  <div class="brand">DR. ROBERT SENNA</div>
-  <img class="mascot" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-  <h1>Seu futuro começa com uma escolha.</h1>
-  <p>Uma jornada de preparação, conhecimento e propósito rumo à Medicina.</p>
-  <button class="btn gold" onclick="finishWelcome()">Começar minha jornada</button>
- </div>
+<section id="login-screen" class="login-screen">
+  <div class="login-card">
+    <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+    <h1>Dr. Robert Senna</h1>
+    <p class="muted">Preparação para Medicina</p>
+
+    <div class="field">
+      <label for="student-name">Nome do estudante</label>
+      <input id="student-name" type="text" placeholder="Digite seu nome">
+    </div>
+
+    <div class="field">
+      <label for="student-email">E-mail</label>
+      <input id="student-email" type="email" placeholder="Digite seu e-mail">
+    </div>
+
+    <p class="small muted">Escolha sua modalidade de preparação.</p>
+
+    <div class="mode-choice">
+      <button class="btn" onclick="enterApp('ENEM')">ENEM</button>
+      <button class="btn gold" onclick="enterApp('Vestibular')">Vestibular</button>
+    </div>
+
+    <p class="small muted" style="margin-top:18px">
+      Ambiente demonstrativo. O acesso não realiza autenticação de contas.
+    </p>
+  </div>
 </section>
 
-<section id="login" class="screen center-screen hidden">
- <div class="entry-card">
-  <div class="brand">DR. ROBERT SENNA</div>
-  <img class="mascot" style="width:125px;height:125px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-  <div class="speech">“Você é o maior projeto da sua vida, Não se distraia!”</div>
-  <div class="entry-form">
-   <h2>Entre na sua jornada</h2>
-   <p class="small">Informe seu Gmail para acessar o ambiente de estudos.</p>
-   <form onsubmit="loginDemo(event)">
-    <div class="field"><label for="gmail">Gmail</label><input id="gmail" type="email" placeholder="seuemail@gmail.com" required></div>
-    <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" required></div>
-    <button class="btn block" type="submit">Continuar</button>
-   </form>
-   <p class="small">Protótipo demonstrativo: este formulário ainda não autentica contas nem armazena senhas. A autenticação segura será conectada ao banco de dados em uma etapa posterior.</p>
+<div id="app" class="hidden">
+
+<header class="topbar">
+  <div class="brand">
+    <button class="btn secondary mobile-menu" onclick="toggleMenu()">☰</button>
+    <div class="brand-mark">RS</div>
+    <span>DR. ROBERT SENNA</span>
   </div>
- </div>
-</section>
-
-<section id="pathway" class="screen center-screen hidden">
- <div class="entry-card">
-  <div class="brand">DR. ROBERT SENNA</div>
-  <img class="mascot" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-  <h1>Para o que vamos nos preparar hoje?</h1>
-  <p>Escolha sua modalidade. Você poderá alterá-la dentro da plataforma quando quiser.</p>
-  <div class="path-grid">
-   <button class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, habilidades e preparação por área.</span></button>
-   <button class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica por universidade e banca.</span></button>
+  <div class="topbar-right">
+    <span id="mode-label" class="user-pill">Vestibular</span>
+    <span id="student-label" class="user-pill">Estudante</span>
   </div>
- </div>
-</section>
+</header>
 
-<div id="app" class="app hidden">
- <header class="topbar">
-  <div class="logo">Dr. Robert Senna <small>PREPARAÇÃO PARA MEDICINA</small></div>
-  <div class="top-actions">
-   <span id="mode-label" class="mode-pill">Vestibular</span>
-   <button class="btn gold" style="padding:9px 12px;font-size:12px" onclick="showPage('pathway')">Alterar modalidade</button>
+<div class="layout">
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-title">Principal</div>
+
+  <button class="nav-item active" data-page="overview" onclick="showPage('overview')">
+    <span class="nav-icon">⌂</span> Início
+  </button>
+
+  <button class="nav-item" data-page="banco" onclick="showPage('banco')">
+    <span class="nav-icon">▤</span> Banco de questões
+  </button>
+
+  <button class="nav-item" data-page="simulados" onclick="showPage('simulados')">
+    <span class="nav-icon">▣</span> Simulados
+  </button>
+
+  <button class="nav-item" data-page="desempenho" onclick="showPage('desempenho')">
+    <span class="nav-icon">▥</span> Meu desempenho
+  </button>
+
+  <div class="sidebar-title">Estudos</div>
+
+  <button class="nav-item" data-page="materias" onclick="showPage('materias')">
+    <span class="nav-icon">▧</span> Matérias
+  </button>
+
+  <button class="nav-item enem-only" data-page="competencias" onclick="showPage('competencias')">
+    <span class="nav-icon">◎</span> Estudo por competências e habilidades
+  </button>
+
+  <button class="nav-item" data-page="biblioteca" onclick="showPage('biblioteca')">
+    <span class="nav-icon">▤</span> Biblioteca
+  </button>
+
+  <div class="sidebar-title vestibular-only">Vestibulares</div>
+
+  <button class="nav-item vestibular-only" data-page="vestibulares" onclick="showPage('vestibulares')">
+    <span class="nav-icon">▣</span> Vestibulares
+  </button>
+
+  <button class="nav-item vestibular-only" data-page="uneb" onclick="showPage('uneb')">
+    <span class="nav-icon">◆</span> UNEB
+  </button>
+
+  <button class="nav-item vestibular-only" data-page="aquecimento" onclick="showPage('aquecimento')">
+    <span class="nav-icon">⚡</span> Esquenta UNEB
+  </button>
+
+  <div class="sidebar-title">Assistente</div>
+
+  <button class="nav-item" data-page="senninha" onclick="showPage('senninha')">
+    <span class="nav-icon">💬</span> Senninha
+  </button>
+
+  <div style="padding:18px 10px">
+    <button class="btn outline" style="width:100%" onclick="logout()">Sair da plataforma</button>
   </div>
- </header>
- <div class="layout">
-  <aside class="sidebar">
-   <div class="nav-label">PLATAFORMA</div>
-   <button class="nav active" data-page="overview" onclick="showPage('overview')"><span class="ico">⌂</span> Visão geral</button>
-   <button class="nav" data-page="vestibulares" onclick="showPage('vestibulares')"><span class="ico">🎓</span> Vestibulares</button>
-   <button class="nav" data-page="uneb" onclick="showPage('uneb')"><span class="ico">🏛️</span> UNEB</button>
-   <button class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
-   <button class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
-   <button class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
-   <button class="nav" data-page="questoes" onclick="showPage('questoes')"><span class="ico">✍️</span> Banco de questões</button>
-   <button class="nav" data-page="simulados" onclick="showPage('simulados')"><span class="ico">⏱️</span> Simulados</button>
-   <button class="nav" data-page="desempenho" onclick="showPage('desempenho')"><span class="ico">📈</span> Meu desempenho</button>
-   <div class="nav-label">CONTA</div>
-   <button class="nav" onclick="showPage('pathway')"><span class="ico">⇄</span> Trocar modalidade</button>
-   <button class="nav" onclick="logout()"><span class="ico">↪</span> Sair</button>
-  </aside>
+</aside>
 
-  <main class="content">
-   <section id="page-overview" class="page active">
-    <div class="hero">
-     <div>
-      <div class="eyebrow" style="color:#e5c982">SUA JORNADA PARA A MEDICINA</div>
-      <h1>Conhecimento constrói caminhos.</h1>
-      <p id="welcome-user">Bem-vindo ao Dr. Robert Senna. Organize seus estudos, acompanhe sua evolução e prepare-se com estratégia.</p>
-      <button class="btn gold" onclick="showPage('vestibulares')">Explorar vestibulares</button>
-     </div>
-     <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-    </div>
-    <div class="section-head"><h2>Seu ambiente de preparação</h2></div>
-    <div class="grid">
-     <div class="card card-link" onclick="showPage('vestibulares')"><div class="card-icon">🎓</div><h3>Vestibulares</h3><p>Áreas específicas para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</p></div>
-     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos organizados por área, disciplina e assunto.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca temática</h3><p>Materiais aprofundados, organizados por assunto.</p></div>
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Seleção de provas reais por edição e dia, quando validadas.</p></div>
-     <div class="card card-link" onclick="showPage('questoes')"><div class="card-icon">✍️</div><h3>Banco de questões</h3><p>Questões individuais organizadas por disciplina e origem.</p></div>
-     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📈</div><h3>Meu desempenho</h3><p>Resultados e evolução das atividades registradas.</p></div>
-    </div>
-    <div class="notice">O conteúdo desta versão é uma estrutura inicial. Provas oficiais, gabaritos e estatísticas só serão publicados após conferência das fontes e dos documentos correspondentes.</div>
-   </section>
+<main class="main">
 
-   <section id="page-vestibulares" class="page">
-    <div class="eyebrow">MODALIDADE VESTIBULAR</div><h1>Escolha sua universidade</h1>
-    <p class="muted">Cada instituição terá uma preparação própria, respeitando o formato de prova, os conteúdos e os critérios de seleção.</p>
-    <div class="grid">
-     <div class="card university card-link" onclick="showPage('uneb')"><div class="tag">PRIORIDADE DE DESENVOLVIMENTO</div><h2>UNEB</h2><p>Preparação específica, provas anteriores, aquecimento e análise.</p><button class="btn">Acessar UNEB</button></div>
-     <div class="card university"><h2>UESB</h2><p>Área reservada para organização de provas, conteúdos e recorrência.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>FUVEST</h2><p>Área reservada para preparação específica e etapas do processo seletivo.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>UEMG</h2><p>Área reservada para provas, conteúdos e estratégias.</p><span class="status wait">Conteúdo em preparação</span></div>
-     <div class="card university"><h2>UNIMONTES</h2><p>Área reservada para organização específica do vestibular.</p><span class="status wait">Conteúdo em preparação</span></div>
-    </div>
-   </section>
+<!-- INÍCIO -->
 
-   <section id="page-uneb" class="page">
-    <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
-    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Uma área dedicada à preparação para o processo seletivo da UNEB.</p></div><img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha"></div>
-    <div class="grid two">
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Escolha uma edição e o dia da prova para realizar a experiência digital.</p></div>
-     <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Estudo aprofundado por disciplina e assunto.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca de PDFs</h3><p>Materiais temáticos organizados por assunto.</p></div>
-     <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📊</div><h3>Meu desempenho</h3><p>Resultados, histórico e comparação de tentativas.</p></div>
+<section id="page-overview" class="page active">
+  <div class="hero">
+    <div>
+      <h1>Olá, <span id="welcome-name">estudante</span>!</h1>
+      <p>Seu caminho para a Medicina começa com constância, organização e dedicação. Continue avançando em direção ao seu sonho.</p>
+      <button class="btn gold" onclick="showPage('banco')">Começar a estudar</button>
     </div>
-    <div class="notice">As provas serão identificadas por ano, edição e dia. A disponibilização depende da obtenção do caderno original e da verificação do gabarito e das permissões de reprodução.</div>
-   </section>
+    <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  </div>
 
-   <section id="page-aquecimento" class="page">
-    <div class="eyebrow">TREINO DE PROVA</div><h1>Esquenta UNEB</h1>
-    <p class="muted">Selecione a edição e o dia da prova. A experiência digital será habilitada para cada caderno real validado.</p>
+  <div class="page-heading">
+    <div>
+      <h2>Seu painel de estudos</h2>
+      <p>Acompanhe sua rotina e seus resultados.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card metric">
+      <span class="metric-label">Questões respondidas</span>
+      <strong class="metric-value" id="overview-total">0</strong>
+      <span class="metric-foot">Total registrado.</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Acertos</span>
+      <strong class="metric-value" id="overview-correct">0</strong>
+      <span class="metric-foot">Respostas corretas.</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Taxa de acerto</span>
+      <strong class="metric-value" id="overview-rate">0%</strong>
+      <span class="metric-foot">Desempenho acumulado.</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Questões hoje</span>
+      <strong class="metric-value" id="overview-today">0</strong>
+      <span class="metric-foot">Mantenha o ritmo!</span>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
     <div class="card">
-     <h3>Configurar sua prova</h3>
-     <div class="toolbar">
-      <select id="exam-year">
-       <option value="">Selecione o ano</option>
-       <option value="2026">2026</option>
-       <option value="2025">2025</option>
-       <option value="2024">2024</option>
-       <option value="2023">2023</option>
-      </select>
-      <select id="exam-day">
-       <option value="">Selecione o dia</option>
-       <option value="1">Dia 1</option>
-       <option value="2">Dia 2</option>
-      </select>
-      <button class="btn" onclick="checkExam()">Verificar disponibilidade</button>
-     </div>
-     <div id="exam-result" style="margin-top:18px"></div>
+      <h3>Continue de onde parou</h3>
+      <p class="muted small">Acesse o banco e escolha o conteúdo que deseja praticar.</p>
+      <button class="btn" onclick="showPage('banco')">Acessar banco de questões</button>
     </div>
-    <div class="section-head"><h2>Como será a realização digital</h2></div>
-    <div class="grid two">
-     <div class="card"><h3>⏱️ Cronômetro</h3><p>Tempo total e registro do tempo utilizado em cada questão.</p></div>
-     <div class="card"><h3>📝 Cartão-resposta</h3><p>Marcação digital, revisão e navegação entre questões.</p></div>
-     <div class="card"><h3>✅ Correção automática</h3><p>Conferência com gabarito oficial validado após o envio.</p></div>
-     <div class="card"><h3>📈 Análise</h3><p>Acertos, erros, tempo por questão e comparação entre tentativas.</p></div>
+    <div class="card">
+      <h3>Organize sua preparação</h3>
+      <p class="muted small">Consulte suas metas e acompanhe a evolução.</p>
+      <button class="btn secondary" onclick="showPage('desempenho')">Ver meu desempenho</button>
     </div>
-   </section>
+  </div>
+</section>
 
-   <section id="page-materias" class="page">
-    <div class="eyebrow">CONTEÚDO ACADÊMICO</div><h1>Estudo por matéria</h1>
-    <p class="muted">Escolha a área, a disciplina e o assunto para organizar seu estudo.</p>
-    <div class="toolbar">
-     <select id="area-select" onchange="renderSubjects()"><option>Ciências da Natureza</option><option>Matemática</option><option>Linguagens</option><option>Ciências Humanas</option></select>
-     <select id="subject-select" onchange="renderTopics()"></select>
+<!-- BANCO DE QUESTÕES -->
+
+<section id="page-banco" class="page">
+
+  <div class="hero">
+    <div>
+      <h1>Banco de Questões</h1>
+      <p>Robert 👋 Continue de onde parou e supere seus limites.</p>
+      <button class="btn gold" onclick="document.getElementById('question-filters').scrollIntoView({behavior:'smooth'})">Escolher questões</button>
     </div>
-    <div id="topics-list" class="grid two"></div>
-   </section>
+    <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
+  </div>
 
-   <section id="page-biblioteca" class="page">
-    <div class="eyebrow">BIBLIOTECA TEMÁTICA</div><h1>Materiais de estudo</h1>
-    <p class="muted">Cada assunto terá seu próprio material aprofundado, com identidade visual, explicações, ilustrações e questões de fixação.</p>
-    <div class="notice">Os materiais desta versão são prévias autorais de conteúdo. A coleção será ampliada em cadernos independentes. O botão de impressão permite salvar a página de leitura em PDF pelo navegador.</div>
-    <div class="section-head"><h2>Coleção de Citologia</h2></div>
-    <div id="pdf-list" class="grid two"></div>
-   </section>
+  <div class="grid grid-4">
+    <div class="card metric">
+      <span class="metric-label">Seu ranking</span>
+      <strong class="metric-value">#1</strong>
+      <span class="metric-foot">Ranking demonstrativo.</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Questões hoje</span>
+      <strong class="metric-value" id="bank-today">0</strong>
+      <span class="metric-foot">Mantenha o ritmo!</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Acerto (7 dias)</span>
+      <strong class="metric-value" id="bank-week-rate">0%</strong>
+      <span class="metric-foot">Continue praticando.</span>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Ranking do mês</span>
+      <strong class="metric-value">#1</strong>
+      <span class="metric-foot">Posição demonstrativa.</span>
+    </div>
+  </div>
 
-   <section id="page-reader" class="page">
-    <div class="toolbar no-print"><button class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
-    <article id="reader-content" class="reader"></article>
-   </section>
+  <div class="banner-grid">
+    <div class="banner"><strong>Banner 1</strong><span>Seu próximo objetivo.</span></div>
+    <div class="banner"><strong>Banner 2</strong><span>Disciplina e constância.</span></div>
+    <div class="banner"><strong>Banner 3</strong><span>Continue evoluindo.</span></div>
+    <div class="banner"><strong>Banner 4</strong><span>Seu futuro começa agora.</span></div>
+  </div>
 
-   <section id="page-questoes" class="page">
-    <div class="eyebrow">PRÁTICA INDIVIDUAL</div><h1>Banco de questões</h1>
-    <p class="muted">Questões avulsas não são simulados. Cada item terá identificação de origem, disciplina e assunto.</p>
-    <div class="toolbar">
-     <select id="question-filter" onchange="filterQuestions()"><option value="all">Todas as questões</option><option value="Biologia">Biologia</option><option value="Química">Química</option><option value="Física">Física</option></select>
-     <span class="status">Questões autorais de demonstração</span>
+  <div class="grid grid-3">
+    <div class="card metric">
+      <span class="metric-label">Meta de questões</span>
+      <strong class="metric-value" id="bank-question-goal">0/100</strong>
+      <div class="progress"><span id="bank-question-progress" style="width:0%"></span></div>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Meta de horas</span>
+      <strong class="metric-value">0h 00min / 8h</strong>
+      <div class="progress"><span style="width:0%"></span></div>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">Pontuação hoje</span>
+      <strong class="metric-value" id="bank-points-today">0 pts</strong>
+      <span class="metric-foot">Pontuação do mês: <b id="bank-points-month">0 pts</b></span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>FILTROS DE QUESTÕES</h3>
+    <p class="muted small">Selecione os critérios para encontrar as questões desejadas.</p>
+
+    <form id="question-filters" onsubmit="applyFilters(event)">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="filter-period">PERÍODO (DIAS)</label>
+          <select id="filter-period">
+            <option value="">Todos os períodos</option>
+            <option value="7">Últimos 7 dias</option>
+            <option value="15">Últimos 15 dias</option>
+            <option value="30">Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-subject">MATÉRIA</label>
+          <select id="filter-subject">
+            <option value="">Todas as matérias</option>
+            <option>Biologia</option>
+            <option>Química</option>
+            <option>Física</option>
+            <option>Matemática</option>
+            <option>Língua Portuguesa</option>
+            <option>Literatura</option>
+            <option>História</option>
+            <option>Geografia</option>
+            <option>Filosofia</option>
+            <option>Sociologia</option>
+            <option>Inglês</option>
+            <option>Espanhol</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-topic-main">ASSUNTO</label>
+          <input id="filter-topic-main" placeholder="Ex.: Citologia">
+        </div>
+
+        <div class="field">
+          <label for="filter-topic">TÓPICO</label>
+          <input id="filter-topic" placeholder="Ex.: Membrana plasmática">
+        </div>
+
+        <div class="field">
+          <label for="filter-institution">INSTITUIÇÃO AUTORA</label>
+          <select id="filter-institution">
+            <option value="">Todas as instituições</option>
+            <option>ENEM</option>
+            <option>UNEB</option>
+            <option>UEFS</option>
+            <option>UESB</option>
+            <option>UESC</option>
+            <option>UFBA</option>
+            <option>Outras instituições</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-board">BANCA</label>
+          <select id="filter-board">
+            <option value="">Todas as bancas</option>
+            <option>INEP</option>
+            <option>UNEB</option>
+            <option>Instituto próprio</option>
+            <option>Outras bancas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-area">ÁREA</label>
+          <select id="filter-area">
+            <option value="">Todas as áreas</option>
+            <option>Ciências da Natureza</option>
+            <option>Matemática</option>
+            <option>Linguagens</option>
+            <option>Ciências Humanas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-skill">HABILIDADE</label>
+          <input id="filter-skill" placeholder="Código ou descrição">
+        </div>
+
+        <div class="field">
+          <label for="filter-group">AGRUPAR POR</label>
+          <select id="filter-group">
+            <option value="none">Sem agrupamento</option>
+            <option value="subject">Matéria</option>
+            <option value="topic">Assunto</option>
+            <option value="institution">Instituição autora</option>
+            <option value="area">Área</option>
+            <option value="difficulty">Dificuldade</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" class="btn secondary" onclick="clearFilters()">Limpar filtros</button>
+        <button type="submit" class="btn outline">Atualizar</button>
+        <button type="submit" class="btn">Aplicar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="page-heading">
+      <div>
+        <h3>Questões disponíveis</h3>
+        <p id="question-count" class="small">Questões demonstrativas disponíveis.</p>
+      </div>
     </div>
     <div id="question-list"></div>
-   </section>
+  </div>
 
-   <section id="page-simulados" class="page">
-    <div class="eyebrow">TREINO E CONSISTÊNCIA</div><h1>Simulados</h1>
-    <div class="card"><h3>Monte sua sessão de treino</h3><p>Esta área será integrada aos cadernos oficiais validados e aos conjuntos de questões autorais.</p><div class="toolbar"><select><option>Treino por disciplina</option><option>Treino misto</option><option>Prova completa</option></select><button class="btn" onclick="alert('A montagem de simulados será habilitada quando o banco de questões estiver cadastrado.')">Preparar simulado</button></div></div>
-   </section>
+  <div class="card" style="margin-top:18px">
+    <h3>Quadro de Metas Semanais</h3>
+    <p class="muted small">Organize sua rotina de preparação.</p>
 
-   <section id="page-desempenho" class="page">
-    <div class="eyebrow">ACOMPANHAMENTO</div><h1>Meu desempenho</h1>
-    <p class="muted">Nesta versão, os indicadores são demonstrativos e as tentativas ficam apenas neste navegador. A sincronização entre dispositivos virá com o banco de dados.</p>
-    <div class="grid">
-     <div class="card"><div class="small">Questões respondidas</div><div id="metric-total" class="metric">0</div></div>
-     <div class="card"><div class="small">Acertos</div><div id="metric-correct" class="metric">0</div></div>
-     <div class="card"><div class="small">Aproveitamento</div><div id="metric-rate" class="metric">0%</div></div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="goal-questions">QUESTÕES POR DIA</label>
+        <input type="number" min="0" id="goal-questions" value="20">
+      </div>
+      <div class="field">
+        <label for="goal-hours">TEMPO DE ESTUDO (H)</label>
+        <input type="number" min="0" id="goal-hours" value="2">
+      </div>
+      <div class="field">
+        <label for="goal-course">CURSO DOS SONHOS</label>
+        <input id="goal-course" placeholder="Ex.: Medicina">
+      </div>
+      <div class="field">
+        <label for="goal-institution">INSTITUIÇÃO DOS SONHOS</label>
+        <input id="goal-institution" placeholder="Sua instituição desejada">
+      </div>
     </div>
-    <div class="card"><h3>Histórico de atividades</h3><div id="history-list" class="muted">Ainda não há atividades registradas.</div></div>
-   </section>
-   <div class="footer-note">Dr. Robert Senna · Conhecimento, disciplina e propósito.</div>
-  </main>
- </div>
-</div>
 
-<button class="mascot-help hidden" id="mascot-button" onclick="toggleChat()" aria-label="Abrir dúvidas do Senninha">
- <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-</button>
-<div id="chat-panel" class="chat-panel hidden">
- <div class="chat-head">💬 Central de dúvidas do Senninha <button style="float:right;background:none;border:0;color:white" onclick="toggleChat()">✕</button></div>
- <div class="chat-body" id="chat-body"><p>Oi! Sou o Senninha. 😊 Posso ajudar você a localizar materiais e revisar conceitos desta demonstração. Para respostas livres e personalizadas, ainda será necessário conectar uma inteligência artificial.</p></div>
- <form class="chat-input" onsubmit="sendChat(event)"><input id="chat-message" placeholder="Escreva sua dúvida..." required><button class="btn">Enviar</button></form>
+    <div class="field" style="margin-top:16px">
+      <label>DIAS DA SEMANA</label>
+      <div class="weekdays">
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="D"> D</label>
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="S"> S</label>
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="T"> T</label>
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="Q"> Q</label>
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="Qui"> Qui</label>
+        <label class="day-choice"><input type="checkbox" name="weekdays" value="Sx"> Sx</label>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="btn" onclick="saveGoals()">Salvar metas</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESEMPENHO -->
+
+<section id="page-desempenho" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Meu desempenho</h1>
+      <p>Acompanhe seus resultados e identifique oportunidades de melhoria.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h3>FILTROS DE DESEMPENHO</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="performance-period">Período</label>
+        <select id="performance-period" onchange="updatePerformance()">
+          <option value="all">Todo o período</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="15">Últimos 15 dias</option>
+          <option value="30">Últimos 30 dias</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="performance-subject">Matéria</label>
+        <select id="performance-subject" onchange="updatePerformance()">
+          <option value="">Todas as matérias</option>
+          <option>Biologia</option>
+          <option>Química</option>
+          <option>Física</option>
+          <option>Matemática</option>
+          <option>Língua Portuguesa</option>
+          <option>História</option>
+          <option>Geografia</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card metric">
+      <span class="metric-label">TOTAL DE QUESTÕES</span>
+      <strong class="metric-value" id="perf-total">0</strong>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">ACERTOS</span>
+      <strong class="metric-value" id="perf-correct">0</strong>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">ERROS</span>
+      <strong class="metric-value" id="perf-errors">0</strong>
+    </div>
+    <div class="card metric">
+      <span class="metric-label">TAXA DE ACERTO</span>
+      <strong class="metric-value" id="perf-rate">0%</strong>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>GRÁFICOS</h3>
+      <p class="muted small">TAXA DE ACERTO E ERRO</p>
+      <div class="chart-bars">
+        <div class="chart-column">
+          <strong id="chart-correct-number">0</strong>
+          <div id="chart-correct" class="chart-bar" style="height:2px"></div>
+          <small>Acertos</small>
+        </div>
+        <div class="chart-column">
+          <strong id="chart-error-number">0</strong>
+          <div id="chart-errors" class="chart-bar error" style="height:2px"></div>
+          <small>Erros</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>DISTRIBUIÇÃO POR DIFICULDADE</h3>
+      <div id="difficulty-chart" class="empty-state">Sem dados de dificuldade.</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>MAIS ACERTADAS</h3>
+      <div id="most-correct" class="empty-state">Ainda não há dados suficientes.</div>
+    </div>
+    <div class="card">
+      <h3>MAIS ERRADAS</h3>
+      <div id="most-errors" class="empty-state">Ainda não há dados suficientes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOS -->
+
+<section id="page-simulados" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Simulados</h1>
+      <p>Prepare-se para as provas com atividades organizadas por modalidade.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Simulado ENEM</h3>
+      <p class="muted small">Área preparada para receber os cadernos e questões do ENEM.</p>
+      <button class="btn" onclick="showPage('banco')">Praticar questões</button>
+    </div>
+    <div class="card vestibular-only">
+      <h3>Simulado UNEB</h3>
+      <p class="muted small">Os cadernos serão integrados após o recebimento dos arquivos.</p>
+      <button class="btn" onclick="showPage('uneb')">Acessar UNEB</button>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:18px">
+    Os simulados completos, com cronômetro, cartão-resposta e correção oficial, serão habilitados após a importação e conferência dos cadernos e gabaritos.
+  </div>
+</section>
+
+<!-- MATÉRIAS -->
+
+<section id="page-materias" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Matérias</h1>
+      <p>Escolha uma disciplina para organizar sua preparação.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-3" id="subject-grid"></div>
+</section>
+
+<!-- COMPETÊNCIAS ENEM -->
+
+<section id="page-competencias" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Estudo por competências e habilidades</h1>
+      <p>Organize sua preparação a partir das competências e habilidades avaliadas no ENEM.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    Esta área está preparada para receber a matriz de competências e habilidades e os respectivos itens. A seleção de habilidades será vinculada aos materiais de referência na próxima etapa.
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>Linguagens, Códigos e suas Tecnologias</h3>
+      <p class="muted small">Competências e habilidades da área.</p>
+      <button class="btn secondary" onclick="selectArea('Linguagens')">Selecionar área</button>
+    </div>
+    <div class="card">
+      <h3>Matemática e suas Tecnologias</h3>
+      <p class="muted small">Competências e habilidades da área.</p>
+      <button class="btn secondary" onclick="selectArea('Matemática')">Selecionar área</button>
+    </div>
+    <div class="card">
+      <h3>Ciências da Natureza e suas Tecnologias</h3>
+      <p class="muted small">Competências e habilidades da área.</p>
+      <button class="btn secondary" onclick="selectArea('Ciências da Natureza')">Selecionar área</button>
+    </div>
+    <div class="card">
+      <h3>Ciências Humanas e suas Tecnologias</h3>
+      <p class="muted small">Competências e habilidades da área.</p>
+      <button class="btn secondary" onclick="selectArea('Ciências Humanas')">Selecionar área</button>
+    </div>
+  </div>
+  <div id="selected-area" class="card hidden" style="margin-top:18px"></div>
+</section>
+
+<!-- BIBLIOTECA -->
+
+<section id="page-biblioteca" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Biblioteca</h1>
+      <p>Materiais de apoio para sua preparação.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Biologia | Citologia</h3>
+      <p class="muted small">Conteúdo introdutório sobre células e estruturas celulares.</p>
+      <button class="btn secondary" onclick="openReader('citologia')">Ler conteúdo</button>
+    </div>
+    <div class="card">
+      <h3>Materiais de estudo</h3>
+      <p class="muted small">Espaço reservado para novos materiais e documentos.</p>
+      <span class="tag">Em atualização</span>
+    </div>
+  </div>
+</section>
+
+<!-- READER -->
+
+<section id="page-reader" class="page">
+  <div class="page-heading">
+    <div>
+      <h1 id="reader-title">Material de estudo</h1>
+      <p>Biblioteca de conteúdos.</p>
+    </div>
+    <button class="btn secondary" onclick="showPage('biblioteca')">Voltar</button>
+  </div>
+  <div id="reader-content" class="card"></div>
+</section>
+
+<!-- VESTIBULARES -->
+
+<section id="page-vestibulares" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Vestibulares</h1>
+      <p>Organize sua preparação para os processos seletivos.</p>
+    </div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>UNEB</h3>
+      <p class="muted small">Provas, cadernos e materiais da Universidade do Estado da Bahia.</p>
+      <button class="btn" onclick="showPage('uneb')">Acessar UNEB</button>
+    </div>
+    <div class="card">
+      <h3>Outras instituições</h3>
+      <p class="muted small">Espaço para inclusão de novos vestibulares.</p>
+      <span class="tag">Em atualização</span>
+    </div>
+  </div>
+</section>
+
+<!-- UNEB -->
+
+<section id="page-uneb" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>UNEB</h1>
+      <p>Área de preparação específica para o vestibular da UNEB.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Selecione a prova</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="uneb-year">ANO</label>
+        <select id="uneb-year">
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="uneb-day">DIA</label>
+        <select id="uneb-day">
+          <option value="1">1º dia</option>
+          <option value="2">2º dia</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="btn" onclick="checkExam()">Consultar prova</button>
+    </div>
+    <div id="uneb-result" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ESQUENTA UNEB -->
+
+<section id="page-aquecimento" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Esquenta UNEB</h1>
+      <p>Pratique e revise conteúdos importantes para o vestibular.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Treinamento preparatório</h3>
+    <p class="muted small">O espaço receberá atividades de revisão e questões selecionadas.</p>
+    <button class="btn" onclick="showPage('banco')">Explorar questões</button>
+  </div>
+</section>
+
+<!-- SENNINHA -->
+
+<section id="page-senninha" class="page">
+  <div class="page-heading">
+    <div>
+      <h1>Converse com o Senninha</h1>
+      <p>Seu espaço de apoio à rotina de estudos.</p>
+    </div>
+  </div>
+  <div class="card" style="text-align:center">
+    <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" style="width:120px;height:120px;object-fit:contain">
+    <h3>Olá! Eu sou o Senninha.</h3>
+    <p class="muted">Estou aqui para acompanhar sua jornada de estudos.</p>
+    <div class="notice" style="text-align:left">
+      O assistente conversacional ainda não está conectado a um serviço de inteligência artificial. Esta tela é a estrutura visual inicial.
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-let currentMode='Vestibular';
-let userEmail='';
-let timerInterval=null;
+/* =====================================================
+   ESTADO E DADOS
+===================================================== */
 
-let questions=[
- {id:1,area:'Biologia',topic:'Respiração celular',origin:'Questão autoral de demonstração',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
- {id:2,area:'Química',topic:'Soluções',origin:'Questão autoral de demonstração',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
- {id:3,area:'Física',topic:'Ondulatória',origin:'Questão autoral de demonstração',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
- {id:4,area:'Biologia',topic:'Membrana plasmática',origin:'Questão autoral de demonstração',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'}
+let currentMode = 'Vestibular';
+let studentName = 'Estudante';
+
+const subjects = [
+  'Biologia',
+  'Química',
+  'Física',
+  'Matemática',
+  'Língua Portuguesa',
+  'Literatura',
+  'História',
+  'Geografia',
+  'Filosofia',
+  'Sociologia',
+  'Inglês',
+  'Espanhol'
 ];
 
-let subjects={
- 'Ciências da Natureza':{'Biologia':['Citologia','Bioquímica celular','Genética','Evolução','Ecologia','Fisiologia humana','Microbiologia'],'Química':['Estrutura atômica','Ligações químicas','Soluções','Estequiometria','Equilíbrio químico','Eletroquímica','Química orgânica'],'Física':['Mecânica','Termologia','Ondulatória','Óptica','Eletricidade','Física moderna']},
- 'Matemática':{'Matemática':['Aritmética','Funções','Geometria plana','Geometria espacial','Probabilidade','Estatística','Matemática financeira']},
- 'Linguagens':{'Língua Portuguesa':['Interpretação textual','Gêneros textuais','Gramática','Literatura'],'Língua Inglesa':['Reading','Vocabulary','Text comprehension']},
- 'Ciências Humanas':{'História':['História do Brasil','História geral'],'Geografia':['Geografia física','Geografia humana'],'Filosofia':['Ética','Filosofia política'],'Sociologia':['Cultura','Sociedade e poder']}
-};
-
-let cytology=[
- ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
- ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
- ['Membrana plasmática e modelo do mosaico fluido','A membrana plasmática é formada por uma bicamada de fosfolipídios, proteínas, colesterol e carboidratos associados. Os fosfolipídios são anfipáticos, com regiões hidrofílicas e hidrofóbicas. O modelo do mosaico fluido descreve a mobilidade de componentes e a organização dinâmica da membrana. Proteínas participam de transporte, reconhecimento, adesão e sinalização.'],
- ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indiretamente.'],
- ['Citoplasma e hialoplasma','O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Inclui o citosol ou hialoplasma, organelas, inclusões e citoesqueleto. O citosol é uma matriz aquosa com íons, proteínas, metabólitos e outras moléculas, onde ocorrem diversas reações, como etapas da glicólise. A composição e a organização citoplasmática variam conforme o tipo celular e sua atividade.'],
- ['Citoesqueleto e movimentos celulares','O citoesqueleto é uma rede dinâmica de filamentos proteicos. Microfilamentos de actina participam da contração, movimentação e citocinese; filamentos intermediários conferem resistência mecânica; microtúbulos participam do transporte intracelular, da organização dos cromossomos e da formação de cílios e flagelos. Proteínas motoras, como miosinas, cinesinas e dineínas, deslocam cargas celulares.'],
- ['Organelas citoplasmáticas','Organelas compartimentalizam funções. O retículo endoplasmático rugoso participa da síntese de proteínas destinadas à secreção, membranas ou compartimentos. O retículo liso atua na síntese de lipídios, metabolismo de substâncias e armazenamento de cálcio. O complexo golgiense modifica, concentra e direciona moléculas. Lisossomos participam da digestão intracelular e peroxissomos de reações oxidativas.'],
- ['Mitocôndrias e respiração celular','Mitocôndrias apresentam dupla membrana, espaço intermembranar, matriz e DNA próprio. A matriz abriga etapas como o ciclo do ácido cítrico; a membrana interna contém a cadeia transportadora de elétrons e a ATP sintase. O gradiente eletroquímico de prótons impulsiona a síntese de ATP. A quantidade e a distribuição de mitocôndrias acompanham as demandas energéticas dos tecidos.'],
- ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. Durante a divisão celular, a cromatina se condensa e os cromossomos tornam-se mais evidentes. O nucléolo participa da produção de componentes ribossômicos.'],
- ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética por recombinação e segregação independente.']
+const questionBank = [
+  {
+    id: 1,
+    subject: 'Biologia',
+    topic: 'Citologia',
+    detail: 'Membrana plasmática',
+    institution: 'ENEM',
+    board: 'INEP',
+    area: 'Ciências da Natureza',
+    skill: 'Biologia celular',
+    difficulty: 'Média',
+    title: 'Período Colonial',
+    statement: 'A membrana plasmática desempenha papel fundamental na organização celular. Uma de suas funções é controlar a entrada e a saída de substâncias da célula.',
+    alternatives: [
+      'Impedir completamente a passagem de qualquer substância.',
+      'Regular a passagem de substâncias entre os meios intra e extracelular.',
+      'Produzir diretamente toda a energia utilizada pela célula.',
+      'Armazenar permanentemente o material genético.',
+      'Realizar exclusivamente a síntese de proteínas.'
+    ],
+    answer: 1,
+    explanation: 'A membrana plasmática apresenta permeabilidade seletiva, regulando a passagem de substâncias entre os meios intra e extracelular.'
+  },
+  {
+    id: 2,
+    subject: 'História',
+    topic: 'Brasil Colônia',
+    detail: 'Período Colonial',
+    institution: 'UNEB',
+    board: 'UNEB',
+    area: 'Ciências Humanas',
+    skill: 'Processos históricos',
+    difficulty: 'Média',
+    title: 'Período Colonial',
+    statement: 'O processo de colonização portuguesa na América envolveu diferentes formas de organização econômica, social e política.',
+    alternatives: [
+      'A ausência de exploração econômica do território.',
+      'A implantação de atividades produtivas voltadas também ao mercado externo.',
+      'A independência política imediata das capitanias.',
+      'A inexistência de conflitos entre grupos sociais.',
+      'A proibição de qualquer atividade agrícola.'
+    ],
+    answer: 1,
+    explanation: 'A colonização portuguesa foi marcada por atividades produtivas voltadas à exploração econômica e ao comércio externo.'
+  }
 ];
 
-function finishWelcome(){
- localStorage.setItem('senna_intro_seen','1');
- showScreen('login');
-}
+let attempts = loadAttempts();
+let activeFilters = {};
+let selectedAnswers = {};
 
-function showScreen(id){
- ['welcome','login','pathway','app'].forEach(x=>$(x).classList.add('hidden'));
- $(id).classList.remove('hidden');
-}
+/* =====================================================
+   ARMAZENAMENTO
+===================================================== */
 
-window.addEventListener('load',()=>{
- if(localStorage.getItem('senna_intro_seen'))showScreen('login');
- else showScreen('welcome');
- renderSubjects();
- renderPdfList();
- renderQuestions();
- updateMetrics();
-});
-
-function loginDemo(e){
- e.preventDefault();
- userEmail=$('gmail').value.trim();
- if(!userEmail)return;
- showScreen('pathway');
-}
-
-function enterApp(mode){
- currentMode=mode;
- $('mode-label').textContent=mode;
- $('welcome-user').textContent='Bem-vindo, '+(userEmail||'estudante')+'. Sua jornada de preparação continua aqui.';
- showScreen('app');
- $('mascot-button').classList.remove('hidden');
- updateModeInterface();
- showPage('overview');
-}
-
-function logout(){
- userEmail='';
- $('password').value='';
- showScreen('login');
- $('mascot-button').classList.add('hidden');
- $('chat-panel').classList.add('hidden');
-}
-
-function isVestibular(){
- return currentMode==='Vestibular';
-}
-
-function showPage(name){
- if(name==='pathway'){
-  showScreen('pathway');
-  return;
- }
-
- const restricted=['vestibulares','uneb','aquecimento'];
-
- if(!isVestibular()&&restricted.includes(name)){
-  name='overview';
- }
-
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=$('page-'+name);
- if(page)page.classList.add('active');
-
- document.querySelectorAll('.nav').forEach(n=>{
-  n.classList.toggle('active',n.dataset.page===name);
- });
-
- if(name==='desempenho')updateMetrics();
- if(name==='materias')renderSubjects();
- if(name==='biblioteca')renderPdfList();
- if(name==='questoes')renderQuestions();
-
- window.scrollTo(0,0);
-}
-
-function updateModeInterface(){
- const vestibular=isVestibular();
- const label=$('mode-label');
-
- if(label){
-  label.textContent=vestibular?'Preparação para Vestibulares':'Preparação para o ENEM';
- }
-
- document.querySelectorAll('.sidebar [data-page]').forEach(item=>{
-  const page=item.dataset.page;
-  const restricted=['vestibulares','uneb','aquecimento'];
-  item.style.display=(!vestibular&&restricted.includes(page))?'none':'';
-  if(page==='aquecimento'){
-   item.innerHTML='<span class="ico">🔥</span> Esquenta UNEB';
+function loadAttempts() {
+  try {
+    return JSON.parse(localStorage.getItem('rs_attempts') || '[]');
+  } catch (error) {
+    return [];
   }
- });
+}
 
- const overview=$('page-overview');
- if(overview){
-  const heroButton=overview.querySelector('.hero button');
-  if(heroButton){
-   heroButton.textContent=vestibular?'Explorar vestibulares':'Começar estudos';
-   heroButton.onclick=()=>showPage(vestibular?'vestibulares':'materias');
-  }
+function saveAttempts() {
+  localStorage.setItem('rs_attempts', JSON.stringify(attempts));
+}
 
-  overview.querySelectorAll('.grid .card').forEach(card=>{
-   const text=(card.innerText||'').toLowerCase();
-   const isVestibularCard=
-    text.includes('vestibular')||
-    text.includes('uneb')||
-    text.includes('universidade');
+function saveGoals() {
+  const goals = {
+    questions: document.getElementById('goal-questions').value,
+    hours: document.getElementById('goal-hours').value,
+    course: document.getElementById('goal-course').value,
+    institution: document.getElementById('goal-institution').value,
+    days: [...document.querySelectorAll('input[name="weekdays"]:checked')].map(x => x.value)
+  };
 
-   card.style.display=(!vestibular&&isVestibularCard)?'none':'';
+  localStorage.setItem('rs_goals', JSON.stringify(goals));
+  alert('Metas salvas neste dispositivo.');
+}
+
+function loadGoals() {
+  try {
+    const goals = JSON.parse(localStorage.getItem('rs_goals') || 'null');
+    if (!goals) return;
+
+    document.getElementById('goal-questions').value = goals.questions || 20;
+    document.getElementById('goal-hours').value = goals.hours || 2;
+    document.getElementById('goal-course').value = goals.course || '';
+    document.getElementById('goal-institution').value = goals.institution || '';
+
+    document.querySelectorAll('input[name="weekdays"]').forEach(input => {
+      input.checked = (goals.days || []).includes(input.value);
+    });
+  } catch (error) {}
+}
+
+/* =====================================================
+   LOGIN E MODALIDADE
+===================================================== */
+
+function enterApp(mode) {
+  currentMode = mode;
+  studentName = document.getElementById('student-name').value.trim() || 'Estudante';
+
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+
+  document.getElementById('mode-label').textContent = currentMode;
+  document.getElementById('student-label').textContent = studentName;
+  document.getElementById('welcome-name').textContent = studentName;
+
+  document.querySelectorAll('.enem-only').forEach(el => {
+    el.classList.toggle('hidden', currentMode !== 'ENEM');
   });
 
-  let modeCard=$('mode-overview-card');
-  if(modeCard)modeCard.remove();
-
-  modeCard=document.createElement('section');
-  modeCard.id='mode-overview-card';
-  modeCard.className='mode-update-card';
-
-  if(vestibular){
-   modeCard.innerHTML=`
-    <h3>Preparação para vestibulares</h3>
-    <p>Organize seus estudos por universidade, conheça os processos seletivos e pratique com foco nas provas que deseja realizar.</p>
-    <button onclick="showPage('vestibulares')">Ver universidades</button>
-    <button onclick="showPage('aquecimento')">Acessar Esquenta UNEB</button>
-   `;
-  }else{
-   modeCard.innerHTML=`
-    <h3>Preparação para o ENEM</h3>
-    <p>Um ambiente dedicado à estrutura do ENEM, com estudos por área do conhecimento, questões, simulados e acompanhamento do desempenho.</p>
-    <button onclick="showPage('materias')">Acessar conteúdos</button>
-    <button onclick="showPage('simulados')">Ver simulados</button>
-   `;
-  }
-  overview.appendChild(modeCard);
- }
-
- const aquecimento=$('page-aquecimento');
- if(aquecimento){
-  const title=aquecimento.querySelector('h1');
-  if(title)title.textContent='Esquenta UNEB';
- }
-
- const uneb=$('page-uneb');
- if(uneb){
-  uneb.querySelectorAll('.card-link').forEach(card=>{
-   if((card.getAttribute('onclick')||'').includes('aquecimento')){
-    const title=card.querySelector('h3');
-    if(title)title.textContent='Esquenta UNEB';
-   }
+  document.querySelectorAll('.vestibular-only').forEach(el => {
+    el.classList.toggle('hidden', currentMode !== 'Vestibular');
   });
- }
+
+  showPage('overview');
+  updateAll();
+  loadGoals();
 }
 
-const unebExamBank={
- 2023:{1:null,2:null},
- 2024:{1:null,2:null},
- 2025:{1:null,2:null},
- 2026:{1:null,2:null}
-};
+function logout() {
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+}
 
-window.unebExamBank=unebExamBank;
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
 
-function checkExam(){
- const year=$('exam-year').value;
- const day=$('exam-day').value;
- const result=$('exam-result');
+function isVestibularPage(page) {
+  return ['vestibulares', 'uneb', 'aquecimento'].includes(page);
+}
 
- if(!year||!day){
-  result.innerHTML='<div class="notice">Selecione o ano e o dia da prova.</div>';
-  return;
- }
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
 
- const yearNumber=Number(year);
- const dayNumber=Number(day);
+function showPage(page) {
+  if (currentMode === 'ENEM' && isVestibularPage(page)) {
+    page = 'overview';
+  }
 
- if(!unebExamBank[yearNumber]||![1,2].includes(dayNumber)){
-  result.innerHTML='<div class="notice">Seleção não reconhecida. Escolha um ano disponível e um dos dois dias de prova.</div>';
-  return;
- }
+  if (page === 'competencias' && currentMode !== 'ENEM') {
+    page = 'overview';
+  }
 
- localStorage.setItem('senna_last_exam_selection',JSON.stringify({
-  year:yearNumber,
-  day:dayNumber
- }));
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 
- const exam=unebExamBank[yearNumber][dayNumber];
+  const target = document.getElementById('page-' + page);
+  if (!target) return;
 
- if(!exam){
-  result.innerHTML=`
-   <div class="uneb-status">
-    <strong>Esquenta UNEB ${yearNumber}, Dia ${dayNumber}</strong>
-    <p>A seleção foi identificada. Entretanto, o caderno oficial desta sessão ainda não foi importado e validado na plataforma.</p>
-    <p>Quando o caderno e o gabarito oficial correspondente forem conferidos, esta área poderá receber as questões, o cartão-resposta, o cronômetro e a correção comentada.</p>
-    <strong>Nenhuma questão fictícia será apresentada como prova oficial.</strong>
-   </div>
+  target.classList.add('active');
+
+  const nav = document.querySelector('.nav-item[data-page="' + page + '"]');
+  if (nav) nav.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('open');
+
+  if (page === 'banco') renderQuestions();
+  if (page === 'desempenho') updatePerformance();
+  if (page === 'overview') updateOverview();
+}
+
+function selectArea(area) {
+  const panel = document.getElementById('selected-area');
+  panel.classList.remove('hidden');
+  panel.innerHTML = `
+    <h3>${escapeHTML(area)}</h3>
+    <p class="muted small">A matriz específica de competências e habilidades desta área será integrada após a validação do material de referência.</p>
   `;
-  return;
- }
-
- window.startUNEBExam(yearNumber,dayNumber);
 }
 
-window.startUNEBExam=function(year,day){
- const exam=unebExamBank[year]&&unebExamBank[year][day];
+/* =====================================================
+   QUESTÕES E FILTROS
+===================================================== */
 
- if(!exam||!Array.isArray(exam.questions)||!exam.questions.length){
-  $('exam-result').innerHTML='<div class="notice">O conteúdo desta prova ainda não está disponível para resolução.</div>';
-  return false;
- }
+function applyFilters(event) {
+  if (event) event.preventDefault();
 
- $('exam-result').innerHTML=`
-  <div class="uneb-status">
-   <strong>${esc(exam.title||`UNEB ${year}, Dia ${day}`)}</strong>
-   <p>O caderno foi identificado. A implementação da tela de resolução será ativada após a importação e validação de todas as questões.</p>
-  </div>
- `;
- return true;
+  activeFilters = {
+    period: document.getElementById('filter-period').value,
+    subject: document.getElementById('filter-subject').value,
+    topicMain: document.getElementById('filter-topic-main').value.trim().toLowerCase(),
+    topic: document.getElementById('filter-topic').value.trim().toLowerCase(),
+    institution: document.getElementById('filter-institution').value,
+    board: document.getElementById('filter-board').value,
+    area: document.getElementById('filter-area').value,
+    skill: document.getElementById('filter-skill').value.trim().toLowerCase(),
+    group: document.getElementById('filter-group').value
+  };
+
+  renderQuestions();
+}
+
+function clearFilters() {
+  document.getElementById('question-filters').reset();
+  activeFilters = {};
+  renderQuestions();
+}
+
+function getFilteredQuestions() {
+  return questionBank.filter(q => {
+    if (activeFilters.subject && q.subject !== activeFilters.subject) return false;
+    if (activeFilters.topicMain && !q.topic.toLowerCase().includes(activeFilters.topicMain)) return false;
+    if (activeFilters.topic && !q.detail.toLowerCase().includes(activeFilters.topic)) return false;
+    if (activeFilters.institution && q.institution !== activeFilters.institution) return false;
+    if (activeFilters.board && q.board !== activeFilters.board) return false;
+    if (activeFilters.area && q.area !== activeFilters.area) return false;
+    if (activeFilters.skill && !q.skill.toLowerCase().includes(activeFilters.skill)) return false;
+    return true;
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('question-list');
+  if (!container) return;
+
+  const questions = getFilteredQuestions();
+
+  document.getElementById('question-count').textContent =
+    questions.length + ' questão(ões) encontrada(s).';
+
+  if (!questions.length) {
+    container.innerHTML = '<div class="empty-state">Nenhuma questão encontrada com os filtros selecionados.</div>';
+    return;
+  }
+
+  const group = activeFilters.group || 'none';
+
+  if (group !== 'none') {
+    const groups = {};
+    questions.forEach(q => {
+      let key = q[group] || 'Não informado';
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(q);
+    });
+
+    container.innerHTML = Object.entries(groups).map(([key, items]) => `
+      <div style="margin-top:16px">
+        <h3>${escapeHTML(key)}</h3>
+        ${items.map(questionHTML).join('')}
+      </div>
+    `).join('');
+  } else {
+    container.innerHTML = questions.map(questionHTML).join('');
+  }
+}
+
+function questionHTML(q) {
+  return `
+    <article class="question-card">
+      <div class="question-meta">
+        <span class="tag">${escapeHTML(q.subject)}</span>
+        <span class="tag">${escapeHTML(q.institution)}</span>
+        <span class="tag">${escapeHTML(q.area)}</span>
+        <span class="tag">${escapeHTML(q.difficulty)}</span>
+      </div>
+      <h3>Questão ${q.id} | ${escapeHTML(q.topic)}</h3>
+      <p style="font-size:13px;line-height:1.7">${escapeHTML(q.statement)}</p>
+      <div>
+        ${q.alternatives.map((a, i) => `
+          <label class="alternative">
+            <input type="radio" name="question-${q.id}" value="${i}">
+            <span><b>${String.fromCharCode(65+i)}.</b> ${escapeHTML(a)}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" onclick="submitAnswer(${q.id})">Responder</button>
+      </div>
+      <div id="feedback-${q.id}"></div>
+    </article>
+  `;
+}
+
+function submitAnswer(id) {
+  const question = questionBank.find(q => q.id === id);
+  if (!question) return;
+
+  const selected = document.querySelector('input[name="question-' + id + '"]:checked');
+
+  if (!selected) {
+    alert('Selecione uma alternativa antes de responder.');
+    return;
+  }
+
+  if (attempts.some(a => a.questionId === id && a.student === studentName)) {
+    document.getElementById('feedback-' + id).innerHTML =
+      '<p class="notice">Esta questão já foi respondida por este estudante neste dispositivo.</p>';
+    return;
+  }
+
+  const correct = Number(selected.value) === question.answer;
+
+  attempts.push({
+    questionId: id,
+    student: studentName,
+    subject: question.subject,
+    topic: question.topic,
+    title: question.title,
+    difficulty: question.difficulty,
+    correct,
+    date: new Date().toISOString()
+  });
+
+  saveAttempts();
+
+  document.getElementById('feedback-' + id).innerHTML = `
+    <div class="notice" style="margin-top:12px">
+      <strong>${correct ? 'Resposta correta!' : 'Resposta incorreta.'}</strong>
+      <p style="margin:6px 0 0">${escapeHTML(question.explanation)}</p>
+      <p style="margin:6px 0 0">Gabarito: ${String.fromCharCode(65 + question.answer)}.</p>
+    </div>
+  `;
+
+  document.querySelectorAll('input[name="question-' + id + '"]').forEach(input => {
+    input.disabled = true;
+  });
+
+  updateAll();
+}
+
+/* =====================================================
+   DESEMPENHO
+===================================================== */
+
+function getStudentAttempts() {
+  return attempts.filter(a => a.student === studentName);
+}
+
+function updatePerformance() {
+  const period = document.getElementById('performance-period')?.value || 'all';
+  const subject = document.getElementById('performance-subject')?.value || '';
+
+  let data = getStudentAttempts();
+
+  if (subject) data = data.filter(a => a.subject === subject);
+
+  if (period !== 'all') {
+    const limit = Date.now() - Number(period) * 86400000;
+    data = data.filter(a => new Date(a.date).getTime() >= limit);
+  }
+
+  const total = data.length;
+  const correct = data.filter(a => a.correct).length;
+  const errors = total - correct;
+  const rate = total ? Math.round(correct / total * 100) : 0;
+
+  document.getElementById('perf-total').textContent = total;
+  document.getElementById('perf-correct').textContent = correct;
+  document.getElementById('perf-errors').textContent = errors;
+  document.getElementById('perf-rate').textContent = rate + '%';
+
+  document.getElementById('chart-correct-number').textContent = correct;
+  document.getElementById('chart-error-number').textContent = errors;
+
+  const max = Math.max(correct, errors, 1);
+  document.getElementById('chart-correct').style.height = (correct / max * 100) + '%';
+  document.getElementById('chart-errors').style.height = (errors / max * 100) + '%';
+
+  renderDifficulty(data);
+  renderRanking(data);
+}
+
+function renderDifficulty(data) {
+  const box = document.getElementById('difficulty-chart');
+  const levels = ['Fácil', 'Média', 'Difícil'];
+  const counts = {};
+
+  data.forEach(a => {
+    counts[a.difficulty] = (counts[a.difficulty] || 0) + 1;
+  });
+
+  if (!data.length || !Object.keys(counts).length) {
+    box.innerHTML = 'Sem dados de dificuldade.';
+    return;
+  }
+
+  box.innerHTML = levels.map(level => `
+    <div style="margin:12px 0">
+      <div class="small" style="display:flex;justify-content:space-between">
+        <span>${level}</span><b>${counts[level] || 0}</b>
+      </div>
+      <div class="progress"><span style="width:${data.length ? (counts[level] || 0) / data.length * 100 : 0}%"></span></div>
+    </div>
+  `).join('');
+}
+
+function renderRanking(data) {
+  const topics = {};
+
+  data.forEach(a => {
+    if (!topics[a.topic]) topics[a.topic] = { correct: 0, errors: 0 };
+    if (a.correct) topics[a.topic].correct++;
+    else topics[a.topic].errors++;
+  });
+
+  const entries = Object.entries(topics);
+
+  const correct = [...entries].sort((a,b) => b[1].correct - a[1].correct);
+  const errors = [...entries].sort((a,b) => b[1].errors - a[1].errors);
+
+  document.getElementById('most-correct').innerHTML = entries.length
+    ? correct.map(([name, value], i) => `
+      <p><b>${i+1}. ${escapeHTML(name)}</b><br>
+      <span class="muted small">${value.correct} acerto(s).</span></p>
+    `).join('')
+    : 'Ainda não há dados suficientes.';
+
+  document.getElementById('most-errors').innerHTML = entries.length
+    ? errors.map(([name, value], i) => `
+      <p><b>${i+1}. ${escapeHTML(name)}</b><br>
+      <span class="muted small">${value.errors} erro(s).</span></p>
+    `).join('')
+    : 'Ainda não há dados suficientes.';
+}
+
+/* =====================================================
+   PAINEL INICIAL
+===================================================== */
+
+function updateOverview() {
+  const data = getStudentAttempts();
+  const total = data.length;
+  const correct = data.filter(a => a.correct).length;
+  const today = data.filter(a => new Date(a.date).toDateString() === new Date().toDateString()).length;
+
+  document.getElementById('overview-total').textContent = total;
+  document.getElementById('overview-correct').textContent = correct;
+  document.getElementById('overview-rate').textContent =
+    (total ? Math.round(correct / total * 100) : 0) + '%';
+  document.getElementById('overview-today').textContent = today;
+}
+
+function updateBankDashboard() {
+  const data = getStudentAttempts();
+  const today = data.filter(a => new Date(a.date).toDateString() === new Date().toDateString()).length;
+
+  const lastWeek = data.filter(a =>
+    Date.now() - new Date(a.date).getTime() <= 7 * 86400000
+  );
+
+  const correct = lastWeek.filter(a => a.correct).length;
+  const rate = lastWeek.length ? Math.round(correct / lastWeek.length * 100) : 0;
+
+  document.getElementById('bank-today').textContent = today;
+  document.getElementById('bank-week-rate').textContent = rate + '%';
+  document.getElementById('bank-question-goal').textContent = data.length + '/100';
+  document.getElementById('bank-question-progress').style.width = Math.min(data.length,100) + '%';
+  document.getElementById('bank-points-today').textContent =
+    data.filter(a => new Date(a.date).toDateString() === new Date().toDateString() && a.correct).length * 10 + ' pts';
+  document.getElementById('bank-points-month').textContent =
+    data.filter(a => a.correct).length * 10 + ' pts';
+}
+
+function updateAll() {
+  updateOverview();
+  updateBankDashboard();
+  updatePerformance();
+}
+
+/* =====================================================
+   MATÉRIAS
+===================================================== */
+
+function renderSubjects() {
+  const container = document.getElementById('subject-grid');
+
+  container.innerHTML = subjects.map(subject => `
+    <div class="card">
+      <h3>${escapeHTML(subject)}</h3>
+      <p class="muted small">Questões e conteúdos de ${escapeHTML(subject)}.</p>
+      <button class="btn secondary" onclick="filterBySubject('${subject}')">Ver questões</button>
+    </div>
+  `).join('');
+}
+
+function filterBySubject(subject) {
+  showPage('banco');
+  document.getElementById('filter-subject').value = subject;
+  applyFilters();
+}
+
+/* =====================================================
+   BIBLIOTECA
+===================================================== */
+
+function openReader(material) {
+  showPage('reader');
+
+  if (material === 'citologia') {
+    document.getElementById('reader-title').textContent = 'Citologia';
+
+    document.getElementById('reader-content').innerHTML = `
+      <h2>Introdução à Citologia</h2>
+      <p>A citologia é a área da Biologia que estuda as células, suas estruturas e funções.</p>
+      <h3>Membrana plasmática</h3>
+      <p>A membrana plasmática delimita a célula e participa do controle da entrada e saída de substâncias.</p>
+      <h3>Citoplasma</h3>
+      <p>O citoplasma abriga estruturas celulares que desempenham funções importantes para a manutenção da vida.</p>
+      <h3>Núcleo</h3>
+      <p>Nas células eucarióticas, o núcleo abriga a maior parte do material genético.</p>
+      <div class="notice">Material introdutório demonstrativo. Outros conteúdos serão integrados à biblioteca.</div>
+    `;
+  }
+}
+
+/* =====================================================
+   UNEB
+===================================================== */
+
+window.unebExamBank = {
+  2023: { 1: null, 2: null },
+  2024: { 1: null, 2: null },
+  2025: { 1: null, 2: null },
+  2026: { 1: null, 2: null }
 };
 
-function renderSubjects(){
- const area=$('area-select').value;
- const select=$('subject-select');
- select.innerHTML='';
+function checkExam() {
+  const year = document.getElementById('uneb-year').value;
+  const day = document.getElementById('uneb-day').value;
+  const result = document.getElementById('uneb-result');
 
- Object.keys(subjects[area]).forEach(s=>select.add(new Option(s,s)));
- renderTopics();
+  const exam = window.unebExamBank[year]?.[day];
+
+  if (!exam) {
+    result.innerHTML = `
+      <div class="notice">
+        <strong>Conteúdo aguardando importação.</strong><br>
+        A prova da UNEB ${year}, ${day}º dia, ainda não foi integrada à plataforma. O caderno e o gabarito precisam ser conferidos antes da liberação.
+      </div>
+    `;
+    return;
+  }
+
+  result.innerHTML = '<div class="notice">Caderno disponível para consulta.</div>';
 }
 
-function renderTopics(){
- const area=$('area-select').value;
- const subject=$('subject-select').value;
- const topics=subjects[area]?.[subject]||[];
+window.startUNEBExam = function(year, day) {
+  const exam = window.unebExamBank[year]?.[day];
 
- $('topics-list').innerHTML=topics.map(t=>`
-  <div class="card topic-card">
-   <div class="small">${esc(subject)}</div>
-   <h3>${esc(t)}</h3>
-   <p>Conteúdo programático, conceitos fundamentais, relações e exercícios de fixação.</p>
-   <button class="btn light" onclick="openTopic('${esc(t)}')">Ver material</button>
-  </div>
- `).join('');
+  if (!exam || !exam.questions || !exam.questions.length) {
+    alert('Este caderno ainda aguarda importação e conferência.');
+    return;
+  }
+
+  alert('A prova será aberta após a integração do ambiente digital.');
+};
+
+/* =====================================================
+   SEGURANÇA DE TEXTO
+===================================================== */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
 }
 
-function openTopic(topic){
- const found=cytology.find(x=>x[0].toLowerCase().includes(topic.toLowerCase()));
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
 
- if(found){
-  openReader(found[0],found[1]);
-  return;
- }
-
- openReader(topic,'Este assunto está previsto na organização acadêmica da plataforma. O material aprofundado será desenvolvido e revisado antes de ser disponibilizado como conteúdo definitivo.');
-}
-
-function renderPdfList(){
- $('pdf-list').innerHTML=cytology.map((x,i)=>`
-  <div class="card card-link topic-card" onclick="openReaderByIndex(${i})">
-   <div class="small">COLEÇÃO DE CITOLOGIA · CADERNO ${String(i+1).padStart(2,'0')}</div>
-   <h3>${esc(x[0])}</h3>
-   <p>Material temático independente. Conteúdo de estudo e revisão.</p>
-   <span class="status">Abrir material</span>
-  </div>
- `).join('');
-}
-
-function openReaderByIndex(i){
- openReader(cytology[i][0],cytology[i][1]);
-}
-
-function openReader(title,body){
- $('reader-content').innerHTML=`
-  <div class="cover">
-   <div class="brand">DR. ROBERT SENNA · BIBLIOTECA ACADÊMICA</div>
-   <h1>${esc(title)}</h1>
-   <p style="color:#f3e7eb">Caderno de estudo · Preparação para Medicina</p>
-   <p style="color:#e8d4a5">Conhecimento construído com profundidade.</p>
-  </div>
-  <div class="mascot-strip">
-   <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-   <div><strong>Uma dica do Senninha</strong><br>Estude o mecanismo, compreenda as relações e pratique a aplicação do conceito.</div>
-  </div>
-  <h2>1. Introdução ao assunto</h2>
-  <p>${esc(body)}</p>
-  <h2>2. Conceitos que precisam estar claros</h2>
-  <p>Para dominar este conteúdo, diferencie definição, estrutura, mecanismo e função. Relacione as características apresentadas com o funcionamento celular e com os processos fisiológicos dos organismos.</p>
-  <h2>3. Relações e aplicações</h2>
-  <p>Em questões contextualizadas, identifique primeiro o fenômeno descrito, localize a estrutura envolvida e analise a consequência funcional. Em situações relacionadas à Medicina, associe o conhecimento celular ao funcionamento de tecidos e órgãos, sem confundir correlação com causalidade.</p>
-  <div class="tip"><strong>⚠️ Atenção às confusões conceituais</strong><br>Não confunda estrutura com função, transporte passivo com ativo, ampliação com resolução ou presença de uma organela com atividade exclusiva daquela organela.</div>
-  <h2>4. Estratégia de resolução</h2>
-  <ol>
-   <li>Leia o comando e identifique exatamente o que está sendo solicitado.</li>
-   <li>Localize os conceitos científicos envolvidos.</li>
-   <li>Analise cada alternativa e procure incompatibilidades conceituais.</li>
-   <li>Justifique a resposta com base no mecanismo biológico.</li>
-  </ol>
-  <h2>5. Síntese para revisão</h2>
-  <p>Retome as definições, as estruturas relacionadas, os mecanismos e as consequências funcionais. Elabore um esquema próprio e teste sua compreensão explicando o assunto sem consultar o texto.</p>
-  <div class="mascot-strip">
-   <img src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha">
-   <div><strong>Continue avançando!</strong><br>Uma preparação consistente é construída com estudo ativo, revisão e prática.</div>
-  </div>
-  <p class="small">Material didático autoral de introdução. Esta prévia ainda não substitui um capítulo aprofundado e revisado por especialista. Novas versões serão ampliadas com diagramas, aprofundamento conceitual e referências.</p>
- `;
- showPage('reader');
-}
-
-function renderQuestions(){
- const filter=$('question-filter')?.value||'all';
- const items=questions.filter(q=>filter==='all'||q.area===filter);
-
- $('question-list').innerHTML=items.map(q=>`
-  <div class="question">
-   <div class="small">${esc(q.area)} · ${esc(q.topic)} · ${esc(q.origin)}</div>
-   <h3>Questão ${q.id}</h3>
-   <p>${esc(q.text)}</p>
-   ${q.opts.map((o,i)=>`<label><input type="radio" name="q${q.id}" value="${i}">${esc(o)}</label>`).join('')}
-   <button class="btn light" onclick="correctQuestion(${q.id})">Responder</button>
-   <div id="answer-${q.id}"></div>
-  </div>
- `).join('')||'<p>Nenhuma questão nesta categoria.</p>';
-}
-
-function filterQuestions(){
- renderQuestions();
-}
-
-function correctQuestion(id){
- const q=questions.find(x=>x.id===id);
- const selected=document.querySelector(`input[name="q${id}"]:checked`);
-
- if(!selected){
-  alert('Selecione uma alternativa.');
-  return;
- }
-
- const ok=Number(selected.value)===q.correct;
-
- $('answer-'+id).innerHTML=`
-  <div class="answer">
-   <strong>${ok?'Resposta correta!':'Resposta incorreta.'}</strong><br>
-   Gabarito: ${q.opts[q.correct]}<br>
-   ${esc(q.why)}<br>
-   <span class="small">Questão autoral de demonstração, não atribuída a uma prova oficial.</span>
-  </div>
- `;
-
- recordAttempt(q,ok);
-}
-
-function recordAttempt(q,ok){
- let data=JSON.parse(localStorage.getItem('senna_attempts')||'[]');
- data.push({
-  topic:q.topic,
-  area:q.area,
-  correct:ok,
-  date:new Date().toLocaleString('pt-BR')
- });
- localStorage.setItem('senna_attempts',JSON.stringify(data));
- updateMetrics();
-}
-
-function updateMetrics(){
- const data=JSON.parse(localStorage.getItem('senna_attempts')||'[]');
- const correct=data.filter(x=>x.correct).length;
-
- $('metric-total').textContent=data.length;
- $('metric-correct').textContent=correct;
- $('metric-rate').textContent=(data.length?Math.round(correct/data.length*100):0)+'%';
-
- $('history-list').innerHTML=data.length
-  ?data.slice().reverse().map(x=>`
-   <div class="list-row">
-    <span>${esc(x.area)} · ${esc(x.topic)}<br><small>${esc(x.date)}</small></span>
-    <span class="status">${x.correct?'Acerto':'Erro'}</span>
-   </div>
-  `).join('')
-  :'Ainda não há atividades registradas.';
-}
-
-function toggleChat(){
- $('chat-panel').classList.toggle('hidden');
-}
-
-function sendChat(e){
- e.preventDefault();
- const value=$('chat-message').value.trim();
- if(!value)return;
-
- const body=$('chat-body');
- body.innerHTML+=`<p><strong>Você:</strong> ${esc(value)}</p>`;
- body.innerHTML+='<p><strong>Senninha:</strong> Recebi sua dúvida! Nesta versão, minha central é demonstrativa. A conexão com uma IA permitirá responder perguntas abertas, explicar alternativas e aprofundar os conteúdos. Por enquanto, consulte os materiais da Biblioteca e as justificativas do Banco de Questões. ❤️</p>';
-
- $('chat-message').value='';
- body.scrollTop=body.scrollHeight;
-}
-
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
+renderSubjects();
+renderQuestions();
+loadGoals();
 </script>
+
 </body>
 </html>
