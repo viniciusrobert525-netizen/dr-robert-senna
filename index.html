@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .entry-form h2{margin:0 0 6px;color:var(--wine);font: bold 26px Georgia}
 .entry-form>p{margin-top:0}
 
-/* Controles reformulados da tela de entrada Senninha */
+/* Controles da tela de entrada Senninha */
 .auth-stage{display:grid;gap:14px;margin-bottom:14px}
 .auth-hero-strip{background:linear-gradient(125deg,#35101f,#571b31);color:var(--cream);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;border:1px solid #d9b66d55;box-shadow:0 10px 26px #20081228;position:relative;overflow:hidden}
 .auth-hero-strip:after{content:"";position:absolute;right:-24px;top:-24px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#d9b66d33,transparent 70%);pointer-events:none}
@@ -183,8 +183,14 @@ h3{font-size:17px}
 .metric{font:bold 30px Georgia;color:var(--wine)}
 
 /* Expressões e Inteligência do Senninha */
-.senninha-avatar{display:inline-flex;align-items:center;justify-content:center;position:relative;border-radius:16px}
-.senninha-avatar svg{width:100%;height:100%;display:block;overflow:visible}
+.senninha-avatar{display:inline-flex;align-items:center;justify-content:center;position:relative;border-radius:16px;overflow:visible}
+.senninha-avatar img{width:100%;height:100%;object-fit:contain;display:block;border-radius:14px;filter:drop-shadow(0 8px 16px #20081228);transition:transform .25s ease,box-shadow .25s ease}
+.senninha-avatar[data-expression="celebrando"] img{animation:senninhaBounce .9s ease-in-out infinite alternate}
+.senninha-avatar[data-expression="foco"] img{transform:scale(1.03)}
+.senninha-avatar[data-expression="pensativo"] img{filter:drop-shadow(0 8px 16px #35101f33)}
+.senninha-avatar[data-expression="alerta"] img{filter:drop-shadow(0 8px 18px #a9474740)}
+.senninha-expr-badge{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:999px;background:var(--cream);color:var(--wine);border:1.5px solid var(--gold);font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 10px #20081226;pointer-events:none;z-index:2}
+@keyframes senninhaBounce{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 .expr-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
 .expr-tile{background:#faf6f8;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
 .expr-tile:hover,.expr-tile.active{border-color:var(--wine);background:#fff8e9;transform:translateY(-2px)}
@@ -370,11 +376,10 @@ h3{font-size:17px}
      <div class="entry-benefit"><strong>📈 Evolução acompanhada</strong>Indicadores construídos com seus resultados.</div>
      <div class="entry-benefit"><strong>🎯 Preparação estratégica</strong>ENEM e vestibulares em um só ambiente.</div>
     </div>
-    <button class="btn gold" style="margin-top:25px" onclick="finishWelcome()">Começar minha jornada <span>→</span></button>
+    <button type="button" id="btn-start-journey" class="btn gold" style="margin-top:25px" onclick="finishWelcome()">Começar minha jornada <span>→</span></button>
    </div>
    <div class="entry-right" style="text-align:center">
     <div id="welcome-senninha-showcase" style="width:210px;height:210px;margin:0 auto 8px"></div>
-    <img class="entry-mascot hidden" id="welcome-ref-img" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha, mascote da plataforma" onload="handleMascotImageLoad('welcome-ref-img','welcome-senninha-showcase')" onerror="this.classList.add('hidden')">
     <div class="speech">“Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?”</div>
     <p class="small" style="color:#e8dce1">Uma plataforma para estudar com propósito, reconhecer avanços e aprender com cada desafio.</p>
    </div>
@@ -392,7 +397,6 @@ h3{font-size:17px}
     <p>Retome sua preparação, acompanhe seus resultados e mantenha o foco no que realmente importa rumo à aprovação em Medicina.</p>
     <div class="entry-welcome">
      <div id="login-side-senninha" style="width:94px;height:98px;flex:none"></div>
-     <img class="hidden" id="login-side-ref-img" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onload="handleMascotImageLoad('login-side-ref-img','login-side-senninha')" onerror="this.classList.add('hidden')">
      <div class="speech" style="margin:0">“Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?”</div>
     </div>
     <div class="entry-benefits">
@@ -437,7 +441,7 @@ h3{font-size:17px}
      <form id="form-signin" onsubmit="loginDemo(event)" novalidate>
       <div class="field">
        <label for="gmail">E-mail do estudante</label>
-       <input id="gmail" name="email" type="email" placeholder="seuemail@gmail.com" autocomplete="username" required onfocus="reactAuthSenninha('foco','Concentração total! Digite o e-mail cadastrado para entrar.')" onblur="reactAuthSenninha('incentivador')">
+       <input id="gmail" name="email" type="email" placeholder="seuemail@gmail.com" autocomplete="username" required onfocus="reactAuthSenninha('foco','Concentração total! Digite o e-mail cadastrado para entrar.')" onblur="reactAuthSenninha('incentivo')">
       </div>
       <div class="field">
        <label for="password">Senha</label>
@@ -521,7 +525,6 @@ h3{font-size:17px}
  <div class="entry-card" style="max-width:780px;text-align:center">
   <div class="brand">🩺 DR. ROBERT SENNA</div>
   <div id="pathway-senninha-slot" style="width:140px;height:145px;margin:12px auto 4px"></div>
-  <img class="mascot hidden" id="pathway-ref-img" style="width:135px;height:135px" src="./43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onload="handleMascotImageLoad('pathway-ref-img','pathway-senninha-slot')" onerror="this.classList.add('hidden')">
   <h1>Qual caminho vamos trilhar hoje?</h1>
   <p>Escolha sua modalidade de preparação. Você poderá alterá-la dentro da plataforma quando quiser.</p>
   <div class="path-grid">
@@ -825,7 +828,7 @@ h3{font-size:17px}
      <div class="filter-actions"><button class="btn light" onclick="refreshQuestionFilters()">Atualizar</button><button class="btn light" onclick="clearQuestionFilters()">Limpar filtros</button><button class="btn" onclick="applyQuestionFilters()">Aplicar</button></div>
      <p class="small" id="filter-feedback">Os filtros respeitam os metadados existentes. Campos ainda não cadastrados não serão preenchidos por suposição.</p>
     </div>
-    <div class="section-head"><h2>Questões disponíveis</h2><span class="status" id="filtered-count">4 questões cadastradas</span></div>
+    <div class="section-head"><h2>Questões disponíveis</h2><span class="status" id="filtered-count">16 questões cadastradas</span></div>
     <div id="question-list"></div>
     <div class="section-head"><h2>Questões e desempenho</h2></div>
     <div class="grid two">
@@ -1033,15 +1036,29 @@ let selectedExpression='incentivo';
 let activeNotifFilter='all';
 let optionalRankingVisible=false;
 
-/* Chaves de autenticação e sessão real em localStorage */
+/* Chaves de autenticação e sessão em localStorage */
 const AUTH_USERS_KEY='senna_auth_users_v1';
 const AUTH_SESSION_KEY='senna_auth_session_v1';
+const SESSION_EMAIL_KEY='senna_session_email';
+const SESSION_ACTIVE_KEY='senna_session_active';
 
 let questions=[
- {id:1,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Respiração celular',subtopic:'Fosforilação oxidativa',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
- {id:2,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Química',topic:'Soluções',subtopic:'Diluição',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
- {id:3,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Física',topic:'Ondulatória',subtopic:'Reflexão de ondas',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
- {id:4,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Membrana plasmática',subtopic:'Osmose',origin:'Questão autoral de demonstração',institution:'Não cadastrado',board:'Não cadastrado',skill:'Não cadastrada',difficulty:'Não cadastrada',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'}
+ {id:1,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Respiração celular',subtopic:'Fosforilação oxidativa',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'Autoral',skill:'H17 - Avaliar propostas de intervenção no ambiente',difficulty:'Fácil',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) A duplicação do DNA nuclear.','B) A fosforilação oxidativa e a produção de ATP.','C) A síntese de celulose.','D) A tradução nos ribossomos livres.'],correct:1,why:'A cadeia transportadora de elétrons mantém o gradiente de prótons utilizado pela ATP sintase na fosforilação oxidativa.'},
+ {id:2,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Química',topic:'Soluções',subtopic:'Diluição',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'Autoral',skill:'H24 - Utilizar códigos e nomenclatura da química',difficulty:'Fácil',text:'Qual volume de uma solução estoque 2,0 mol/L é necessário para preparar 500 mL de solução 0,20 mol/L?',opts:['A) 5 mL.','B) 25 mL.','C) 50 mL.','D) 100 mL.'],correct:2,why:'Pela relação C1V1 = C2V2, V1 = (0,20 × 500) / 2,0 = 50 mL.'},
+ {id:3,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Física',topic:'Ondulatória',subtopic:'Reflexão de ondas',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'Autoral',skill:'H01 - Reconhecer características ou propriedades de fenômenos ondulatórios',difficulty:'Fácil',text:'A ultrassonografia utiliza ondas mecânicas que retornam ao transdutor após refletirem em interfaces entre tecidos. Esse fenômeno é denominado:',opts:['A) Reflexão.','B) Refração.','C) Difração.','D) Polarização.'],correct:0,why:'O equipamento interpreta os ecos produzidos pela reflexão das ondas ultrassônicas nas interfaces dos tecidos.'},
+ {id:4,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Membrana plasmática',subtopic:'Osmose',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'Autoral',skill:'H13 - Reconhecer mecanismos de homeostase dos seres vivos',difficulty:'Fácil',text:'Uma célula animal é colocada em uma solução hipotônica. Qual tendência ocorre devido à osmose?',opts:['A) Saída de água da célula.','B) Entrada de água na célula.','C) Bloqueio de toda passagem de água.','D) Saída obrigatória de proteínas.'],correct:1,why:'Em meio hipotônico, a concentração efetiva de solutos fora da célula é menor, favorecendo a entrada de água por osmose.'},
+ {id:5,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Genética',subtopic:'Herança ligada ao sexo',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H14 - Identificar padrões de transmissão de características hereditárias',difficulty:'Média',text:'O daltonismo recessivo ligado ao cromossomo X ocorre com maior frequência em indivíduos do sexo masculino porque:',opts:['A) Homens possuem dois cromossomos X com alelos mutantes.','B) O cromossomo Y não possui alelo correspondente para compensar o alelo recessivo no X.','C) O alelo dominante anula a expressão apenas em mulheres.','D) A herança ocorre exclusivamente pelo DNA mitocondrial.'],correct:1,why:'Como o homem apresenta apenas um cromossomo X (XY), um único alelo recessivo ligado ao X já se expressa fenotipicamente.'},
+ {id:6,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Biologia',topic:'Fisiologia humana',subtopic:'Sistema cardiovascular',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H13 - Reconhecer mecanismos de homeostase dos seres vivos',difficulty:'Média',text:'Durante um exercício físico intenso, o aumento do débito cardíaco e o redirecionamento do fluxo sanguíneo para a musculatura esquelética visam principalmente:',opts:['A) Interromper a filtração glomerular renal.','B) Elevar o aporte de oxigênio e nutrientes e remover metabólitos como o CO2.','C) Reduzir a frequência respiratória basal.','D) Bloquear a liberação de adrenalina.'],correct:1,why:'A musculatura ativa demanda mais O2 e substratos energéticos e requer remoção rápida de gás carbônico e calor.'},
+ {id:7,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Química',topic:'Equilíbrio químico',subtopic:'Deslocamento de equilíbrio',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H25 - Caracterizar materiais ou substâncias e suas transformações',difficulty:'Média',text:'Em um sistema em equilíbrio químico endotérmico (ΔH > 0), o aumento de temperatura, mantendo-se a pressão constante, tende a:',opts:['A) Deslocar o equilíbrio no sentido endotérmico (direto).','B) Deslocar o equilíbrio no sentido exotérmico (inverso).','C) Anular as velocidades das reações direta e inversa.','D) Diminuir a constante de equilíbrio Kc em qualquer reação.'],correct:0,why:'Pelo princípio de Le Chatelier, o aumento de temperatura favorece o processo endotérmico que absorve calor.'},
+ {id:8,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Química',topic:'Estequiometria',subtopic:'Rendimento de reação',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H26 - Avaliar implicações sociais, ambientais e econômicas de processos químicos',difficulty:'Difícil',text:'Na neutralização completa de 0,50 mol de H2SO4 por NaOH, considerando rendimento de 100%, quantos mols de NaOH são consumidos?',opts:['A) 0,25 mol.','B) 0,50 mol.','C) 1,00 mol.','D) 2,00 mol.'],correct:2,why:'A equação balanceada é H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O; portanto, 0,50 mol de H2SO4 reage com 1,00 mol de NaOH.'},
+ {id:9,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Física',topic:'Eletricidade',subtopic:'Circuitos elétricos',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H17 - Avaliar propostas de intervenção no ambiente',difficulty:'Média',text:'Dois resistores idênticos de 12 Ω são associados em paralelo e ligados a uma diferença de potencial de 12 V. Qual é a corrente total fornecida pela fonte?',opts:['A) 0,5 A.','B) 1,0 A.','C) 2,0 A.','D) 4,0 A.'],correct:2,why:'Dois resistores iguais de 12 Ω em paralelo equivalem a Req = 6 Ω; pela lei de Ohm, i = U / Req = 12 / 6 = 2,0 A.'},
+ {id:10,area:'Ciências da Natureza',areaLabel:'Ciências da Natureza',subject:'Física',topic:'Termologia',subtopic:'Calorimetria e trocas de calor',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H20 - Caracterizar causas ou efeitos de movimentos ou processos térmicos',difficulty:'Difícil',text:'A transpiração evapora água da superfície da pele e auxilia no controle térmico corporal porque a evaporação:',opts:['A) Libera calor latente para o sangue periférico.','B) Absorve calor latente de vaporização, reduzindo a temperatura da superfície.','C) Impede a condução térmica pelo ar ambiente.','D) Aumenta a capacidade térmica específica da epiderme.'],correct:1,why:'A mudança de fase líquida para vapor absorve energia térmica (calor latente de vaporização), retirando calor da pele.'},
+ {id:11,area:'Matemática',areaLabel:'Matemática',subject:'Matemática',topic:'Probabilidade',subtopic:'Eventos independentes',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H30 - Avaliar razoabilidade de resultados em situações-problema',difficulty:'Fácil',text:'Em um sorteio com urnas independentes, a probabilidade de um evento A ocorrer é 1/4 e a de um evento B ocorrer é 2/5. Qual a probabilidade de ambos ocorrerem?',opts:['A) 1/10.','B) 3/20.','C) 1/5.','D) 13/20.'],correct:0,why:'Para eventos independentes, P(A ∩ B) = P(A) · P(B) = (1/4) · (2/5) = 2/20 = 1/10.'},
+ {id:12,area:'Matemática',areaLabel:'Matemática',subject:'Matemática',topic:'Funções',subtopic:'Crescimento exponencial',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H21 - Utilizar funções polinomiais e exponenciais para modelar fenômenos',difficulty:'Média',text:'Uma cultura bacteriana inicia-se com 500 células e triplica a cada 2 horas. Quantas células haverá após 6 horas sem limitação de recursos?',opts:['A) 1.500 células.','B) 4.500 células.','C) 13.500 células.','D) 40.500 células.'],correct:2,why:'Em 6 horas ocorrem 6 / 2 = 3 duplicações triplas: N(6) = 500 · 3³ = 500 · 27 = 13.500 células.'},
+ {id:13,area:'Matemática',areaLabel:'Matemática',subject:'Matemática',topic:'Estatística',subtopic:'Média e dispersão de dados',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H28 - Resolver situação-problema envolvendo informações apresentadas em tabelas ou gráficos',difficulty:'Difícil',text:'Em cinco simulados, um estudante obteve notas 70, 75, 80, 85 e x. Se a média aritmética das cinco notas é 80, qual o valor de x?',opts:['A) 80.','B) 85.','C) 90.','D) 95.'],correct:2,why:'A soma das 5 notas deve ser 5 · 80 = 400; como 70 + 75 + 80 + 85 = 310, tem-se x = 400 - 310 = 90.'},
+ {id:14,area:'Linguagens',areaLabel:'Linguagens',subject:'Língua Portuguesa',topic:'Interpretação textual',subtopic:'Argumentação e tese',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H06 - Posicionar-se criticamente frente a discursos de diferentes naturezas',difficulty:'Fácil',text:'Em um texto dissertativo-argumentativo sobre saúde pública, a apresentação de dados epidemiológicos para sustentar uma tese tem como função principal:',opts:['A) Substituir o ponto de vista do autor por ficção.','B) Conferir respaldo empírico e objetividade ao argumento defendido.','C) Encerrar o texto sem necessidade de conclusão.','D) Ambiguizar o sentido das palavras-chave.'],correct:1,why:'Evidências e dados verificáveis fortalecem a argumentação e tornam a defesa da tese mais consistente.'},
+ {id:15,area:'Ciências Humanas',areaLabel:'Ciências Humanas',subject:'História',topic:'História do Brasil',subtopic:'Saúde pública e reformas urbanas',origin:'Questão autoral de demonstração',institution:'Núcleo Biomédico Senna',board:'Vestibular Med',skill:'H02 - Analisar a atuação dos movimentos sociais na construção de direitos',difficulty:'Média',text:'No início do século XX, as campanhas de saneamento e vacinação no Brasil evidenciaram tensões sociais principalmente porque:',opts:['A) Ocorreram sem debates sobre direitos individuais e condições de moradia.','B) Combinaram avanços sanitários com intervenções urbanas autoritárias e falta de diálogo prévio.','C) Eliminaram todas as desigualdades regionais de imediato.','D) Restringiram-se exclusivamente às áreas rurais do país.'],correct:1,why:'As reformas sanitárias e urbanas da Primeira República envolveram políticas públicas relevantes, mas geraram conflitos pela forma impositiva e pela ausência de esclarecimento.'},
+ {id:16,area:'Ciências Humanas',areaLabel:'Ciências Humanas',subject:'Geografia',topic:'Geografia humana',subtopic:'Urbanização e determinantes socioambientais',origin:'Questão autoral de demonstração',institution:'Plataforma Senna',board:'ENEM Simulado',skill:'H10 - Reconhecer a dinâmica da organização dos movimentos sociais',difficulty:'Difícil',text:'A desigualdade no acesso a saneamento básico e áreas verdes em grandes cidades impacta a saúde coletiva porque:',opts:['A) Afeta apenas o lazer noturno sem relação com doenças.','B) Exposição ambiental desigual eleva o risco de agravos infecciosos e respiratórios em populações vulneráveis.','C) Torna o clima urbano homogêneo em todos os bairros.','D) Dispensa políticas intersetoriais de saúde e habitação.'],correct:1,why:'Condições precárias de saneamento e moradia ampliam a vulnerabilidade a doenças de veiculação hídrica e agravos ambientais.'}
 ];
 let activeQuestionFilters={period:'all',subject:'all',topic:'all',subtopic:'all',institution:'all',board:'all',area:'all',skill:'all',group:'none'};
 let subjects={
@@ -1054,7 +1071,7 @@ let cytology=[
  ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. A teoria celular estabelece que os organismos são constituídos por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes. A compreensão dessas ideias é essencial para relacionar organização celular, tecidos e funcionamento dos órgãos.'],
  ['Microscopia e métodos de estudo celular','A microscopia óptica permite observar células e estruturas maiores, enquanto a microscopia eletrônica oferece maior resolução para estruturas subcelulares. Ampliação e resolução não são sinônimos: ampliar aumenta a imagem, enquanto resolver significa distinguir pontos próximos. A preparação de amostras, fixação, coloração e contraste influencia a observação.'],
  ['Membrana plasmática e modelo do mosaico fluido','A membrana plasmática é formada por uma bicamada de fosfolipídios, proteínas, colesterol e carboidratos associados. Os fosfolipídios são anfipáticos, com regiões hidrofílicas e hidrofóbicas. O modelo do mosaico fluido descreve a mobilidade de componentes e a organização dinâmica da membrana. Proteínas participam de transporte, reconhecimento, adesão e sinalização.'],
- ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indAsync.'],
+ ['Transporte pela membrana: difusão, osmose e transporte ativo','No transporte passivo, substâncias se deslocam a favor de gradientes sem gasto direto de energia metabólica. A difusão simples ocorre pela bicamada; a difusão facilitada utiliza proteínas. Osmose é o movimento de água através de uma membrana seletivamente permeável em resposta a diferenças de potencial hídrico. O transporte ativo move substâncias contra gradientes e requer energia, direta ou indiretamente.'],
  ['Citoplasma e hialoplasma','O citoplasma compreende a região entre a membrana plasmática e o núcleo nas células eucarióticas. Inclui o citosol ou hialoplasma, organelas, inclusões e citoesqueleto. O citosol é uma matriz aquosa com íons, proteínas, metabólitos e outras moléculas, onde ocorrem diversas reações, como etapas da glicólise.'],
  ['Citoesqueleto e movimentos celulares','O citoesqueleto é uma rede dinâmica de filamentos proteicos. Microfilamentos de actina participam da contração, movimentação e citocinese; filamentos intermediários conferem resistência mecânica; microtúbulos participam do transporte intracelular, da organização dos cromossomos e da formação de cílios e flagelos.'],
  ['Organelas citoplasmáticas','Organelas compartimentalizam funções. O retículo endoplasmático rugoso participa da síntese de proteínas destinadas à secreção, membranas ou compartimentos. O retículo liso atua na síntese de lipídios, metabolismo de substâncias e armazenamento de cálcio. O complexo golgiense modifica, concentra e direciona moléculas.'],
@@ -1062,7 +1079,6 @@ let cytology=[
  ['Núcleo, cromatina e cromossomos','O núcleo das células eucarióticas abriga a maior parte do DNA. O envoltório nuclear possui poros que regulam o tráfego de moléculas. A cromatina é formada por DNA associado a proteínas, especialmente histonas. O nucléolo participa da produção de componentes ribossômicos.'],
  ['Ciclo celular, mitose e meiose','O ciclo celular inclui intérfase, com fases G1, S e G2, e fase de divisão. Na mitose, uma célula origina duas células-filhas com conjuntos cromossômicos geralmente equivalentes ao da célula inicial. A meiose envolve duas divisões sucessivas após uma única duplicação do DNA, reduz o número de cromossomos e contribui para a variabilidade genética.']
 ];
-cytology[3][1]=cytology[3][1].replace('indAsync','indiretamente');
 
 const SENNINHA_EXPRESSIONS={
  incentivo:{label:'Incentivador',desc:'Encorajamento diário e ritmo constante',accent:'#d9b66d',badge:'✨'},
@@ -1102,42 +1118,38 @@ function showInlineNotice(targetId,msg,type='notice'){
 }
 
 /* ============================================================================
-   1. NAVEGAÇÃO ENTRE TELAS (showScreen) E SISTEMA REAL DE AUTENTICAÇÃO/SESSÃO
+   1. NAVEGAÇÃO ENTRE TELAS (showScreen) E SISTEMA DE AUTENTICAÇÃO/SESSÃO
    ============================================================================ */
 const SCREEN_IDS=['welcome','login','pathway','app'];
 
-function showScreen(screenId){
- const target=SCREEN_IDS.includes(screenId)?screenId:'login';
- SCREEN_IDS.forEach(id=>{
-  const el=$(id);
-  if(el)el.classList.toggle('hidden',id!==target);
+function showScreen(id){
+ const target=SCREEN_IDS.includes(id)?id:'login';
+ SCREEN_IDS.forEach(screenId=>{
+  const el=$(screenId);
+  if(el){
+   el.classList.toggle('hidden',screenId!==target);
+  }
  });
  if(target==='login'){
   refreshSessionBanner();
   renderAuthSenninha();
- }
- if(target==='pathway'){
+ } else if(target==='pathway'){
   renderPathwaySenninha();
- }
- if(target==='app'){
+ } else if(target==='app'){
   renderAllMascotSlots();
   updateNotificationBadges();
  }
  window.scrollTo(0,0);
 }
 
-function handleMascotImageLoad(imgId,slotId){
- const img=$(imgId),slot=$(slotId);
- if(img&&slot&&img.naturalWidth>0){
-  slot.classList.add('hidden');
-  img.classList.remove('hidden');
- }
+function getOfficialMascotSrc(){
+ return MASCOT;
 }
 
 function readAuthUsers(){
  try{
-  const parsed=JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||'{}');
-  return parsed&&typeof parsed==='object'?parsed:{};
+  const raw=localStorage.getItem(AUTH_USERS_KEY);
+  return raw?JSON.parse(raw):{};
  }catch(e){
   return {};
  }
@@ -1148,7 +1160,6 @@ function writeAuthUsers(users){
 }
 
 function hashCredential(secret){
- // Hash leve determinístico para armazenamento local no navegador sem expor senha em texto puro
  let h=2166136261;
  const str=String(secret||'');
  for(let i=0;i<str.length;i++){
@@ -1160,28 +1171,43 @@ function hashCredential(secret){
 
 function readStoredSession(){
  try{
+  const isActive=localStorage.getItem(SESSION_ACTIVE_KEY)==='1';
+  const directEmail=(localStorage.getItem(SESSION_EMAIL_KEY)||'').trim().toLowerCase();
   const raw=localStorage.getItem(AUTH_SESSION_KEY);
-  if(!raw)return null;
-  const s=JSON.parse(raw);
-  if(!s||!s.email)return null;
-  return s;
+  const parsed=raw?JSON.parse(raw):null;
+  const email=(parsed&&parsed.email?parsed.email:directEmail||'').trim().toLowerCase();
+  if(!email)return null;
+  if(!isActive&&!parsed)return null;
+  return {
+   email,
+   name:(parsed&&parsed.name)||email.split('@')[0],
+   provider:(parsed&&parsed.provider)||'email',
+   mode:(parsed&&parsed.mode)||'Vestibular',
+   active:isActive||Boolean(parsed),
+   loggedAt:(parsed&&parsed.loggedAt)||new Date().toISOString()
+  };
  }catch(e){
   return null;
  }
 }
 
 function persistSession(sessionData,keepPersistent=true){
+ const cleanEmail=String(sessionData.email||'').trim().toLowerCase();
  const payload={
-  email:sessionData.email,
-  name:sessionData.name||sessionData.email.split('@')[0],
+  email:cleanEmail,
+  name:sessionData.name||cleanEmail.split('@')[0],
   provider:sessionData.provider||'email',
   mode:sessionData.mode||currentMode||'Vestibular',
   loggedAt:sessionData.loggedAt||new Date().toISOString()
  };
  userEmail=payload.email;
  if(keepPersistent){
+  localStorage.setItem(SESSION_EMAIL_KEY,payload.email);
+  localStorage.setItem(SESSION_ACTIVE_KEY,'1');
   localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(payload));
  } else {
+  localStorage.removeItem(SESSION_EMAIL_KEY);
+  localStorage.removeItem(SESSION_ACTIVE_KEY);
   localStorage.removeItem(AUTH_SESSION_KEY);
  }
  refreshSessionBanner();
@@ -1189,11 +1215,13 @@ function persistSession(sessionData,keepPersistent=true){
 
 function clearStoredSession(stayOnLogin=true){
  localStorage.removeItem(AUTH_SESSION_KEY);
+ localStorage.removeItem(SESSION_EMAIL_KEY);
+ localStorage.removeItem(SESSION_ACTIVE_KEY);
  userEmail='';
  refreshSessionBanner();
  if(stayOnLogin){
   setAuthFeedback('Sessão encerrada neste navegador. Informe suas credenciais para entrar novamente.','info');
-  reactAuthSenninha('incentivador','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
+  reactAuthSenninha('incentivo','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
  }
 }
 
@@ -1252,7 +1280,7 @@ function setAuthTab(tab){
  if(valid==='signin'){
   $('auth-form-title').textContent='Entre na sua jornada';
   $('auth-form-subtitle').textContent='Informe seu e-mail e senha para acessar sua conta e iniciar seus estudos.';
-  reactAuthSenninha('incentivador','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
+  reactAuthSenninha('incentivo','Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?');
  } else if(valid==='signup'){
   $('auth-form-title').textContent='Crie sua conta na plataforma';
   $('auth-form-subtitle').textContent='Cadastre seus dados para salvar seu progresso, metas e conquistas neste navegador.';
@@ -1282,7 +1310,6 @@ function validateEmailAddress(email){
  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
 }
 
-/* Validação real e autenticação de credenciais (sem simulação cega) */
 function loginDemo(e){
  if(e&&typeof e.preventDefault==='function')e.preventDefault();
  try{
@@ -1315,7 +1342,6 @@ function loginDemo(e){
   let account=users[email];
 
   if(!account){
-   // Se a conta ainda não existe localmente, cria a conta com a credencial informada neste primeiro acesso
    account={
     email,
     name:email.split('@')[0],
@@ -1510,90 +1536,14 @@ function renderPathwaySenninha(){
 }
 
 /* ============================================================================
-   2. IDENTIDADE VISUAL EXPRESSIVA DO SENNINHA (CABELO CACHEADO, OLHOS, JALECO, ESTETOSCÓPIO)
+   2. IDENTIDADE VISUAL CONSISTENTE DO SENNINHA (IMAGEM OFICIAL ÚNICA)
    ============================================================================ */
 function renderSenninhaAvatar(exprKey='incentivo',altText='Senninha',sizeClass=''){
  const expr=SENNINHA_EXPRESSIONS[exprKey]||SENNINHA_EXPRESSIONS.incentivo;
- const browLeft=exprKey==='pensativo'?'M32 33 L46 30':exprKey==='alerta'?'M32 30 L46 35':exprKey==='foco'?'M32 32 L46 32':'M32 31 Q39 27.5 46 31';
- const browRight=exprKey==='pensativo'?'M54 30 L68 34':exprKey==='alerta'?'M54 35 L68 30':exprKey==='foco'?'M54 32 L68 32':'M54 31 Q61 27.5 68 31';
- const mouth=exprKey==='celebrando'?'M40 53 Q50 64 60 53 Z':exprKey==='pensativo'?'M43 55 Q48.5 53 54 55':exprKey==='alerta'?'M44 56 Q50 52 56 56':'M41.5 53 Q50 61 58.5 53';
- const eyeLeft=exprKey==='celebrando'
-  ?'<path d="M34.5 42.5 Q39.5 37.5 44.5 42.5" fill="none" stroke="#29232a" stroke-width="2.7" stroke-linecap="round"/>'
-  :'<ellipse cx="39.5" cy="42.5" rx="5.2" ry="5.6" fill="#fff" stroke="#29232a" stroke-width="1.6"/><circle cx="40.2" cy="42.8" r="3.1" fill="#29232a"/><circle cx="41.4" cy="41.3" r="1.35" fill="#fff"/>';
- const eyeRight=exprKey==='celebrando'
-  ?'<path d="M55.5 42.5 Q60.5 37.5 65.5 42.5" fill="none" stroke="#29232a" stroke-width="2.7" stroke-linecap="round"/>'
-  :'<ellipse cx="60.5" cy="42.5" rx="5.2" ry="5.6" fill="#fff" stroke="#29232a" stroke-width="1.6"/><circle cx="61.2" cy="42.8" r="3.1" fill="#29232a"/><circle cx="62.4" cy="41.3" r="1.35" fill="#fff"/>';
-
+ const imgSrc=getOfficialMascotSrc();
  return `<span class="senninha-avatar ${sizeClass}" data-expression="${esc(exprKey)}" title="Senninha · ${esc(expr.label)}" aria-label="${esc(altText)} (${esc(expr.label)})">
-  <svg viewBox="0 0 100 104" role="img" aria-label="${esc(altText)} - ${esc(expr.label)}">
-   <defs>
-    <linearGradient id="sennaCoat_${exprKey}" x1="0" y1="0" x2="0" y2="1">
-     <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#f3ecf0"/>
-    </linearGradient>
-    <linearGradient id="sennaWineTrim_${exprKey}" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#571b31"/>
-     <stop offset="100%" stop-color="#35101f"/>
-    </linearGradient>
-    <linearGradient id="sennaGoldTrim_${exprKey}" x1="0" y1="0" x2="1" y2="0">
-     <stop offset="0%" stop-color="#f1d79d"/>
-     <stop offset="100%" stop-color="#d9b66d"/>
-    </linearGradient>
-   </defs>
-   <ellipse cx="50" cy="99" rx="28" ry="4" fill="#35101f24"/>
-
-   <!-- Cabelo cacheado e escuro característico -->
-   <g fill="#23141c" stroke="#180c12" stroke-width="1.2">
-    <circle cx="31" cy="28" r="8.5"/>
-    <circle cx="39" cy="21" r="9.5"/>
-    <circle cx="50" cy="19" r="10"/>
-    <circle cx="61" cy="21" r="9.5"/>
-    <circle cx="69" cy="28" r="8.5"/>
-    <circle cx="28" cy="37" r="7.5"/>
-    <circle cx="72" cy="37" r="7.5"/>
-    <circle cx="30" cy="45" r="6.5"/>
-    <circle cx="70" cy="45" r="6.5"/>
-   </g>
-
-   <!-- Jaleco branco médico com detalhes vinho e dourado -->
-   <path d="M22 95 C23 73, 33 65, 50 65 C67 65, 77 73, 78 95 Z" fill="url(#sennaCoat_${exprKey})" stroke="#dfd3d8" stroke-width="1.5"/>
-   <polygon points="43,65 50,80 57,65" fill="url(#sennaWineTrim_${exprKey})"/>
-   <path d="M33 66 L44 82 M67 66 L56 82" stroke="url(#sennaGoldTrim_${exprKey})" stroke-width="2.2" stroke-linecap="round"/>
-   <line x1="50" y1="80" x2="50" y2="95" stroke="#d9b66d" stroke-width="1.6"/>
-   <!-- Bolso do jaleco com caneta -->
-   <rect x="57" y="79" width="12" height="9" rx="2" fill="#fff9ef" stroke="#d9b66d" stroke-width="1.2"/>
-   <line x1="65" y1="74" x2="65" y2="81" stroke="#571b31" stroke-width="1.8" stroke-linecap="round"/>
-
-   <!-- Estetoscópio clínico -->
-   <path d="M36 66 C34 78, 42 87, 50 87 C58 87, 66 78, 64 66" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
-   <circle cx="36" cy="66" r="2" fill="#d9b66d" stroke="#35101f" stroke-width="1"/>
-   <circle cx="64" cy="66" r="2" fill="#d9b66d" stroke="#35101f" stroke-width="1"/>
-   <circle cx="50" cy="88" r="4.3" fill="#d9b66d" stroke="#35101f" stroke-width="1.5"/>
-   <circle cx="50" cy="88" r="1.6" fill="#fff9ef"/>
-
-   <!-- Rosto jovem e simpático -->
-   <circle cx="50" cy="43" r="20.5" fill="#f7cfb0" stroke="#35101f" stroke-width="1.6"/>
-   <!-- Cachos frontais suaves -->
-   <path d="M32 34 C35 27, 43 27, 47 32 C51 27, 58 27, 62 32 C65 29, 68 31, 69 35 C63 32, 56 32, 50 35 C44 32, 37 32, 32 34 Z" fill="#23141c"/>
-
-   <!-- Sobrancelhas e olhos grandes e expressivos -->
-   <path d="${browLeft}" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
-   <path d="${browRight}" fill="none" stroke="#35101f" stroke-width="2.4" stroke-linecap="round"/>
-   ${eyeLeft}
-   ${eyeRight}
-
-   <!-- Nariz, bochechas e boca -->
-   <path d="M50 45 L48.5 49.5 L51.5 50" fill="none" stroke="#c78d6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-   <ellipse cx="35.5" cy="49.5" rx="3.8" ry="2.1" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.78':'0.45'}"/>
-   <ellipse cx="64.5" cy="49.5" rx="3.8" ry="2.1" fill="#e88a8a" opacity="${exprKey==='celebrando'?'0.78':'0.45'}"/>
-   <path d="${mouth}" fill="${exprKey==='celebrando'?'#a94747':'none'}" stroke="#35101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-   <!-- Indicador sutil de expressão -->
-   ${exprKey==='celebrando'?'<circle cx="82" cy="22" r="8.5" fill="#fff8e9" stroke="#d9b66d" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="9.5">★</text>':''}
-   ${exprKey==='pensativo'?'<path d="M69 57 Q75 51 71 45" fill="none" stroke="#d9b66d" stroke-width="2" stroke-linecap="round"/><circle cx="71" cy="42" r="2.2" fill="#d9b66d"/>':''}
-   ${exprKey==='alerta'?'<circle cx="82" cy="22" r="8.5" fill="#fff3db" stroke="#a94747" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="9.5" fill="#a94747" font-weight="bold">!</text>':''}
-   ${exprKey==='foco'?'<circle cx="82" cy="22" r="8.5" fill="#f7edf0" stroke="#571b31" stroke-width="1.5"/><text x="82" y="25.5" text-anchor="middle" font-size="8.5" fill="#35101f" font-weight="bold">◎</text>':''}
-  </svg>
+  <img src="${esc(imgSrc)}" alt="${esc(altText)} - ${esc(expr.label)}" loading="eager" onerror="this.onerror=null;this.src='${esc(MASCOT)}'">
+  <span class="senninha-expr-badge" aria-hidden="true">${esc(expr.badge)}</span>
  </span>`;
 }
 
@@ -2633,11 +2583,21 @@ function sendChat(e){
  body.appendChild(answer);$('chat-message').value='';body.scrollTop=body.scrollHeight;
 }
 function refreshQuestionFilters(){
- const topicSelect=$('filter-topic'),old=topicSelect.value;
- const topics=[...new Set(questions.map(q=>q.topic))].sort();
- topicSelect.innerHTML='<option value="all">Todos</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
- if(topics.includes(old))topicSelect.value=old;
- $('filter-feedback').textContent='Filtros atualizados com os metadados atualmente cadastrados.';
+ const populateSelect=(id,defaultLabel,extractor,keepValue)=>{
+  const sel=$(id);
+  if(!sel)return;
+  const prev=keepValue?sel.value:'all';
+  const values=[...new Set(questions.map(extractor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  sel.innerHTML=`<option value="all">${esc(defaultLabel)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  if(keepValue&&values.includes(prev))sel.value=prev;
+  else sel.value='all';
+ };
+ populateSelect('filter-topic','Todos',q=>q.topic,true);
+ populateSelect('filter-subtopic','Todos',q=>q.subtopic||'Não cadastrado',true);
+ populateSelect('filter-institution','Todas',q=>q.institution||'Não cadastrado',true);
+ populateSelect('filter-board','Todas',q=>q.board||'Não cadastrado',true);
+ populateSelect('filter-skill','Todas',q=>q.skill||'Não cadastrada',true);
+ $('filter-feedback').textContent=`Filtros atualizados com ${questions.length} questões cadastradas (${[...new Set(questions.map(q=>q.subject))].length} matérias e ${[...new Set(questions.map(q=>q.topic))].length} assuntos).`;
 }
 function clearQuestionFilters(){
  ['filter-period','filter-subject','filter-topic','filter-subtopic','filter-institution','filter-board','filter-area','filter-skill'].forEach(id=>$(id).value='all');
@@ -2706,10 +2666,4 @@ window.addEventListener('load',()=>{
 window.addEventListener('beforeunload',()=>{
  if(studyInterval&&studyStartedAt){
   const seconds=Math.max(0,Math.floor((Date.now()-studyStartedAt)/1000));
-  const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date().toISOString(),seconds});
-  localStorage.setItem('senna_study_logs',JSON.stringify(logs));
- }
-});
-</script>
-</body>
-</html>
+  const logs=getStudyLogs();if(seconds>0)logs.push({date:new Date
