@@ -69,6 +69,25 @@
     }
 
     /* =========================================================
+       DISTRACTION-FREE FOCUS SHIELD ("SALA DE ESTUDOS E FOCO")
+    ========================================================= */
+    body.focus-shield-active .app-sidebar,
+    body.focus-shield-active .app-topbar,
+    body.focus-shield-active #floatingSenninhaBtn,
+    body.focus-shield-active #senninhaChatPanel {
+      display: none !important;
+    }
+
+    body.focus-shield-active .app-layout {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.focus-shield-active .app-main {
+      max-width: 1120px;
+      padding-top: 24px;
+    }
+
+    /* =========================================================
        SENNINHA AVATAR & EXPRESSION BADGE
     ========================================================= */
     .senninha-avatar-wrap {
@@ -143,7 +162,6 @@
       max-width: 1120px;
     }
 
-    /* TOP TELEMETRY & STEP BAR */
     .entry-topbar {
       display: flex;
       flex-wrap: wrap;
@@ -153,7 +171,7 @@
       padding: 12px 18px;
       margin-bottom: 18px;
       border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-soft);
@@ -600,7 +618,7 @@
     }
 
     .password-wrap .form-input {
-      padding-right: 44px;
+      padding-right: 76px;
     }
 
     .password-toggle-btn {
@@ -1116,6 +1134,84 @@
       text-decoration: line-through;
     }
 
+    .comp-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .comp-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    .room-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .room-card.joined {
+      border-color: var(--wine2);
+      background: #fff4df;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .radar-inst-chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--wine);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .radar-inst-chip.active {
+      background: var(--wine);
+      color: var(--cream);
+      border-color: var(--wine);
+    }
+
+    .mood-choice-btn {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mood-choice-btn.active {
+      background: var(--wine);
+      color: var(--cream);
+      border-color: var(--wine);
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .app-sidebar, .app-topbar, #floatingSenninhaBtn, #senninhaChatPanel, #toastTray, #bibliotecaGrid, .surface-head button {
+        display: none !important;
+      }
+      #app, .app-layout, .app-main, #tab-biblioteca, #readerBox {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+
     /* FLOATING SENNINHA WIDGET */
     .floating-senninha-btn {
       position: fixed;
@@ -1322,10 +1418,10 @@
             </div>
             <div class="benefit-tile">
               <div class="benefit-tile-top">
-                <span>Cronograma &amp; Foco</span>
+                <span>Redação, Radar &amp; Foco</span>
                 <span class="benefit-tile-code">MOD-04</span>
               </div>
-              <p>Distribuição semanal de teoria, questões e revisão com registro de assunto no Pomodoro.</p>
+              <p>Laboratório ENEM C1–C5, Radar de bancas, Sala de Foco e Saúde Emocional.</p>
             </div>
           </div>
 
@@ -1565,7 +1661,7 @@
             <h3 style="font-size: 1.5rem; color: var(--wine);">ENEM · Medicina</h3>
             <ul class="pathway-bullets">
               <li>• Ritmo de leitura, interpretação e lógica TRI</li>
-              <li>• Ciências da Natureza, Matemática e Redação</li>
+              <li>• Ciências da Natureza, Matemática e Redação C1–C5</li>
               <li>• Simulados cronometrados e revisão espaçada</li>
             </ul>
           </button>
@@ -1609,22 +1705,25 @@
         </div>
 
         <nav class="sidebar-nav" id="appNav">
-          <button class="nav-btn active" data-tab="overview" onclick="switchAppTab('overview')"><span>🏛️ Visão geral</span></button>
-          <button class="nav-btn" data-tab="jornada" onclick="switchAppTab('jornada')"><span>🧭 Minha jornada</span></button>
-          <button class="nav-btn" data-tab="vestibulares" onclick="switchAppTab('vestibulares')"><span>🎯 Vestibulares</span></button>
-          <button class="nav-btn" data-tab="uneb" onclick="switchAppTab('uneb')"><span>🩺 Guia UNEB</span></button>
-          <button class="nav-btn" data-tab="aquecimento" onclick="switchAppTab('aquecimento')"><span>🎓 Esquenta UNEB</span><span class="nav-count">8</span></button>
-          <button class="nav-btn" data-tab="materias" onclick="switchAppTab('materias')"><span>🧬 Matérias</span></button>
-          <button class="nav-btn" data-tab="competencias" onclick="switchAppTab('competencias')"><span>📌 Competências</span></button>
-          <button class="nav-btn" data-tab="biblioteca" onclick="switchAppTab('biblioteca')"><span>📚 Biblioteca</span></button>
-          <button class="nav-btn" data-tab="questoes" onclick="switchAppTab('questoes')"><span>✍️ Questões</span><span class="nav-count">32</span></button>
-          <button class="nav-btn" data-tab="simulados" onclick="switchAppTab('simulados')"><span>⏱️ Simulados</span><span class="nav-count" id="sbMockCount">0</span></button>
-          <button class="nav-btn" data-tab="cronograma" onclick="switchAppTab('cronograma')"><span>📅 Cronograma &amp; Foco</span></button>
-          <button class="nav-btn" data-tab="redacao" onclick="switchAppTab('redacao')"><span>📝 Redação</span></button>
-          <button class="nav-btn" data-tab="erros" onclick="switchAppTab('erros')"><span>🧠 Caderno SRS</span><span class="nav-count" id="sbErrCount">0</span></button>
-          <button class="nav-btn" data-tab="desempenho" onclick="switchAppTab('desempenho')"><span>📊 Desempenho</span></button>
-          <button class="nav-btn" data-tab="gamificacao" onclick="switchAppTab('gamificacao')"><span>🏆 XP &amp; Conquistas</span></button>
-          <button class="nav-btn" data-tab="notificacoes" onclick="switchAppTab('notificacoes')"><span>🔔 Notificações</span><span class="nav-count" id="sbNotifCount">0</span></button>
+          <button type="button" class="nav-btn active" data-tab="overview" onclick="switchAppTab('overview')"><span>🏛️ Visão geral</span></button>
+          <button type="button" class="nav-btn" data-tab="jornada" onclick="switchAppTab('jornada')"><span>🗺️ Minha jornada</span></button>
+          <button type="button" class="nav-btn" data-tab="radar" onclick="switchAppTab('radar')"><span>🧭 Radar Bancas</span></button>
+          <button type="button" class="nav-btn" data-tab="vestibulares" onclick="switchAppTab('vestibulares')"><span>🏥 Vestibulares</span></button>
+          <button type="button" class="nav-btn" data-tab="uneb" onclick="switchAppTab('uneb')"><span>🎯 Guia UNEB</span></button>
+          <button type="button" class="nav-btn" data-tab="aquecimento" onclick="switchAppTab('aquecimento')"><span>🎓 Esquenta UNEB</span><span class="nav-count" id="sbUnebCount">10</span></button>
+          <button type="button" class="nav-btn" data-tab="materias" onclick="switchAppTab('materias')"><span>🧬 Matérias</span></button>
+          <button type="button" class="nav-btn" data-tab="competencias" onclick="switchAppTab('competencias')"><span>📌 Competências</span></button>
+          <button type="button" class="nav-btn" data-tab="biblioteca" onclick="switchAppTab('biblioteca')"><span>📚 Biblioteca</span></button>
+          <button type="button" class="nav-btn" data-tab="questoes" onclick="switchAppTab('questoes')"><span>✍️ Questões</span><span class="nav-count">32</span></button>
+          <button type="button" class="nav-btn" data-tab="simulados" onclick="switchAppTab('simulados')"><span>⏱️ Simulados</span><span class="nav-count" id="sbMockCount">0</span></button>
+          <button type="button" class="nav-btn" data-tab="redacao" onclick="switchAppTab('redacao')"><span>📝 Lab. Redação</span><span class="nav-count" id="sbEssayCount">0</span></button>
+          <button type="button" class="nav-btn" data-tab="foco" onclick="switchAppTab('foco')"><span>🎧 Sala &amp; Foco</span></button>
+          <button type="button" class="nav-btn" data-tab="saude" onclick="switchAppTab('saude')"><span>🩺 Saúde &amp; Ritmo</span></button>
+          <button type="button" class="nav-btn" data-tab="cronograma" onclick="switchAppTab('cronograma')"><span>📅 Cronograma</span></button>
+          <button type="button" class="nav-btn" data-tab="erros" onclick="switchAppTab('erros')"><span>🧠 Caderno SRS</span><span class="nav-count" id="sbErrCount">0</span></button>
+          <button type="button" class="nav-btn" data-tab="desempenho" onclick="switchAppTab('desempenho')"><span>📊 Desempenho</span></button>
+          <button type="button" class="nav-btn" data-tab="gamificacao" onclick="switchAppTab('gamificacao')"><span>🏆 XP &amp; Conquistas</span></button>
+          <button type="button" class="nav-btn" data-tab="notificacoes" onclick="switchAppTab('notificacoes')"><span>🔔 Notificações</span><span class="nav-count" id="sbNotifCount">0</span></button>
         </nav>
       </div>
 
@@ -1725,7 +1824,25 @@
         </div>
       </section>
 
-      <!-- TAB 3: VESTIBULARES -->
+      <!-- TAB 3: RADAR DOS VESTIBULARES DE MEDICINA -->
+      <section id="tab-radar" class="app-page-sec hidden">
+        <div class="surface-card">
+          <div class="surface-head">
+            <div>
+              <span class="badge-pill">Inteligência de Banca</span>
+              <h3 style="margin-top: 4px;">Radar dos Vestibulares de Medicina</h3>
+            </div>
+            <span class="badge-pill ok">Selecione as bancas desejadas</span>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+            Escolha as instituições que pretende prestar para direcionar conteúdos mais cobrados, pesos, formato de prova, datas/etapas e referências de corte.
+          </p>
+          <div id="radarInstitutionSelector" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;"></div>
+          <div id="radarSelectedDetails" style="display: grid; gap: 16px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VESTIBULARES -->
       <section id="tab-vestibulares" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
@@ -1734,44 +1851,54 @@
           </div>
           <div class="three-col-grid">
             <div style="padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line);">
-              <span class="badge-pill">Nacional</span>
-              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 4px;">ENEM</h4>
-              <p style="font-size: 0.82rem; color: var(--muted);">180 questões objetivas + Redação. Peso elevado em Ciências da Natureza, Matemática e Redação nas faculdades públicas.</p>
+              <span class="badge-pill">Nacional · TRI</span>
+              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 6px;">ENEM / SISU</h4>
+              <p style="font-size: 0.84rem; color: var(--muted);">Coerência pedagógica TRI, resistência de leitura e nota máxima em Redação (920+).</p>
             </div>
             <div style="padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line);">
-              <span class="badge-pill">Bahia</span>
-              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 4px;">UNEB</h4>
-              <p style="font-size: 0.82rem; color: var(--muted);">Prova de múltipla escolha (A–E) dividida em eixos de conhecimento, com forte cobrança conteudista e regional.</p>
+              <span class="badge-pill">Bahia · 5 alternativas</span>
+              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 6px;">UNEB · Medicina</h4>
+              <p style="font-size: 0.84rem; color: var(--muted);">Provas objetivas diretas em dois dias com forte cobrança conceitual em Natureza, Matemática e Bahia.</p>
             </div>
             <div style="padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line);">
-              <span class="badge-pill">Tradicionais</span>
-              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 4px;">Bancas Próprias</h4>
-              <p style="font-size: 0.82rem; color: var(--muted);">Exigem domínio conceitual profundo, leitura analítica e constância na resolução de questões inéditas.</p>
+              <span class="badge-pill">Estaduais &amp; Tradicionais</span>
+              <h4 style="font-size: 1.2rem; color: var(--wine); margin: 8px 0 6px;">UESB / FUVEST / UFMG</h4>
+              <p style="font-size: 0.84rem; color: var(--muted);">Domínio aprofundado de fisiologia, estequiometria, mecânica e análise crítica.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: GUIA UNEB -->
+      <!-- TAB 5: GUIA UNEB -->
       <section id="tab-uneb" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
-            <h3>Guia Estratégico · Vestibular UNEB Medicina</h3>
-            <button type="button" class="btn-wine-primary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="switchAppTab('aquecimento')">Ir para Esquenta UNEB →</button>
+            <div>
+              <span class="badge-pill">Banca UNEB · Medicina</span>
+              <h3 style="margin-top: 4px;">Guia Estratégico UNEB</h3>
+            </div>
+            <button type="button" class="btn-wine-primary" style="padding: 9px 14px; font-size: 0.8rem;" onclick="switchAppTab('aquecimento')">Abrir Esquenta UNEB →</button>
           </div>
-          <p style="font-size: 0.88rem; color: var(--ink); margin-bottom: 12px;">
-            Na preparação para Medicina na UNEB, combine a revisão de conceitos fundamentais (Fisiologia, Bioquímica, Equilíbrio, Hidrostática, Funções e História/Literatura da Bahia) com provas cronometradas sem consulta.
-          </p>
+          <div class="two-col-grid">
+            <div style="padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line);">
+              <strong style="color: var(--wine); display: block; margin-bottom: 6px;">Dia 1 · Linguagens, Redação &amp; Humanas</strong>
+              <p style="font-size: 0.84rem; color: var(--muted);">Atenção especial à História e Geografia da Bahia, norma culta, interpretação textual e estrutura dissertativa.</p>
+            </div>
+            <div style="padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line);">
+              <strong style="color: var(--wine); display: block; margin-bottom: 6px;">Dia 2 · Matemática &amp; Ciências da Natureza</strong>
+              <p style="font-size: 0.84rem; color: var(--muted);">Fisiologia humana, citologia, equilíbrio ácido-base, estequiometria, hidrostática, óptica e funções.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- TAB 5: ESQUENTA UNEB (PROVAS ANTIGAS 2023-2026) -->
+      <!-- TAB 6: ESQUENTA UNEB (PROVAS ANTIGAS 2023-2026 + SESSÕES PRÁTICAS) -->
       <section id="tab-aquecimento" class="app-page-sec hidden">
         <div id="unebCatalogPanel" class="surface-card">
           <div class="surface-head">
             <div>
-              <span class="badge-pill">Provas Antigas · 2023 a 2026</span>
-              <h3 style="margin-top: 4px;">Esquenta UNEB · Cadernos Dia 1 e Dia 2</h3>
+              <span class="badge-pill">Provas Antigas &amp; Prática UNEB · 2023 a 2026</span>
+              <h3 style="margin-top: 4px;">Esquenta UNEB · Cadernos Dia 1, Dia 2 e Sessões Temáticas</h3>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <select id="unebYearFilter" class="form-input" style="width: auto; padding: 8px 12px;" onchange="renderUnebCatalogPanel()">
@@ -1780,11 +1907,13 @@
                 <option value="2025">UNEB 2025</option>
                 <option value="2024">UNEB 2024</option>
                 <option value="2023">UNEB 2023</option>
+                <option value="Prática">Sessões Práticas</option>
               </select>
               <select id="unebDayFilter" class="form-input" style="width: auto; padding: 8px 12px;" onchange="renderUnebCatalogPanel()">
-                <option value="Todos">Dia 1 e Dia 2</option>
+                <option value="Todos">Todos os cadernos</option>
                 <option value="Dia 1">Dia 1</option>
                 <option value="Dia 2">Dia 2</option>
+                <option value="Prática">Prática Mista</option>
               </select>
             </div>
           </div>
@@ -1835,54 +1964,86 @@
         </div>
       </section>
 
-      <!-- TAB 6: MATÉRIAS -->
+      <!-- TAB 7: MATÉRIAS -->
       <section id="tab-materias" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
             <h3>Eixos de Conteúdo para Medicina</h3>
-            <span class="badge-pill">5 Áreas</span>
+            <span class="badge-pill">Desempenho por Área</span>
           </div>
           <div id="materiasCardsGrid" class="three-col-grid"></div>
         </div>
       </section>
 
-      <!-- TAB 7: COMPETÊNCIAS -->
+      <!-- TAB 8: COMPETÊNCIAS -->
       <section id="tab-competencias" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
             <h3>Competências &amp; Checklist de Prova</h3>
-            <span class="badge-pill">Domínio</span>
+            <span class="badge-pill">Domínio ENEM &amp; Vestibulares</span>
           </div>
           <div id="competenciasList" style="display: grid; gap: 10px;"></div>
         </div>
       </section>
 
-      <!-- TAB 8: BIBLIOTECA & READER -->
+      <!-- TAB 9: BIBLIOTECA APROFUNDADA, LEITOR IMPRIMÍVEL & QUESTÕES VINCULADAS -->
       <section id="tab-biblioteca" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
-            <h3>Biblioteca de Estudos &amp; Leitor</h3>
-            <span class="badge-pill">Resumos</span>
-          </div>
-          <div id="bibliotecaGrid" class="three-col-grid" style="margin-bottom: 16px;"></div>
-          <div id="readerBox" class="hidden" style="padding: 18px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--gold);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <h4 id="readerTitle" style="font-size: 1.3rem; color: var(--wine);"></h4>
-              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="document.getElementById('readerBox').classList.add('hidden')">Fechar leitor</button>
+            <div>
+              <span class="badge-pill">Cadernos Teóricos · Citologia, Fisiologia, Bioquímica, Genética &amp; Mais</span>
+              <h3 style="margin-top: 4px;">Biblioteca de Estudos · Medicina</h3>
             </div>
-            <p id="readerBody" style="font-size: 0.9rem; color: var(--ink);"></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <select id="libSubjectFilter" class="form-input" style="width: auto; padding: 8px 12px;" onchange="renderBibliotecaGrid()">
+                <option value="Todas">Todas as áreas</option>
+                <option value="Citologia">Citologia</option>
+                <option value="Fisiologia">Fisiologia</option>
+                <option value="Bioquímica">Bioquímica</option>
+                <option value="Genética">Genética</option>
+                <option value="Química">Química</option>
+                <option value="Física">Física</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Humanas">Humanas</option>
+              </select>
+            </div>
+          </div>
+          <div id="bibliotecaGrid" class="three-col-grid" style="margin-bottom: 18px;"></div>
+
+          <div id="readerBox" class="hidden" style="padding: 20px; border-radius: var(--radius-lg); background: var(--cream); border: 1.5px solid var(--gold);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <div>
+                <span id="readerAreaBadge" class="badge-pill">Área</span>
+                <h4 id="readerTitle" style="font-size: 1.4rem; color: var(--wine); margin-top: 4px;"></h4>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="btn-gold-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="printLibraryNote()">🖨️ Imprimir / Salvar PDF</button>
+                <button type="button" class="btn-outline-soft" style="padding: 7px 12px; font-size: 0.78rem;" onclick="document.getElementById('readerBox').classList.add('hidden')">Fechar leitor</button>
+              </div>
+            </div>
+            <p id="readerBody" style="font-size: 0.92rem; line-height: 1.68; color: var(--ink); margin-bottom: 14px;"></p>
+            <div id="readerKeyPoints" style="display: grid; gap: 6px; margin-bottom: 14px; font-size: 0.84rem;"></div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(53,16,31,0.14);">
+              <span id="readerLinkedInfo" style="font-size: 0.8rem; font-weight: 700; color: var(--wine2);">Questões vinculadas prontas para treino</span>
+              <button type="button" id="readerPracticeBtn" class="btn-wine-primary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="practiceLinkedQuestions()">Praticar questões vinculadas →</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 9: QUESTÕES (32 QUESTÕES + FILTROS + METAS + RESUMO DIÁRIO) -->
+      <!-- TAB 10: QUESTÕES (32 QUESTÕES + FILTROS + METAS) -->
       <section id="tab-questoes" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
-            <h3>Banco de Questões · Medicina (32 Questões)</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <span class="badge-pill">32 Questões Comentadas · Medicina</span>
+              <h3 style="margin-top: 4px;">Banco de Questões</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+              <span id="bankDailyMeta" class="badge-pill">Meta realista hoje: 12 questões</span>
+              <span id="bankDailyDone" class="badge-pill ok">Feitas hoje: 0</span>
               <select id="bankSubjectFilter" class="form-input" style="width: auto; padding: 8px 12px;" onchange="renderBankQuestions()">
-                <option value="Todas">Todas as disciplinas</option>
+                <option value="Todas">Todas as matérias</option>
                 <option value="Biologia">Biologia</option>
                 <option value="Química">Química</option>
                 <option value="Física">Física</option>
@@ -1890,42 +2051,36 @@
                 <option value="Linguagens & Atualidades">Linguagens &amp; Atualidades</option>
               </select>
               <select id="bankDiffFilter" class="form-input" style="width: auto; padding: 8px 12px;" onchange="renderBankQuestions()">
-                <option value="Todas">Todas as dificuldades</option>
+                <option value="Todas">Todas dificuldades</option>
                 <option value="Fácil">Fácil</option>
                 <option value="Média">Média</option>
                 <option value="Difícil">Difícil</option>
               </select>
             </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 0.8rem; color: var(--muted);">
-            <span id="bankDailyMeta">Meta diária: 10 questões</span>
-            <span>·</span>
-            <span id="bankDailyDone">Feitas hoje: 0</span>
-          </div>
           <div id="bankQuestionsContainer" style="display: grid; gap: 14px;"></div>
         </div>
       </section>
 
-      <!-- TAB 10: SIMULADOS EXECUTÁVEIS + REGISTRO MANUAL -->
+      <!-- TAB 11: SIMULADOS EXECUTÁVEIS -->
       <section id="tab-simulados" class="app-page-sec hidden">
         <div id="simSetupBox" class="surface-card">
           <div class="surface-head">
             <div>
-              <span class="badge-pill">Simulado Executável</span>
-              <h3 style="margin-top: 4px;">Configurar Prova Cronometrada</h3>
+              <span class="badge-pill">Modo Executável · Cronômetro &amp; Cartão-Resposta</span>
+              <h3 style="margin-top: 4px;">Configurar Simulado</h3>
             </div>
-            <span class="badge-pill ok">Cartão-Resposta + Correção Automática</span>
+            <button type="button" class="btn-wine-primary" onclick="startSimRunner()">Iniciar simulado agora →</button>
           </div>
-
-          <div class="three-col-grid" style="margin-bottom: 14px;">
+          <div class="two-col-grid" style="gap: 12px; margin-bottom: 14px;">
             <div class="field-group" style="margin-bottom: 0;">
               <label for="simTitleInput">Título do simulado</label>
-              <input id="simTitleInput" class="form-input" type="text" value="Simulado Medicina · Bloco Estratégico" />
+              <input id="simTitleInput" class="form-input" type="text" value="Simulado Medicina · Natureza & Exatas" />
             </div>
             <div class="field-group" style="margin-bottom: 0;">
-              <label for="simSubjectSelect">Disciplina</label>
+              <label for="simSubjectSelect">Disciplina foco</label>
               <select id="simSubjectSelect" class="form-input">
-                <option value="Todas">Todas as disciplinas</option>
+                <option value="Todas">Todas as disciplinas (Misto)</option>
                 <option value="Biologia">Biologia</option>
                 <option value="Química">Química</option>
                 <option value="Física">Física</option>
@@ -1934,171 +2089,362 @@
               </select>
             </div>
             <div class="field-group" style="margin-bottom: 0;">
-              <label for="simCountSelect">Quantidade &amp; Tempo</label>
-              <div style="display: flex; gap: 8px;">
-                <select id="simCountSelect" class="form-input">
-                  <option value="5">5 questões</option>
-                  <option value="10" selected>10 questões</option>
-                  <option value="16">16 questões</option>
-                  <option value="32">32 questões</option>
-                </select>
-                <select id="simMinutesSelect" class="form-input">
-                  <option value="15">15 min</option>
-                  <option value="30" selected>30 min</option>
-                  <option value="45">45 min</option>
-                  <option value="90">90 min</option>
-                </select>
-              </div>
+              <label for="simCountSelect">Quantidade de questões</label>
+              <select id="simCountSelect" class="form-input">
+                <option value="5">5 questões (Sprint)</option>
+                <option value="10" selected>10 questões (Bloco padrão)</option>
+                <option value="16">16 questões (Meia prova)</option>
+                <option value="32">32 questões (Completo)</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="simMinutesSelect">Tempo limite (minutos)</label>
+              <select id="simMinutesSelect" class="form-input">
+                <option value="15">15 minutos</option>
+                <option value="30" selected>30 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="90">90 minutos</option>
+              </select>
             </div>
           </div>
-
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-            <label style="display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; color: var(--ink);">
-              <input id="simShuffleToggle" type="checkbox" checked />
-              Embaralhar questões
-            </label>
-            <button type="button" class="btn-wine-primary" onclick="startSimRunner()">Iniciar simulado agora →</button>
-          </div>
+          <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer;">
+            <input id="simShuffleToggle" type="checkbox" checked />
+            <span>Embaralhar ordem das questões</span>
+          </label>
         </div>
 
         <div id="simRunnerBox" class="hidden">
           <div class="runner-header-bar" style="margin-bottom: 16px;">
             <div>
-              <h3 id="simRunnerTitle" style="font-size: 1.3rem; color: var(--cream);">Simulado</h3>
-              <span id="simRunnerStats" style="font-size: 0.78rem; color: var(--gold);">Respondidas: 0/0 · Dúvidas: 0</span>
+              <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">SIMULADO EM EXECUÇÃO</span>
+              <h3 id="simRunnerTitle" style="font-size: 1.35rem; color: var(--cream);">Simulado</h3>
+              <small id="simRunnerStats" style="color: rgba(255,249,239,0.85);">Respondidas: 0/0 · Dúvidas: 0</small>
             </div>
-            <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
               <div id="simTimerReadout" class="timer-readout">30:00</div>
               <button type="button" class="btn-outline-soft" style="padding: 8px 12px; font-size: 0.78rem;" onclick="toggleSimPause()">Pausar</button>
               <button type="button" class="btn-gold-accent" style="padding: 9px 14px; font-size: 0.8rem;" onclick="confirmFinishSim()">Finalizar e corrigir</button>
             </div>
           </div>
 
-          <div class="two-col-grid" style="grid-template-columns: 1.45fr 0.75fr; align-items: start;">
+          <div class="two-col-grid" style="grid-template-columns: 1.45fr 0.55fr;">
             <div class="surface-card">
               <div class="surface-head">
                 <span id="simQMetaBadge" class="badge-pill">Questão 1</span>
-                <button type="button" id="simFlagBtn" class="btn-outline-soft" style="padding: 6px 11px; font-size: 0.76rem;" onclick="toggleSimFlag()">🚩 Marcar dúvida</button>
+                <button type="button" id="simFlagBtn" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="toggleSimFlag()">🚩 Marcar dúvida</button>
               </div>
-              <p id="simQStem" style="font-size: 0.95rem; line-height: 1.62; margin-bottom: 14px;"></p>
+              <p id="simQStem" style="font-size: 0.94rem; margin-bottom: 14px;"></p>
               <div id="simQOptions"></div>
               <div style="display: flex; justify-content: space-between; margin-top: 14px;">
-                <button type="button" class="btn-outline-soft" onclick="stepSimQuestion(-1)">← Anterior</button>
-                <button type="button" class="btn-wine-primary" style="padding: 10px 16px; font-size: 0.84rem;" onclick="stepSimQuestion(1)">Próxima →</button>
+                <button type="button" class="btn-outline-soft" style="padding: 8px 14px; font-size: 0.8rem;" onclick="stepSimQuestion(-1)">← Anterior</button>
+                <button type="button" class="btn-wine-primary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="stepSimQuestion(1)">Próxima →</button>
               </div>
             </div>
 
             <div class="surface-card">
-              <h3 style="font-size: 1.2rem; color: var(--wine);">Cartão-Resposta</h3>
+              <strong style="font-size: 0.9rem; color: var(--wine); display: block;">Cartão-Resposta</strong>
+              <small style="color: var(--muted);">Clique para navegar</small>
               <div id="simAnswerSheet" class="sheet-grid-8"></div>
-              <button type="button" class="btn-wine-primary" style="width: 100%; justify-content: center; margin-top: 14px;" onclick="confirmFinishSim()">Finalizar e corrigir prova</button>
             </div>
           </div>
         </div>
 
-        <div id="simReportBox" class="surface-card hidden">
-          <div class="surface-head">
-            <h3 id="simReportTitle">Correção do Simulado</h3>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" id="btnRetrySimWrong" class="btn-gold-accent" style="padding: 8px 13px; font-size: 0.78rem;" onclick="retrySimWrong()">Refazer erros</button>
-              <button type="button" class="btn-wine-primary" style="padding: 8px 13px; font-size: 0.78rem;" onclick="backToSimSetup()">Novo simulado</button>
+        <div id="simReportBox" class="hidden">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <span class="badge-pill ok">Correção Automática</span>
+                <h3 id="simReportTitle" style="margin-top: 4px;">Resultado do Simulado</h3>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" id="btnRetrySimWrong" class="btn-gold-accent" style="padding: 8px 12px; font-size: 0.78rem;" onclick="retrySimWrong()">Refazer erros</button>
+                <button type="button" class="btn-wine-primary" style="padding: 8px 12px; font-size: 0.78rem;" onclick="backToSimSetup()">Novo simulado</button>
+              </div>
+            </div>
+            <div id="simReportKpis" class="kpi-grid-4" style="margin-bottom: 16px;"></div>
+            <div id="simReportItems" style="display: grid; gap: 12px;"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="surface-card">
+            <div class="surface-head">
+              <h3>Histórico de Simulados</h3>
+              <span id="simHistoryCountBadge" class="badge-pill">0 realizados</span>
+            </div>
+            <div id="simHistoryList" style="display: grid; gap: 8px;"></div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <h3>Registrar Simulado Externo</h3>
+              <span class="badge-pill">Opcional</span>
+            </div>
+            <form onsubmit="addManualSimRecord(event)" style="display: grid; gap: 10px;">
+              <input id="manSimName" class="form-input" type="text" placeholder="Ex.: Simulado SAS / Bernoulli" required />
+              <div class="two-col-grid" style="gap: 10px;">
+                <input id="manSimCorrect" class="form-input" type="number" min="0" max="180" placeholder="Acertos" required />
+                <input id="manSimTotal" class="form-input" type="number" min="1" max="180" placeholder="Total de questões" required />
+              </div>
+              <button type="submit" class="btn-outline-soft" style="justify-content: center;">Salvar simulado externo</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 12: LABORATÓRIO DE REDAÇÃO ENEM -->
+      <section id="tab-redacao" class="app-page-sec hidden">
+        <div class="two-col-grid">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <span class="badge-pill">ENEM · Competências C1–C5</span>
+                <h3 style="margin-top: 4px;">Laboratório de Redação</h3>
+              </div>
+              <button type="button" class="btn-outline-soft" style="padding: 6px 11px; font-size: 0.76rem;" onclick="loadSampleEnemEssay()">Carregar modelo</button>
+            </div>
+
+            <div class="field-group">
+              <label for="redacaoTema">Banco de temas (ENEM, Saúde &amp; Tecnologia)</label>
+              <select id="redacaoTema" class="form-input" onchange="updateThemePromptCard()">
+                <option value="Os impactos da inteligência artificial na autonomia intelectual e na formação crítica dos estudantes">IA e autonomia intelectual na formação crítica</option>
+                <option value="A persistência do trabalho infantil e os desafios para a proteção integral no Brasil">Trabalho infantil e proteção integral no Brasil</option>
+                <option value="Desafios da prevenção em saúde mental entre jovens no contexto contemporâneo">Prevenção em saúde mental entre jovens</option>
+                <option value="Bioética, acesso a inovações médicas e equidade no Sistema Único de Saúde">Bioética, inovações médicas e equidade no SUS</option>
+              </select>
+            </div>
+
+            <div id="redacaoThemeBrief" style="padding: 11px 13px; border-radius: var(--radius-sm); background: var(--cream); border: 1px solid rgba(217,182,109,0.45); font-size: 0.8rem; color: var(--ink); margin-bottom: 12px;"></div>
+
+            <div class="field-group">
+              <label for="redacaoTexto">Texto dissertativo-argumentativo</label>
+              <textarea id="redacaoTexto" class="form-input" rows="10" placeholder="Estruture introdução com tese, dois parágrafos de argumentação com repertório sociocultural legitimado e proposta de intervenção completa (agente, ação, meio/modo, finalidade e detalhamento)..." oninput="updateRedacaoWordCounter()"></textarea>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+              <span id="redacaoWords" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0 palavras · 0 parágrafos</span>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-gold-accent" style="padding: 9px 14px; font-size: 0.8rem;" onclick="simulateEssayGrading(false)">Simular correção C1–C5</button>
+                <button type="button" class="btn-wine-primary" style="padding: 9px 14px; font-size: 0.8rem;" onclick="saveRedacaoDraft()">Salvar no histórico</button>
+              </div>
             </div>
           </div>
-          <div id="simReportKpis" class="kpi-grid-4" style="margin-bottom: 14px;"></div>
-          <div id="simReportItems" style="display: grid; gap: 10px;"></div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <h3>Simulação de Correção · Competências C1–C5</h3>
+              <span id="essayTotalScoreBadge" class="badge-pill ok">Nota: -- / 1000</span>
+            </div>
+            <div id="essayCompetenciesPanel" class="comp-card-grid" style="margin-bottom: 14px;"></div>
+            <div id="essayDiagnosticsPanel" style="display: grid; gap: 10px; font-size: 0.83rem;"></div>
+          </div>
         </div>
 
         <div class="surface-card">
           <div class="surface-head">
-            <h3>Histórico de Simulados</h3>
-            <span id="simHistoryCountBadge" class="badge-pill">0 realizados</span>
+            <h3>Histórico de Evolução das Redações</h3>
+            <span id="redacaoSavedCount" class="badge-pill">0 textos</span>
           </div>
-          <div id="simHistoryList" style="display: grid; gap: 8px;"></div>
+          <div id="redacaoSavedList" style="display: grid; gap: 10px;"></div>
         </div>
-
-        <details class="surface-card">
-          <summary style="font-weight: 700; color: var(--wine); cursor: pointer; font-size: 0.9rem;">
-            + Registrar simulado externo manualmente
-          </summary>
-          <form onsubmit="addManualSimRecord(event)" style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
-            <input id="manSimName" class="form-input" type="text" placeholder="Nome da prova" required />
-            <input id="manSimCorrect" class="form-input" type="number" min="0" max="180" placeholder="Acertos" required />
-            <input id="manSimTotal" class="form-input" type="number" min="1" max="180" placeholder="Total" required />
-            <button type="submit" class="btn-wine-primary" style="justify-content: center;">Salvar</button>
-          </form>
-        </details>
       </section>
 
-      <!-- TAB 11: CRONOGRAMA SEMANAL REAL & POMODORO -->
-      <section id="tab-cronograma" class="app-page-sec hidden">
+      <!-- TAB 13: SALA DE ESTUDOS E FOCO -->
+      <section id="tab-foco" class="app-page-sec hidden">
+        <div class="kpi-grid-4">
+          <div class="kpi-box">
+            <span>Horas Líquidas (Total)</span>
+            <strong id="focusNetHoursKpi">0.0h</strong>
+            <small id="focusDailyGoalKpi">Meta diária: 4.0h</small>
+          </div>
+          <div class="kpi-box">
+            <span>Meta Semanal Líquida</span>
+            <strong id="focusWeeklyGoalKpi">0.0h / 24.0h</strong>
+            <small id="focusWeeklyPctKpi">0% atingido</small>
+          </div>
+          <div class="kpi-box">
+            <span>Horas × Aprendizagem</span>
+            <strong id="focusEfficiencyScoreKpi">--</strong>
+            <small id="focusEfficiencyNoteKpi">Relaciona tempo e acerto</small>
+          </div>
+          <div class="kpi-box">
+            <span>Sala Virtual Ativa</span>
+            <strong id="focusRoomActiveKpi">Nenhuma</strong>
+            <small id="focusShieldStatusKpi">Escudo anti-distração: off</small>
+          </div>
+        </div>
+
         <div class="two-col-grid">
           <div class="surface-card">
             <div class="surface-head">
-              <h3>Modo Foco / Pomodoro</h3>
+              <div>
+                <span class="badge-pill">Timer &amp; Escudo Anti-Distração</span>
+                <h3 style="margin-top: 4px;">Pomodoro &amp; Registro de Horas Líquidas</h3>
+              </div>
+              <button type="button" id="focusShieldToggleBtn" class="btn-gold-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleFocusShield()">🛡️ Modo Sem Distrações</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(25, 5)">25/5 Clássico</button>
+              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(50, 10)">50/10 Medicina</button>
+              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(45, 15)">45/15 Aprofundado</button>
               <span id="pomoModeLabel" class="badge-pill">Foco</span>
             </div>
-            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(25, 5)">25/5</button>
-              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(50, 10)">50/10 Medicina</button>
-              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="applyPomoPreset(45, 15)">45/15</button>
-            </div>
+
             <div class="two-col-grid" style="gap: 10px; margin-bottom: 12px;">
               <select id="pomoSubjSelect" class="form-input">
                 <option value="Biologia">Biologia</option>
                 <option value="Química">Química</option>
                 <option value="Física">Física</option>
                 <option value="Matemática">Matemática</option>
-                <option value="Redação">Redação</option>
+                <option value="Linguagens & Atualidades">Linguagens &amp; Atualidades</option>
               </select>
-              <input id="pomoTopicInput" class="form-input" type="text" placeholder="Assunto estudado" value="Fisiologia & Homeostase" />
+              <input id="pomoTopicInput" class="form-input" type="text" placeholder="Assunto estudado" value="Fisiologia renal & tampão" />
             </div>
+
             <div style="text-align: center; padding: 16px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid var(--line); margin-bottom: 12px;">
               <div id="pomoTimerDigits" style="font-size: 2.5rem; font-weight: 800; color: var(--wine); font-variant-numeric: tabular-nums;">50:00</div>
-              <small id="pomoHintText" style="color: var(--muted);">Pronto para iniciar bloco de foco</small>
+              <small id="pomoHintText" style="color: var(--muted);">Pronto para iniciar bloco de foco líquido</small>
             </div>
+
             <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
               <button type="button" id="pomoStartBtn" class="btn-wine-primary" style="padding: 9px 16px; font-size: 0.82rem;" onclick="togglePomoTimer()">Iniciar</button>
               <button type="button" class="btn-outline-soft" style="padding: 9px 14px; font-size: 0.82rem;" onclick="resetPomoTimer()">Reiniciar</button>
-              <button type="button" class="btn-gold-accent" style="padding: 9px 14px; font-size: 0.82rem;" onclick="logPomoCompleted()">Registrar sessão</button>
+              <button type="button" class="btn-gold-accent" style="padding: 9px 14px; font-size: 0.82rem;" onclick="logPomoCompleted()">Registrar horas líquidas</button>
             </div>
           </div>
 
           <div class="surface-card">
             <div class="surface-head">
-              <h3>Novo Bloco Semanal</h3>
-              <button type="button" class="btn-outline-soft" style="padding: 6px 10px; font-size: 0.76rem;" onclick="loadBaseWeekSchedule()">Gerar semana base</button>
+              <h3>Metas Diária &amp; Semanal + Correlação Aprendizagem</h3>
+              <span class="badge-pill ok">Qualidade &gt; Exaustão</span>
             </div>
-            <form onsubmit="createWeekBlock(event)" style="display: grid; gap: 10px;">
-              <div class="two-col-grid" style="gap: 10px;">
-                <select id="wkDay" class="form-input">
-                  <option value="Seg">Segunda</option>
-                  <option value="Ter">Terça</option>
-                  <option value="Qua">Quarta</option>
-                  <option value="Qui">Quinta</option>
-                  <option value="Sex">Sexta</option>
-                  <option value="Sáb">Sábado</option>
-                  <option value="Dom">Domingo</option>
-                </select>
-                <select id="wkType" class="form-input">
-                  <option value="Teoria">Teoria</option>
-                  <option value="Questões">Questões</option>
-                  <option value="Revisão">Revisão</option>
-                </select>
+            <div class="two-col-grid" style="gap: 10px; margin-bottom: 12px;">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="goalDailyHoursInp">Meta diária (horas líquidas)</label>
+                <input id="goalDailyHoursInp" class="form-input" type="number" step="0.5" min="1" max="12" value="4" onchange="saveFocusGoals()" />
               </div>
-              <div class="two-col-grid" style="gap: 10px;">
-                <select id="wkSubj" class="form-input">
-                  <option value="Biologia">Biologia</option>
-                  <option value="Química">Química</option>
-                  <option value="Física">Física</option>
-                  <option value="Matemática">Matemática</option>
-                  <option value="Redação">Redação</option>
-                </select>
-                <input id="wkMins" class="form-input" type="number" min="15" max="240" step="15" value="60" />
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="goalWeeklyHoursInp">Meta semanal (horas líquidas)</label>
+                <input id="goalWeeklyHoursInp" class="form-input" type="number" step="1" min="5" max="70" value="24" onchange="saveFocusGoals()" />
               </div>
-              <input id="wkTopic" class="form-input" type="text" placeholder="Ex.: Bioenergética + questões" required />
-              <button type="submit" class="btn-wine-primary" style="justify-content: center;">Adicionar bloco</button>
-            </form>
+            </div>
+            <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--line); margin-bottom: 12px;">
+              <strong style="font-size: 0.86rem; color: var(--wine); display: block; margin-bottom: 4px;">Diagnóstico Horas × Aprendizagem</strong>
+              <p id="focusCorrelationExplanation" style="font-size: 0.82rem; color: var(--ink);"></p>
+            </div>
+            <div id="focusHistoryList" style="display: grid; gap: 7px; max-height: 150px; overflow-y: auto;"></div>
           </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="surface-head">
+            <h3>Salas Virtuais de Estudo (Foco Compartilhado)</h3>
+            <span class="badge-pill">Ambiente de Concentração</span>
+          </div>
+          <div id="virtualRoomsGrid" class="three-col-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 14: SAÚDE EMOCIONAL E CONSTÂNCIA -->
+      <section id="tab-saude" class="app-page-sec hidden">
+        <div class="two-col-grid">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <span class="badge-pill">Sustentabilidade da Rotina</span>
+                <h3 style="margin-top: 4px;">Check-in de Humor, Disposição &amp; Pausas</h3>
+              </div>
+              <span id="wellnessConsistencyBadge" class="badge-pill ok">Constância equilibrada</span>
+            </div>
+
+            <div class="field-group">
+              <label>Como está seu humor hoje? (opcional)</label>
+              <div id="moodSelectorRow" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="mood-choice-btn active" data-mood="Calmo & Focado" onclick="selectMoodOption(this)">😌 Calmo &amp; Focado</button>
+                <button type="button" class="mood-choice-btn" data-mood="Motivado" onclick="selectMoodOption(this)">⚡ Motivado</button>
+                <button type="button" class="mood-choice-btn" data-mood="Cansado" onclick="selectMoodOption(this)">🪫 Cansado</button>
+                <button type="button" class="mood-choice-btn" data-mood="Ansioso" onclick="selectMoodOption(this)">🌀 Ansioso</button>
+              </div>
+            </div>
+
+            <div class="two-col-grid" style="gap: 10px; margin-bottom: 12px;">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="energyLevelRange">Disposição (1 a 10)</label>
+                <input id="energyLevelRange" class="form-input" type="number" min="1" max="10" value="7" />
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="realisticQuestGoalInp">Meta realista de questões hoje</label>
+                <input id="realisticQuestGoalInp" class="form-input" type="number" min="2" max="60" value="12" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="wellnessNoteInp">Nota breve sobre sua rotina ou pausa necessária (opcional)</label>
+              <input id="wellnessNoteInp" class="form-input" type="text" placeholder="Ex.: Caminhada de 20 min após o bloco de Química" />
+            </div>
+
+            <button type="button" class="btn-wine-primary" style="width: 100%; justify-content: center;" onclick="saveWellnessCheckin()">Registrar check-in &amp; calibrar rotina</button>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <h3>Alerta de Sobrecarga, Incentivo &amp; Pausas</h3>
+              <span class="badge-pill">Cuidado Contínuo</span>
+            </div>
+            <div id="overloadAlertBox" style="padding: 14px; border-radius: var(--radius-md); background: var(--cream); border: 1px solid rgba(217,182,109,0.5); margin-bottom: 12px; font-size: 0.85rem;"></div>
+            <div style="padding: 13px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--line); margin-bottom: 12px; font-size: 0.83rem;">
+              <strong style="color: var(--wine); display: block; margin-bottom: 4px;">Plano de Pausas Recomendado</strong>
+              <ul style="padding-left: 16px; display: grid; gap: 4px; color: var(--ink);">
+                <li>Pausa curta (5–10 min): afastar das telas, hidratar-se e alongar pescoço/ombros.</li>
+                <li>Pausa restauradora (20–30 min): caminhada leve ou refeição sem revisar conteúdos.</li>
+                <li>Encerramento noturno: desconexão de provas 45 min antes do sono.</li>
+              </ul>
+            </div>
+            <div id="wellnessCheckinHistory" style="display: grid; gap: 7px; max-height: 140px; overflow-y: auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 15: CRONOGRAMA SEMANAL REAL -->
+      <section id="tab-cronograma" class="app-page-sec hidden">
+        <div class="surface-card">
+          <div class="surface-head">
+            <div>
+              <span class="badge-pill">Planejamento Semanal</span>
+              <h3 style="margin-top: 4px;">Novo Bloco de Estudo (Teoria · Questões · Revisão)</h3>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-gold-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="switchAppTab('foco')">Abrir Sala &amp; Pomodoro →</button>
+              <button type="button" class="btn-outline-soft" style="padding: 7px 12px; font-size: 0.78rem;" onclick="loadBaseWeekSchedule()">Gerar semana base</button>
+            </div>
+          </div>
+          <form onsubmit="createWeekBlock(event)" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+            <select id="wkDay" class="form-input">
+              <option value="Seg">Segunda</option>
+              <option value="Ter">Terça</option>
+              <option value="Qua">Quarta</option>
+              <option value="Qui">Quinta</option>
+              <option value="Sex">Sexta</option>
+              <option value="Sáb">Sábado</option>
+              <option value="Dom">Domingo</option>
+            </select>
+            <select id="wkType" class="form-input">
+              <option value="Teoria">Teoria</option>
+              <option value="Questões">Questões</option>
+              <option value="Revisão">Revisão</option>
+            </select>
+            <select id="wkSubj" class="form-input">
+              <option value="Biologia">Biologia</option>
+              <option value="Química">Química</option>
+              <option value="Física">Física</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Linguagens & Atualidades">Linguagens</option>
+            </select>
+            <input id="wkMins" class="form-input" type="number" min="15" max="240" step="15" value="60" />
+            <input id="wkTopic" class="form-input" type="text" placeholder="Ex.: Fisiologia renal + SRS" required />
+            <button type="submit" class="btn-wine-primary" style="grid-column: 1 / -1; justify-content: center;">Adicionar bloco à grade semanal</button>
+          </form>
         </div>
 
         <div class="surface-card">
@@ -2110,43 +2456,7 @@
         </div>
       </section>
 
-      <!-- TAB 12: REDAÇÃO -->
-      <section id="tab-redacao" class="app-page-sec hidden">
-        <div class="two-col-grid">
-          <div class="surface-card">
-            <div class="surface-head">
-              <h3>Redação Medicina</h3>
-              <span class="badge-pill">Saúde &amp; Bioética</span>
-            </div>
-            <div class="field-group">
-              <label for="redacaoTema">Tema proposto</label>
-              <select id="redacaoTema" class="form-input">
-                <option value="Desafios da prevenção em saúde mental entre jovens no Brasil">Desafios da prevenção em saúde mental entre jovens no Brasil</option>
-                <option value="Ampliação da cobertura vacinal e combate à desinformação em saúde">Ampliação da cobertura vacinal e combate à desinformação em saúde</option>
-                <option value="Envelhecimento populacional e sustentabilidade do SUS">Envelhecimento populacional e sustentabilidade do SUS</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="redacaoTexto">Texto dissertativo-argumentativo</label>
-              <textarea id="redacaoTexto" class="form-input" rows="8" placeholder="Redija sua tese, argumentação com repertório e proposta de intervenção..." oninput="updateRedacaoWordCounter()"></textarea>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span id="redacaoWords" style="font-size: 0.78rem; color: var(--muted);">0 palavras</span>
-              <button type="button" class="btn-wine-primary" onclick="saveRedacaoDraft()">Salvar e avaliar</button>
-            </div>
-          </div>
-
-          <div class="surface-card">
-            <div class="surface-head">
-              <h3>Redações Salvas</h3>
-              <span id="redacaoSavedCount" class="badge-pill">0 textos</span>
-            </div>
-            <div id="redacaoSavedList" style="display: grid; gap: 10px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 13: CADERNO DE ERROS & REVISÃO ESPAÇADA (SRS) -->
+      <!-- TAB 16: CADERNO DE ERROS & REVISÃO ESPAÇADA (SRS) -->
       <section id="tab-erros" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
@@ -2157,7 +2467,7 @@
         </div>
       </section>
 
-      <!-- TAB 14: DESEMPENHO -->
+      <!-- TAB 17: DESEMPENHO -->
       <section id="tab-desempenho" class="app-page-sec hidden">
         <div class="two-col-grid">
           <div class="surface-card">
@@ -2177,7 +2487,7 @@
         </div>
       </section>
 
-      <!-- TAB 15: GAMIFICAÇÃO / CONQUISTAS -->
+      <!-- TAB 18: GAMIFICAÇÃO / CONQUISTAS -->
       <section id="tab-gamificacao" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
@@ -2188,7 +2498,7 @@
         </div>
       </section>
 
-      <!-- TAB 16: NOTIFICAÇÕES -->
+      <!-- TAB 19: NOTIFICAÇÕES -->
       <section id="tab-notificacoes" class="app-page-sec hidden">
         <div class="surface-card">
           <div class="surface-head">
@@ -2219,7 +2529,7 @@
       <button type="button" style="background: transparent; color: var(--cream); font-size: 1rem; padding: 4px 8px;" onclick="toggleSenninhaChat()">✕</button>
     </div>
     <div id="senninhaChatMessages" class="chat-messages-box">
-      <div class="chat-bubble bot">Olá! Como posso ajudar na sua preparação para Medicina hoje? Pergunte sobre cronograma, UNEB, simulados ou revisão SRS.</div>
+      <div class="chat-bubble bot">Olá! Como posso ajudar na sua preparação para Medicina hoje? Pergunte sobre cronograma, UNEB, simulados, redação ou revisão SRS.</div>
     </div>
     <form onsubmit="sendSenninhaChatMessage(event)" style="display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); background: var(--paper);">
       <input id="senninhaChatInput" class="form-input" type="text" placeholder="Digite sua dúvida..." style="padding: 8px 10px; font-size: 0.82rem;" required />
@@ -2241,7 +2551,7 @@
 
   <script>
     /* =========================================================
-       1. STORAGE & CREDENTIAL HELPERS (ERROR-RESILIENT)
+       1. SAFE STORAGE & SESSION HELPERS
     ========================================================= */
     const SENNINHA_IMG_URL = './43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png';
     const SENNINHA_FALLBACK_URL = 'https://placehold.co/240x240/35101f/d9b66d?text=Senninha';
@@ -2636,7 +2946,7 @@
     }
 
     /* =========================================================
-       4. DATASET: 32 QUESTÕES & CADERNOS UNEB (2023-2026)
+       4. DATASETS: 32 QUESTÕES, CADERNOS UNEB, BIBLIOTECA & RADAR
     ========================================================= */
     const BANK_32_QUESTIONS = [
       { id: 'Q01', subject: 'Biologia', topic: 'Fisiologia Cardiovascular', difficulty: 'Média', stem: 'Durante esforço físico aeróbico intenso, ocorre vasodilatação nas arteríolas da musculatura esquelética ativa devido principalmente ao acúmulo local de:', options: ['O2 e bicarbonato', 'CO2, adenosina, K+ e íons H+', 'Aldosterona e glucagon', 'Hemoglobina glicada e ureia'], answer: 1, explanation: 'Metabólitos vasodilatadores locais (CO2, adenosina, K+ e H+) relaxam a musculatura lisa vascular durante a hiperemia ativa.' },
@@ -2677,7 +2987,7 @@
       {
         id: 'UNEB_2026_D2', year: '2026', day: 'Dia 2',
         title: 'UNEB 2026 · Dia 2 (Natureza & Matemática)',
-        meta: '8 questões · 35 min · Foco Medicina',
+        meta: '4 questões · 35 min · Foco Medicina',
         durationMin: 35,
         questions: [
           { id: 'U26D2_1', subject: 'Biologia', topic: 'Homeostase Hídrica', stem: 'Em ambientes quentes com baixa ingestão hídrica, a elevação da osmolaridade plasmática estimula a liberação de ADH, favorecendo:', options: ['Maior perda de água na urina', 'Reabsorção hídrica no ducto coletor', 'Queda da pressão osmótica sanguínea', 'Bloqueio da reabsorção renal', 'Aumento imediato da diurese'], answer: 1, explanation: 'O ADH atua no ducto coletor ampliando a reabsorção de água e concentrando a urina.' },
@@ -2689,7 +2999,7 @@
       {
         id: 'UNEB_2026_D1', year: '2026', day: 'Dia 1',
         title: 'UNEB 2026 · Dia 1 (Linguagens & Humanas)',
-        meta: '6 questões · 30 min · Bahia & Cidadania',
+        meta: '3 questões · 30 min · Bahia & Cidadania',
         durationMin: 30,
         questions: [
           { id: 'U26D1_1', subject: 'Linguagens & Atualidades', topic: 'História da Bahia', stem: 'As lutas pela Independência na Bahia (2 de Julho de 1823) destacaram-se pela:', options: ['Ausência de conflitos armados', 'Participação popular, feminina e do Recôncavo', 'Adoção imediata de república em 1808', 'Neutralidade de Salvador', 'Submissão automática sem resistência'], answer: 1, explanation: 'O 2 de Julho teve forte mobilização popular e participação de diversos grupos sociais da Bahia.' },
@@ -2700,7 +3010,7 @@
       {
         id: 'UNEB_2025_D2', year: '2025', day: 'Dia 2',
         title: 'UNEB 2025 · Dia 2 (Natureza & Matemática)',
-        meta: '6 questões · 30 min · Citologia & Química',
+        meta: '3 questões · 30 min · Citologia & Química',
         durationMin: 30,
         questions: [
           { id: 'U25D2_1', subject: 'Biologia', topic: 'Citologia', stem: 'Células com intensa secreção proteica apresentam grande desenvolvimento de:', options: ['RER e complexo golgiense', 'Parede celulósica e cloroplasto', 'Vacúolo contrátil e flagelo', 'Peroxissomos isolados', 'Ribossomos ausentes'], answer: 0, explanation: 'O retículo endoplasmático rugoso e o golgiense atuam na síntese e secreção de proteínas.' },
@@ -2711,7 +3021,7 @@
       {
         id: 'UNEB_2025_D1', year: '2025', day: 'Dia 1',
         title: 'UNEB 2025 · Dia 1 (Linguagens & Humanas)',
-        meta: '5 questões · 25 min · Interpretação & História',
+        meta: '2 questões · 25 min · Interpretação & História',
         durationMin: 25,
         questions: [
           { id: 'U25D1_1', subject: 'Linguagens & Atualidades', topic: 'Comunicação em Saúde', stem: 'Na atenção à saúde, adaptar a linguagem ao paciente sem preconceito favorece:', options: ['Compreensão e adesão ao cuidado', 'Ruído comunicacional proposital', 'Exclusão linguística', 'Falta de escuta clínica', 'Desinformação'], answer: 0, explanation: 'Comunicação clara e empática melhora o vínculo e a adesão terapêutica.' },
@@ -2721,7 +3031,7 @@
       {
         id: 'UNEB_2024_D2', year: '2024', day: 'Dia 2',
         title: 'UNEB 2024 · Dia 2 (Natureza & Matemática)',
-        meta: '5 questões · 25 min · Fisiologia & Cinética',
+        meta: '2 questões · 25 min · Fisiologia & Cinética',
         durationMin: 25,
         questions: [
           { id: 'U24D2_1', subject: 'Biologia', topic: 'Transporte de Gases', stem: 'Grande parte do CO2 transportado no sangue está na forma de:', options: ['Íon bicarbonato (HCO3-)', 'Gás nobre', 'Amônia livre', 'Lipídio neutro', 'Amido'], answer: 0, explanation: 'Cerca de 70% do CO2 é convertido a bicarbonato no sangue.' },
@@ -2731,7 +3041,7 @@
       {
         id: 'UNEB_2024_D1', year: '2024', day: 'Dia 1',
         title: 'UNEB 2024 · Dia 1 (Linguagens & Humanas)',
-        meta: '5 questões · 25 min · Literatura & Bahia',
+        meta: '2 questões · 25 min · Literatura & Bahia',
         durationMin: 25,
         questions: [
           { id: 'U24D1_1', subject: 'Linguagens & Atualidades', topic: 'História da Bahia', stem: 'A Revolta dos Malês (1835), em Salvador, envolveu:', options: ['Africanos escravizados e libertos', 'Apenas mineradores do sul', 'Tratado de paz sem conflito', 'Império francês', 'Reforma agrária moderna'], answer: 0, explanation: 'Foi um levante organizado em Salvador por africanos islamizados escravizados e libertos.' },
@@ -2741,7 +3051,7 @@
       {
         id: 'UNEB_2023_D2', year: '2023', day: 'Dia 2',
         title: 'UNEB 2023 · Dia 2 (Natureza & Matemática)',
-        meta: '5 questões · 25 min · Sinapses & Cinemática',
+        meta: '2 questões · 25 min · Sinapses & Cinemática',
         durationMin: 25,
         questions: [
           { id: 'U23D2_1', subject: 'Biologia', topic: 'Sinapses', stem: 'A liberação de neurotransmissores na fenda sináptica associa-se ao influxo de:', options: ['Íons cálcio (Ca2+)', 'Íons ouro', 'Clorofila', 'Celulose', 'Lactose'], answer: 0, explanation: 'O influxo de Ca2+ desencadeia a exocitose das vesículas sinápticas.' },
@@ -2750,22 +3060,173 @@
       },
       {
         id: 'UNEB_2023_D1', year: '2023', day: 'Dia 1',
-        title: 'UNEB 2023 · Dia 1 (Linguagens & Humanas)',
-        meta: '5 questões · 25 min · Biomas & Cidadania',
+        title: 'UNEB 2023 · Dia 1 (Biomas & Cidadania)',
+        meta: '2 questões · 25 min · Biomas & Bioética',
         durationMin: 25,
         questions: [
           { id: 'U23D1_1', subject: 'Linguagens & Atualidades', topic: 'Geografia da Bahia', stem: 'A Caatinga apresenta adaptações ao déficit hídrico como:', options: ['Caducifolia e plantas xerófitas', 'Florestas de coníferas nevadas', 'Manguezais glaciais', 'Ausência de flora', 'Clima polar'], answer: 0, explanation: 'Espécies da Caatinga apresentam mecanismos de redução da perda hídrica.' },
           { id: 'U23D1_2', subject: 'Linguagens & Atualidades', topic: 'Bioética & Saúde', stem: 'No Brasil, a doação de órgãos e tecidos é:', options: ['Vedada a comercialização', 'Livremente comercializada em leilão', 'Obrigatória por sorteio', 'Restrita a estrangeiros', 'Sem critério clínico'], answer: 0, explanation: 'É constitucionalmente proibida qualquer comercialização de órgãos ou tecidos humanos.' }
         ]
+      },
+      {
+        id: 'UNEB_PRATICA_SAUDE', year: 'Prática', day: 'Prática',
+        title: 'Sessão Prática UNEB · Fisiologia, Bioquímica & Saúde',
+        meta: '4 questões · 28 min · Treino Dirigido Medicina',
+        durationMin: 28,
+        questions: [
+          { id: 'UPR_1', subject: 'Biologia', topic: 'Fisiologia Respiratória', stem: 'O centro respiratório bulbar é sensível sobretudo às variações de:', options: ['pCO2 e concentração de H+ no líquido cefalorraquidiano', 'Concentração plasmática de colesterol', 'Nível de insulina circulante', 'Pressão osmótica do humor aquoso', 'Taxa de filtração de ureia'], answer: 0, explanation: 'A elevação de CO2 e H+ estimula quimiorreceptores centrais e periféricos para ajustar a ventilação.' },
+          { id: 'UPR_2', subject: 'Química', topic: 'Cinética & pH', stem: 'Uma solução com pH = 4 apresenta concentração de íons H+ igual a:', options: ['10^-4 mol/L', '10^-10 mol/L', '4 mol/L', '10^-14 mol/L', '0,4 mol/L'], answer: 0, explanation: 'pH = -log[H+] → [H+] = 10^-4 mol/L.' },
+          { id: 'UPR_3', subject: 'Física', topic: 'Calorimetria', stem: 'A quantidade de calor sensível Q necessária para elevar a temperatura de um corpo relaciona-se a:', options: ['Q = m · c · ΔT', 'Q = P · t', 'Q = F · d', 'Q = n · R · T', 'Q = m · g · h'], answer: 0, explanation: 'Calor sensível envolve mudança de temperatura sem transição de fase: Q = m·c·ΔT.' },
+          { id: 'UPR_4', subject: 'Matemática', topic: 'Regra de Três & Dose', stem: 'Se 2 comprimidos contêm 500 mg de princípio ativo, 3 comprimidos contêm:', options: ['600 mg', '750 mg', '800 mg', '1.000 mg', '1.250 mg'], answer: 1, explanation: '250 mg por comprimido × 3 = 750 mg.' }
+        ]
+      },
+      {
+        id: 'UNEB_PRATICA_EXATAS', year: 'Prática', day: 'Prática',
+        title: 'Sessão Prática UNEB · Matemática, Química & Física',
+        meta: '3 questões · 25 min · Cálculo & Interpretação',
+        durationMin: 25,
+        questions: [
+          { id: 'UPR2_1', subject: 'Química', topic: 'Estequiometria & Diluição', stem: 'Na diluição de uma solução aquosa adicionando-se apenas água destilada:', options: ['A quantidade de mols do soluto permanece constante', 'A massa do soluto dobra', 'O volume final diminui', 'A molaridade sempre aumenta', 'O soluto evapora'], answer: 0, explanation: 'Adicionar solvente altera volume e concentração, mas não modifica a quantidade de soluto.' },
+          { id: 'UPR2_2', subject: 'Matemática', topic: 'Estatística & Média', stem: 'A média aritmética de 6, 8, 10 e 12 é:', options: ['8', '9', '10', '11', '12'], answer: 1, explanation: '(6 + 8 + 10 + 12) / 4 = 36 / 4 = 9.' },
+          { id: 'UPR2_3', subject: 'Física', topic: 'Eletricidade', stem: 'Pela 1ª Lei de Ohm (U = R·i), sob tensão constante de 12 V, um resistor de 6 Ω é percorrido por:', options: ['0,5 A', '2,0 A', '6,0 A', '18,0 A', '72,0 A'], answer: 1, explanation: 'i = U / R = 12 / 6 = 2,0 A.' }
+        ]
       }
     ];
 
     const LIBRARY_NOTES = [
-      { title: 'Fisiologia Renal & Osmorregulação', subject: 'Biologia', body: 'O néfron regula volume e osmolaridade plasmática. O ADH aumenta a permeabilidade à água no ducto coletor via aquaporinas-2, enquanto a aldosterona eleva a reabsorção de Na+.' },
-      { title: 'Equilíbrio Ácido-Base e Tampão', subject: 'Química', body: 'O sistema bicarbonato/CO2 mantém o pH sanguíneo estável. Alterações ventilatórias modificam a pCO2 e deslocam o equilíbrio segundo Le Chatelier.' },
-      { title: 'Hidrostática & Óptica Clínica', subject: 'Física', body: 'A pressão hidrostática varia com ρ·g·h. Na visão, imagens formadas antes da retina indicam miopia (lente divergente); após a retina, hipermetropia (lente convergente).' },
-      { title: 'Logaritmos, Probabilidade e Estatística', subject: 'Matemática', body: 'Decaimentos exponenciais usam potências e logaritmos; testes diagnósticos exigem leitura cuidadosa de taxas sobre populações distintas.' },
-      { title: 'Repertórios em Saúde & Bioética', subject: 'Redação', body: 'Articule saúde como direito social (CF/88), autonomia e responsabilidade ética com propostas de intervenção detalhadas e viáveis.' }
+      {
+        title: 'Citologia & Organelas em Contexto Clínico',
+        subject: 'Citologia',
+        practiceSubject: 'Biologia',
+        body: 'Células eucarióticas compartimentalizam rotas metabólicas e síntese proteica. Mitocôndrias geram ATP pela fosforilação oxidativa, lisossomos realizam digestão intracelular e RER/Golgi processam proteínas de exportação.',
+        keyPoints: ['RER + Golgi: síntese, endereçamento e secreção proteica', 'Lisossomos: enzimas hidrolíticas em pH ácido', 'Mitocôndrias: herança materna e gradiente de prótons']
+      },
+      {
+        title: 'Fisiologia Renal, Cardiovascular & Respiratória',
+        subject: 'Fisiologia',
+        practiceSubject: 'Biologia',
+        body: 'A homeostase depende da integração entre débito cardíaco, resistência periférica, trocas gasosas alveolares e filtração/reabsorção renal mediada por ADH, aldosterona e controle ácido-base.',
+        keyPoints: ['ADH aumenta reabsorção de água no ducto coletor', 'CO2 e H+ modulam o impulso ventilatório', 'Vasodilatação local amplia fluxo em tecidos ativos']
+      },
+      {
+        title: 'Bioquímica: Metabolismo, Enzimas & Tampões',
+        subject: 'Bioquímica',
+        practiceSubject: 'Química',
+        body: 'Enzimas reduzem a energia de ativação sem alterar ΔH. O sistema tampão bicarbonato/CO2 protege o pH sanguíneo contra variações metabólicas e respiratórias.',
+        keyPoints: ['Catálise enzimática acelera o atingimento do equilíbrio', 'Hiperventilação reduz CO2 e tende à alcalose respiratória', 'Insulina regula captação celular de glicose e vias energéticas']
+      },
+      {
+        title: 'Genética: Heredogramas, Probabilidade & Expressão',
+        subject: 'Genética',
+        practiceSubject: 'Biologia',
+        body: 'A análise de heredogramas exige distinguir padrões autossômicos, ligados ao sexo e mitocondriais, combinando regra do produto e regra da soma em probabilidade genética.',
+        keyPoints: ['Herança mitocondrial passa exclusivamente pela linha materna', 'Regra do "e" multiplica probabilidades independentes', 'Regra do "ou" soma eventos mutuamente excludentes']
+      },
+      {
+        title: 'Química Geral, Orgânica & Equilíbrio',
+        subject: 'Química',
+        practiceSubject: 'Química',
+        body: 'Domine estequiometria, concentrações em soluções clínicas, funções orgânicas de fármacos, isomeria e deslocamento de equilíbrio químico.',
+        keyPoints: ['Concentração comum e molaridade em diluições', 'Grupos funcionais e propriedades de compostos orgânicos', 'Princípio de Le Chatelier em sistemas em equilíbrio']
+      },
+      {
+        title: 'Física Aplicada: Mecânica, Hidrostática, Óptica & Ondas',
+        subject: 'Física',
+        practiceSubject: 'Física',
+        body: 'Pressão hidrostática (ρ·g·h), torques/alavancas, lentes corretivas e propagação ondulatória aparecem com frequência em provas de Medicina.',
+        keyPoints: ['ΔP = ρ·g·h em colunas líquidas', 'Lentes divergentes para miopia e convergentes para hipermetropia', 'v = λ·f na propagação de ondas']
+      },
+      {
+        title: 'Matemática: Funções, Exponenciais, Estatística & Probabilidade',
+        subject: 'Matemática',
+        practiceSubject: 'Matemática',
+        body: 'Leitura de gráficos, taxas proporcionais, meia-vida exponencial, média/mediana e probabilidade condicional são pilares para ENEM e vestibulares.',
+        keyPoints: ['Modelos exponenciais em taxas constantes de variação', 'Mediana e dispersão na análise de dados', 'Probabilidade em testes e amostras']
+      },
+      {
+        title: 'Humanas & Linguagens: Saúde Coletiva, Cidadania & Texto',
+        subject: 'Humanas',
+        practiceSubject: 'Linguagens & Atualidades',
+        body: 'Determinantes sociais da saúde, princípios do SUS, história regional/nacional, coesão textual e leitura crítica de textos argumentativos e científicos.',
+        keyPoints: ['Saneamento, renda e educação como determinantes sociais', 'Coesão referencial e argumentação crítica', 'Conexão entre ciência, ética e sociedade']
+      }
+    ];
+
+    const ESSAY_THEMES_INFO = {
+      'Os impactos da inteligência artificial na autonomia intelectual e na formação crítica dos estudantes': 'Eixo: Tecnologia & Educação. Analise o uso de IA generativa como apoio cognitivo versus terceirização acrítica da leitura e da escrita, propondo letramento digital e mediação pedagógica.',
+      'A persistência do trabalho infantil e os desafios para a proteção integral no Brasil': 'Eixo: Direitos Humanos & Cidadania. Aborde vulnerabilidade socioeconômica, evasão escolar e fiscalização intersetorial, com intervenção voltada à garantia de renda, escola em tempo integral e proteção social.',
+      'Desafios da prevenção em saúde mental entre jovens no contexto contemporâneo': 'Eixo: Saúde & Bem-estar. Relacione pressão acadêmica/digital, estigma e rede de atenção psicossocial, propondo ações integradas entre escolas, famílias e serviços públicos de saúde.',
+      'Bioética, acesso a inovações médicas e equidade no Sistema Único de Saúde': 'Eixo: Saúde & Bioética. Discuta o equilíbrio entre avanço biotecnológico, sustentabilidade financeira e universalidade/equidade na incorporação de terapias.'
+    };
+
+    const VESTIBULAR_RADAR_DATA = {
+      UNEB: {
+        name: 'UNEB · Universidade do Estado da Bahia',
+        region: 'Bahia · Presencial',
+        format: 'Objetiva de múltipla escolha (5 alternativas A–E) em dois dias de aplicação.',
+        weights: 'Sem peso oficial diferenciado por curso na tabela geral; exige desempenho consistente em todas as áreas.',
+        topTopics: ['Fisiologia & Citologia', 'Bioquímica & Equilíbrio', 'Hidrostática, Óptica & Ondas', 'História/Geografia da Bahia & SUS'],
+        questionStyle: 'Enunciados diretos a contextualizados, exigindo precisão conceitual, leitura atenta e domínio de conteúdos clássicos.',
+        schedule: 'Inscrições no 2º semestre · Provas em 2 dias · Convocação em chamadas sucessivas.',
+        cutoffNote: 'Alta concorrência em Medicina; acompanhe o edital vigente e a lista de chamadas do ano.'
+      },
+      UFBA: {
+        name: 'UFBA · Universidade Federal da Bahia',
+        region: 'Bahia · SISU / ENEM',
+        format: 'Ingresso via nota do ENEM no SISU, com aplicação de pesos por curso no termo de adesão.',
+        weights: 'Forte peso em Ciências da Natureza e Redação, além de Matemática e Linguagens.',
+        topTopics: ['Ecologia, Fisiologia & Genética', 'Química Orgânica & Estequiometria', 'Funções, Estatística & Geometria', 'Competências de Redação ENEM'],
+        questionStyle: 'Exige interpretação de gráficos, situações-problema interdisciplinares e alto desempenho na Redação.',
+        schedule: 'Edital SISU semestral/anual conforme cronograma MEC/UFBA.',
+        cutoffNote: 'Notas de corte elevadas em Medicina (Ampla Concorrência e Cotas); simule sempre com os pesos oficiais do termo.'
+      },
+      UESB: {
+        name: 'UESB · Universidade Estadual do Sudoeste da Bahia',
+        region: 'Vitória da Conquista / Jequié · Bahia',
+        format: 'Prova objetiva de múltipla escolha em múltiplos dias, abrangendo áreas do currículo do ensino médio.',
+        weights: 'Avaliação ampla por disciplinas; regularidade evita quedas que comprometem a média final.',
+        topTopics: ['Fisiologia, Citologia & Genética', 'Físico-Química & Química Orgânica', 'Mecânica, Eletricidade & Óptica', 'Interpretação, História & Geografia'],
+        questionStyle: 'Questões bem formuladas com cobrança conceitual clara e atenção a detalhes de enunciado.',
+        schedule: 'Divulgação de edital e provas conforme calendário anual da UESB.',
+        cutoffNote: 'Concorrência expressiva em Medicina nos campi ofertados; priorize constância e simulados.'
+      },
+      FUVEST: {
+        name: 'FUVEST · USP Medicina',
+        region: 'São Paulo',
+        format: '1ª fase objetiva (90 questões de múltipla escolha) + 2ª fase discursiva e Redação.',
+        weights: '2ª fase com questões discursivas específicas e redação com peso decisivo.',
+        topTopics: ['Fisiologia, Genética & Evolução', 'Química Geral, Orgânica & Equilíbrio', 'Mecânica, Eletromagnetismo & Ondulatória', 'Análise literária e interpretação crítica'],
+        questionStyle: 'Exige raciocínio analítico, redação discursiva objetiva e domínio profundo sem chute.',
+        schedule: '1ª fase em novembro · 2ª fase em dezembro/janeiro.',
+        cutoffNote: 'Corte elevado tanto na 1ª fase quanto na nota final; treino discursivo é indispensável.'
+      },
+      UFMG: {
+        name: 'UFMG · Universidade Federal de Minas Gerais',
+        region: 'Minas Gerais · ENEM / SISU',
+        format: 'Acesso via ENEM/SISU com aplicação de pesos específicos por área.',
+        weights: 'Destaque para Ciências da Natureza, Redação e Matemática conforme o termo da UFMG.',
+        topTopics: ['Fisiologia, Bioquímica & Genética', 'Estequiometria, Soluções & Equilíbrio', 'Análise combinatória, funções e gráficos', 'Redação ENEM nota alta'],
+        questionStyle: 'Alta exigência de precisão em Natureza e Redação para alcançar a faixa de aprovação.',
+        schedule: 'Conforme calendário anual do SISU / UFMG.',
+        cutoffNote: 'Corte altamente competitivo; foque em reduzir erros por distração e elevar a redação.'
+      },
+      UNIMONTES: {
+        name: 'UNIMONTES · Universidade Estadual de Montes Claros',
+        region: 'Minas Gerais',
+        format: 'Processo seletivo próprio com provas objetivas e/ou etapas avaliativas conforme edital.',
+        weights: 'Avaliação distribuída pelas disciplinas do currículo; consistência geral é determinante.',
+        topTopics: ['Biologia Celular, Fisiologia & Saúde', 'Química Inorgânica, Orgânica & Soluções', 'Física Clássica & Matemática Básica', 'Compreensão textual e atualidades'],
+        questionStyle: 'Cobrança objetiva de conteúdos essenciais com necessidade de boa gestão de tempo.',
+        schedule: 'Conforme edital vigente da UNIMONTES.',
+        cutoffNote: 'Concorrência elevada em Medicina; monitore o edital oficial para datas e critérios.'
+      }
+    };
+
+    const VIRTUAL_STUDY_ROOMS = [
+      { id: 'room_uti', name: 'UTI de Questões', desc: 'Ritmo ágil de resolução comentada e revisão de erros.', status: '14 estudantes · Foco 50/10' },
+      { id: 'room_fisio', name: 'Anatomia & Fisiologia', desc: 'Sistemas orgânicos, homeostase e correlações clínicas.', status: '9 estudantes · Foco 50/10' },
+      { id: 'room_red', name: 'Redação Silenciosa', desc: 'Escrita concentrada, repertório e estrutura C1–C5.', status: '11 estudantes · Foco 45/15' },
+      { id: 'room_uneb', name: 'Plantão UNEB & ENEM', desc: 'Cadernos cronometrados, estratégia de prova e constância.', status: '16 estudantes · Foco 50/10' }
     ];
 
     const SENNINHA_EXPRESSIONS = [
@@ -2780,7 +3241,7 @@
       { id: 'a2', title: 'Ritmo de 10 Questões', desc: 'Responda 10 questões.', target: 10, key: 'attempts', xp: 120 },
       { id: 'a3', title: 'Simulado Concluído', desc: 'Finalize 1 simulado.', target: 1, key: 'mocks', xp: 180 },
       { id: 'a4', title: 'Foco Registrado', desc: 'Registre 1 sessão de estudo/Pomodoro.', target: 1, key: 'logs', xp: 100 },
-      { id: 'a5', title: 'Caderno de Redação', desc: 'Salve 1 redação.', target: 1, key: 'essays', xp: 140 }
+      { id: 'a5', title: 'Caderno de Redação', desc: 'Salve 1 redação no Laboratório.', target: 1, key: 'essays', xp: 140 }
     ];
 
     /* =========================================================
@@ -2796,11 +3257,19 @@
       logs: readJsonStorage('senna_study_logs_v2', []),
       essays: readJsonStorage('senna_essays_v2', []),
       notifs: readJsonStorage('senna_notifs_v2', [
-        { id: 'n_init', text: 'Plataforma iniciada com sucesso. Explore o Esquenta UNEB, Simulados e Cronograma.', read: false }
+        { id: 'n_init', text: 'Plataforma atualizada: Lab. de Redação, Sala & Foco, Radar das Bancas e Saúde & Ritmo ativos.', read: false }
       ]),
       milestones: readJsonStorage('senna_milestones_v1', {
         m1: true, m2: false, m3: false, m4: false
       }),
+      focusGoals: readJsonStorage('senna_focus_goals_v1', {
+        dailyHours: 4,
+        weeklyHours: 24,
+        activeRoom: null,
+        shieldActive: false
+      }),
+      radarSelected: readJsonStorage('senna_radar_selected_v1', ['UNEB', 'UFBA', 'UESB']),
+      wellnessCheckins: readJsonStorage('senna_wellness_v1', []),
       bankSelected: {},
       bankAnswered: {}
     };
@@ -2815,6 +3284,9 @@
       writeJsonStorage('senna_essays_v2', appState.essays);
       writeJsonStorage('senna_notifs_v2', appState.notifs);
       writeJsonStorage('senna_milestones_v1', appState.milestones);
+      writeJsonStorage('senna_focus_goals_v1', appState.focusGoals);
+      writeJsonStorage('senna_radar_selected_v1', appState.radarSelected);
+      writeJsonStorage('senna_wellness_v1', appState.wellnessCheckins);
     }
 
     function syncAppIdentityLabels() {
@@ -2873,16 +3345,19 @@
     const TAB_HEADERS = {
       overview: ['Visão geral', 'Resumo do seu desempenho e orientação do Senninha'],
       jornada: ['Minha jornada', 'Marcos estratégicos rumo à aprovação em Medicina'],
+      radar: ['Radar dos Vestibulares', 'Conteúdos, pesos, formato de prova, datas e cortes por instituição'],
       vestibulares: ['Vestibulares', 'Panorama de provas e prioridades'],
       uneb: ['Guia UNEB', 'Estratégia específica para Medicina na UNEB'],
-      aquecimento: ['Esquenta UNEB', 'Cadernos 2023–2026 com cronômetro, marcação direta e correção pós-prova'],
+      aquecimento: ['Esquenta UNEB', 'Cadernos 2023–2026 e sessões práticas com cronômetro e correção pós-prova'],
       materias: ['Matérias', 'Áreas cobradas na seleção médica'],
       competencias: ['Competências', 'Checklist de domínio e execução'],
-      biblioteca: ['Biblioteca', 'Sínteses teóricas de revisão rápida'],
+      biblioteca: ['Biblioteca', 'Cadernos aprofundados, leitor imprimível e questões vinculadas'],
       questoes: ['Banco de Questões', '32 questões comentadas para prática diária'],
       simulados: ['Simulados', 'Modo executável com cronômetro, cartão-resposta e correção'],
-      cronograma: ['Cronograma & Foco', 'Grade semanal real e timer Pomodoro'],
-      redacao: ['Redação', 'Prática dissertativo-argumentativa em saúde e bioética'],
+      redacao: ['Laboratório de Redação', 'Temas, análise de repertório, falhas argumentativas e correção C1–C5'],
+      foco: ['Sala de Estudos e Foco', 'Pomodoro, horas líquidas, metas, salas virtuais e Horas × Aprendizagem'],
+      saude: ['Saúde Emocional e Constância', 'Humor, disposição, metas realistas, alertas de sobrecarga e pausas'],
+      cronograma: ['Cronograma Semanal', 'Distribuição de Teoria, Questões e Revisão ao longo da semana'],
       erros: ['Caderno SRS', 'Revisão espaçada de erros e dúvidas'],
       desempenho: ['Desempenho', 'Precisão por disciplina e histórico de estudo'],
       gamificacao: ['XP & Conquistas', 'Evolução na trilha'],
@@ -2908,9 +3383,13 @@
         if (key === 'questoes') renderBankQuestions();
         if (key === 'simulados') renderSimHistoryList();
         if (key === 'aquecimento') renderUnebCatalogPanel();
+        if (key === 'biblioteca') renderBibliotecaGrid();
         if (key === 'cronograma') renderWeek7Grid();
+        if (key === 'foco') renderFocusRoomTab();
+        if (key === 'redacao') { updateThemePromptCard(); updateRedacaoWordCounter(); renderRedacaoSavedList(); }
+        if (key === 'radar') renderRadarTab();
+        if (key === 'saude') renderWellnessTab();
         if (key === 'erros') renderSrsNotebook();
-        if (key === 'redacao') renderRedacaoSavedList();
         if (key === 'desempenho') renderDesempenhoTab();
         if (key === 'gamificacao') renderAchievementsTab();
         if (key === 'notificacoes') renderNotifsTab();
@@ -2974,6 +3453,7 @@
       if (document.getElementById('sbMockCount')) document.getElementById('sbMockCount').textContent = mockCnt;
       if (document.getElementById('sbErrCount')) document.getElementById('sbErrCount').textContent = errCnt;
       if (document.getElementById('sbNotifCount')) document.getElementById('sbNotifCount').textContent = notifCnt;
+      if (document.getElementById('sbEssayCount')) document.getElementById('sbEssayCount').textContent = appState.essays.length;
 
       const totalAtt = appState.attempts.length;
       const okAtt = appState.attempts.filter(a => a.correct).length;
@@ -3018,7 +3498,7 @@
         ['m1', 'Definir modalidade (ENEM / UNEB) e montar grade semanal'],
         ['m2', 'Completar pelo menos 20 questões comentadas com revisão de erros'],
         ['m3', 'Executar simulados cronometrados com cartão-resposta'],
-        ['m4', 'Praticar redação temática em saúde/bioética e revisar cadernos UNEB']
+        ['m4', 'Praticar redação temática C1–C5 e revisar cadernos UNEB']
       ];
       box.innerHTML = items.map(([id, label]) => {
         const checked = !!appState.milestones[id];
@@ -3054,33 +3534,79 @@
       if (compList) {
         const comps = [
           'Leitura rápida do comando antes de detalhar cálculos ou textos longos.',
-          'Eliminação de distratores incompatíveis com princípios biológicos ou físicos.',
-          'Registro sistemático de erros no Caderno SRS com revisão espaçada.'
+          'Eliminação de distratores incompatíveis com princípios biológicos, químicos ou físicos.',
+          'Registro sistemático de erros no Caderno SRS com revisão espaçada (24h, 3d, 7d).',
+          'Articulação de repertório sociocultural legitimado e proposta de intervenção completa na Redação ENEM.'
         ];
         compList.innerHTML = comps.map(c => `<div style="padding:11px 14px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);font-size:0.86rem;">✓ ${c}</div>`).join('');
       }
 
-      const libGrid = document.getElementById('bibliotecaGrid');
-      if (libGrid) {
-        libGrid.innerHTML = LIBRARY_NOTES.map((item, idx) => `
+      renderBibliotecaGrid();
+    }
+
+    let activeLibraryPracticeSubject = 'Biologia';
+
+    function renderBibliotecaGrid() {
+      const box = document.getElementById('bibliotecaGrid');
+      if (!box) return;
+      const filterSubj = document.getElementById('libSubjectFilter')?.value || 'Todas';
+      const items = LIBRARY_NOTES.filter(n => filterSubj === 'Todas' || n.subject === filterSubj);
+
+      box.innerHTML = items.map(item => {
+        const realIdx = LIBRARY_NOTES.indexOf(item);
+        return `
           <div style="padding:16px;border-radius:var(--radius-md);background:var(--cream);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
             <div>
               <span class="badge-pill">${item.subject}</span>
               <h4 style="font-size:1.12rem;color:var(--wine);margin:6px 0 4px;">${item.title}</h4>
               <p style="font-size:0.82rem;color:var(--muted);">${item.body}</p>
             </div>
-            <button type="button" class="btn-outline-soft" style="padding:7px 12px;font-size:0.78rem;width:fit-content;" onclick="openLibraryReader(${idx})">Ler resumo</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline-soft" style="padding:7px 12px;font-size:0.78rem;" onclick="openLibraryReader(${realIdx})">Abrir caderno</button>
+              <button type="button" class="btn-wine-primary" style="padding:7px 12px;font-size:0.78rem;" onclick="jumpToSubjectQuestions('${item.practiceSubject}')">Questões</button>
+            </div>
           </div>
-        `).join('');
-      }
+        `;
+      }).join('');
     }
 
     function openLibraryReader(idx) {
       const note = LIBRARY_NOTES[idx];
       if (!note) return;
-      document.getElementById('readerTitle').textContent = `${note.title} · ${note.subject}`;
+      activeLibraryPracticeSubject = note.practiceSubject || 'Biologia';
+      document.getElementById('readerAreaBadge').textContent = `${note.subject} · Caderno de Estudo`;
+      document.getElementById('readerTitle').textContent = note.title;
       document.getElementById('readerBody').textContent = note.body;
+      document.getElementById('readerKeyPoints').innerHTML = (note.keyPoints || []).map(kp => `
+        <div style="padding:8px 11px;border-radius:8px;background:var(--paper);border:1px solid var(--line);">• ${kp}</div>
+      `).join('');
+      const linkedCount = BANK_32_QUESTIONS.filter(q => q.subject === activeLibraryPracticeSubject).length;
+      document.getElementById('readerLinkedInfo').textContent = `${linkedCount} questões vinculadas em ${activeLibraryPracticeSubject}`;
       document.getElementById('readerBox').classList.remove('hidden');
+      document.getElementById('readerBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function printLibraryNote() {
+      try {
+        window.print();
+      } catch (err) {
+        showToast('Use Ctrl+P ou Cmd+P no navegador para salvar em PDF.');
+      }
+    }
+
+    function practiceLinkedQuestions() {
+      jumpToSubjectQuestions(activeLibraryPracticeSubject);
+    }
+
+    function jumpToSubjectQuestions(subjectName) {
+      switchAppTab('questoes');
+      const sel = document.getElementById('bankSubjectFilter');
+      if (sel) {
+        const exists = Array.from(sel.options).some(o => o.value === subjectName);
+        sel.value = exists ? subjectName : 'Todas';
+      }
+      renderBankQuestions();
+      showToast(`Filtrando questões de ${subjectName}.`);
     }
 
     /* =========================================================
@@ -3548,6 +4074,8 @@
       const yFilter = document.getElementById('unebYearFilter')?.value || 'Todos';
       const dFilter = document.getElementById('unebDayFilter')?.value || 'Todos';
       const grid = document.getElementById('unebCatalogGrid');
+      const countBadge = document.getElementById('sbUnebCount');
+      if (countBadge) countBadge.textContent = String(UNEB_BOOKLETS.length);
       if (!grid) return;
 
       const list = UNEB_BOOKLETS.filter(b => {
@@ -3559,7 +4087,7 @@
       grid.innerHTML = list.map(b => `
         <div style="padding:16px;border-radius:var(--radius-md);background:var(--cream);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div>
-            <span class="badge-pill">UNEB ${b.year} · ${b.day}</span>
+            <span class="badge-pill">${b.year === 'Prática' ? 'Prática UNEB' : `UNEB ${b.year}`} · ${b.day}</span>
             <h4 style="font-size:1.15rem;color:var(--wine);margin:8px 0 4px;">${b.title}</h4>
             <p style="font-size:0.8rem;color:var(--muted);">${b.meta}</p>
           </div>
@@ -3798,7 +4326,7 @@
           { id: 'w2', day: 'Ter', type: 'Questões', subject: 'Química', topic: 'Equilíbrio & Soluções', minutes: 60, done: false },
           { id: 'w3', day: 'Qua', type: 'Revisão', subject: 'Física', topic: 'Hidrostática & Óptica', minutes: 45, done: false },
           { id: 'w4', day: 'Qui', type: 'Questões', subject: 'Matemática', topic: 'Probabilidade & Função', minutes: 60, done: false },
-          { id: 'w5', day: 'Sex', type: 'Revisão', subject: 'Redação', topic: 'Estrutura e repertório', minutes: 60, done: false },
+          { id: 'w5', day: 'Sex', type: 'Revisão', subject: 'Redação', topic: 'Estrutura C1–C5 e repertório', minutes: 60, done: false },
           { id: 'w6', day: 'Sáb', type: 'Questões', subject: 'Biologia', topic: 'Esquenta UNEB / Simulado', minutes: 90, done: false },
           { id: 'w7', day: 'Dom', type: 'Revisão', subject: 'Química', topic: 'Caderno SRS semanal', minutes: 45, done: false }
         ];
@@ -3940,7 +4468,8 @@
       });
       awardXp(35, `Foco ${elapsed} min · ${subject} (${topic})`);
       renderTopAndOverview();
-      showToast(`Registrado: ${elapsed} min de ${subject} — ${topic}.`);
+      renderFocusRoomTab();
+      showToast(`Registrado: ${elapsed} min líquidos de ${subject} — ${topic}.`);
 
       if (autoBreak) {
         pomoCtrl.isBreak = true;
@@ -3954,31 +4483,274 @@
     }
 
     /* =========================================================
-       11. REDAÇÃO, DESEMPENHO, GAMIFICAÇÃO, NOTIFICAÇÕES & CHAT
+       10B. SALA DE ESTUDOS E FOCO (HORAS LÍQUIDAS, SALAS & ESCUDO)
     ========================================================= */
+    function saveFocusGoals() {
+      const dVal = parseFloat(document.getElementById('goalDailyHoursInp')?.value) || 4;
+      const wVal = parseFloat(document.getElementById('goalWeeklyHoursInp')?.value) || 24;
+      appState.focusGoals.dailyHours = Math.max(0.5, dVal);
+      appState.focusGoals.weeklyHours = Math.max(1, wVal);
+      persistPlatformState();
+      renderFocusRoomTab();
+      showToast('Metas de horas líquidas atualizadas.');
+    }
+
+    function toggleFocusShield() {
+      appState.focusGoals.shieldActive = !appState.focusGoals.shieldActive;
+      document.body.classList.toggle('focus-shield-active', !!appState.focusGoals.shieldActive);
+      persistPlatformState();
+      renderFocusRoomTab();
+      showToast(appState.focusGoals.shieldActive ? 'Modo Sem Distrações ativado.' : 'Modo Sem Distrações encerrado.');
+    }
+
+    function joinVirtualStudyRoom(roomId) {
+      appState.focusGoals.activeRoom = appState.focusGoals.activeRoom === roomId ? null : roomId;
+      persistPlatformState();
+      renderFocusRoomTab();
+      const rm = VIRTUAL_STUDY_ROOMS.find(r => r.id === roomId);
+      if (rm && appState.focusGoals.activeRoom) {
+        showToast(`Você entrou na sala "${rm.name}".`);
+      }
+    }
+
+    function renderFocusRoomTab() {
+      document.body.classList.toggle('focus-shield-active', !!appState.focusGoals.shieldActive);
+      if (document.getElementById('goalDailyHoursInp')) {
+        document.getElementById('goalDailyHoursInp').value = appState.focusGoals.dailyHours;
+      }
+      if (document.getElementById('goalWeeklyHoursInp')) {
+        document.getElementById('goalWeeklyHoursInp').value = appState.focusGoals.weeklyHours;
+      }
+
+      const totalMins = appState.logs.reduce((acc, l) => acc + (l.minutes || 0), 0);
+      const netHours = totalMins / 60;
+      const weeklyGoal = appState.focusGoals.weeklyHours || 24;
+      const weeklyPct = Math.min(100, Math.round((netHours / weeklyGoal) * 100));
+
+      const totalQ = appState.attempts.length;
+      const rightQ = appState.attempts.filter(a => a.correct).length;
+      const accPct = totalQ ? Math.round((rightQ / totalQ) * 100) : 0;
+
+      const hoursFactor = Math.min(100, Math.round((netHours / Math.max(1, weeklyGoal)) * 100));
+      const efficiencyScore = totalQ > 0
+        ? Math.min(100, Math.round(accPct * 0.65 + hoursFactor * 0.35))
+        : Math.min(60, Math.round(hoursFactor * 0.5));
+
+      if (document.getElementById('focusNetHoursKpi')) {
+        document.getElementById('focusNetHoursKpi').textContent = `${netHours.toFixed(1)}h`;
+      }
+      if (document.getElementById('focusDailyGoalKpi')) {
+        document.getElementById('focusDailyGoalKpi').textContent = `Meta diária: ${appState.focusGoals.dailyHours.toFixed(1)}h`;
+      }
+      if (document.getElementById('focusWeeklyGoalKpi')) {
+        document.getElementById('focusWeeklyGoalKpi').textContent = `${netHours.toFixed(1)}h / ${weeklyGoal.toFixed(1)}h`;
+      }
+      if (document.getElementById('focusWeeklyPctKpi')) {
+        document.getElementById('focusWeeklyPctKpi').textContent = `${weeklyPct}% da meta semanal`;
+      }
+      if (document.getElementById('focusEfficiencyScoreKpi')) {
+        document.getElementById('focusEfficiencyScoreKpi').textContent = `${efficiencyScore}/100`;
+      }
+      if (document.getElementById('focusEfficiencyNoteKpi')) {
+        document.getElementById('focusEfficiencyNoteKpi').textContent = totalQ ? `${accPct}% de acerto em ${totalQ} questões` : 'Resolva questões para cruzar desempenho';
+      }
+
+      const activeRoomObj = VIRTUAL_STUDY_ROOMS.find(r => r.id === appState.focusGoals.activeRoom);
+      if (document.getElementById('focusRoomActiveKpi')) {
+        document.getElementById('focusRoomActiveKpi').textContent = activeRoomObj ? activeRoomObj.name : 'Nenhuma';
+      }
+      if (document.getElementById('focusShieldStatusKpi')) {
+        document.getElementById('focusShieldStatusKpi').textContent = `Escudo anti-distração: ${appState.focusGoals.shieldActive ? 'ATIVO' : 'desligado'}`;
+      }
+      if (document.getElementById('focusShieldToggleBtn')) {
+        document.getElementById('focusShieldToggleBtn').textContent = appState.focusGoals.shieldActive ? '🛡️ Sair do Modo Foco' : '🛡️ Modo Sem Distrações';
+      }
+
+      const expEl = document.getElementById('focusCorrelationExplanation');
+      if (expEl) {
+        if (netHours > 6 && totalQ > 0 && accPct < 55) {
+          expEl.textContent = `Você investiu ${netHours.toFixed(1)}h líquidas, mas a precisão está em ${accPct}%. Reduza a velocidade e priorize revisão conceitual + Caderno SRS antes de acumular mais horas.`;
+        } else if (netHours > 0 && totalQ > 0 && accPct >= 70) {
+          expEl.textContent = `Bom alinhamento entre tempo líquido (${netHours.toFixed(1)}h) e retenção (${accPct}% de acerto). Mantenha pausas programadas para sustentar a qualidade.`;
+        } else {
+          expEl.textContent = `Horas líquidas medem atenção real, mas a aprendizagem se confirma ao transformar teoria em acertos consistentes nas questões e simulados.`;
+        }
+      }
+
+      const histBox = document.getElementById('focusHistoryList');
+      if (histBox) {
+        histBox.innerHTML = appState.logs.length
+          ? appState.logs.slice(0, 8).map(l => `
+              <div style="padding:8px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:0.79rem;display:flex;justify-content:space-between;">
+                <span><strong>${l.subject}</strong> · ${l.topic}</span>
+                <span style="font-weight:700;color:var(--wine2);">${l.minutes} min · ${l.date}</span>
+              </div>
+            `).join('')
+          : `<p style="font-size:0.8rem;color:var(--muted);">Nenhuma sessão líquida registrada ainda.</p>`;
+      }
+
+      const roomsGrid = document.getElementById('virtualRoomsGrid');
+      if (roomsGrid) {
+        roomsGrid.innerHTML = VIRTUAL_STUDY_ROOMS.map(rm => {
+          const isJoined = appState.focusGoals.activeRoom === rm.id;
+          return `
+            <div class="room-card ${isJoined ? 'joined' : ''}">
+              <div>
+                <span class="badge-pill ${isJoined ? 'ok' : ''}">${isJoined ? '✓ Conectado' : rm.status}</span>
+                <h4 style="font-size:1.1rem;color:var(--wine);margin:8px 0 4px;">${rm.name}</h4>
+                <p style="font-size:0.8rem;color:var(--muted);">${rm.desc}</p>
+              </div>
+              <button type="button" class="${isJoined ? 'btn-outline-soft' : 'btn-wine-primary'}" style="padding:8px 12px;font-size:0.78rem;justify-content:center;" onclick="joinVirtualStudyRoom('${rm.id}')">
+                ${isJoined ? 'Sair da sala' : 'Entrar na sala'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /* =========================================================
+       11. LABORATÓRIO DE REDAÇÃO ENEM (C1-C5, FALHAS & REPERTÓRIO)
+    ========================================================= */
+    function updateThemePromptCard() {
+      const theme = document.getElementById('redacaoTema')?.value || '';
+      const brief = document.getElementById('redacaoThemeBrief');
+      if (brief) {
+        brief.textContent = ESSAY_THEMES_INFO[theme] || 'Desenvolva tese clara, argumentação consistente e proposta de intervenção completa.';
+      }
+    }
+
     function updateRedacaoWordCounter() {
       const txt = (document.getElementById('redacaoTexto')?.value || '').trim();
-      const cnt = txt ? txt.split(/\s+/).length : 0;
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const paras = txt ? txt.split(/\n\s*\n/).filter(p => p.trim().length > 0).length : 0;
       const el = document.getElementById('redacaoWords');
-      if (el) el.textContent = `${cnt} palavras`;
+      if (el) el.textContent = `${words} palavras · ${paras} parágrafo(s)`;
+    }
+
+    function loadSampleEnemEssay() {
+      const ta = document.getElementById('redacaoTexto');
+      if (!ta) return;
+      ta.value = `Na Constituição Federal de 1988, o desenvolvimento pleno e a educação crítica são assegurados ao cidadão brasileiro. Contudo, na contemporaneidade, o avanço acelerado da inteligência artificial impõe desafios relevantes à autonomia intelectual dos estudantes quando o uso de ferramentas automatizadas ocorre sem mediação pedagógica.\n\nEm primeiro plano, observa-se o risco de terceirização do raciocínio analítico. Quando o aluno delega integralmente a leitura, a síntese e a elaboração textual a sistemas generativos, enfraquece a capacidade de formular hipóteses próprias e avaliar evidências, fenômeno discutido por pensadores críticos da tecnologia.\n\nAlém disso, a desigualdade de letramento digital aprofunda assimetrias educacionais. Sem orientação ética e metodológica nas escolas, estudantes tendem a reproduzir respostas superficiais ou enviesadas, comprometendo a formação autônoma necessária para decisões científicas e cidadãs.\n\nPortanto, medidas urgentes são necessárias para fortalecer a autonomia intelectual juvenil. Cabe ao Ministério da Educação, em parceria com as redes de ensino, promover programas de letramento crítico e uso ético de tecnologias nas escolas, por meio de oficinas práticas, formação docente contínua e atividades autorais avaliadas, a fim de assegurar que a inovação tecnológica amplie o pensamento crítico em vez de substituí-lo.`;
+      updateRedacaoWordCounter();
+      simulateEssayGrading(false);
+    }
+
+    function evaluateEssayDraftObject(theme, text) {
+      const clean = (text || '').trim();
+      const words = clean ? clean.split(/\s+/).length : 0;
+      const paras = clean ? clean.split(/\n\s*\n/).filter(p => p.trim().length > 0) : [];
+      const lower = clean.toLowerCase();
+
+      const hasConnectors = /\b(portanto|ademais|além disso|contudo|entretanto|consequentemente|em primeiro plano|nesse sentido|dessa forma)\b/.test(lower);
+      const hasRepertoire = /\b(constituição|art\.|filósofo|sociólogo|histórico|dados|pesquisa|estudo|oms|sus|cidadania|ética|autonomia|pensador)\b/.test(lower);
+      const hasIntervention = /\b(portanto|cabe ao|ministério|governo|escola|família|sociedade|por meio de|mediante|a fim de|para que)\b/.test(lower);
+
+      const c1 = words >= 180 ? (hasConnectors ? 180 : 160) : (words >= 80 ? 140 : 100);
+      const c2 = paras.length >= 4 && hasRepertoire ? 180 : (paras.length >= 3 ? 140 : 100);
+      const c3 = words >= 160 && paras.length >= 3 ? 180 : (words >= 80 ? 140 : 100);
+      const c4 = hasConnectors && paras.length >= 3 ? 180 : (hasConnectors ? 140 : 100);
+      const c5 = hasIntervention && words >= 120 ? 180 : (hasIntervention ? 140 : 100);
+
+      const total = c1 + c2 + c3 + c4 + c5;
+
+      const nextSteps = {
+        c1: c1 >= 180 ? 'Manter rigor gramatical, concordância, crase e pontuação em períodos complexos.' : 'Revisar pontuação, crase e concordância; ampliar extensão textual acima de 180 palavras.',
+        c2: c2 >= 180 ? 'Aprofundar a produtividade do repertório conectando-o explicitamente à tese.' : 'Inserir repertório sociocultural legitimado e estruturar 4 parágrafos (introdução, 2 argumentos e conclusão).',
+        c3: c3 >= 180 ? 'Garantir que cada argumento tenha causa, consequência e fechamento crítico.' : 'Evitar lacunas argumentativas: explique por que o problema ocorre e quais são seus impactos.',
+        c4: c4 >= 180 ? 'Variar operadores argumentativos interparágrafos e intraparágrafos sem repetições.' : 'Usar conectivos explícitos na abertura dos parágrafos (ex.: Em primeiro plano, Ademais, Portanto).',
+        c5: c5 >= 180 ? 'Conferir os 5 elementos completos: agente, ação, meio/modo, finalidade e detalhamento.' : 'Detalhar agente, ação concreta, meio de execução e finalidade social na conclusão.'
+      };
+
+      const issues = [];
+      if (paras.length < 4) issues.push('Estrutura com menos de 4 parágrafos pode limitar o desenvolvimento de dois eixos argumentativos.');
+      if (!hasRepertoire) issues.push('Repertório sociocultural pouco explícito; inclua referência histórica, constitucional, científica ou filosófica.');
+      if (!hasConnectors) issues.push('Poucos operadores argumentativos; conectivos claros elevam a coesão (C4).');
+      if (!hasIntervention) issues.push('Proposta de intervenção incompleta; explicite agente, ação, meio e finalidade (C5).');
+      if (!issues.length) issues.push('Nenhuma falha estrutural crítica detectada; foque em precisão vocabular e detalhamento para alcançar 960–1000.');
+
+      return {
+        theme,
+        words,
+        parasCount: paras.length,
+        scores: { c1, c2, c3, c4, c5 },
+        total,
+        nextSteps,
+        issues,
+        repertoireFeedback: hasRepertoire
+          ? 'Repertório sociocultural identificado. Certifique-se de que ele não seja apenas decorativo, mas sustentação direta da tese.'
+          : 'Repertório ainda genérico. Conecte uma referência legitimada (Constituição, dados epidemiológicos, filosofia ou história) ao eixo central do tema.'
+      };
+    }
+
+    function simulateEssayGrading(silent = false) {
+      const theme = document.getElementById('redacaoTema')?.value || 'Tema ENEM';
+      const text = (document.getElementById('redacaoTexto')?.value || '').trim();
+      if (!text) {
+        if (!silent) showToast('Escreva ou carregue um rascunho de redação primeiro.');
+        return null;
+      }
+
+      const ev = evaluateEssayDraftObject(theme, text);
+      document.getElementById('essayTotalScoreBadge').textContent = `Nota simulada: ${ev.total} / 1000`;
+
+      const compMeta = [
+        ['C1 · Norma Culta', ev.scores.c1, ev.nextSteps.c1],
+        ['C2 · Tema & Repertório', ev.scores.c2, ev.nextSteps.c2],
+        ['C3 · Projeto & Argumentação', ev.scores.c3, ev.nextSteps.c3],
+        ['C4 · Coesão Textual', ev.scores.c4, ev.nextSteps.c4],
+        ['C5 · Intervenção', ev.scores.c5, ev.nextSteps.c5]
+      ];
+
+      document.getElementById('essayCompetenciesPanel').innerHTML = compMeta.map(([label, score, tip]) => `
+        <div class="comp-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <strong style="font-size:0.8rem;color:var(--wine);">${label}</strong>
+            <span class="badge-pill ${score >= 180 ? 'ok' : 'warn'}">${score}/200</span>
+          </div>
+          <p style="font-size:0.76rem;color:var(--muted);line-height:1.4;">${tip}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('essayDiagnosticsPanel').innerHTML = `
+        <div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--cream);border:1px solid rgba(217,182,109,0.5);">
+          <strong style="color:var(--wine);display:block;margin-bottom:4px;">Análise de Repertório Sociocultural</strong>
+          <span>${ev.repertoireFeedback}</span>
+        </div>
+        <div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);">
+          <strong style="color:var(--wine);display:block;margin-bottom:4px;">Problemas Argumentativos &amp; Oportunidades</strong>
+          <ul style="padding-left:16px;display:grid;gap:4px;">
+            ${ev.issues.map(iss => `<li>${iss}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      if (!silent) showToast(`Correção simulada concluída: ${ev.total}/1000 pontos.`);
+      return ev;
     }
 
     function saveRedacaoDraft() {
-      const theme = document.getElementById('redacaoTema')?.value || 'Tema Saúde';
-      const txt = (document.getElementById('redacaoTexto')?.value || '').trim();
-      const words = txt ? txt.split(/\s+/).length : 0;
-      if (words < 20) {
-        showToast('Escreva pelo menos 20 palavras para salvar.');
+      const theme = document.getElementById('redacaoTema')?.value || 'Tema ENEM';
+      const text = (document.getElementById('redacaoTexto')?.value || '').trim();
+      if (!text) {
+        showToast('Escreva um texto antes de salvar.');
         return;
       }
-      const score = Math.min(980, 650 + Math.min(330, words * 2));
-      appState.essays.unshift({ id: 'ess_' + Date.now(), theme, words, score, date: new Date().toLocaleDateString('pt-BR') });
-      document.getElementById('redacaoTexto').value = '';
-      updateRedacaoWordCounter();
-      awardXp(65, `Redação salva (${score} pts)`);
+      const ev = simulateEssayGrading(true);
+      const words = text.split(/\s+/).length;
+      appState.essays.unshift({
+        id: 'red_' + Date.now(),
+        theme,
+        words,
+        score: ev ? ev.total : 700,
+        scores: ev ? ev.scores : { c1: 140, c2: 140, c3: 140, c4: 140, c5: 140 },
+        date: new Date().toLocaleDateString('pt-BR'),
+        preview: text.slice(0, 140)
+      });
+      awardXp(45, `Redação salva (${ev ? ev.total : 700}/1000)`);
       renderRedacaoSavedList();
       renderTopAndOverview();
-      showToast(`Redação salva · Estimativa ${score}/1000.`);
+      showToast('Redação salva no histórico de evolução.');
     }
 
     function renderRedacaoSavedList() {
@@ -3990,63 +4762,212 @@
         box.innerHTML = `<p style="font-size:0.86rem;color:var(--muted);">Nenhuma redação salva ainda.</p>`;
         return;
       }
-      box.innerHTML = appState.essays.map(e => `
-        <div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-            <span class="badge-pill ok">Estimativa: ${e.score}/1000</span>
-            <small style="color:var(--muted);">${e.date} · ${e.words} palavras</small>
+      box.innerHTML = appState.essays.map((e, idx) => `
+        <div style="padding:13px 15px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:4px;">
+            <strong style="font-size:0.86rem;color:var(--wine);">#${appState.essays.length - idx} · ${e.theme}</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge-pill ok">${e.score || '--'}/1000</span>
+              <span style="font-size:0.76rem;color:var(--muted);">${e.words} palavras · ${e.date}</span>
+            </div>
           </div>
-          <strong style="font-size:0.86rem;color:var(--wine);">${e.theme}</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">${e.preview}...</p>
         </div>
       `).join('');
     }
 
+    /* =========================================================
+       12. RADAR DOS VESTIBULARES DE MEDICINA
+    ========================================================= */
+    function toggleRadarInstitution(instKey) {
+      const idx = appState.radarSelected.indexOf(instKey);
+      if (idx >= 0) {
+        if (appState.radarSelected.length === 1) {
+          showToast('Mantenha pelo menos uma instituição selecionada no Radar.');
+          return;
+        }
+        appState.radarSelected.splice(idx, 1);
+      } else {
+        appState.radarSelected.push(instKey);
+      }
+      persistPlatformState();
+      renderRadarTab();
+    }
+
+    function renderRadarTab() {
+      const selBox = document.getElementById('radarInstitutionSelector');
+      const detBox = document.getElementById('radarSelectedDetails');
+      if (!selBox || !detBox) return;
+
+      const keys = Object.keys(VESTIBULAR_RADAR_DATA);
+      selBox.innerHTML = keys.map(k => {
+        const active = appState.radarSelected.includes(k);
+        return `
+          <button type="button" class="radar-inst-chip ${active ? 'active' : ''}" onclick="toggleRadarInstitution('${k}')">
+            ${active ? '✓ ' : '+ '}${k}
+          </button>
+        `;
+      }).join('');
+
+      detBox.innerHTML = appState.radarSelected.map(k => {
+        const info = VESTIBULAR_RADAR_DATA[k];
+        if (!info) return '';
+        return `
+          <div style="padding:18px;border-radius:var(--radius-md);background:var(--cream);border:1px solid var(--line);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div>
+                <span class="badge-pill">${info.region}</span>
+                <h4 style="font-size:1.25rem;color:var(--wine);margin-top:4px;">${info.name}</h4>
+              </div>
+              <button type="button" class="btn-wine-primary" style="padding:7px 12px;font-size:0.78rem;" onclick="switchAppTab('${k === 'UNEB' ? 'aquecimento' : 'simulados'}')">
+                ${k === 'UNEB' ? 'Treinar Esquenta UNEB →' : 'Treinar Simulado Foco →'}
+              </button>
+            </div>
+            <div class="two-col-grid" style="gap:12px;font-size:0.84rem;">
+              <div style="padding:11px;border-radius:10px;background:var(--paper);border:1px solid var(--line);">
+                <strong style="color:var(--wine);display:block;margin-bottom:3px;">Formato &amp; Estilo de Questões</strong>
+                <p style="color:var(--ink);margin-bottom:4px;">${info.format}</p>
+                <p style="color:var(--muted);">${info.questionStyle}</p>
+              </div>
+              <div style="padding:11px;border-radius:10px;background:var(--paper);border:1px solid var(--line);">
+                <strong style="color:var(--wine);display:block;margin-bottom:3px;">Pesos, Datas &amp; Referência de Corte</strong>
+                <p style="color:var(--ink);margin-bottom:4px;"><strong>Pesos:</strong> ${info.weights}</p>
+                <p style="color:var(--ink);margin-bottom:4px;"><strong>Etapas:</strong> ${info.schedule}</p>
+                <p style="color:var(--muted);"><strong>Corte:</strong> ${info.cutoffNote}</p>
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <strong style="font-size:0.78rem;color:var(--wine2);">Conteúdos mais cobrados:</strong>
+              ${info.topTopics.map(t => `<span class="badge-pill">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       12B. SAÚDE EMOCIONAL E CONSTÂNCIA
+    ========================================================= */
+    let selectedMoodValue = 'Calmo & Focado';
+
+    function selectMoodOption(btnEl) {
+      document.querySelectorAll('.mood-choice-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      selectedMoodValue = btnEl.dataset.mood || 'Calmo & Focado';
+    }
+
+    function saveWellnessCheckin() {
+      const energy = Math.min(10, Math.max(1, parseInt(document.getElementById('energyLevelRange')?.value, 10) || 7));
+      const realisticGoal = Math.min(60, Math.max(2, parseInt(document.getElementById('realisticQuestGoalInp')?.value, 10) || 12));
+      const note = (document.getElementById('wellnessNoteInp')?.value || '').trim();
+
+      appState.wellnessCheckins.unshift({
+        id: 'well_' + Date.now(),
+        mood: selectedMoodValue,
+        energy,
+        realisticGoal,
+        note,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      if (document.getElementById('bankDailyMeta')) {
+        document.getElementById('bankDailyMeta').textContent = `Meta realista hoje: ${realisticGoal} questões`;
+      }
+
+      awardXp(20, 'Check-in de saúde emocional e constância');
+      document.getElementById('wellnessNoteInp').value = '';
+      renderWellnessTab();
+      showToast('Check-in registrado! Meta diária calibrada com equilíbrio.');
+    }
+
+    function renderWellnessTab() {
+      const latest = appState.wellnessCheckins[0] || {
+        mood: 'Calmo & Focado',
+        energy: 7,
+        realisticGoal: 12,
+        note: ''
+      };
+
+      if (document.getElementById('bankDailyMeta')) {
+        document.getElementById('bankDailyMeta').textContent = `Meta realista hoje: ${latest.realisticGoal} questões`;
+      }
+
+      const netHours = appState.logs.reduce((s, l) => s + (l.minutes || 0), 0) / 60;
+      const overload = latest.energy <= 4 || latest.mood === 'Cansado' || latest.mood === 'Ansioso' || netHours > 36;
+
+      const badge = document.getElementById('wellnessConsistencyBadge');
+      const alertBox = document.getElementById('overloadAlertBox');
+      if (badge) {
+        badge.className = 'badge-pill ' + (overload ? 'warn' : 'ok');
+        badge.textContent = overload ? 'Alerta leve de sobrecarga' : 'Constância sustentável';
+      }
+
+      if (alertBox) {
+        alertBox.innerHTML = overload
+          ? `<strong style="color:var(--amber);display:block;margin-bottom:4px;">Senninha · Alerta de Autocuidado</strong>
+             <p>Seu registro indica disposição ${latest.energy}/10 (${latest.mood}). Priorize revisão leve, faça uma pausa restauradora de 20 minutos longe de telas e reduza a meta de hoje para ${Math.min(8, latest.realisticGoal)} questões sem culpa. Constância vale mais que exaustão!</p>`
+          : `<strong style="color:var(--green);display:block;margin-bottom:4px;">Senninha · Ritmo Equilibrado</strong>
+             <p>Excelente constância! Com disposição ${latest.energy}/10 (${latest.mood}), mantenha blocos de 50 min com 10 min de pausa e celebre cada bloco concluído rumo à Medicina.</p>`;
+      }
+
+      const histBox = document.getElementById('wellnessCheckinHistory');
+      if (histBox) {
+        histBox.innerHTML = appState.wellnessCheckins.length
+          ? appState.wellnessCheckins.slice(0, 6).map(w => `
+              <div style="padding:8px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:0.79rem;">
+                <strong>${w.date}</strong> · ${w.mood} · Disposição ${w.energy}/10 · Meta: ${w.realisticGoal} questões
+                ${w.note ? `<div style="color:var(--muted);margin-top:2px;">"${w.note}"</div>` : ''}
+              </div>
+            `).join('')
+          : `<p style="font-size:0.8rem;color:var(--muted);">Faça seu primeiro check-in acima para acompanhar seu ritmo.</p>`;
+      }
+    }
+
+    /* =========================================================
+       13. DESEMPENHO, CONQUISTAS, NOTIFICAÇÕES & CHAT SENNINHA
+    ========================================================= */
     function renderDesempenhoTab() {
       const bars = document.getElementById('perfSubjectBars');
       if (bars) {
         bars.innerHTML = computeSubjectBreakdown().map(s => `
           <div>
             <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:4px;">
-              <span>${s.subject}</span><span>${s.ok}/${s.total} (${s.pct}%)</span>
+              <span>${s.subject}</span>
+              <span>${s.pct}% (${s.ok}/${s.total})</span>
             </div>
             <div class="bar-bg"><div class="bar-fill" style="width:${s.pct}%;"></div></div>
           </div>
         `).join('');
       }
-      const logs = document.getElementById('perfStudyLogs');
-      if (logs) {
-        logs.innerHTML = appState.logs.length
-          ? appState.logs.slice(0, 8).map(l => `<div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);font-size:0.82rem;">🎯 <strong>${l.subject}</strong> — ${l.topic} (${l.minutes} min · ${l.date})</div>`).join('')
-          : `<p style="font-size:0.86rem;color:var(--muted);">Nenhuma sessão registrada ainda.</p>`;
+
+      const logsBox = document.getElementById('perfStudyLogs');
+      if (logsBox) {
+        logsBox.innerHTML = appState.logs.length
+          ? appState.logs.map(l => `<div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);font-size:0.82rem;"><strong>${l.subject}</strong> · ${l.topic} (${l.minutes} min · ${l.date})</div>`).join('')
+          : `<p style="font-size:0.86rem;color:var(--muted);">Nenhuma sessão Pomodoro registrada ainda.</p>`;
       }
     }
 
     function renderAchievementsTab() {
       const grid = document.getElementById('achievementsCardsGrid');
       if (!grid) return;
+      const metrics = {
+        attempts: appState.attempts.length,
+        mocks: appState.mocks.length,
+        logs: appState.logs.length,
+        essays: appState.essays.length
+      };
       grid.innerHTML = ACHIEVEMENTS_LIST.map(a => {
-        let cur = 0;
-        if (a.key === 'attempts') cur = appState.attempts.length;
-        if (a.key === 'mocks') cur = appState.mocks.length;
-        if (a.key === 'logs') cur = appState.logs.length;
-        if (a.key === 'essays') cur = appState.essays.length;
+        const cur = metrics[a.key] || 0;
         const done = cur >= a.target;
         return `
-          <div style="padding:16px;border-radius:var(--radius-md);background:${done ? 'var(--cream)' : 'var(--bg)'};border:1.5px solid ${done ? 'var(--gold)' : 'var(--line)'};">
-            <span class="badge-pill ${done ? 'ok' : ''}">${done ? '✓ Desbloqueada' : `${Math.min(cur, a.target)}/${a.target}`}</span>
-            <h4 style="font-size:1.12rem;color:var(--wine);margin:8px 0 4px;">${a.title}</h4>
-            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">${a.desc}</p>
-            <strong style="font-size:0.78rem;color:var(--wine2);">+${a.xp} XP</strong>
+          <div style="padding:16px;border-radius:var(--radius-md);background:${done ? 'var(--cream)' : 'var(--bg)'};border:1px solid var(--line);">
+            <span class="badge-pill ${done ? 'ok' : ''}">${done ? '✓ Desbloqueada' : `${cur}/${a.target}`}</span>
+            <h4 style="font-size:1.15rem;color:var(--wine);margin:8px 0 4px;">${a.title}</h4>
+            <p style="font-size:0.82rem;color:var(--muted);">${a.desc}</p>
           </div>
         `;
       }).join('');
-    }
-
-    function markNotifsRead() {
-      appState.notifs.forEach(n => { n.read = true; });
-      persistPlatformState();
-      renderNotifsTab();
-      renderTopAndOverview();
     }
 
     function renderNotifsTab() {
@@ -4059,6 +4980,13 @@
       `).join('');
     }
 
+    function markNotifsRead() {
+      appState.notifs.forEach(n => { n.read = true; });
+      persistPlatformState();
+      renderNotifsTab();
+      renderTopAndOverview();
+    }
+
     function toggleSenninhaChat() {
       document.getElementById('senninhaChatPanel')?.classList.toggle('hidden');
     }
@@ -4068,20 +4996,26 @@
       const inp = document.getElementById('senninhaChatInput');
       const box = document.getElementById('senninhaChatMessages');
       if (!inp || !box) return;
-      const text = inp.value.trim();
-      if (!text) return;
+      const q = inp.value.trim();
+      if (!q) return;
 
-      box.innerHTML += `<div class="chat-bubble user">${text}</div>`;
+      box.innerHTML += `<div class="chat-bubble user">${q}</div>`;
       inp.value = '';
 
-      let reply = 'Mantenha blocos curtos e consistentes: revise seus erros no Caderno SRS e teste o tempo no Esquenta UNEB ou nos Simulados.';
-      const lower = text.toLowerCase();
-      if (lower.includes('uneb')) reply = 'No Esquenta UNEB, abra um caderno de 2023–2026, marque direto nas alternativas A–E e confira a correção pós-prova ao finalizar.';
-      else if (lower.includes('simulado') || lower.includes('tempo')) reply = 'Nos Simulados Executáveis, use a marcação de dúvida para não perder tempo em questões longas na primeira passada.';
-      else if (lower.includes('cronograma') || lower.includes('pomodoro')) reply = 'Na aba Cronograma & Foco, combine Teoria, Questões e Revisão ao longo da semana e registre o assunto no Pomodoro.';
+      const low = q.toLowerCase();
+      let reply = 'Mantenha blocos de 50 min de foco e revise seus erros no Caderno SRS todos os dias.';
+      if (low.includes('uneb')) reply = 'No Esquenta UNEB você encontra cadernos 2023–2026 (Dia 1 e Dia 2) e sessões práticas com cronômetro e correção pós-prova!';
+      else if (low.includes('simulado')) reply = 'Acesse a aba Simulados para configurar quantidade de questões, cronômetro e cartão-resposta completo.';
+      else if (low.includes('redacao') || low.includes('redação')) reply = 'No Lab. Redação você simula as competências C1–C5, analisa repertório e detecta falhas argumentativas.';
+      else if (low.includes('radar') || low.includes('ufba') || low.includes('uesb') || low.includes('fuvest')) reply = 'No Radar Bancas você seleciona UNEB, UFBA, UESB, FUVEST, UFMG ou UNIMONTES e vê pesos, etapas, cortes e temas mais cobrados.';
+      else if (low.includes('foco') || low.includes('pomodoro') || low.includes('horas')) reply = 'Na Sala & Foco você registra horas líquidas, ativa o Modo Sem Distrações, entra em salas virtuais e cruza horas com sua taxa de acerto.';
+      else if (low.includes('cansado') || low.includes('ansioso') || low.includes('saude') || low.includes('saúde')) reply = 'Abra Saúde & Ritmo para registrar seu humor e disposição, calibrar uma meta realista e ativar pausas restauradoras.';
+      else if (low.includes('erro') || low.includes('srs')) reply = 'Cada questão errada ou marcada com dúvida vai automaticamente para o Caderno SRS com intervalos de 24h, 3d e 7d.';
 
-      box.innerHTML += `<div class="chat-bubble bot">${reply}</div>`;
-      box.scrollTop = box.scrollHeight;
+      setTimeout(() => {
+        box.innerHTML += `<div class="chat-bubble bot">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 220);
     }
 
     function renderAllPlatformViews() {
@@ -4089,56 +5023,37 @@
       renderTopAndOverview();
       renderExpressionLibrary();
       renderJornadaTab();
+      renderRadarTab();
       renderMateriasAndCompetencias();
       renderBankQuestions();
       renderSimHistoryList();
       renderUnebCatalogPanel();
       renderWeek7Grid();
-      renderSrsNotebook();
+      renderFocusRoomTab();
+      renderWellnessTab();
+      updateThemePromptCard();
+      updateRedacaoWordCounter();
       renderRedacaoSavedList();
+      renderSrsNotebook();
       renderDesempenhoTab();
       renderAchievementsTab();
       renderNotifsTab();
     }
 
     /* =========================================================
-       12. ERROR-ISOLATED STARTUP (safeInitApp)
+       14. SAFE WINDOW ONLOAD INITIALIZATION
     ========================================================= */
-    function safeInitApp() {
+    window.addEventListener('DOMContentLoaded', () => {
       try {
         mountAllSenninhaSlots();
-      } catch (err) {
-        // Isolamento de falha em montagem de avatares
-      }
-
-      try {
         ensureStarterSchedule();
-      } catch (err) {
-        // Isolamento de falha em grade inicial
-      }
-
-      try {
-        const chosenPathway = safeStorageGet(PATHWAY_KEY) || 'ENEM Medicina';
-        choosePathway(chosenPathway);
-      } catch (err) {
-        // Isolamento de falha em modalidade
-      }
-
-      try {
         renderAllPlatformViews();
-      } catch (err) {
-        // Isolamento de falha em renderização inicial
-      }
-
-      try {
         showScreen('welcome');
       } catch (err) {
-        const w = document.getElementById('welcome');
-        if (w) w.classList.remove('hidden');
+        // Fallback seguro garantindo que o fluxo inicial abra sem travar
+        try { showScreen('welcome'); } catch (e2) {}
       }
-    }
-
-    window.addEventListener('DOMContentLoaded', safeInitApp);
+    });
   </script>
 </body>
 </html>
