@@ -145,13 +145,21 @@ h3{font-size:17px}
 .status.ok{background:#e7f5ee;color:var(--green)}
 .status.bad{background:#fdeceb;color:var(--red)}
 .topic-card{border-left:4px solid var(--gold)}
-.reader{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,44px);max-width:880px;margin:20px auto;box-shadow:var(--shadow);line-height:1.8}
-.reader .cover{background:linear-gradient(145deg,var(--wine),#69253f);color:white;padding:30px;border-radius:14px;margin-bottom:24px}
-.reader .cover h1{color:#f3d89e}
+
+/* LEITOR COMPLETO & PDF-READY */
+.reader{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,48px);max-width:920px;margin:20px auto;box-shadow:var(--shadow);line-height:1.8}
+.reader .cover{background:linear-gradient(145deg,var(--wine),#69253f);color:white;padding:32px;border-radius:16px;margin-bottom:24px}
+.reader .cover h1{color:#f3d89e;margin:8px 0}
 .reader h2{border-bottom:2px solid #e9d6aa;padding-bottom:8px;margin-top:28px}
-.reader .tip{background:#fff6e6;border-left:4px solid var(--gold);padding:14px;margin:18px 0;border-radius:8px}
-.reader .mascot-strip{background:#f6edf0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;color:var(--wine);margin:14px 0}
-.reader .mascot-strip .senninha-avatar{width:64px;height:64px;flex:none}
+.reader .tip{background:#fff6e6;border-left:4px solid var(--gold);padding:15px 16px;margin:18px 0;border-radius:10px}
+.reader .trap-box{background:#fdf0f0;border-left:4px solid var(--red);padding:15px 16px;margin:18px 0;border-radius:10px;color:#5a2424}
+.reader .formula-box{background:#faf6f8;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px}
+.reader .worked-example{background:#fff9ef;border:1px solid #ead9b7;border-radius:12px;padding:16px;margin:18px 0}
+.reader .mascot-strip{background:#f6edf0;border-radius:12px;padding:14px;display:flex;align-items:center;gap:14px;color:var(--wine);margin:16px 0}
+.reader .mascot-strip .senninha-avatar{width:68px;height:68px;flex:none}
+.reader-checklist{display:grid;gap:8px;margin:14px 0}
+.reader-checklist label{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fcfafb;cursor:pointer;font-size:13.5px}
+
 .question{background:var(--paper);padding:20px;border:1px solid var(--line);border-radius:15px;margin:14px 0}
 .question label{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer;background:#fcfafb}
 .question label:has(input:checked){background:#f8edf1;border-color:var(--wine);font-weight:600}
@@ -295,7 +303,7 @@ h3{font-size:17px}
     <h1>Seu sonho merece uma preparação à altura.</h1>
     <p>Conhecimento, estratégia e constância para transformar seu objetivo de cursar Medicina em uma jornada organizada, consciente e consistente.</p>
     <div class="entry-benefits">
-     <div class="entry-benefit"><strong>📚 Estudo organizado</strong>Conteúdos por matéria, assunto, cadernos e UNEB.</div>
+     <div class="entry-benefit"><strong>📚 Estudo organizado</strong>Cadernos aprofundados, matérias e Esquenta UNEB.</div>
      <div class="entry-benefit"><strong>✍️ Prática inteligente</strong>Questões, simulados com cartão-resposta e revisão SRS.</div>
      <div class="entry-benefit"><strong>🎯 Pesos &amp; cortes Medicina</strong>Simulador de notas ponderadas e radar de bancas.</div>
      <div class="entry-benefit"><strong>💾 Backup seguro em JSON</strong>Exporte e restaure seu histórico quando quiser.</div>
@@ -324,7 +332,7 @@ h3{font-size:17px}
      <div class="speech" style="margin:0">“Olá! Eu sou o Senninha. Preparado para dar mais um passo rumo à Medicina?”</div>
     </div>
     <div class="entry-benefits">
-     <div class="entry-benefit"><strong>🩺 Foco clínico e estratégico</strong>Métodos de estudo, cadernos, redação e questões.</div>
+     <div class="entry-benefit"><strong>🩺 Foco clínico e estratégico</strong>Cadernos completos, redação, UNEB e questões.</div>
      <div class="entry-benefit"><strong>📊 Diagnóstico contínuo</strong>Acompanhe acertos, revisões, pesos e metas.</div>
     </div>
    </div>
@@ -449,8 +457,8 @@ h3{font-size:17px}
   <h1>Qual caminho vamos trilhar hoje?</h1>
   <p>Escolha sua modalidade de preparação. Você poderá alterá-la dentro da plataforma quando quiser.</p>
   <div class="path-grid">
-   <button type="button" class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, simulador de pesos, redação e preparação por área.</span></button>
-   <button type="button" class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação específica para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</span></button>
+   <button type="button" class="path" onclick="enterApp('ENEM')"><span>📘 MODALIDADE 01</span><strong>ENEM</strong><span>Competências, cadernos aprofundados, redação e simulador de pesos.</span></button>
+   <button type="button" class="path" onclick="enterApp('Vestibular')"><span>🎓 MODALIDADE 02</span><strong>Vestibular</strong><span>Preparação para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</span></button>
   </div>
  </div>
 </section>
@@ -476,7 +484,7 @@ h3{font-size:17px}
    <button type="button" class="nav" data-page="aquecimento" onclick="showPage('aquecimento')"><span class="ico">🔥</span> Esquenta UNEB</button>
    <button type="button" class="nav" data-page="materias" onclick="showPage('materias')"><span class="ico">📚</span> Estudo por matéria</button>
    <button type="button" class="nav" data-page="competencias" onclick="showPage('competencias')"><span class="ico">🧭</span> Competências ENEM</button>
-   <button type="button" class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca de PDFs</button>
+   <button type="button" class="nav" data-page="biblioteca" onclick="showPage('biblioteca')"><span class="ico">📖</span> Biblioteca &amp; PDFs</button>
    <button type="button" class="nav" data-page="redacao" onclick="showPage('redacao')"><span class="ico">✍️</span> Lab. de Redação</button>
 
    <div class="nav-label">PRÁTICA &amp; ROTINA</div>
@@ -509,7 +517,7 @@ h3{font-size:17px}
       <div class="toolbar" style="margin-top:14px">
        <button type="button" class="btn gold" id="overview-main-action" onclick="showPage('vestibulares')">Explorar vestibulares</button>
        <button type="button" class="btn outline" onclick="showPage('radar')">Simulador de Pesos &amp; Corte</button>
-       <button type="button" class="btn outline" onclick="showPage('backup')">Backup JSON</button>
+       <button type="button" class="btn outline" onclick="showPage('biblioteca')">Cadernos &amp; PDFs</button>
       </div>
      </div>
      <div id="overview-senninha-slot"></div>
@@ -531,8 +539,8 @@ h3{font-size:17px}
      <div class="card card-link" data-mode-card="vestibular" onclick="showPage('vestibulares')"><div class="card-icon">🎓</div><h3>Vestibulares</h3><p>Áreas específicas para UNEB, UESB, FUVEST, UEMG e UNIMONTES.</p></div>
      <div class="card card-link" onclick="showPage('radar')"><div class="card-icon">🎯</div><h3>Radar &amp; Simulador de Pesos</h3><p>Calcule sua média ponderada para Medicina e compare com notas de corte.</p></div>
      <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos organizados por área, disciplina e assunto com checklist.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca temática</h3><p>Cadernos aprofundados com leitura e exportação em PDF.</p></div>
-     <div class="card card-link" data-mode-card="vestibular" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Provas 2023–2026 com cronômetro e correção pós-prova.</p></div>
+     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📖</div><h3>Biblioteca &amp; PDFs completos</h3><p>Apostilas estruturadas com fórmulas, exemplos resolvidos, armadilhas e PDF.</p></div>
+     <div class="card card-link" data-mode-card="vestibular" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Provas 2023–2026 com cronômetro, assuntos recorrentes, listas e materiais.</p></div>
      <div class="card card-link" onclick="showPage('questoes')"><div class="card-icon">✍️</div><h3>Banco de questões</h3><p>Questões com gabarito comentado e envio automático para revisão.</p></div>
      <div class="card card-link" onclick="showPage('erros')"><div class="card-icon">🧠</div><h3>Caderno de erros (SRS)</h3><p>Revisão espaçada focada nas questões que você errou.</p></div>
      <div class="card card-link" onclick="showPage('simulados')"><div class="card-icon">⏱️</div><h3>Simulados executáveis</h3><p>Prova cronometrada com cartão-resposta e correção automática.</p></div>
@@ -687,56 +695,86 @@ h3{font-size:17px}
    <!-- UNEB -->
    <section id="page-uneb" class="page">
     <div class="eyebrow">PREPARAÇÃO ESPECIALIZADA</div><h1>UNEB | Universidade do Estado da Bahia</h1>
-    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Treine cadernos do Esquenta UNEB com cronômetro, marcação direta e correção pós-prova.</p></div><div id="uneb-senninha-slot" style="width:125px;height:130px;flex:none"></div></div>
+    <div class="hero"><div><h1>Seu foco, sua estratégia.</h1><p>Treine cadernos do Esquenta UNEB com cronômetro, marcação direta, correção pós-prova, assuntos recorrentes, listas revisionais e materiais de estudo.</p></div><div id="uneb-senninha-slot" style="width:125px;height:130px;flex:none"></div></div>
     <div class="grid two">
-     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB</h3><p>Cadernos 2023–2026 (Dia 1 e Dia 2) com cronômetro e correção ao finalizar.</p></div>
+     <div class="card card-link" onclick="showPage('aquecimento')"><div class="card-icon">🔥</div><h3>Esquenta UNEB completo</h3><p>Cadernos 2023–2026 com cronômetro, assuntos recorrentes, listas revisionais e materiais.</p></div>
+     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca &amp; PDFs completos</h3><p>Apostilas estruturadas com teoria, fórmulas/mecanismos, exemplos e PDF.</p></div>
      <div class="card card-link" onclick="showPage('materias')"><div class="card-icon">📚</div><h3>Estudo por matéria</h3><p>Conteúdos por disciplina com marcação de progresso.</p></div>
-     <div class="card card-link" onclick="showPage('biblioteca')"><div class="card-icon">📄</div><h3>Biblioteca de PDFs</h3><p>Materiais aprofundados prontos para leitura ou impressão.</p></div>
      <div class="card card-link" onclick="showPage('desempenho')"><div class="card-icon">📊</div><h3>Meu desempenho</h3><p>Acompanhe seus acertos, erros e evolução diária.</p></div>
     </div>
    </section>
 
-   <!-- ESQUENTA UNEB COM CRONÔMETRO, MARCAÇÃO DIRETA E CORREÇÃO PÓS-PROVA -->
+   <!-- ESQUENTA UNEB EXPANDIDO -->
    <section id="page-aquecimento" class="page">
-    <div class="eyebrow">TREINO DE PROVA · CORREÇÃO PÓS-PROVA</div>
+    <div class="eyebrow">TREINO DE PROVA · ASSUNTOS RECORRENTES · LISTAS &amp; MATERIAIS</div>
     <h1>Esquenta UNEB</h1>
-    <p class="muted">Selecione ano e dia da prova para iniciar o caderno com cronômetro regressivo e marcação direta. O gabarito e os comentários só são exibidos após a entrega (correção pós-prova).</p>
+    <p class="muted">Resolva cadernos antigos com cronômetro e correção pós-prova, explore os assuntos mais recorrentes, treine listas revisionais e acesse o material de estudo necessário.</p>
 
-    <div class="card">
-     <h3>Configurar caderno Esquenta UNEB</h3>
-     <div class="toolbar">
-      <select id="exam-year"><option value="">Selecione o ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
-      <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1 (Linguagens &amp; Humanas)</option><option value="2">Dia 2 (Natureza &amp; Matemática)</option></select>
-      <select id="exam-minutes"><option value="20">20 min (Treino rápido)</option><option value="45" selected>45 min (Bloco de treino)</option><option value="90">90 min (Ritmo estendido)</option></select>
-      <button type="button" class="btn" onclick="startUnebBooklet()">Iniciar prova com cronômetro</button>
-      <button type="button" class="btn light" onclick="quickLoadSampleUneb()">Carregar 2026 · Dia 2</button>
-     </div>
-     <div id="uneb-setup-msg" style="margin-top:12px"></div>
+    <div class="tabs" role="tablist" aria-label="Abas do Esquenta UNEB">
+     <button type="button" class="tab active" id="uneb-tab-provas" onclick="switchUnebTab('provas')">⏱️ Cadernos &amp; Cronômetro</button>
+     <button type="button" class="tab" id="uneb-tab-recorrentes" onclick="switchUnebTab('recorrentes')">📌 Assuntos Mais Recorrentes</button>
+     <button type="button" class="tab" id="uneb-tab-listas" onclick="switchUnebTab('listas')">📝 Listas Revisionais</button>
+     <button type="button" class="tab" id="uneb-tab-materiais" onclick="switchUnebTab('materiais')">📚 Material de Estudo Necessário</button>
     </div>
 
-    <div id="uneb-runner" class="sim-runner-box hidden">
-     <div class="list-row" style="padding-top:0">
-      <div>
-       <div class="eyebrow" id="uneb-runner-tag">CADERNO ATIVO</div>
-       <h2 id="uneb-runner-title" style="margin:4px 0">UNEB</h2>
-       <span class="small" id="uneb-progress-label">0 de 0 respondidas · Correção liberada apenas após finalizar</span>
-      </div>
+    <div id="uneb-panel-provas">
+     <div class="card">
+      <h3>Configurar caderno Esquenta UNEB (2023–2026)</h3>
       <div class="toolbar">
-       <span class="timer" id="uneb-countdown">45:00</span>
-       <button type="button" class="btn light" id="uneb-pause-btn" onclick="toggleUnebPause()">Pausar</button>
-       <button type="button" class="btn gold" onclick="submitUnebPostExam()">Finalizar e ver correção pós-prova</button>
+       <select id="exam-year"><option value="">Selecione o ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+       <select id="exam-day"><option value="">Selecione o dia</option><option value="1">Dia 1 (Linguagens &amp; Humanas)</option><option value="2">Dia 2 (Natureza &amp; Matemática)</option></select>
+       <select id="exam-minutes"><option value="20">20 min (Treino rápido)</option><option value="45" selected>45 min (Bloco de treino)</option><option value="90">90 min (Ritmo estendido)</option></select>
+       <button type="button" class="btn" onclick="startUnebBooklet()">Iniciar prova com cronômetro</button>
+       <button type="button" class="btn light" onclick="quickLoadSampleUneb()">Carregar 2026 · Dia 2</button>
       </div>
+      <div id="uneb-setup-msg" style="margin-top:12px"></div>
      </div>
-     <div id="uneb-questions-box"></div>
+
+     <div id="uneb-runner" class="sim-runner-box hidden">
+      <div class="list-row" style="padding-top:0">
+       <div>
+        <div class="eyebrow" id="uneb-runner-tag">CADERNO ATIVO</div>
+        <h2 id="uneb-runner-title" style="margin:4px 0">UNEB</h2>
+        <span class="small" id="uneb-progress-label">0 de 0 marcadas · Correção liberada apenas após finalizar</span>
+       </div>
+       <div class="toolbar">
+        <span class="timer" id="uneb-countdown">45:00</span>
+        <button type="button" class="btn light" id="uneb-pause-btn" onclick="toggleUnebPause()">Pausar</button>
+        <button type="button" class="btn gold" onclick="submitUnebPostExam()">Finalizar e ver correção pós-prova</button>
+       </div>
+      </div>
+      <div id="uneb-questions-box"></div>
+     </div>
+
+     <div id="uneb-post-correction" class="sim-runner-box hidden"></div>
     </div>
 
-    <div id="uneb-post-correction" class="sim-runner-box hidden"></div>
+    <div id="uneb-panel-recorrentes" class="hidden">
+     <div class="card">
+      <h3>Assuntos mais recorrentes na UNEB</h3>
+      <p class="small">Frentes de alta incidência para direcionar teoria, listas revisionais e simulados.</p>
+      <div id="uneb-recorrentes-list"></div>
+     </div>
+    </div>
+
+    <div id="uneb-panel-listas" class="hidden">
+     <div class="grid two" id="uneb-revision-lists-grid"></div>
+     <div id="uneb-active-list-runner" class="sim-runner-box hidden"></div>
+    </div>
+
+    <div id="uneb-panel-materiais" class="hidden">
+     <div class="card">
+      <h3>Material de estudo necessário para a UNEB</h3>
+      <p class="small">Guias, cadernos em PDF e tópicos essenciais vinculados aos dias e áreas da prova.</p>
+      <div id="uneb-required-materials-list"></div>
+     </div>
+    </div>
    </section>
 
    <!-- ESTUDO POR MATÉRIA -->
    <section id="page-materias" class="page">
     <div class="eyebrow">CONTEÚDO ACADÊMICO</div><h1>Estudo por matéria</h1>
-    <p class="muted">Escolha a área, a disciplina e o assunto para estudar ou marcar seu avanço no checklist.</p>
+    <p class="muted">Escolha a área, a disciplina e o assunto para estudar ou abrir o material aprofundado.</p>
     <div class="toolbar">
      <select id="area-select" onchange="renderSubjects()"><option>Ciências da Natureza</option><option>Matemática</option><option>Linguagens</option><option>Ciências Humanas</option></select>
      <select id="subject-select" onchange="renderTopics()"></select>
@@ -756,15 +794,27 @@ h3{font-size:17px}
     </div>
    </section>
 
-   <!-- BIBLIOTECA -->
+   <!-- BIBLIOTECA & PDFs COMPLETOS -->
    <section id="page-biblioteca" class="page">
-    <div class="eyebrow">BIBLIOTECA TEMÁTICA</div><h1>Materiais de estudo</h1>
-    <p class="muted">Cadernos de estudo estruturados com opção de impressão ou salvar em PDF pelo navegador.</p>
+    <div class="eyebrow">BIBLIOTECA TEMÁTICA · CADERNOS COMPLETOS</div>
+    <h1>Materiais de estudo e PDFs</h1>
+    <p class="muted">Cadernos estruturados com teoria detalhada, fórmulas/mecanismos essenciais, exemplos resolvidos passo a passo, armadilhas de prova, checklist de revisão e exportação limpa em PDF.</p>
+    <div class="tabs" id="biblioteca-area-tabs">
+     <button type="button" class="tab active" onclick="filterPdfArea('all',this)">Todos os cadernos</button>
+     <button type="button" class="tab" onclick="filterPdfArea('Biologia',this)">Biologia &amp; Fisiologia</button>
+     <button type="button" class="tab" onclick="filterPdfArea('Química',this)">Química</button>
+     <button type="button" class="tab" onclick="filterPdfArea('Física',this)">Física</button>
+     <button type="button" class="tab" onclick="filterPdfArea('Matemática & Humanas',this)">Matemática &amp; Humanas</button>
+    </div>
     <div id="pdf-list" class="grid two"></div>
    </section>
 
    <section id="page-reader" class="page">
-    <div class="toolbar no-print"><button type="button" class="btn light" onclick="showPage('biblioteca')">← Biblioteca</button><button type="button" class="btn gold" onclick="window.print()">Imprimir / salvar como PDF</button></div>
+    <div class="toolbar no-print">
+     <button type="button" class="btn light" onclick="showPage('biblioteca')">← Voltar à Biblioteca</button>
+     <button type="button" class="btn gold" onclick="window.print()">🖨️ Imprimir / Salvar como PDF</button>
+     <button type="button" class="btn light" onclick="showPage('questoes')">Ir para questões</button>
+    </div>
     <article id="reader-content" class="reader"></article>
    </section>
 
@@ -890,7 +940,7 @@ h3{font-size:17px}
        <div class="field"><label for="manual-subject">Disciplina</label><select id="manual-subject"><option>Biologia</option><option>Química</option><option>Física</option><option>Matemática</option><option>Língua Portuguesa</option><option>História</option><option>Geografia</option></select></div>
        <div class="field"><label for="manual-topic">Assunto estudado</label><input id="manual-topic" placeholder="Ex.: Circuitos elétricos" required></div>
        <div class="field"><label for="manual-minutes">Minutos líquidos</label><input id="manual-minutes" type="number" min="1" max="720" value="45" required></div>
-       <button type="button" class="btn" onclick="logManualStudySession(event)">Registrar tempo líquido</button>
+       <button type="submit" class="btn">Registrar tempo líquido</button>
       </form>
       <div class="list-row" style="margin-top:14px"><span>Tempo líquido total registrado</span><strong id="pomo-total-time">0h 00min</strong></div>
      </div>
@@ -1013,7 +1063,7 @@ h3{font-size:17px}
  </div>
 </div>
 
-<!-- MODAL DE CONFIRMAÇÃO / MENSAGEM (SUBSTITUI confirm/alert) -->
+<!-- MODAL DE CONFIRMAÇÃO / MENSAGEM -->
 <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
  <div class="modal-card">
   <h3 id="app-modal-title" style="margin-top:0">Confirmação</h3>
@@ -1094,6 +1144,7 @@ let userEmail='';
 let currentPageName='overview';
 let selectedExpression='incentivo';
 let pendingRestorePayload=null;
+let currentPdfFilter='all';
 
 // ============================================================================
 // 2. EXPRESSÕES E RENDERIZAÇÃO CONSISTENTE DO SENNINHA
@@ -1419,7 +1470,7 @@ function showPage(name){
  if(name==='overview'){renderIntelligenceOverview();renderGamificationPage();}
  if(name==='jornada'){renderJourneyPage();}
  if(name==='radar'){calculateWeightedScore();renderRadarSimHistory();renderRadarInstitutions();}
- if(name==='aquecimento'){renderUnebSetupMessage();}
+ if(name==='aquecimento'){renderUnebSetupMessage();renderUnebRecorrentes();renderUnebRevisionLists();renderUnebRequiredMaterials();}
  if(name==='materias'){renderSubjects();}
  if(name==='biblioteca'){renderPdfList();}
  if(name==='redacao'){renderEssayHistory();}
@@ -1470,7 +1521,7 @@ function closeAppModal(){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 // ============================================================================
-// 5. DADOS BASE: QUESTÕES, UNEB, BIBLIOTECA, MATÉRIAS E RADAR MEDICINA
+// 5. DADOS BASE: QUESTÕES, UNEB, BIBLIOTECA COMPLETA, MATÉRIAS & RADAR
 // ============================================================================
 const questions=[
  {id:1,area:'Ciências da Natureza',subject:'Biologia',topic:'Respiração celular',difficulty:'Fácil',text:'A inibição da cadeia transportadora de elétrons na mitocôndria compromete diretamente qual processo?',opts:['A) Duplicação do DNA nuclear.','B) Fosforilação oxidativa e síntese de ATP.','C) Síntese de celulose na parede.','D) Tradução em ribossomos livres.'],correct:1,why:'A cadeia transportadora mantém o gradiente de prótons que impulsiona a ATP sintase na fosforilação oxidativa.'},
@@ -1502,6 +1553,198 @@ const UNEB_BOOKLETS={
  '2023-2':{title:'UNEB 2023 · Dia 2 (Natureza & Matemática)',qIds:[1,4,5,7,10,12]}
 };
 
+const UNEB_RECURRENT_TOPICS=[
+ {subject:'Biologia',topic:'Fisiologia Humana (Cardiovascular, Respiratória, Renal e Endócrina)',freq:'Alta recorrência',notes:'Cobra regulação homeostática, integração sistêmica e respostas fisiológicas ao esforço ou desidratação.',guideIdx:0,qFilter:'Biologia'},
+ {subject:'Biologia',topic:'Genética, Heredogramas e Biotecnologia',freq:'Alta recorrência',notes:'Dominância/recessividade, herança ligada ao sexo, probandos e leitura de genealogias.',guideIdx:0,qFilter:'Biologia'},
+ {subject:'Química',topic:'Estequiometria, Soluções e Equilíbrio Químico',freq:'Alta recorrência',notes:'Cálculos molares, diluição/mistura de soluções, deslocamento de equilíbrio e pH/sistemas aquosos.',guideIdx:1,qFilter:'Química'},
+ {subject:'Física',topic:'Termologia, Ondulatória e Eletricidade',freq:'Média-alta recorrência',notes:'Calorimetria e trocas de calor, propagação/fenômenos ondulatórios e circuitos resistivos.',guideIdx:2,qFilter:'Física'},
+ {subject:'Matemática',topic:'Funções, Estatística e Probabilidade',freq:'Alta recorrência',notes:'Crescimento exponencial, leitura de gráficos/tabelas, média/moda/mediana e eventos independentes.',guideIdx:3,qFilter:'Matemática'},
+ {subject:'Ciências Humanas & Linguagens',topic:'Saúde Coletiva, Cidadania, Movimentos Sociais e Leitura Crítica',freq:'Alta recorrência',notes:'Contexto histórico-geográfico de políticas públicas, desigualdade socioespacial e coesão/argumentação.',guideIdx:4,qFilter:'História'}
+];
+
+const UNEB_REVISION_LISTS=[
+ {id:'rev_bio_fisio',title:'Lista Revisional 01 · Bioenergética & Fisiologia',subtitle:'4 questões essenciais · Metabolismo celular e homeostase',qIds:[1,4,5,6]},
+ {id:'rev_quim_fis',title:'Lista Revisional 02 · Soluções, Equilíbrio & Ondas/Calor',subtitle:'4 questões essenciais · Cálculos e fenômenos de prova',qIds:[2,3,7,9]},
+ {id:'rev_mat_hum',title:'Lista Revisional 03 · Matemática Aplicada & Saúde/Sociedade',subtitle:'4 questões essenciais · Probabilidade, funções e humanas',qIds:[11,12,14,15]},
+ {id:'rev_esteq_eletro',title:'Lista Revisional 04 · Estequiometria, Estatística & Geografia',subtitle:'3 questões essenciais · Proporções, médias e espaço urbano',qIds:[8,13,16]}
+];
+
+// CADERNOS COMPLETOS & PRONTOS PARA PDF (TEORIA, FÓRMULAS/MECANISMOS, EXEMPLOS, ARMADILHAS, CHECKLIST)
+const COMPLETE_BOOKLETS=[
+ {
+  id:'cad_bio_fisio',
+  category:'Biologia',
+  code:'CADERNO 01 · BIOLOGIA & FISIOLOGIA',
+  title:'Citologia, Bioenergética e Homeostase Sistêmica',
+  summary:'Estrutura celular, transportes de membrana, respiração celular e integração fisiológica cobradas em Medicina.',
+  formulas:[
+   'Osmose: H2O move-se do meio hipotônico (menor pressão osmótica / menor soluto) para o hipertônico (maior soluto).',
+   'Respiração aeróbia: Glicose + 6 O2 → 6 CO2 + 6 H2O + ATP (Glicólise no citosol → Ciclo de Krebs na matriz mitocondrial → Fosforilação oxidativa nas cristas).',
+   'Débito cardíaco: DC = FC × VS (Frequência cardíaca × Volume sistólico).'
+  ],
+  sections:[
+   {
+    heading:'1. Membrana plasmática e transporte celular',
+    text:'A membrana plasmática é formada por uma bicamada fosfolipídica fluida associada a proteínas e carboidratos (glicocálice). A permeabilidade seletiva mantém gradientes iônicos fundamentais para excitabilidade neural, contração muscular e volume celular.\n\nNo transporte passivo (a favor do gradiente, sem gasto de ATP), destacam-se a difusão simples, a difusão facilitada (por proteínas permeases ou canais) e a osmose (movimento de solvente). No transporte ativo (contra o gradiente, com gasto de ATP), a bomba de Na+/K+ expulsa 3 Na+ e importa 2 K+, preservando o potencial de membrana e o volume celular.'
+   },
+   {
+    heading:'2. Bioenergética: glicólise, ciclo do ácido cítrico e cadeia respiratória',
+    text:'A quebra da glicose começa na glicólise (citosol), produzindo 2 piruvatos, saldo líquido de 2 ATP e 2 NADH. Em presença de O2, o piruvato entra na mitocôndria e é convertido a acetil-CoA, alimentando o ciclo do ácido cítrico (matriz mitocondrial) e gerando transportadores de elétrons (NADH e FADH2).\n\nNa cadeia transportadora de elétrons (cristas mitocondriais), elétrons passam por complexos proteicos até o aceptor final, o oxigênio molecular (formando água). Esse fluxo bombeia prótons (H+) para o espaço intermembranar; o retorno de H+ pela ATP sintase impulsiona a fosforilação oxidativa e a maior parte da síntese de ATP.'
+   },
+   {
+    heading:'3. Integração fisiológica no esforço e na regulação hídrica',
+    text:'Durante o exercício físico, o aumento da demanda metabólica ativa o sistema nervoso simpático, elevando frequência cardíaca, contratilidade e ventilação pulmonar. O fluxo sanguíneo é direcionado preferencialmente para músculos ativos, enquanto o rim regula a reabsorção de água e íons em resposta à osmolaridade plasmática e ao hormônio antidiurético (ADH).'
+   }
+  ],
+  workedExample:{
+   problem:'Um estudante observa hemácias humanas colocadas em duas soluções distintas: na solução X ocorre lise celular após ganho de água; na solução Y ocorre crenação (murchamento). Qual o caráter osmótico de X e Y em relação ao interior da hemácia?',
+   steps:[
+    'Passo 1: Ganho excessivo de água até a ruptura da membrana indica que a água entrou em maior quantidade do que saiu, logo a solução X é hipotônica em relação à célula.',
+    'Passo 2: Perda de água com retração celular indica que a água saiu em maior quantidade, logo a solução Y é hipertônica em relação à célula.'
+   ],
+   conclusion:'Solução X é hipotônica e solução Y é hipertônica em relação ao citoplasma da hemácia.'
+  },
+  traps:[
+   'Confundir meio hipotônico com "menos água": meio hipotônico tem MENOR concentração de soluto e MAIOR disponibilidade de água livre.',
+   'Afirmar que a glicólise ocorre dentro da mitocôndria: a glicólise ocorre no citosol.'
+  ],
+  checklist:[
+   'Sei diferenciar difusão facilitada de transporte ativo.',
+   'Sei localizar glicólise, ciclo de Krebs e fosforilação oxidativa na célula.',
+   'Consigo explicar o papel do O2 como aceptor final de elétrons na cadeia respiratória.'
+  ]
+ },
+ {
+  id:'cad_quim_esteq',
+  category:'Química',
+  code:'CADERNO 02 · QUÍMICA',
+  title:'Estequiometria, Soluções e Equilíbrio Químico',
+  summary:'Relações quantitativas nas reações, molaridade, diluição, deslocamento de equilíbrio e aplicações ambientais/clínicas.',
+  formulas:[
+   'Quantidade de matéria: n = m / MM  |  Volume molar (CNTP): 22,4 L/mol.',
+   'Concentração molar: M = n / V(L)  |  Diluição: M1 · V1 = M2 · V2.',
+   'Le Chatelier: aumento de T favorece reação endotérmica (ΔH > 0); aumento de P favorece o lado de menor volume gasoso.'
+  ],
+  sections:[
+   {
+    heading:'1. Base estequiométrica e proporções molares',
+    text:'Toda resolução estequiométrica exige equação química balanceada. Os coeficientes estequiométricos indicam a proporção em mols entre reagentes e produtos — não necessariamente a proporção em massa direta, pois cada substância possui sua massa molar (g/mol).\n\nEm questões com reagente limitante e reagente em excesso, o consumo máximo é sempre determinado pelo reagente que se esgota primeiro segundo a proporção estequiométrica.'
+   },
+   {
+    heading:'2. Concentração de soluções e diluição',
+    text:'Na diluição de uma solução, adiciona-se apenas solvente puro: a quantidade de soluto (n) permanece constante (n1 = n2), o que resulta na relação M1·V1 = M2·V2 (desde que ambos os volumes estejam na mesma unidade, como mL ou L).'
+   },
+   {
+    heading:'3. Equilíbrio químico e princípio de Le Chatelier',
+    text:'Um sistema reversível atinge o equilíbrio dinâmico quando as velocidades das reações direta e inversa se igualam, mantendo constantes as concentrações macroscópicas. Perturbações externas (concentração, pressão em gases ou temperatura) deslocam o equilíbrio no sentido que tende a minimizar a perturbação.'
+   }
+  ],
+  workedExample:{
+   problem:'Qual a concentração final em mol/L obtida ao diluir 100 mL de solução 1,5 mol/L de HCl até o volume total de 300 mL com água destilada?',
+   steps:[
+    'Passo 1: Identificar M1 = 1,5 mol/L, V1 = 100 mL e V2 = 300 mL.',
+    'Passo 2: Aplicar M1·V1 = M2·V2 → 1,5 × 100 = M2 × 300 → M2 = 150 / 300 = 0,5 mol/L.'
+   ],
+   conclusion:'A concentração final da solução diluída é 0,5 mol/L.'
+  },
+  traps:[
+   'Usar volume em mL sem padronizar quando a molaridade exige litros na fórmula M = n/V.',
+   'Esquecer de balancear a equação antes de montar a regra de três molar.'
+  ],
+  checklist:[
+   'Sei converter massa em mol e mol em massa usando a massa molar.',
+   'Sei aplicar M1·V1 = M2·V2 sem errar volumes iniciais e finais.',
+   'Sei prever o efeito de temperatura e pressão no equilíbrio químico.'
+  ]
+ },
+ {
+  id:'cad_fis_ondas_term',
+  category:'Física',
+  code:'CADERNO 03 · FÍSICA',
+  title:'Termologia, Ondulatória e Circuitos Elétricos',
+  summary:'Calor sensível e latente, ondas mecânicas e eletromagnéticas, reflexão/refração e leis de Ohm em circuitos.',
+  formulas:[
+   'Calor sensível: Q = m · c · ΔT  |  Calor latente: Q = m · L.',
+   'Equação fundamental da onda: v = λ · f.',
+   '1ª Lei de Ohm: U = R · i  |  Paralelo (resistores iguais): Req = R / n.'
+  ],
+  sections:[
+   {
+    heading:'1. Trocas de calor e mudança de fase',
+    text:'O calor sensível (Q = m·c·ΔT) altera a temperatura de um corpo sem mudança de estado físico. Já o calor latente (Q = m·L) ocorre durante mudanças de fase (fusão, vaporização, condensação, solidificação), período em que a temperatura permanece constante para substância pura a pressão constante.'
+   },
+   {
+    heading:'2. Ondulatória: reflexão, refração e frequência',
+    text:'Na refração de uma onda ao mudar de meio, a frequência (f) é determinada pela fonte e NÃO muda; alteram-se a velocidade de propagação (v) e o comprimento de onda (λ), mantendo v = λ·f. Na reflexão, a onda retorna ao meio original mantendo velocidade e comprimento de onda.'
+   },
+   {
+    heading:'3. Circuitos elétricos e associação de resistores',
+    text:'Em série, a corrente elétrica é a mesma em todos os resistores e a ddp total se divide. Em paralelo, todos os resistores ficam submetidos à mesma ddp (U) e a corrente total se divide entre os ramos inversamente à resistência.'
+   }
+  ],
+  workedExample:{
+   problem:'Uma onda sonora de frequência 500 Hz propaga-se no ar com velocidade de 340 m/s. Qual o comprimento de onda?',
+   steps:[
+    'Passo 1: Usar v = λ · f → 340 = λ · 500.',
+    'Passo 2: Isolar λ = 340 / 500 = 0,68 m.'
+   ],
+   conclusion:'O comprimento de onda é 0,68 m.'
+  },
+  traps:[
+   'Dizer que a frequência muda na refração: quem define a frequência é a fonte emissora.',
+   'Somar resistores em paralelo como se estivessem em série.'
+  ],
+  checklist:[
+   'Diferencio calor sensível de calor latente com clareza.',
+   'Sei que na refração a frequência permanece constante.',
+   'Resolvo circuitos simples em série e paralelo com a 1ª Lei de Ohm.'
+  ]
+ },
+ {
+  id:'cad_mat_est_prob',
+  category:'Matemática & Humanas',
+  code:'CADERNO 04 · MATEMÁTICA & CIÊNCIAS HUMANAS',
+  title:'Probabilidade, Estatística Aplicada e Saúde Coletiva',
+  summary:'Cálculo probabilístico, análise crítica de indicadores e relações sócio-históricas ligadas à saúde e cidadania.',
+  formulas:[
+   'Probabilidade clássica (casos equiprováveis): P(E) = n(E) / n(Ω).',
+   'Eventos independentes: P(A e B) = P(A) · P(B).',
+   'Média aritmética simples: Ma = (x1 + x2 + ... + xn) / n.'
+  ],
+  sections:[
+   {
+    heading:'1. Probabilidade e interpretação de dados',
+    text:'Ao calcular probabilidades, identifique primeiro o espaço amostral (Ω) e os eventos favoráveis. Quando dois eventos A e B são independentes, a ocorrência de um não altera a probabilidade do outro, permitindo multiplicar P(A) por P(B).'
+   },
+   {
+    heading:'2. Estatística e leitura de gráficos',
+    text:'Antes de calcular médias ou comparar percentuais, observe as escalas dos eixos, a unidade de medida e se o enunciado pede valor absoluto ou taxa relativa.'
+   },
+   {
+    heading:'3. Ciências Humanas: saneamento, território e políticas públicas',
+    text:'Questões de História e Geografia frequentemente conectam urbanização, desigualdade socioespacial, condições de moradia e acesso a serviços básicos à saúde da população.'
+   }
+  ],
+  workedExample:{
+   problem:'Um dado justo de 6 faces é lançado e uma moeda honesta é lançada em seguida. Qual a probabilidade de sair número par no dado e cara na moeda?',
+   steps:[
+    'Passo 1: P(par no dado) = 3/6 = 1/2; P(cara na moeda) = 1/2.',
+    'Passo 2: Como os lançamentos são independentes, P = (1/2) × (1/2) = 1/4 (25%).'
+   ],
+   conclusion:'A probabilidade é 1/4 ou 25%.'
+  },
+  traps:[
+   'Somar probabilidades quando o enunciado exige ocorrência simultânea de eventos independentes ("e" costuma indicar produto).',
+   'Ignorar recortes temporais ou espaciais em gráficos e mapas.'
+  ],
+  checklist:[
+   'Identifico espaço amostral e eventos independentes sem confusão.',
+   'Verifico unidades e escalas antes de concluir cálculos estatísticos.',
+   'Conecto fatores socioespaciais e históricos à dinâmica das provas.'
+  ]
+ }
+];
+
 const subjects={
  'Ciências da Natureza':{
   'Biologia':['Citologia','Bioquímica celular','Genética','Evolução','Ecologia','Fisiologia humana','Microbiologia'],
@@ -1512,13 +1755,6 @@ const subjects={
  'Linguagens':{'Língua Portuguesa':['Interpretação textual','Gêneros textuais','Gramática','Literatura']},
  'Ciências Humanas':{'História':['História do Brasil','História geral'],'Geografia':['Geografia física','Geografia humana'],'Filosofia':['Ética','Filosofia política']}
 };
-
-const cytology=[
- ['Introdução à citologia e teoria celular','A célula é a unidade estrutural e funcional dos seres vivos. Compreender a teoria celular ajuda a conectar organização microscópica, tecidos e fisiologia sistêmica.'],
- ['Membrana plasmática e transporte celular','A bicamada lipídica e as proteínas de membrana regulam trocas seletivas, difusão, osmose e transporte ativo essenciais à homeostase.'],
- ['Bioenergética: respiração celular e metabolismo','Glicólise, ciclo do ácido cítrico e fosforilação oxidativa explicam a conversão energética celular e sua relação com o desempenho orgânico.'],
- ['Genética, expressão gênica e herança','DNA, transcrição, tradução e padrões de herança fundamentam questões clássicas de genética e biotecnologia em Medicina.']
-];
 
 const WEIGHT_PRESETS={
  ufba:{cutoff:798.5,lc:2,ch:2,cn:4,mt:3,red:3,advice:'Na UFBA, Natureza (peso 4), Matemática (peso 3) e Redação (peso 3) têm peso elevado: priorize revisões de alta incidência nessas frentes.'},
@@ -1537,7 +1773,7 @@ const RADAR_INSTITUTIONS=[
 ];
 
 // ============================================================================
-// 6. HELPERS DE DADOS DO USUÁRIO (QUESTÕES, ERROS SRS, SIMULADOS, REDAÇÃO)
+// 6. HELPERS DE DADOS DO USUÁRIO
 // ============================================================================
 function getAttempts(){return safeJsonParse(safeStorageGet('senna_attempts'),[]);}
 function saveAttempts(d){safeStorageSet('senna_attempts',JSON.stringify(d));}
@@ -1599,9 +1835,6 @@ function recordOpenedMaterial(title){
  const arr=getOpenedMaterials();
  if(!arr.includes(title)){arr.push(title);safeStorageSet('senna_opened_materials',JSON.stringify(arr));}
 }
-
-function getAchievementHistory(){return safeJsonParse(safeStorageGet('senna_achievement_history'),[]);}
-function saveAchievementHistory(d){safeStorageSet('senna_achievement_history',JSON.stringify(d));}
 
 function getNotificationsList(){return safeJsonParse(safeStorageGet('senna_notifications'),[]);}
 function saveNotificationsList(d){safeStorageSet('senna_notifications',JSON.stringify(d));updateNotificationBadges();}
@@ -1947,10 +2180,23 @@ function renderSimCompletedHistory(){
 }
 
 // ============================================================================
-// 9. ESQUENTA UNEB (CRONÔMETRO, MARCAÇÃO DIRETA & CORREÇÃO PÓS-PROVA)
+// 9. ESQUENTA UNEB (CRONÔMETRO, CORREÇÃO PÓS-PROVA, RECORRENTES, LISTAS & MATERIAIS)
 // ============================================================================
 let unebSession=null;
 let unebInterval=null;
+
+function switchUnebTab(tabKey){
+ const panels=['provas','recorrentes','listas','materiais'];
+ panels.forEach(k=>{
+  const tab=$('uneb-tab-'+k);
+  const pan=$('uneb-panel-'+k);
+  if(tab)tab.classList.toggle('active',k===tabKey);
+  if(pan)pan.classList.toggle('hidden',k!==tabKey);
+ });
+ if(tabKey==='recorrentes')renderUnebRecorrentes();
+ if(tabKey==='listas')renderUnebRevisionLists();
+ if(tabKey==='materiais')renderUnebRequiredMaterials();
+}
 
 function renderUnebSetupMessage(){
  if($('uneb-setup-msg')&&!$('uneb-setup-msg').innerHTML){
@@ -2089,6 +2335,91 @@ function submitUnebPostExam(){
  setMascotMessage(`Correção pós-prova concluída: ${rate}% no Esquenta UNEB!`,rate>=70?'celebrando':'pensativo');
 }
 
+function renderUnebRecorrentes(){
+ const box=$('uneb-recorrentes-list');
+ if(!box)return;
+ box.innerHTML=UNEB_RECURRENT_TOPICS.map(item=>`
+  <div class="list-row">
+   <div style="max-width:740px">
+    <span class="status ok">${esc(item.freq)}</span>
+    <strong style="margin-left:8px">${esc(item.subject)} · ${esc(item.topic)}</strong>
+    <p class="small" style="margin:4px 0 0">${esc(item.notes)}</p>
+   </div>
+   <div class="toolbar">
+    <button type="button" class="btn light" onclick="openBookletByIndex(${item.guideIdx})">Ler caderno</button>
+    <button type="button" class="btn gold" onclick="goToSubjectQuestions('${esc(item.qFilter)}')">Questões</button>
+   </div>
+  </div>`).join('');
+}
+
+function goToSubjectQuestions(sub){
+ showPage('questoes');
+ if($('filter-subject')){
+  const opt=Array.from($('filter-subject').options).find(o=>o.value===sub);
+  $('filter-subject').value=opt?sub:'all';
+  renderQuestions();
+ }
+}
+
+function renderUnebRevisionLists(){
+ const grid=$('uneb-revision-lists-grid');
+ if(!grid)return;
+ grid.innerHTML=UNEB_REVISION_LISTS.map(lst=>`
+  <div class="card topic-card">
+   <div class="small">LISTA REVISIONAL · ${lst.qIds.length} QUESTÕES</div>
+   <h3>${esc(lst.title)}</h3>
+   <p>${esc(lst.subtitle)}</p>
+   <button type="button" class="btn gold" onclick="startUnebRevisionList('${esc(lst.id)}')">Praticar lista agora</button>
+  </div>`).join('');
+}
+
+function startUnebRevisionList(listId){
+ const lst=UNEB_REVISION_LISTS.find(x=>x.id===listId);
+ if(!lst)return;
+ const qs=lst.qIds.map(id=>questions.find(q=>q.id===id)).filter(Boolean);
+ const runner=$('uneb-active-list-runner');
+ runner.classList.remove('hidden');
+ runner.innerHTML=`
+  <div class="list-row" style="padding-top:0">
+   <div><div class="eyebrow">LISTA REVISIONAL ATIVA</div><h2 style="margin:4px 0">${esc(lst.title)}</h2></div>
+   <button type="button" class="btn light" onclick="$('uneb-active-list-runner').classList.add('hidden')">Fechar lista</button>
+  </div>
+  ${qs.map((q,i)=>`
+   <div class="question">
+    <div class="small">Item ${i+1} · ${esc(q.subject)} · ${esc(q.topic)}</div>
+    <p><strong>${esc(q.text)}</strong></p>
+    ${q.opts.map((o,optIdx)=>`<label><input type="radio" name="rev_${listId}_${q.id}" value="${optIdx}">${esc(o)}</label>`).join('')}
+    <button type="button" class="btn light" onclick="checkRevisionItem('${listId}',${q.id})">Conferir item</button>
+    <div id="rev-ans-${listId}-${q.id}"></div>
+   </div>`).join('')}`;
+}
+
+function checkRevisionItem(listId,qId){
+ const q=questions.find(x=>x.id===qId);
+ const sel=document.querySelector(`input[name="rev_${listId}_${qId}"]:checked`);
+ const box=$(`rev-ans-${listId}-${qId}`);
+ if(!q||!box)return;
+ if(!sel){box.innerHTML='<div class="notice">Selecione uma alternativa.</div>';return;}
+ const ok=Number(sel.value)===q.correct;
+ if(!ok)addToErrorNotebook(q);
+ recordAttempt(q,ok);
+ box.innerHTML=`<div class="answer ${ok?'':'wrong-box'}"><strong>${ok?'✓ Acertou!':'✕ Errou · Enviada ao Caderno SRS.'}</strong> Gabarito: ${esc(q.opts[q.correct])} — ${esc(q.why)}</div>`;
+}
+
+function renderUnebRequiredMaterials(){
+ const box=$('uneb-required-materials-list');
+ if(!box)return;
+ box.innerHTML=COMPLETE_BOOKLETS.map((b,idx)=>`
+  <div class="list-row">
+   <div>
+    <span class="status">${esc(b.code)}</span>
+    <strong style="margin-left:8px">${esc(b.title)}</strong>
+    <p class="small" style="margin:4px 0 0">${esc(b.summary)}</p>
+   </div>
+   <button type="button" class="btn gold" onclick="openBookletByIndex(${idx})">Abrir caderno / PDF</button>
+  </div>`).join('');
+}
+
 // ============================================================================
 // 10. SIMULADOR DE PESOS & NOTAS DE CORTE DE MEDICINA + RADAR
 // ============================================================================
@@ -2194,7 +2525,7 @@ function renderRadarInstitutions(){
 }
 
 // ============================================================================
-// 11. MATÉRIAS, BIBLIOTECA, REDAÇÃO, FOCO/POMODORO, CRONOGRAMA & SAÚDE
+// 11. MATÉRIAS, BIBLIOTECA & PDFS COMPLETOS, REDAÇÃO, FOCO, CRONOGRAMA & SAÚDE
 // ============================================================================
 function renderSubjects(){
  const area=$('area-select').value,sel=$('subject-select');sel.innerHTML='';
@@ -2208,33 +2539,80 @@ function renderTopics(){
    <div class="small">${esc(sub)}</div>
    <h3>${esc(t)}</h3>
    <p>Conteúdo programático, relações conceituais e revisão para Medicina.</p>
-   <button type="button" class="btn light" onclick="openTopic('${esc(t)}')">Abrir material</button>
+   <button type="button" class="btn light" onclick="openTopicBooklet('${esc(sub)}','${esc(t)}')">Abrir caderno de estudo</button>
   </div>`).join('');
 }
-function openTopic(topic){
- recordOpenedMaterial(topic);
- const found=cytology.find(c=>c[0].toLowerCase().includes(topic.toLowerCase()));
- openReader(topic,found?found[1]:'Caderno de estudo previsto no programa da plataforma para preparação em Medicina.');
+function openTopicBooklet(sub,topic){
+ const matchIdx=COMPLETE_BOOKLETS.findIndex(b=>b.category===sub||(sub==='Matemática'||sub==='História'||sub==='Geografia')&&b.category==='Matemática & Humanas');
+ openBookletByIndex(matchIdx>=0?matchIdx:0,topic);
 }
+
+function filterPdfArea(areaKey,btnEl){
+ currentPdfFilter=areaKey;
+ document.querySelectorAll('#biblioteca-area-tabs .tab').forEach(t=>t.classList.remove('active'));
+ if(btnEl)btnEl.classList.add('active');
+ renderPdfList();
+}
+
 function renderPdfList(){
- $('pdf-list').innerHTML=cytology.map((c,i)=>`
-  <div class="card card-link topic-card" onclick="openReaderByIndex(${i})">
-   <div class="small">CADERNO ${String(i+1).padStart(2,'0')} · ESTUDO</div>
-   <h3>${esc(c[0])}</h3>
-   <p>${esc(c[1])}</p>
-   <span class="status">Ler / imprimir PDF</span>
-  </div>`).join('');
+ const list=currentPdfFilter==='all'?COMPLETE_BOOKLETS:COMPLETE_BOOKLETS.filter(b=>b.category===currentPdfFilter);
+ $('pdf-list').innerHTML=list.map(b=>{
+  const realIdx=COMPLETE_BOOKLETS.findIndex(x=>x.id===b.id);
+  return `
+  <div class="card card-link topic-card" onclick="openBookletByIndex(${realIdx})">
+   <div class="small">${esc(b.code)}</div>
+   <h3>${esc(b.title)}</h3>
+   <p>${esc(b.summary)}</p>
+   <div class="small" style="margin-bottom:10px"><strong>Inclui:</strong> ${b.sections.length} seções teóricas · ${b.formulas.length} fórmulas/regras · 1 exemplo resolvido · ${b.traps.length} armadilhas</div>
+   <span class="status ok">Ler caderno completo / PDF</span>
+  </div>`;
+ }).join('');
 }
-function openReaderByIndex(i){
- recordOpenedMaterial(cytology[i][0]);
- openReader(cytology[i][0],cytology[i][1]);
-}
-function openReader(title,body){
+
+function openBookletByIndex(idx,customSubtitle=''){
+ const b=COMPLETE_BOOKLETS[idx]||COMPLETE_BOOKLETS[0];
+ recordOpenedMaterial(b.title);
  $('reader-content').innerHTML=`
-  <div class="cover"><div class="brand">DR. ROBERT SENNA · BIBLIOTECA</div><h1>${esc(title)}</h1><p style="color:#f3e7eb">Preparação para Medicina</p></div>
-  <div class="mascot-strip">${renderSenninhaAvatar('incentivo','Senninha leitura')}<div><strong>Dica do Senninha:</strong> leia com atenção, faça esquemas próprios e resolva questões do tema.</div></div>
-  <h2>Síntese conceitual</h2><p>${esc(body)}</p>
-  <div class="tip"><strong>Ponto de atenção:</strong> evite decorar sem compreender o mecanismo ou a relação causa-efeito cobrada nas provas.</div>`;
+  <div class="cover">
+   <div class="brand">DR. ROBERT SENNA · CADERNO DE ESTUDO &amp; PDF</div>
+   <h1>${esc(b.title)}</h1>
+   <p style="color:#f3e7eb;margin:0">${esc(customSubtitle?customSubtitle+' — '+b.summary:b.summary)}</p>
+  </div>
+  <div class="mascot-strip">${renderSenninhaAvatar('incentivo','Senninha caderno completo')}<div><strong>Orientação do Senninha:</strong> leia cada seção ativa, revise o exemplo resolvido antes de olhar a conclusão e clique em <em>Imprimir / Salvar como PDF</em> para arquivar ou estudar offline.</div></div>
+
+  <div class="formula-box">
+   <strong style="color:var(--wine);display:block;margin-bottom:6px">📌 Fórmulas, relações e mecanismos essenciais</strong>
+   <ul style="margin:0;padding-left:18px">
+    ${b.formulas.map(f=>`<li style="margin:5px 0">${esc(f)}</li>`).join('')}
+   </ul>
+  </div>
+
+  ${b.sections.map(sec=>`
+   <h2>${esc(sec.heading)}</h2>
+   ${sec.text.split('\n\n').map(para=>`<p>${esc(para)}</p>`).join('')}`).join('')}
+
+  <div class="worked-example">
+   <strong style="color:var(--wine);display:block;margin-bottom:6px">🧪 Exemplo resolvido passo a passo</strong>
+   <p style="margin:4px 0 8px"><strong>Enunciado:</strong> ${esc(b.workedExample.problem)}</p>
+   <ol style="margin:0;padding-left:20px">
+    ${b.workedExample.steps.map(st=>`<li style="margin:4px 0">${esc(st)}</li>`).join('')}
+   </ol>
+   <p style="margin:10px 0 0;color:var(--green);font-weight:700">✓ ${esc(b.workedExample.conclusion)}</p>
+  </div>
+
+  <div class="trap-box">
+   <strong style="display:block;margin-bottom:6px">⚠️ Armadilhas comuns nas provas de Medicina (ENEM / UNEB)</strong>
+   <ul style="margin:0;padding-left:18px">
+    ${b.traps.map(tr=>`<li style="margin:4px 0">${esc(tr)}</li>`).join('')}
+   </ul>
+  </div>
+
+  <div class="tip">
+   <strong style="display:block;margin-bottom:6px">✅ Checklist de autoverificação do caderno</strong>
+   <div class="reader-checklist">
+    ${b.checklist.map(chk=>`<label><input type="checkbox"><span>${esc(chk)}</span></label>`).join('')}
+   </div>
+  </div>`;
  showPage('reader');
 }
 
@@ -2834,6 +3212,7 @@ function safeInit(){
   renderErrorNotebook,renderSimCompletedHistory,renderEssayHistory,
   renderWeeklyPlan,renderMoodHistory,renderJourneyPage,
   calculateWeightedScore,renderRadarSimHistory,renderRadarInstitutions,
+  renderUnebRecorrentes,renderUnebRevisionLists,renderUnebRequiredMaterials,
   updateMetrics,renderGamificationPage,renderNotificationsPage,
   renderIntelligenceOverview,renderBackupPage,updateNotificationBadges
  ];
