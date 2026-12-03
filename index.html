@@ -747,6 +747,105 @@
       line-height: 1.6;
     }
 
+    /* ==================== TÓPICO DE FÓRMULAS (QUÍMICA, FÍSICA E MATEMÁTICA) ==================== */
+    .formula-disc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .formula-disc-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-white);
+      color: var(--bg-burgundy);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .formula-disc-btn:hover {
+      border-color: var(--bg-plum);
+      transform: translateY(-1px);
+    }
+
+    .formula-disc-btn.active {
+      background: linear-gradient(135deg, var(--bg-burgundy) 0%, var(--bg-plum) 100%);
+      color: #ffffff;
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .formula-disc-btn.active .badge {
+      background: var(--accent-gold);
+      color: var(--bg-burgundy);
+    }
+
+    .formula-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .formula-card h3 {
+      font-size: 1.38rem;
+      color: var(--bg-burgundy);
+      line-height: 1.15;
+    }
+
+    .formula-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--bg-plum);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .formula-item-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .formula-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--bg-burgundy);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      margin: 4px 0;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .formula-legend {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
     .bar-track { height: 9px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--bg-plum), var(--accent-gold)); border-radius: 999px; transition: width 0.35s ease; }
 
@@ -840,10 +939,10 @@
       .screen { display: block !important; }
       .app-layout { display: block !important; }
       .app-content { padding: 0 !important; width: 100% !important; }
-      .surface-card, .modal-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .surface-card, .modal-paper, .formula-card { box-shadow: none !important; border: 1px solid #ddd !important; page-break-inside: avoid; }
       .modal-backdrop.open { position: static !important; background: transparent !important; padding: 0 !important; display: block !important; }
       h3 { page-break-after: avoid; }
-      table, .note-box-gold, .note-box-warn, .note-box-clinical, .formula-sheet { page-break-inside: avoid; }
+      table, .note-box-gold, .note-box-warn, .note-box-clinical, .formula-sheet, .formula-item { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -882,7 +981,7 @@
           </h1>
 
           <p style="font-size:0.99rem; color:#ede2e6; max-width:615px; margin-bottom:24px;">
-            Plataforma inteligente com <strong>Diagnóstico Clínico do Senninha</strong>, <strong>Matriz Curricular &amp; Revisão Espaçada (SRS)</strong>, <strong>Ligas de Questões Comentadas</strong> (com análise de distratores e dicas socráticas), <strong>Simulados com Telemetria por Questão</strong>, <strong>Caderno de Erros</strong> e <strong>Esquenta Multicêntrico</strong>.
+            Plataforma inteligente com <strong>Diagnóstico Clínico do Senninha</strong>, <strong>Matriz Curricular &amp; Revisão Espaçada (SRS)</strong>, <strong>Formulário Completo (Química, Física e Matemática)</strong>, <strong>Ligas de Questões Comentadas</strong>, <strong>Simulados com Telemetria por Questão</strong> e <strong>Esquenta Multicêntrico</strong>.
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -900,8 +999,8 @@
               <div style="font-size:0.73rem; color:#dfd0d6;">ENEM • UNEB • UESB • MG • FUVEST</div>
             </div>
             <div class="welcome-kpi-pill">
-              <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">Telemetria</div>
-              <div style="font-size:0.73rem; color:#dfd0d6;">Tempo por Questão &amp; Causa de Erro</div>
+              <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">Fórmulas</div>
+              <div style="font-size:0.73rem; color:#dfd0d6;">Química, Física &amp; Matemática</div>
             </div>
             <div class="welcome-kpi-pill">
               <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">100%</div>
@@ -933,7 +1032,7 @@
             <div style="display:flex; flex-direction:column; gap:4px;">
               <div>&#10003; Diagnóstico Senninha com ações justificadas</div>
               <div>&#10003; Árvore Curricular &amp; Fila SRS (24h • 7d • 21d • 45d)</div>
-              <div>&#10003; Questões ENEM, UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST</div>
+              <div>&#10003; Central de Fórmulas: Química, Física &amp; Matemática</div>
               <div>&#10003; Simulados com tempo por questão &amp; Tutor Socrático</div>
             </div>
           </div>
@@ -1051,7 +1150,7 @@
             <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
               <li>&#8226; Questões UNEB, UESB, UNIMONTES &amp; UEMG</li>
               <li>&#8226; Matriz Curricular &amp; Fila de Revisão Espaçada (SRS)</li>
-              <li>&#8226; Caderno de Erros com Causa &amp; Tutor Socrático</li>
+              <li>&#8226; Formulário Completo (Química, Física &amp; Matemática)</li>
             </ul>
           </div>
           <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="selectTrack('Foco Estaduais (UNEB • UESB • UNIMONTES • UEMG)')">Selecionar Trilha Estaduais &rarr;</button>
@@ -1070,7 +1169,7 @@
             <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
               <li>&#8226; Questões ENEM &amp; FUVEST com Análise de Distratores</li>
               <li>&#8226; Controle de Ritmo e Tempo Médio por Questão</li>
-              <li>&#8226; Redação &amp; Referências de Corte por Modalidade</li>
+              <li>&#8226; Formulário Completo + Referências por Modalidade</li>
             </ul>
           </div>
           <button type="button" class="btn btn-outline" style="width:100%; background:#f6f1f3;" onclick="selectTrack('Foco ENEM / SISU & FUVEST Medicina')">Selecionar Trilha ENEM &amp; FUVEST &rarr;</button>
@@ -1084,12 +1183,12 @@
             </div>
             <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Trilha Híbrida 360° Medicina</h3>
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:14px;">
-              Integra todas as 6 bancas (ENEM, UNEB, UESB, UNIMONTES, UEMG, FUVEST), ligas temáticas, árvore curricular SRS, simulados com telemetria e apostilas.
+              Integra todas as 6 bancas (ENEM, UNEB, UESB, UNIMONTES, UEMG, FUVEST), ligas temáticas, árvore curricular SRS, banco de fórmulas e simulados.
             </p>
             <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
               <li>&#8226; Acesso Completo às 6 Bancas + Modo V ou F</li>
               <li>&#8226; Diagnóstico Contínuo do Senninha + SRS</li>
-              <li>&#8226; Simulados Cronometrados, Apostilas &amp; Backup JSON</li>
+              <li>&#8226; Formulário Química, Física &amp; Matemática + Backup JSON</li>
             </ul>
           </div>
           <button type="button" class="btn btn-gold" style="width:100%;" onclick="selectTrack('Trilha Híbrida 360° (ENEM • UNEB • UESB • MG • FUVEST)')">Selecionar Trilha Híbrida 360° &rarr;</button>
@@ -1149,6 +1248,7 @@
             <button type="button" class="nav-btn" data-sec="erros"><span>&#128269; Caderno de Erros &amp; IA</span><span class="nav-pill" id="sidebar-err-badge">0</span></button>
 
             <div class="nav-group-label">Conteúdo &amp; Estratégia</div>
+            <button type="button" class="nav-btn" data-sec="formulas"><span>&#129518; Central de Fórmulas</span><span class="nav-pill">3 Áreas</span></button>
             <button type="button" class="nav-btn" data-sec="esquenta"><span>&#128293; Esquenta Multicêntrico</span></button>
             <button type="button" class="nav-btn" data-sec="biblioteca"><span>&#128218; Apostilas Detalhadas</span><span class="nav-pill">6</span></button>
             <button type="button" class="nav-btn" data-sec="redacao"><span>&#9997; Oficina de Redação</span></button>
@@ -1173,6 +1273,7 @@
             <span style="font-size:0.8rem; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="topbar-track-label">Trilha Híbrida 360°</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="switchSection('formulas')">Fórmulas</button>
             <button type="button" class="btn btn-outline btn-xs" onclick="switchSection('ligas')">+ Questões</button>
             <button type="button" class="btn btn-outline btn-xs" onclick="switchSection('simulados')">Novo Simulado</button>
             <span class="badge badge-gold-soft" id="topbar-xp-pill">0 XP</span>
@@ -1191,6 +1292,7 @@
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('ligas')">Treinar Questões</button>
+                  <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('formulas')">Central de Fórmulas</button>
                   <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('curriculo')">Abrir Matriz &amp; SRS</button>
                 </div>
               </div>
@@ -1381,7 +1483,51 @@
             <div id="err-list-container"></div>
           </section>
 
-          <!-- ==================== 6. ESQUENTA MULTICÊNTRICO ==================== -->
+          <!-- ==================== 6. CENTRAL DE FÓRMULAS (QUÍMICA, FÍSICA E MATEMÁTICA) ==================== -->
+          <section id="sec-formulas" class="tab-pane">
+            <div class="hero-banner">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom:8px;">&#129518; FORMULÁRIO CLÍNICO &amp; EXATAS • CONSULTA RÁPIDA</span>
+                  <h2 style="font-size:2.12rem; line-height:1.08;">Central de Fórmulas: Química, Física &amp; Matemática</h2>
+                  <p style="font-size:0.86rem; color:#f0e2e7; margin-top:4px;">
+                    Organizado por disciplina e frente temática para revisão expressa antes de simulados e provas de Medicina.
+                  </p>
+                </div>
+                <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">&#128196; Imprimir Formulário</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-header-card no-print">
+              <div class="formula-disc-bar" id="formula-disc-tabs">
+                <button type="button" class="formula-disc-btn active" data-fdisc="Química" onclick="selectFormulaDisc('Química')">
+                  <span>&#9879; Química</span>
+                  <span class="badge badge-plum" id="fcount-Química">0 blocos</span>
+                </button>
+                <button type="button" class="formula-disc-btn" data-fdisc="Física" onclick="selectFormulaDisc('Física')">
+                  <span>&#9889; Física</span>
+                  <span class="badge badge-plum" id="fcount-Física">0 blocos</span>
+                </button>
+                <button type="button" class="formula-disc-btn" data-fdisc="Matemática" onclick="selectFormulaDisc('Matemática')">
+                  <span>&#128208; Matemática</span>
+                  <span class="badge badge-plum" id="fcount-Matemática">0 blocos</span>
+                </button>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <input type="text" id="formula-search-input" class="form-input" placeholder="Buscar fórmula, grandeza ou assunto (ex.: pH, Stevin, Torricelli, Bhaskara, P.G.)..." oninput="onFormulaFilterChange()" />
+                <select id="formula-topic-select" class="form-input" onchange="onFormulaFilterChange()">
+                  <option value="ALL">Todos os Assuntos da Disciplina</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" id="formulas-cards-grid"></div>
+          </section>
+
+          <!-- ==================== 7. ESQUENTA MULTICÊNTRICO ==================== -->
           <section id="sec-esquenta" class="tab-pane">
             <div class="hero-banner">
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
@@ -1396,7 +1542,7 @@
             <div class="grid-2" id="esq-topics-grid"></div>
           </section>
 
-          <!-- ==================== 7. APOSTILAS DETALHADAS ==================== -->
+          <!-- ==================== 8. APOSTILAS DETALHADAS ==================== -->
           <section id="sec-biblioteca" class="tab-pane">
             <div class="section-header-card no-print">
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
@@ -1415,7 +1561,7 @@
             <article id="guide-content-card" class="surface-card guide-sheet"></article>
           </section>
 
-          <!-- ==================== 8. OFICINA DE REDAÇÃO ==================== -->
+          <!-- ==================== 9. OFICINA DE REDAÇÃO ==================== -->
           <section id="sec-redacao" class="tab-pane">
             <div class="section-header-card">
               <span class="badge badge-plum">Produção Textual Dissertativa</span>
@@ -1450,7 +1596,7 @@
             </div>
           </section>
 
-          <!-- ==================== 9. CRONOGRAMA & FOCO (POMODORO) ==================== -->
+          <!-- ==================== 10. CRONOGRAMA & FOCO (POMODORO) ==================== -->
           <section id="sec-cronograma" class="tab-pane">
             <div class="grid-2">
               <div class="surface-card">
@@ -1474,7 +1620,7 @@
             </div>
           </section>
 
-          <!-- ==================== 10. RADAR COMPARATIVO DE BANCAS & CORTES ==================== -->
+          <!-- ==================== 11. RADAR COMPARATIVO DE BANCAS & CORTES ==================== -->
           <section id="sec-radar" class="tab-pane">
             <div class="section-header-card">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1503,7 +1649,7 @@
             </div>
           </section>
 
-          <!-- ==================== 11. CONQUISTAS, IDENTIDADE SENNINHA & BACKUP JSON ==================== -->
+          <!-- ==================== 12. CONQUISTAS, IDENTIDADE SENNINHA & BACKUP JSON ==================== -->
           <section id="sec-backup" class="tab-pane">
             <div class="surface-card" style="margin-bottom:16px;">
               <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
@@ -1563,7 +1709,7 @@
     /* =====================================================================
        1. ANTI-FREEZE STORAGE, SCHEMA VERSIONING & ERROR HANDLERS
     ===================================================================== */
-    const SCHEMA_VERSION = "360.2";
+    const SCHEMA_VERSION = "360.3";
     const STORAGE_KEY = "dr_robert_senna_med_360_" + SCHEMA_VERSION;
     const OFFICIAL_SENNINHA_SRC = "43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png";
     const FALLBACK_SENNINHA_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -2376,7 +2522,179 @@
     ];
 
     /* =====================================================================
-       5. MULTICENTRIC ESQUENTA & DETAILED STUDY GUIDES
+       5. CENTRAL DE FÓRMULAS — QUÍMICA, FÍSICA E MATEMÁTICA
+    ===================================================================== */
+    const FORMULA_BANK = {
+      "Química": [
+        {
+          topic: "Atomística, Grandezas Químicas & Estequiometria",
+          badge: "Química Geral",
+          formulas: [
+            { name: "Número de Mols", expr: "n = m / MM  =  N / (6,02 × 10²³)  =  V_CNTP / 22,4 L", desc: "m: massa (g) | MM: massa molar (g/mol) | V_CNTP: volume gasoso a 0 °C e 1 atm." },
+            { name: "Rendimento & Pureza", expr: "m_pura = m_amostra × (%Pureza)   |   m_obtida = m_teórica × (%Rendimento)", desc: "Aplique a pureza no reagente antes da proporção molar e o rendimento no produto ao final." },
+            { name: "Gases Ideais (Clapeyron)", expr: "P · V = n · R · T   |   (P₁ · V₁) / T₁ = (P₂ · V₂) / T₂", desc: "Temperatura T sempre em Kelvin (T_K = T_C + 273); R = 0,082 atm·L/(mol·K)." }
+          ]
+        },
+        {
+          topic: "Soluções, Diluição & Misturas",
+          badge: "Físico-Química",
+          formulas: [
+            { name: "Concentração Comum & Molaridade", expr: "C = m₁ / V (g/L)   |   M = n₁ / V = m₁ / (MM · V) (mol/L)   |   C = M · MM", desc: "m₁: massa do soluto (g) | V: volume da solução em litros (L)." },
+            { name: "Título em Massa & Densidade", expr: "τ = m₁ / m_solução   |   d = m_solução / V_solução   |   C = 1000 · d · τ", desc: "Com d em g/mL (ou g/cm³), C resulta diretamente em g/L." },
+            { name: "Diluição & Mistura sem Reação", expr: "C₁ · V₁ = C₂ · V₂   |   M_final · V_final = M₁ · V₁ + M₂ · V₂", desc: "Na diluição, apenas solvente é adicionado: a quantidade de soluto permanece constante." }
+          ]
+        },
+        {
+          topic: "Termoquímica & Cinética Química",
+          badge: "Energia & Velocidade",
+          formulas: [
+            { name: "Variação de Entalpia (ΔH)", expr: "ΔH = H_produtos − H_reagentes   |   ΔH = ΣE_ligações_quebradas − ΣE_ligações_formadas", desc: "ΔH < 0: reação exotérmica (libera calor) | ΔH > 0: reação endotérmica (absorve calor)." },
+            { name: "Lei de Hess & Entalpia de Formação", expr: "ΔH_reação = Σ(n · ΔH°_f produtos) − Σ(n · ΔH°_f reagentes)", desc: "Substâncias simples no estado padrão apresentam ΔH°_f = 0." },
+            { name: "Velocidade Média & Lei da Velocidade", expr: "v_m = |Δ[ ]| / Δt   |   v = k · [A]ᵃ · [B]ᵇ", desc: "A ordem global da reação é a + b, determinada experimentalmente." }
+          ]
+        },
+        {
+          topic: "Equilíbrio Químico, pH & Tampão",
+          badge: "Equilíbrio Iônico",
+          formulas: [
+            { name: "Constantes de Equilíbrio (Kc e Kp)", expr: "Kc = ([C]^c · [D]^d) / ([A]^a · [B]^b)   |   Kp = Kc · (R · T)^Δn", desc: "Sólidos e líquidos puros não entram na expressão; Δn = n_gas(prod) − n_gas(reag)." },
+            { name: "Produto Iônico da Água, pH e pOH", expr: "Kw = [H⁺] · [OH⁻] = 10⁻¹⁴ (25 °C)   |   pH = −log[H⁺]   |   pH + pOH = 14", desc: "pH < 7: meio ácido | pH = 7: neutro | pH > 7: básico (a 25 °C)." },
+            { name: "Equação de Henderson-Hasselbalch", expr: "pH = pKa + log([Sal / Base conjugada] / [Ácido fraco])", desc: "Essencial para o cálculo de soluções-tampão (ex.: tampão bicarbonato sanguíneo)." }
+          ]
+        },
+        {
+          topic: "Eletroquímica & Radioatividade",
+          badge: "Redox & Nuclear",
+          formulas: [
+            { name: "Força Eletromotriz (ddp da Pilha)", expr: "ΔE° = E°_red(cátodo) − E°_red(ânodo) > 0", desc: "Ânodo: sofre oxidação (polo − na pilha) | Cátodo: sofre redução (polo + na pilha)." },
+            { name: "Leis de Faraday (Eletrólise)", expr: "Q = i · t   |   1 mol de e⁻ = 1 F ≈ 96.500 C", desc: "Relaciona corrente elétrica i (A) e tempo t (s) com a massa depositada/liberada." },
+            { name: "Decaimento Radioativo (Meia-Vida)", expr: "m = m₀ / 2^x   |   t = x · t_(1/2)", desc: "x: número de meias-vidas transcorridas | t_(1/2): período de semidesintegração." }
+          ]
+        },
+        {
+          topic: "Propriedades Coligativas & Orgânica",
+          badge: "Complementos",
+          formulas: [
+            { name: "Fator de Van't Hoff & Efeitos Coligativos", expr: "i = 1 + α · (q − 1)   |   ΔT_e = Ke · W · i   |   ΔT_c = Kc · W · i   |   π = M · R · T · i", desc: "W: molalidade (mol/kg solvente) | π: pressão osmótica | α: grau de ionização/dissociação." },
+            { name: "Isomeria Óptica (Carbonos Quirais)", expr: "N° isômeros opticamente ativos = 2ⁿ   |   N° misturas racêmicas = 2ⁿ⁻¹", desc: "n: número de carbonos assimétricos (quirais) diferentes sem plano de simetria." }
+          ]
+        }
+      ],
+      "Física": [
+        {
+          topic: "Cinemática Escalar, Vetorial & Circular",
+          badge: "Mecânica",
+          formulas: [
+            { name: "Velocidade Média, MRU & MRUV", expr: "v_m = Δs / Δt   |   s = s₀ + v·t   |   v = v₀ + a·t   |   s = s₀ + v₀·t + (a·t²)/2   |   v² = v₀² + 2·a·Δs", desc: "Conversão: ÷ 3,6 (km/h → m/s) e × 3,6 (m/s → km/h). Torricelli não usa tempo." },
+            { name: "Lançamento Oblíquo", expr: "v₀x = v₀·cosθ   |   v₀y = v₀·senθ   |   A_alcance = (v₀² · sen(2θ)) / g", desc: "Alcance horizontal máximo ocorre para θ = 45° no mesmo nível horizontal." },
+            { name: "Movimento Circular Uniforme (MCU)", expr: "f = 1 / T   |   ω = 2π / T = 2π·f   |   v = ω·R = 2π·R·f   |   a_cp = v² / R = ω²·R", desc: "Em polias acopladas por correia/engrenagem: v_A = v_B. Coaxiais: ω_A = ω_B." }
+          ]
+        },
+        {
+          topic: "Dinâmica, Trabalho, Energia & Impulso",
+          badge: "Mecânica",
+          formulas: [
+            { name: "Leis de Newton & Forças Especiais", expr: "F_R = m·a   |   P = m·g   |   F_at(máx) = μ_e·N   |   F_el = k·x   |   F_cp = (m·v²)/R", desc: "Roldanas móveis: F = P / 2ⁿ (n = número de polias móveis)." },
+            { name: "Trabalho, Potência & Energia Mecânica", expr: "W = F·d·cosθ   |   P = W / Δt = F·v   |   Ec = (m·v²)/2   |   Epg = m·g·h   |   Epe = (k·x²)/2", desc: "Teorema da Energia Cinética: W_total = ΔEc. Sistema conservativo: Em_i = Em_f." },
+            { name: "Impulso, Quantidade de Movimento & Estática", expr: "I = F·Δt = ΔQ   |   Q = m·v   |   e = v_afast / v_aprox   |   M = F·d·senθ", desc: "Equilíbrio de corpo extenso: ΣF = 0 e ΣM = 0. Colisão elástica: e = 1." }
+          ]
+        },
+        {
+          topic: "Gravitação & Hidrostática",
+          badge: "Mecânica & Fluidos",
+          formulas: [
+            { name: "Leis de Kepler & Gravitação Universal", expr: "T² / R³ = k   |   F_G = (G·M·m) / d²   |   g = (G·M) / R²   |   v_orb = √(G·M / (R + h))", desc: "G = 6,67 × 10⁻¹¹ N·m²/kg². No periélio a velocidade orbital é máxima." },
+            { name: "Pressão, Stevin, Pascal & Arquimedes", expr: "P = F / A   |   P = P₀ + ρ·g·h   |   F₁ / A₁ = F₂ / A₂   |   E = ρ_líq · V_sub · g", desc: "1 atm = 76 cmHg ≈ 10⁵ Pa ≈ 10 mH₂O. Flutuação em equilíbrio: E = P_corpo." }
+          ]
+        },
+        {
+          topic: "Termologia, Calorimetria & Termodinâmica",
+          badge: "Térmica",
+          formulas: [
+            { name: "Escalas Termométricas & Dilatação", expr: "T_K = T_C + 273   |   T_C / 5 = (T_F − 32) / 9   |   ΔL = L₀·α·ΔT   |   β = 2α   |   γ = 3α", desc: "Dilatação aparente: ΔV_real = ΔV_aparente + ΔV_recipiente." },
+            { name: "Calorimetria & Trocas de Calor", expr: "Q_sensível = m·c·ΔT   |   Q_latente = m·L   |   C = Q / ΔT = m·c   |   Q_ced + Q_rec = 0", desc: "1 cal ≈ 4,2 J. Durante mudança de fase de substância pura, ΔT = 0." },
+            { name: "1ª e 2ª Leis da Termodinâmica & Carnot", expr: "ΔU = Q − W   |   U = (3/2)·n·R·T   |   W_isob = P·ΔV   |   η = W / Q_Q = 1 − (Q_F / Q_Q)   |   η_Carnot = 1 − (T_F / T_Q)", desc: "Em Carnot, T_F e T_Q devem obrigatoriamente estar em Kelvin." }
+          ]
+        },
+        {
+          topic: "Ondulatória, Acústica & Óptica Geométrica",
+          badge: "Ondas & Luz",
+          formulas: [
+            { name: "Ondas, Cordas Vibrantes & Tubos Sonoros", expr: "v = λ·f   |   v_corda = √(F / μ)   |   f_aberto = (n·v)/(2L)   |   f_fechado = (n·v)/(4L) (n ímpar)", desc: "Interferência construtiva: Δd = n·λ | Destrutiva: Δd = (n + 1/2)·λ." },
+            { name: "Efeito Doppler & MHS", expr: "f_ap = f₀ · (v ± v_obs) / (v ∓ v_fonte)   |   T_mola = 2π·√(m/k)   |   T_pêndulo = 2π·√(L/g)", desc: "Aproximação entre fonte e observador aumenta a frequência aparente." },
+            { name: "Espelhos, Lentes & Refração (Snell)", expr: "1/f = 1/p + 1/p'   |   A = i/o = −p'/p   |   V = 1/f   |   n = c/v   |   n₁·senθ₁ = n₂·senθ₂   |   senθ_L = n_menor / n_maior", desc: "c = 3 × 10⁸ m/s. Espelho/lente convergente: f > 0; divergente: f < 0." }
+          ]
+        },
+        {
+          topic: "Eletrostática, Eletrodinâmica, Magnetismo & Moderna",
+          badge: "Eletricidade",
+          formulas: [
+            { name: "Eletrostática & Capacitores", expr: "Q = n·e   |   F = k₀·|q₁·q₂|/d²   |   E = k₀·|Q|/d²   |   V = k₀·Q/d   |   U = E·d   |   Q_cap = C·V", desc: "e = 1,6 × 10⁻¹⁹ C | k₀ = 9 × 10⁹ N·m²/C² | Energia no capacitor: E = (C·V²)/2." },
+            { name: "Leis de Ohm, Potência & Associação de Resistores", expr: "i = ΔQ / Δt   |   U = R·i   |   R = (ρ·L) / A   |   P = U·i = R·i² = U² / R   |   E = P·Δt", desc: "Série: R_eq = ΣR_i | Paralelo: 1/R_eq = Σ(1/R_i) | Gerador: U = ε − r·i." },
+            { name: "Magnetismo, Faraday & Física Moderna", expr: "F_m = B·q·v·senθ = B·i·L·senθ   |   B_fio = (μ₀·i)/(2πR)   |   B_sol = μ₀·n·i   |   ε = −ΔΦ/Δt   |   U_p/U_s = N_p/N_s = i_s/i_p   |   E_fóton = h·f", desc: "h ≈ 6,63 × 10⁻³⁴ J·s | Equivalência massa-energia: E = m·c²." }
+          ]
+        }
+      ],
+      "Matemática": [
+        {
+          topic: "Álgebra: Equações, Funções & Logaritmos",
+          badge: "Álgebra",
+          formulas: [
+            { name: "Equação & Função do 2º Grau", expr: "Δ = b² − 4ac   |   x = (−b ± √Δ) / (2a)   |   S = x₁ + x₂ = −b/a   |   P = x₁·x₂ = c/a   |   V = (−b/(2a) ; −Δ/(4a))", desc: "a > 0: concavidade para cima (mínimo em y_v) | a < 0: concavidade para baixo (máximo)." },
+            { name: "Potenciação, Radiciação & Exponencial", expr: "aᵐ·aⁿ = aᵐ⁺ⁿ   |   aᵐ / aⁿ = aᵐ⁻ⁿ   |   (aᵐ)ⁿ = aᵐ·ⁿ   |   a⁻ⁿ = 1/aⁿ   |   a^(m/n) = ⁿ√(aᵐ)", desc: "Função exponencial f(x) = aˣ (a > 0, a ≠ 1): crescente se a > 1; decrescente se 0 < a < 1." },
+            { name: "Logaritmos & Mudança de Base", expr: "log_b(N) = x ⇔ bˣ = N   |   log(A·B) = log A + log B   |   log(A/B) = log A − log B   |   log(Aⁿ) = n·log A   |   log_b(A) = log_c(A) / log_c(b)", desc: "Condição de existência: N > 0, b > 0 e b ≠ 1." }
+          ]
+        },
+        {
+          topic: "Progressões (P.A. e P.G.) & Matemática Financeira",
+          badge: "Sequências & Juros",
+          formulas: [
+            { name: "Progressão Aritmética (P.A.)", expr: "a_n = a₁ + (n − 1)·r   |   S_n = ((a₁ + a_n) · n) / 2   |   a_k = (a_(k−1) + a_(k+1)) / 2", desc: "Cada termo (a partir do 2º) é a média aritmética dos vizinhos equidistantes." },
+            { name: "Progressão Geométrica (P.G.)", expr: "a_n = a₁ · qⁿ⁻¹   |   S_n = a₁·(qⁿ − 1)/(q − 1)   |   S_∞ = a₁ / (1 − q) (para |q| < 1)", desc: "Produto dos n primeiros termos: |P_n| = √((a₁ · a_n)ⁿ)." },
+            { name: "Porcentagem, Juros Simples & Compostos", expr: "Fator aumento = (1 + i)   |   Fator desconto = (1 − i)   |   J_s = C·i·t   |   M_c = C · (1 + i)ᵗ", desc: "Taxa i e tempo t devem estar na mesma unidade temporal." }
+          ]
+        },
+        {
+          topic: "Análise Combinatória, Probabilidade & Estatística",
+          badge: "Contagem & Dados",
+          formulas: [
+            { name: "Permutação, Arranjo & Combinação", expr: "P_n = n!   |   P_n^(α,β) = n! / (α!·β!)   |   A_(n,k) = n! / (n − k)!   |   C_(n,k) = n! / (k!·(n − k)!)", desc: "Use Arranjo quando a ordem importa; Combinação quando a ordem não importa." },
+            { name: "Probabilidade & Binomial", expr: "P(A) = n(A)/n(S)   |   P(A∪B) = P(A)+P(B)−P(A∩B)   |   P(A|B) = P(A∩B)/P(B)   |   P(k) = C_(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ", desc: "Eventos independentes: P(A∩B) = P(A) · P(B)." },
+            { name: "Estatística: Média, Variância & Desvio Padrão", expr: "x̄ = (Σ x_i) / n   |   σ² = Σ(x_i − x̄)² / n   |   σ = √(σ²)", desc: "Mediana: termo central após ordenar os dados (ou média dos dois centrais se n for par)." }
+          ]
+        },
+        {
+          topic: "Trigonometria no Triângulo & no Ciclo",
+          badge: "Trigonometria",
+          formulas: [
+            { name: "Relações Fundamentais & Triângulo Retângulo", expr: "sen²x + cos²x = 1   |   tg x = sen x / cos x   |   sec²x = 1 + tg²x   |   cossec²x = 1 + cotg²x", desc: "Notáveis: sen 30° = 1/2, sen 45° = √2/2, sen 60° = √3/2 (cossenos na ordem inversa)." },
+            { name: "Adição de Arcos & Arco Duplo", expr: "sen(a±b) = sen a·cos b ± cos a·sen b   |   cos(a±b) = cos a·cos b ∓ sen a·sen b   |   sen(2a) = 2·sen a·cos a   |   cos(2a) = cos²a − sen²a", desc: "Período de y = a + b·sen(k·x + c): P = 2π / |k|." },
+            { name: "Lei dos Senos & Lei dos Cossenos", expr: "a / sen A = b / sen B = c / sen C = 2R   |   a² = b² + c² − 2·b·c·cos A", desc: "R: raio da circunferência circunscrita ao triângulo." }
+          ]
+        },
+        {
+          topic: "Geometria Plana & Geometria Espacial",
+          badge: "Geometria",
+          formulas: [
+            { name: "Áreas Planas Principais & Polígonos", expr: "A_Δ = (b·h)/2 = (a·b·senα)/2 = (l²√3)/4   |   A_trap = ((B+b)·h)/2   |   A_círc = πR²   |   d_pol = n(n−3)/2   |   S_i = (n−2)·180°", desc: "Fórmula de Herão: A_Δ = √(p(p−a)(p−b)(p−c)), onde p = (a+b+c)/2." },
+            { name: "Prismas, Cilindros, Pirâmides & Cones", expr: "V_prisma/cilindro = A_base · H   |   V_pirâmide/cone = (A_base · H) / 3   |   A_lat(cone) = π·R·g   |   g² = H² + R²", desc: "Sólidos semelhantes: A₁/A₂ = k² e V₁/V₂ = k³." },
+            { name: "Esfera & Relação de Euler (Poliedros)", expr: "A_esfera = 4·π·R²   |   V_esfera = (4/3)·π·R³   |   V − A + F = 2", desc: "Tetraedro regular de aresta a: H = (a√6)/3 e V = (a³√2)/12." }
+          ]
+        },
+        {
+          topic: "Geometria Analítica, Matrizes & Sistemas",
+          badge: "Analítica & Álgebra Linear",
+          formulas: [
+            { name: "Distância, Ponto Médio & Reta", expr: "d_AB = √((x_B−x_A)² + (y_B−y_A)²)   |   m = (y_B−y_A)/(x_B−x_A) = −a/b   |   d_(P,r) = |a·x₀ + b·y₀ + c| / √(a² + b²)", desc: "Retas paralelas: m₁ = m₂ | Retas perpendiculares: m₁ · m₂ = −1." },
+            { name: "Circunferência & Cônicas", expr: "(x − x_c)² + (y − y_c)² = R²   |   Elipse: x²/a² + y²/b² = 1 (a² = b² + c²)   |   Hipérbole: x²/a² − y²/b² = 1 (c² = a² + b²)", desc: "Na circunferência geral x² + y² + mx + ny + p = 0: x_c = −m/2, y_c = −n/2." },
+            { name: "Determinantes, Binet & Regra de Cramer", expr: "det(A·B) = det A · det B   |   det(k·A_n) = kⁿ · det A   |   det(A⁻¹) = 1 / det A   |   x_i = D_i / D", desc: "Sistema normal (D ≠ 0): Sistema Possível e Determinado (SPD)." }
+          ]
+        }
+      ]
+    };
+
+    /* =====================================================================
+       6. MULTICENTRIC ESQUENTA & DETAILED STUDY GUIDES
     ===================================================================== */
     const ESQUENTA_BANCAS = {
       UNEB: {
@@ -2579,7 +2897,7 @@
     ];
 
     /* =====================================================================
-       6. APPLICATION STATE & PERSISTENCE
+       7. APPLICATION STATE & PERSISTENCE
     ===================================================================== */
     function readSavedState() {
       try {
@@ -2622,6 +2940,9 @@
       activeGuide: "g_bio_cel",
       esqBanca: "UNEB",
       errCauseFilter: "ALL",
+      formulaDisc: "Química",
+      formulaTopicFilter: "ALL",
+      formulaSearch: "",
       essayText: typeof saved.essayText === "string" ? saved.essayText : "",
       routineDone: saved.routineDone || {},
       pomoSeconds: 1500,
@@ -2754,7 +3075,7 @@
     }
 
     /* =====================================================================
-       7. ZERO-FREEZE NAVIGATION HANDLERS
+       8. ZERO-FREEZE NAVIGATION HANDLERS
     ===================================================================== */
     window.navigateTo = function (screenKey) {
       const valid = ["welcome", "login", "pathway", "app"];
@@ -2864,6 +3185,7 @@
       else if (secKey === "ligas") renderLigas();
       else if (secKey === "simulados") renderSimulados();
       else if (secKey === "erros") renderErros();
+      else if (secKey === "formulas") renderFormulas();
       else if (secKey === "esquenta") renderEsquenta();
       else if (secKey === "biblioteca") renderBiblioteca();
       else if (secKey === "redacao") renderRedacao();
@@ -2875,7 +3197,7 @@
     };
 
     /* =====================================================================
-       8. SENNINHA DIAGNOSTIC ENGINE & DECISION DASHBOARD
+       9. SENNINHA DIAGNOSTIC ENGINE & DECISION DASHBOARD
     ===================================================================== */
     function buildSenninhaActions() {
       const actions = [];
@@ -2950,10 +3272,10 @@
         actions.push({
           tag: "Consolidação",
           badge: "badge-emerald",
-          title: "Taxa real atual de " + acc + "% em " + answeredIds.length + " questão(ões) — manter ciclo de questões + apostila",
-          why: "Combinar resolução comentada com leitura estruturada consolida esquemas mentais para Medicina.",
-          ctaLabel: "Abrir Apostilas",
-          onClick: "switchSection('biblioteca')"
+          title: "Taxa real atual de " + acc + "% em " + answeredIds.length + " questão(ões) — manter ciclo de questões + formulário",
+          why: "Combinar resolução comentada com revisão rápida de fórmulas consolida esquemas mentais para Medicina.",
+          ctaLabel: "Abrir Central de Fórmulas",
+          onClick: "switchSection('formulas')"
         });
       }
 
@@ -3100,7 +3422,7 @@
     }
 
     /* =====================================================================
-       9. CURRICULUM MATRIX & SPACED REPETITION (SRS)
+       10. CURRICULUM MATRIX & SPACED REPETITION (SRS)
     ===================================================================== */
     window.setCurriculoDiscFilter = function (disc) {
       state.curriculoDiscFilter = disc;
@@ -3208,7 +3530,7 @@
     }
 
     /* =====================================================================
-       10. EXPANDED QUESTION BANK, DISTRACTOR BREAKDOWN & SOCRATIC HINTS
+       11. EXPANDED QUESTION BANK, DISTRACTOR BREAKDOWN & SOCRATIC HINTS
     ===================================================================== */
     window.selectBancaFilter = function (banca) {
       state.bancaFilter = banca;
@@ -3428,7 +3750,7 @@
     }
 
     /* =====================================================================
-       11. TIMED EXAMS WITH PER-QUESTION TELEMETRY
+       12. TIMED EXAMS WITH PER-QUESTION TELEMETRY
     ===================================================================== */
     function formatClock(sec) {
       const s = Math.max(0, parseInt(sec, 10) || 0);
@@ -3506,25 +3828,28 @@
       if (finBtn) finBtn.style.display = "none";
 
       let hits = 0;
-      let totalSec = 0;
+      let totalTime = 0;
       state.simQuestions.forEach(function (q) {
-        const spent = state.simPerQSec[q.id] || 0;
-        totalSec += spent;
-        if (state.simAnswers[q.id] === q.correct) {
-          hits++;
-          state.answers[q.id] = q.correct;
-          scheduleSrsNode(q.curriculumId, "good");
-        } else {
-          state.answers[q.id] = state.simAnswers[q.id] !== undefined ? state.simAnswers[q.id] : -1;
-          if (state.errorIds.indexOf(q.id) === -1) state.errorIds.unshift(q.id);
-          if (!state.errorCauses[q.id]) state.errorCauses[q.id] = spent > 150 ? "Falta de Tempo" : "Lacuna Teórica";
-          scheduleSrsNode(q.curriculumId, "again");
+        const picked = state.simAnswers[q.id];
+        totalTime += state.simPerQSec[q.id] || 0;
+        if (picked !== undefined) {
+          state.answers[q.id] = picked;
+          if (picked === q.correct) {
+            hits++;
+            state.errorIds = state.errorIds.filter(function (id) { return id !== q.id; });
+            scheduleSrsNode(q.curriculumId, "good");
+          } else {
+            if (state.errorIds.indexOf(q.id) === -1) state.errorIds.unshift(q.id);
+            if (!state.errorCauses[q.id]) state.errorCauses[q.id] = "Falta de Tempo";
+            scheduleSrsNode(q.curriculumId, "again");
+          }
         }
       });
 
-      const pct = state.simQuestions.length ? Math.round((hits / state.simQuestions.length) * 100) : 0;
-      const avgQ = state.simQuestions.length ? Math.round(totalSec / state.simQuestions.length) : 0;
-      state.xp += hits * 15;
+      const total = state.simQuestions.length;
+      const pct = total ? Math.round((hits / total) * 100) : 0;
+      const avgSec = total ? Math.round(totalTime / total) : 0;
+      state.xp += 30 + hits * 10;
       persist();
       updateChrome();
 
@@ -3532,39 +3857,39 @@
       if (repCard) {
         repCard.style.display = "block";
         repCard.innerHTML = `
-          <span class="badge badge-emerald">Relatório Pós-Prova &amp; Telemetria</span>
-          <h3 style="font-size:1.65rem; color:var(--bg-burgundy); margin-top:4px;">Resultado: ${hits}/${state.simQuestions.length} (${pct}%) • Tempo Médio: ${avgQ}s/questão</h3>
-          <p style="font-size:0.85rem; color:#214738;">
-            Gabarito e comentários liberados abaixo. Questões não acertadas foram enviadas ao Caderno de Erros e os subassuntos ajustados na fila SRS.
+          <span class="badge badge-emerald">Boletim de Telemetria do Simulado</span>
+          <h3 style="font-size:1.65rem; color:var(--bg-burgundy); margin:4px 0 6px;">Resultado: ${hits} de ${total} acertos (${pct}%)</h3>
+          <p style="font-size:0.85rem; color:var(--ink-dark);">
+            <strong>Tempo médio por questão:</strong> ${avgSec}s • <strong>Status:</strong> ${pct >= 75 ? "Ritmo e precisão competitivos" : "Revisar gargalos salvos no Caderno de Erros"}.
           </p>
         `;
       }
 
       renderSimulados();
-      notify("Simulado corrigido: " + hits + "/" + state.simQuestions.length + " acertos!");
+      notify("Prova encerrada! Gabarito e telemetria liberados.");
     };
 
     function renderSimulados() {
       const clk = document.getElementById("sim-global-clock");
       if (clk) clk.textContent = formatClock(state.simRemainingSec);
-
       const box = document.getElementById("sim-runner-container");
       if (!box || !state.simQuestions.length) return;
 
       const letters = ["A", "B", "C", "D", "E"];
-      box.innerHTML = state.simQuestions.map(function (q, i) {
+      box.innerHTML = state.simQuestions.map(function (q, index) {
         const picked = state.simAnswers[q.id];
-        const spent = state.simPerQSec[q.id] || 0;
+        const qSec = state.simPerQSec[q.id] || 0;
+
         const altsHtml = q.alts.map(function (alt, idx) {
           let cls = "alt-btn";
           if (!state.simDone) {
             if (picked === idx) cls += " picked";
           } else {
             if (idx === q.correct) cls += " correct";
-            else if (picked === idx) cls += " wrong";
+            else if (idx === picked) cls += " wrong";
           }
           return `
-            <button type="button" class="${cls}" onclick="pickSimAnswer('${q.id}', ${idx})">
+            <button type="button" class="${cls}" ${state.simDone ? "disabled" : ""} onclick="pickSimAnswer('${q.id}', ${idx})">
               <span class="alt-badge">${letters[idx]}</span>
               <span>${alt}</span>
             </button>
@@ -3574,39 +3899,41 @@
         return `
           <article class="q-card">
             <div class="q-head">
-              <span class="badge badge-plum">Questão ${i + 1} • ${q.code} (${q.disc})</span>
-              <span class="badge badge-gold-soft">Tempo registrado: ${spent}s</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-plum">Questão ${index + 1}</span>
+                <span class="badge badge-gold-soft">${q.banca}</span>
+                <span class="badge badge-purple">${q.disc} • ${q.topic}</span>
+              </div>
+              <span class="badge badge-amber">Tempo registrado: ${qSec}s</span>
             </div>
             <div class="q-prompt">${q.prompt}</div>
             <div class="alt-list">${altsHtml}</div>
-            ${state.simDone ? `<div class="explain-box"><strong>Comentário Pós-Prova:</strong> ${q.explain}</div>` : ""}
+            ${state.simDone ? `<div class="explain-box"><strong>Gabarito &amp; Análise:</strong> ${q.explain}</div>` : ""}
           </article>
         `;
       }).join("");
     }
 
     /* =====================================================================
-       12. ERROR NOTEBOOK WITH CAUSE CLASSIFICATION & SOCRATIC PROMPTS
+       13. ERROR NOTEBOOK WITH CAUSE CLASSIFICATION & SOCRATIC TUTOR
     ===================================================================== */
-    const ERROR_CAUSES = ["Lacuna Teórica", "Interpretação/Atenção", "Cálculo/Execução", "Armadilha da Banca", "Falta de Tempo"];
-
-    window.setErrorCauseFilter = function (cause) {
+    window.setErrCauseFilter = function (cause) {
       state.errCauseFilter = cause;
       renderErros();
     };
 
-    window.updateErrorCause = function (qId, cause) {
+    window.updateErrCause = function (qId, cause) {
       state.errorCauses[qId] = cause;
       persist();
-      notify("Causa do erro atualizada: " + cause);
+      notify("Causa do erro classificada: " + cause);
     };
 
-    window.updateErrorNote = function (qId, note) {
+    window.updateErrNote = function (qId, note) {
       state.errorNotes[qId] = note;
       persist();
     };
 
-    window.resolveErrorItem = function (qId) {
+    window.masterErrorItem = function (qId) {
       const q = QUESTIONS.find(function (item) { return item.id === qId; });
       state.errorIds = state.errorIds.filter(function (id) { return id !== qId; });
       if (q) scheduleSrsNode(q.curriculumId, "good");
@@ -3614,7 +3941,7 @@
       persist();
       updateChrome();
       renderErros();
-      notify("Erro superado e agendado na revisão espaçada (+15 XP)!");
+      notify("Questão dominada e agendada na Revisão Espaçada (+15 XP)!");
     };
 
     window.clearAllErrors = function () {
@@ -3622,43 +3949,41 @@
       persist();
       updateChrome();
       renderErros();
-      notify("Caderno de Erros limpo.");
+      notify("Caderno de erros limpo.");
     };
 
     function renderErros() {
-      const filterBar = document.getElementById("err-cause-filter-bar");
-      if (filterBar) {
-        const opts = ["ALL"].concat(ERROR_CAUSES);
-        filterBar.innerHTML = opts.map(function (c) {
+      const bar = document.getElementById("err-cause-filter-bar");
+      const causes = ["ALL", "Lacuna Teórica", "Interpretação/Atenção", "Cálculo/Execução", "Armadilha da Banca", "Falta de Tempo"];
+      if (bar) {
+        bar.innerHTML = causes.map(function (c) {
           const active = state.errCauseFilter === c;
-          return `<button type="button" class="btn ${active ? "btn-burgundy" : "btn-outline"} btn-xs" onclick="setErrorCauseFilter('${c}')">${c === "ALL" ? "Todas as Causas" : c}</button>`;
+          return `<button type="button" class="btn ${active ? "btn-burgundy" : "btn-outline"} btn-xs" onclick="setErrCauseFilter('${c}')">${c === "ALL" ? "Todas as Causas (" + state.errorIds.length + ")" : c}</button>`;
         }).join("");
       }
 
       const box = document.getElementById("err-list-container");
       if (!box) return;
 
-      const items = state.errorIds
+      const list = state.errorIds
         .map(function (id) { return QUESTIONS.find(function (q) { return q.id === id; }); })
         .filter(function (q) {
           if (!q) return false;
-          if (state.errCauseFilter !== "ALL") {
-            const cur = state.errorCauses[q.id] || "Lacuna Teórica";
-            return cur === state.errCauseFilter;
-          }
-          return true;
+          if (state.errCauseFilter === "ALL") return true;
+          return (state.errorCauses[q.id] || "Lacuna Teórica") === state.errCauseFilter;
         });
 
-      if (!items.length) {
-        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:30px 18px;"><h3 style="font-size:1.5rem; color:var(--bg-burgundy);">Sem erros pendentes neste filtro</h3><p style="font-size:0.85rem; color:var(--ink-muted);">Questões erradas nas Ligas ou nos Simulados aparecem aqui com orientação socrática e classificação de causa.</p></div>';
+      if (!list.length) {
+        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:30px;">Nenhum erro nesta categoria. Continue praticando!</div>';
         return;
       }
 
-      box.innerHTML = items.map(function (q) {
+      const letters = ["A", "B", "C", "D", "E"];
+      box.innerHTML = list.map(function (q) {
         const curCause = state.errorCauses[q.id] || "Lacuna Teórica";
-        const note = state.errorNotes[q.id] || "";
-        const causeOpts = ERROR_CAUSES.map(function (c) {
-          return `<option value="${c}" ${curCause === c ? "selected" : ""}>${c}</option>`;
+        const curNote = state.errorNotes[q.id] || "";
+        const opts = causes.slice(1).map(function (c) {
+          return `<option value="${c}" ${curCause === c ? "selected" : ""}>Causa: ${c}</option>`;
         }).join("");
 
         return `
@@ -3668,22 +3993,24 @@
                 <span class="badge badge-crimson">${q.banca}</span>
                 <span class="badge badge-purple">${q.disc} • ${q.topic}</span>
               </div>
-              <button type="button" class="btn btn-burgundy btn-sm" onclick="resolveErrorItem('${q.id}')">&#10003; Dominei &amp; Agendar SRS (+15 XP)</button>
+              <button type="button" class="btn btn-burgundy btn-xs" onclick="masterErrorItem('${q.id}')">&#10003; Dominada &rarr; Enviar ao SRS</button>
             </div>
+
             <div class="q-prompt">${q.prompt}</div>
-            <div class="socratic-box" data-open="1" style="display:block; margin-bottom:10px;">
-              <strong>Tutor Socrático — Reflita antes de avançar:</strong> ${q.socraticHint}
+
+            <div class="socratic-box" style="margin-bottom:10px;">
+              <strong>1º Passo (Tutor Socrático — tente responder antes de abrir o gabarito):</strong> ${q.socraticHint}
             </div>
-            <div class="explain-box" style="margin-bottom:10px;"><strong>Gabarito &amp; Resolução:</strong> ${q.explain}</div>
-            <div class="grid-2" style="gap:10px;">
-              <div>
-                <label class="form-label">Causa Identificada do Erro:</label>
-                <select class="form-input" onchange="updateErrorCause('${q.id}', this.value)">${causeOpts}</select>
-              </div>
-              <div>
-                <label class="form-label">Nota / Regra de Prevenção:</label>
-                <input type="text" class="form-input" value="${note.replace(/"/g, "&quot;")}" placeholder="O que você vai checar na próxima vez?" oninput="updateErrorNote('${q.id}', this.value)" />
-              </div>
+
+            <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+              <select class="form-input" onchange="updateErrCause('${q.id}', this.value)">${opts}</select>
+              <input type="text" class="form-input" placeholder="Anotação pessoal / regra para não repetir..." value="${curNote.replace(/"/g, "&quot;")}" oninput="updateErrNote('${q.id}', this.value)" />
+            </div>
+
+            <button type="button" class="btn btn-outline btn-xs" onclick="toggleSocraticHint('err-exp-${q.id}')">Revelar Gabarito (${letters[q.correct]}) &amp; Justificativa</button>
+            <div id="socratic-err-exp-${q.id}" data-open="0" class="explain-box" style="display:none;">
+              <strong>Gabarito (${letters[q.correct]}):</strong> ${q.alts[q.correct]}<br/><br/>
+              <strong>Explicação:</strong> ${q.explain}
             </div>
           </article>
         `;
@@ -3691,65 +4018,160 @@
     }
 
     /* =====================================================================
-       13. ESQUENTA, STUDY GUIDES, ESSAY, ROUTINE, RADAR & BACKUP
+       14. CENTRAL DE FÓRMULAS (QUÍMICA, FÍSICA E MATEMÁTICA)
+    ===================================================================== */
+    window.selectFormulaDisc = function (disc) {
+      state.formulaDisc = disc;
+      state.formulaTopicFilter = "ALL";
+      const topicSel = document.getElementById("formula-topic-select");
+      if (topicSel) topicSel.value = "ALL";
+      renderFormulas();
+    };
+
+    window.onFormulaFilterChange = function () {
+      const s = document.getElementById("formula-search-input");
+      const t = document.getElementById("formula-topic-select");
+      state.formulaSearch = s ? s.value : "";
+      state.formulaTopicFilter = t ? t.value : "ALL";
+      renderFormulas();
+    };
+
+    function renderFormulas() {
+      const discs = ["Química", "Física", "Matemática"];
+      discs.forEach(function (d) {
+        const cntEl = document.getElementById("fcount-" + d);
+        if (cntEl) cntEl.textContent = (FORMULA_BANK[d] || []).length + " frentes";
+      });
+
+      document.querySelectorAll("#formula-disc-tabs .formula-disc-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-fdisc") === state.formulaDisc);
+      });
+
+      const currentBlocks = FORMULA_BANK[state.formulaDisc] || [];
+      const topicSel = document.getElementById("formula-topic-select");
+      if (topicSel) {
+        let opts = '<option value="ALL">Todos os Assuntos de ' + state.formulaDisc + ' (' + currentBlocks.length + ')</option>';
+        currentBlocks.forEach(function (b) {
+          opts += '<option value="' + b.topic + '">' + b.topic + '</option>';
+        });
+        topicSel.innerHTML = opts;
+        const exists = currentBlocks.some(function (b) { return b.topic === state.formulaTopicFilter; });
+        topicSel.value = exists ? state.formulaTopicFilter : "ALL";
+        state.formulaTopicFilter = topicSel.value;
+      }
+
+      const term = state.formulaSearch.trim().toLowerCase();
+      const filteredBlocks = currentBlocks
+        .filter(function (b) {
+          return state.formulaTopicFilter === "ALL" || b.topic === state.formulaTopicFilter;
+        })
+        .map(function (b) {
+          if (!term) return b;
+          const blockMatch = (b.topic + " " + b.badge).toLowerCase().indexOf(term) !== -1;
+          if (blockMatch) return b;
+          const matchingFormulas = b.formulas.filter(function (f) {
+            return (f.name + " " + f.expr + " " + f.desc).toLowerCase().indexOf(term) !== -1;
+          });
+          return matchingFormulas.length ? { topic: b.topic, badge: b.badge, formulas: matchingFormulas } : null;
+        })
+        .filter(Boolean);
+
+      const grid = document.getElementById("formulas-cards-grid");
+      if (!grid) return;
+
+      if (!filteredBlocks.length) {
+        grid.innerHTML = '<div class="surface-card" style="grid-column:1/-1; text-align:center; padding:28px;">Nenhuma fórmula encontrada para o termo pesquisado em <strong>' + state.formulaDisc + '</strong>.</div>';
+        return;
+      }
+
+      grid.innerHTML = filteredBlocks.map(function (block) {
+        const itemsHtml = block.formulas.map(function (f) {
+          return `
+            <div class="formula-item">
+              <div class="formula-item-title">${f.name}</div>
+              <code class="formula-expr">${f.expr}</code>
+              <div class="formula-legend">${f.desc}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="formula-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-purple">${state.formulaDisc} • ${block.badge}</span>
+              <span class="badge badge-gold-soft">${block.formulas.length} fórmula(s)</span>
+            </div>
+            <h3>${block.topic}</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${itemsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+       15. MULTICENTRIC ESQUENTA, STUDY GUIDES, ESSAY, POMODORO & RADAR
     ===================================================================== */
     window.selectEsquentaBanca = function (banca) {
       state.esqBanca = banca;
       renderEsquenta();
     };
 
-    window.goToFilteredLeague = function (banca) {
-      state.bancaFilter = banca || "ALL";
+    window.jumpToEsquentaPractice = function (banca) {
+      state.bancaFilter = banca;
+      state.discFilter = "ALL";
+      state.statusFilter = "ALL";
+      state.searchFilter = "";
       window.switchSection("ligas");
     };
 
-    window.goToGuide = function (guideId) {
+    window.jumpToEsquentaGuide = function (guideId) {
       state.activeGuide = guideId;
       window.switchSection("biblioteca");
     };
 
     function renderEsquenta() {
-      const b = state.esqBanca || "UNEB";
-      const cfg = ESQUENTA_BANCAS[b] || ESQUENTA_BANCAS.UNEB;
-
-      const btnsBox = document.getElementById("esq-banca-buttons");
-      if (btnsBox) {
-        btnsBox.innerHTML = Object.keys(ESQUENTA_BANCAS).map(function (k) {
-          const active = k === b;
+      const keys = Object.keys(ESQUENTA_BANCAS);
+      const btnBar = document.getElementById("esq-banca-buttons");
+      if (btnBar) {
+        btnBar.innerHTML = keys.map(function (k) {
+          const active = state.esqBanca === k;
           return `<button type="button" class="btn ${active ? "btn-gold" : "btn-outline-light"} btn-xs" onclick="selectEsquentaBanca('${k}')">${ESQUENTA_BANCAS[k].label}</button>`;
         }).join("");
       }
 
+      const data = ESQUENTA_BANCAS[state.esqBanca] || ESQUENTA_BANCAS.UNEB;
       const t = document.getElementById("esq-title");
       const d = document.getElementById("esq-desc");
       const st = document.getElementById("esq-structure-box");
-      if (t) t.textContent = cfg.title;
-      if (d) d.textContent = cfg.desc;
-      if (st) st.innerHTML = cfg.struct;
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      if (st) st.innerHTML = data.struct;
 
       const grid = document.getElementById("esq-topics-grid");
-      if (grid) {
-        grid.innerHTML = cfg.topics.map(function (item) {
-          return `
-            <div class="surface-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-                <strong style="font-size:0.95rem; color:var(--bg-burgundy);">${item.area}</strong>
-                <span class="badge badge-amber">Recorrência Est. ${item.pct}%</span>
-              </div>
-              <p style="font-size:0.83rem; color:var(--ink-muted); margin-bottom:8px;">${item.note}</p>
-              <div class="bar-track" style="margin-bottom:10px;"><div class="bar-fill" style="width:${item.pct}%;"></div></div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-burgundy btn-sm" onclick="goToFilteredLeague('${item.banca}')">Resolver Questões</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="goToGuide('${item.guide}')">Ler Apostila</button>
-              </div>
+      if (!grid) return;
+      grid.innerHTML = data.topics.map(function (item) {
+        return `
+          <div class="surface-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+              <span class="badge badge-plum">${data.label}</span>
+              <span class="badge badge-gold-soft">Relevância: ${item.pct}%</span>
             </div>
-          `;
-        }).join("");
-      }
+            <h3 style="font-size:1.38rem; color:var(--bg-burgundy); margin-bottom:5px;">${item.area}</h3>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:10px;">${item.note}</p>
+            <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" style="width:${item.pct}%;"></div></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-burgundy btn-sm" onclick="jumpToEsquentaPractice('${item.banca}')">Questões ${item.banca}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="jumpToEsquentaGuide('${item.guide}')">Ler Apostila</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    window.selectGuide = function (gId) {
-      state.activeGuide = gId;
+    window.selectGuide = function (guideId) {
+      state.activeGuide = guideId;
       renderBiblioteca();
     };
 
@@ -3757,7 +4179,7 @@
       const g = DETAILED_GUIDES.find(function (item) { return item.id === state.activeGuide; }) || DETAILED_GUIDES[0];
       const body = document.getElementById("guide-modal-body");
       const modal = document.getElementById("guide-modal");
-      if (body && g) body.innerHTML = g.html;
+      if (body) body.innerHTML = g.html;
       if (modal) modal.classList.add("open");
     };
 
@@ -3767,33 +4189,35 @@
     };
 
     function renderBiblioteca() {
-      const grid = document.getElementById("guide-selector-grid");
-      if (grid) {
-        grid.innerHTML = DETAILED_GUIDES.map(function (g) {
+      const selGrid = document.getElementById("guide-selector-grid");
+      if (selGrid) {
+        selGrid.innerHTML = DETAILED_GUIDES.map(function (g) {
           const active = g.id === state.activeGuide;
           return `<button type="button" class="btn ${active ? "btn-burgundy" : "btn-outline"} btn-sm" style="justify-content:flex-start;" onclick="selectGuide('${g.id}')">${g.short}</button>`;
         }).join("");
       }
+
+      const g = DETAILED_GUIDES.find(function (item) { return item.id === state.activeGuide; }) || DETAILED_GUIDES[0];
       const card = document.getElementById("guide-content-card");
-      const cur = DETAILED_GUIDES.find(function (item) { return item.id === state.activeGuide; }) || DETAILED_GUIDES[0];
-      if (card && cur) card.innerHTML = cur.html;
+      if (card) card.innerHTML = g.html;
     }
 
     window.onEssayChange = function () {
       const pad = document.getElementById("essay-pad");
-      state.essayText = pad ? pad.value : "";
-      persist();
-      const words = state.essayText.trim() ? state.essayText.trim().split(/\s+/).length : 0;
-      const lines = Math.round(words / 11);
-      const m = document.getElementById("essay-metrics");
-      if (m) m.textContent = words + " palavras • ~" + lines + " linhas";
+      const met = document.getElementById("essay-metrics");
+      if (!pad) return;
+      state.essayText = pad.value;
+      const words = pad.value.trim() ? pad.value.trim().split(/\s+/).length : 0;
+      const lines = Math.max(0, Math.round(words / 11));
+      if (met) met.textContent = words + " palavras • ~" + lines + " linhas";
     };
 
     window.saveEssayAction = function () {
+      window.onEssayChange();
       state.xp += 20;
       persist();
       updateChrome();
-      notify("Redação salva (+20 XP)!");
+      notify("Redação salva no armazenamento local (+20 XP)!");
     };
 
     function renderRedacao() {
@@ -3802,28 +4226,19 @@
       window.onEssayChange();
     }
 
-    window.toggleRoutine = function (id, checked) {
-      state.routineDone[id] = Boolean(checked);
-      if (checked) state.xp += 10;
+    window.toggleRoutine = function (id) {
+      state.routineDone[id] = !state.routineDone[id];
+      if (state.routineDone[id]) state.xp += 10;
       persist();
       updateChrome();
       renderCronograma();
     };
 
-    function renderPomoText() {
-      const m = Math.floor(state.pomoSeconds / 60);
-      const s = state.pomoSeconds % 60;
-      const clk = document.getElementById("pomo-clock");
-      const cnt = document.getElementById("pomo-done-count");
-      if (clk) clk.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-      if (cnt) cnt.textContent = String(state.pomoCycles);
-    }
-
     window.setPomo = function (mins) {
       clearInterval(state.pomoTimer);
       state.pomoRunning = false;
       state.pomoSeconds = mins * 60;
-      renderPomoText();
+      updatePomoClock();
     };
 
     window.togglePomo = function () {
@@ -3836,50 +4251,62 @@
       state.pomoTimer = setInterval(function () {
         if (state.pomoSeconds > 0) {
           state.pomoSeconds--;
-          renderPomoText();
+          updatePomoClock();
         } else {
           clearInterval(state.pomoTimer);
           state.pomoRunning = false;
           state.pomoCycles++;
-          state.xp += 20;
+          state.xp += 25;
           persist();
           updateChrome();
-          renderPomoText();
-          notify("Sessão de foco concluída (+20 XP)!");
+          const c = document.getElementById("pomo-done-count");
+          if (c) c.textContent = String(state.pomoCycles);
+          notify("Ciclo de foco concluído (+25 XP)!");
         }
       }, 1000);
     };
 
+    function updatePomoClock() {
+      const el = document.getElementById("pomo-clock");
+      if (!el) return;
+      const mm = Math.floor(state.pomoSeconds / 60);
+      const ss = state.pomoSeconds % 60;
+      el.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+    }
+
     function renderCronograma() {
       const box = document.getElementById("routine-checklist");
       if (box) {
-        box.innerHTML = ROUTINE_ITEMS.map(function (it) {
-          const chk = Boolean(state.routineDone[it.id]);
+        box.innerHTML = ROUTINE_ITEMS.map(function (item) {
+          const done = Boolean(state.routineDone[item.id]);
           return `
-            <label style="display:flex; align-items:flex-start; gap:9px; padding:9px 12px; border-radius:10px; border:1px solid var(--border-soft); background:${chk ? "#eef8f3" : "#ffffff"}; cursor:pointer; font-size:0.84rem;">
-              <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleRoutine('${it.id}', this.checked)" style="margin-top:3px; accent-color:var(--bg-burgundy);" />
-              <span style="${chk ? "text-decoration:line-through; color:var(--ink-muted);" : ""}">${it.label}</span>
+            <label style="display:flex; align-items:center; gap:10px; padding:11px 13px; border-radius:10px; border:1px solid var(--border-soft); background:${done ? "#eef8f3" : "var(--bg-cream)"}; cursor:pointer;">
+              <input type="checkbox" ${done ? "checked" : ""} onchange="toggleRoutine('${item.id}')" />
+              <span style="font-size:0.86rem; ${done ? "text-decoration:line-through; color:var(--ink-muted);" : ""}">${item.label}</span>
             </label>
           `;
         }).join("");
       }
-      renderPomoText();
+      const c = document.getElementById("pomo-done-count");
+      if (c) c.textContent = String(state.pomoCycles);
+      updatePomoClock();
     }
 
     function renderRadar() {
       const tbody = document.getElementById("radar-bancas-tbody");
       if (!tbody) return;
       const rows = [
-        { banca: "ENEM", focus: "Competências interdisciplinares, leitura contextualizada e redação estruturada.", est: "Faixa TRI / referência variável por edital" },
-        { banca: "UNEB", focus: "Provas por dias, literatura/regionalidade, exatas/natureza e redação (20–30 linhas).", est: "Referência de estudo: ~76%–82% (estimativa)" },
-        { banca: "UESB", focus: "Alta relevância de Biologia, Química e Redação nos cursos de saúde.", est: "Referência de estudo: ~75%–81% ponderado (estimativa)" },
-        { banca: "UNIMONTES", focus: "Questões objetivas diretas, fisiologia, isomeria/soluções e geografia regional.", est: "Referência de estudo: ~77%–83% (estimativa)" },
-        { banca: "UEMG", focus: "Interdisciplinaridade e precisão em provas concorridas (ex.: Passos).", est: "Referência de estudo: ~78%–84% (estimativa)" },
-        { banca: "FUVEST", focus: "Rigor analítico e experimental (1ª Fase) + discursivas/redação (2ª Fase).", est: "Referência de estudo: ~78–82/90 na 1ª Fase (estimativa)" }
+        { banca: "ENEM / SISU", focus: "Interdisciplinaridade, interpretação de textos/gráficos, TRI e Redação", ref: "~795–815 pts (Estimativa Ampla)" },
+        { banca: "UNEB (BA)", focus: "Equilíbrio entre 1º dia (Linguagens/Humanas/Redação) e 2º dia (Natureza/Mat)", ref: "~74%–80% (Estimativa de Referência)" },
+        { banca: "UESB (BA)", focus: "Biologia, Química e Redação com alto peso para Saúde", ref: "~75%–81% (Estimativa de Referência)" },
+        { banca: "UNIMONTES (MG)", focus: "Conceitos objetivos de Biologia, Química e leitura atenta", ref: "~77%–83% (Estimativa de Referência)" },
+        { banca: "UEMG (MG)", focus: "Alta competitividade; penaliza erros de atenção e cálculo", ref: "~78%–84% (Estimativa de Referência)" },
+        { banca: "FUVEST (SP)", focus: "Rigor analítico, biologia experimental, química quantitativa e tempo", ref: "~78–82/90 na 1ª Fase (Estimativa)" }
       ];
 
       tbody.innerHTML = rows.map(function (r) {
-        const qs = QUESTIONS.filter(function (q) { return q.banca === r.banca; });
+        const key = r.banca.split(" ")[0];
+        const qs = QUESTIONS.filter(function (q) { return q.banca === key; });
         let done = 0;
         let ok = 0;
         qs.forEach(function (q) {
@@ -3888,77 +4315,72 @@
             if (state.answers[q.id] === q.correct) ok++;
           }
         });
-        const perfText = done ? (ok + "/" + done + " acertos (" + Math.round((ok / done) * 100) + "%)") : ("0/" + qs.length + " respondidas");
+        const realText = done ? (ok + "/" + done + " (" + Math.round((ok / done) * 100) + "%)") : "Sem amostra registrada";
         return `
           <tr>
             <td><strong>${r.banca}</strong></td>
             <td>${r.focus}</td>
-            <td>${perfText}</td>
-            <td>${r.est}</td>
+            <td>${realText}</td>
+            <td><span class="badge badge-gold-soft">${r.ref}</span></td>
           </tr>
         `;
       }).join("");
     }
 
     function renderBackup() {
-      syncSenninhaImages();
+      const box = document.getElementById("json-backup-box");
+      if (box && !box.value.trim()) window.exportStateJSON(true);
     }
 
-    window.exportStateJSON = function () {
+    window.exportStateJSON = function (silent) {
       const box = document.getElementById("json-backup-box");
-      if (box) {
-        box.value = JSON.stringify({
-          schemaVersion: SCHEMA_VERSION,
-          student: state.student,
-          xp: state.xp,
-          answers: state.answers,
-          vfAnswers: state.vfAnswers,
-          questionTimesSec: state.questionTimesSec,
-          errorIds: state.errorIds,
-          errorCauses: state.errorCauses,
-          errorNotes: state.errorNotes,
-          srsSchedule: state.srsSchedule,
-          essayText: state.essayText,
-          routineDone: state.routineDone,
-          pomoCycles: state.pomoCycles
-        }, null, 2);
-      }
-      notify("Backup JSON exportado na área de texto.");
+      if (!box) return;
+      box.value = JSON.stringify({
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        student: state.student,
+        xp: state.xp,
+        answers: state.answers,
+        vfAnswers: state.vfAnswers,
+        questionTimesSec: state.questionTimesSec,
+        errorIds: state.errorIds,
+        errorCauses: state.errorCauses,
+        errorNotes: state.errorNotes,
+        srsSchedule: state.srsSchedule,
+        essayText: state.essayText,
+        routineDone: state.routineDone,
+        pomoCycles: state.pomoCycles
+      }, null, 2);
+      if (!silent) notify("Backup JSON v360 gerado!");
     };
 
     window.importStateJSON = function () {
       const box = document.getElementById("json-backup-box");
       if (!box || !box.value.trim()) {
-        notify("Cole um JSON válido para importar.", true);
+        notify("Cole um JSON válido antes de importar.", true);
         return;
       }
       try {
         const data = JSON.parse(box.value);
-        if (!data || typeof data !== "object" || (!data.student && typeof data.xp !== "number" && !data.answers)) {
-          notify("Estrutura de backup incompatível ou incompleta.", true);
-          return;
-        }
-        if (data.student && typeof data.student === "object") {
-          state.student = Object.assign(state.student, data.student);
-        }
+        if (!data || typeof data !== "object") throw new Error("JSON inválido");
+        if (data.student) Object.assign(state.student, data.student);
         if (typeof data.xp === "number") state.xp = data.xp;
-        if (data.answers && typeof data.answers === "object") state.answers = data.answers;
-        if (data.vfAnswers && typeof data.vfAnswers === "object") state.vfAnswers = data.vfAnswers;
-        if (data.questionTimesSec && typeof data.questionTimesSec === "object") state.questionTimesSec = data.questionTimesSec;
+        if (data.answers) state.answers = data.answers;
+        if (data.vfAnswers) state.vfAnswers = data.vfAnswers;
+        if (data.questionTimesSec) state.questionTimesSec = data.questionTimesSec;
         if (Array.isArray(data.errorIds)) state.errorIds = data.errorIds;
-        if (data.errorCauses && typeof data.errorCauses === "object") state.errorCauses = data.errorCauses;
-        if (data.errorNotes && typeof data.errorNotes === "object") state.errorNotes = data.errorNotes;
-        if (data.srsSchedule && typeof data.srsSchedule === "object") state.srsSchedule = data.srsSchedule;
+        if (data.errorCauses) state.errorCauses = data.errorCauses;
+        if (data.errorNotes) state.errorNotes = data.errorNotes;
+        if (data.srsSchedule) state.srsSchedule = data.srsSchedule;
         if (typeof data.essayText === "string") state.essayText = data.essayText;
-        if (data.routineDone && typeof data.routineDone === "object") state.routineDone = data.routineDone;
+        if (data.routineDone) state.routineDone = data.routineDone;
         if (typeof data.pomoCycles === "number") state.pomoCycles = data.pomoCycles;
-
         persist();
         updateChrome();
-        renderPainel();
-        notify("Backup restaurado com sucesso!");
-      } catch (e) {
-        notify("Falha ao ler JSON: verifique a sintaxe.", true);
+        window.switchSection(state.section || "painel");
+        notify("Backup JSON importado com sucesso!");
+      } catch (err) {
+        notify("Falha ao ler JSON: verifique o formato.", true);
       }
     };
 
@@ -3971,37 +4393,34 @@
       state.errorCauses = {};
       state.errorNotes = {};
       state.srsSchedule = {};
-      state.essayText = "";
       state.routineDone = {};
-      state.pomoCycles = 0;
       persist();
       updateChrome();
-      renderPainel();
-      notify("Dados redefinidos.");
+      window.switchSection("painel");
+      notify("Dados reiniciados com sucesso.");
     };
 
     /* =====================================================================
-       14. INITIAL BOOTSTRAP
+       16. INITIALIZATION (ZERO-FREEZE BOOT)
     ===================================================================== */
-    document.addEventListener("click", function (ev) {
-      const navButton = ev.target && ev.target.closest ? ev.target.closest("#app-sidebar-nav .nav-btn[data-sec]") : null;
-      if (!navButton) return;
-      ev.preventDefault();
-      const targetSection = navButton.getAttribute("data-sec");
-      if (targetSection) window.switchSection(targetSection);
-    }, true);
-
-    function boot() {
+    function init() {
+      const nav = document.getElementById("app-sidebar-nav");
+      if (nav) {
+        nav.addEventListener("click", function (ev) {
+          const btn = ev.target && ev.target.closest ? ev.target.closest(".nav-btn") : null;
+          if (!btn) return;
+          const sec = btn.getAttribute("data-sec");
+          if (sec) window.switchSection(sec);
+        });
+      }
       syncSenninhaImages();
       updateChrome();
-      renderPomoText();
-      window.navigateTo("welcome");
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", boot);
+      document.addEventListener("DOMContentLoaded", init);
     } else {
-      boot();
+      init();
     }
   })();
   </script>
