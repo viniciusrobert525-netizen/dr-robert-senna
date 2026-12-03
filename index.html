@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Robert Senna | Preparação para Medicina — Edição 360° 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-burgundy: #35101f;
@@ -29,6 +26,8 @@
       --radius-sm: 8px;
       --shadow-soft: 0 10px 28px rgba(53, 16, 31, 0.08);
       --shadow-hero: 0 24px 56px rgba(17, 4, 10, 0.36);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -39,7 +38,7 @@
 
     html, body {
       min-height: 100%;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-cream);
       color: var(--ink-dark);
       line-height: 1.6;
@@ -48,7 +47,7 @@
     }
 
     h1, h2, h3, .font-display {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-family: var(--font-serif);
       letter-spacing: -0.015em;
     }
 
@@ -62,15 +61,39 @@
     .screen.active {
       display: flex;
       flex-direction: column;
-      animation: screenFade 0.18s ease-out;
+      animation: fadeScreen 0.16s ease-out;
     }
 
-    @keyframes screenFade {
-      from { opacity: 0.45; transform: translateY(3px); }
+    @keyframes fadeScreen {
+      from { opacity: 0.4; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== CORE UI COMPONENTS ==================== */
+    /* ==================== SENNINHA OFFICIAL PORTRAIT PRESERVATION ==================== */
+    .senninha-frame {
+      position: relative;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--bg-plum));
+      box-shadow: 0 10px 24px rgba(53, 16, 31, 0.28);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .senninha-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+      background-color: #1c050d;
+    }
+
+    /* ==================== BUTTONS & BADGES ==================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -83,7 +106,7 @@
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
       text-decoration: none;
       user-select: none;
     }
@@ -93,7 +116,7 @@
     .btn-gold {
       background-color: var(--accent-gold);
       color: var(--bg-burgundy);
-      box-shadow: 0 8px 20px rgba(217, 182, 109, 0.28);
+      box-shadow: 0 8px 20px rgba(217, 182, 109, 0.26);
     }
 
     .btn-gold:hover {
@@ -104,7 +127,7 @@
     .btn-burgundy {
       background: linear-gradient(135deg, var(--bg-burgundy), var(--bg-plum));
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(53, 16, 31, 0.22);
+      box-shadow: 0 8px 20px rgba(53, 16, 31, 0.2);
     }
 
     .btn-burgundy:hover {
@@ -119,7 +142,7 @@
     }
 
     .btn-outline-light:hover {
-      background-color: rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.14);
       border-color: var(--accent-gold);
     }
 
@@ -166,31 +189,6 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
-    /* ==================== DR. SENNINHA AUTHENTIC PORTRAIT CONTAINER ==================== */
-    .senninha-ring {
-      width: 168px;
-      height: 168px;
-      margin: 12px auto 16px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent-gold), var(--bg-plum));
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 26px rgba(53, 16, 31, 0.28);
-      flex-shrink: 0;
-    }
-
-    .senninha-ring img,
-    .senninha-ring svg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
     /* ==================== SCREEN 1: #welcome ==================== */
     .welcome-wrap {
       min-height: 100vh;
@@ -206,7 +204,7 @@
     .welcome-header {
       max-width: 1180px;
       width: 100%;
-      margin: 0 auto 36px;
+      margin: 0 auto 34px;
       padding-bottom: 16px;
       border-bottom: 1px solid rgba(234, 223, 227, 0.14);
       display: flex;
@@ -250,7 +248,7 @@
       border-top: 1px solid rgba(234, 223, 227, 0.15);
     }
 
-    .senninha-card {
+    .senninha-welcome-card {
       background: var(--bg-cream);
       color: var(--ink-dark);
       border-radius: 26px;
@@ -355,7 +353,7 @@
     .app-layout { display: flex; min-height: 100vh; width: 100%; background: var(--bg-cream); }
 
     .app-sidebar {
-      width: 278px;
+      width: 282px;
       flex-shrink: 0;
       background: linear-gradient(180deg, var(--bg-burgundy) 0%, var(--bg-burgundy-deep) 100%);
       color: #ffffff;
@@ -432,9 +430,9 @@
 
     .app-content { flex: 1; min-width: 0; padding: 24px 28px 64px; }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: screenFade 0.18s ease-out; }
+    .tab-pane.active { display: block; animation: fadeScreen 0.16s ease-out; }
 
-    /* ==================== BANNERS, QUESTIONS & TEXTBOOK GUIDES ==================== */
+    /* ==================== BANNERS, QUESTIONS & PDF MANUALS ==================== */
     .hero-banner {
       background: linear-gradient(125deg, var(--bg-burgundy) 0%, var(--bg-plum) 100%);
       color: #ffffff;
@@ -518,10 +516,9 @@
       color: #2f252b;
     }
 
-    /* ENCYCLOPEDIC PDF HANDBOOK STYLING */
-    .guide-sheet h2 { font-size: 2.05rem; color: var(--bg-burgundy); margin-bottom: 6px; line-height: 1.15; }
-    .guide-sheet h3 { font-size: 1.48rem; color: var(--bg-burgundy); margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--accent-gold); }
-    .guide-sheet h4 { font-size: 1.05rem; font-weight: 800; color: var(--bg-plum); margin: 16px 0 6px; }
+    .guide-sheet h2 { font-size: 2rem; color: var(--bg-burgundy); margin-bottom: 6px; line-height: 1.15; }
+    .guide-sheet h3 { font-size: 1.45rem; color: var(--bg-burgundy); margin: 24px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--accent-gold); }
+    .guide-sheet h4 { font-size: 1.04rem; font-weight: 800; color: var(--bg-plum); margin: 14px 0 6px; }
     .guide-sheet p { font-size: 0.93rem; color: #2b242c; margin-bottom: 12px; text-align: justify; }
     .guide-sheet ul, .guide-sheet ol { margin: 8px 0 14px 20px; font-size: 0.92rem; color: #2b242c; }
     .guide-sheet li { margin-bottom: 6px; }
@@ -587,12 +584,11 @@
     .bar-track { height: 9px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--bg-plum), var(--accent-gold)); border-radius: 999px; }
 
-    /* MODAL READER */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 6, 12, 0.72);
+      background: rgba(20, 6, 12, 0.74);
       z-index: 200;
       padding: 20px;
       overflow-y: auto;
@@ -628,7 +624,7 @@
       display: none;
     }
 
-    .toast-popup.show { display: block; animation: screenFade 0.18s ease; }
+    .toast-popup.show { display: block; animation: fadeScreen 0.16s ease; }
 
     @media (max-width: 960px) {
       .welcome-grid, .auth-card, .pathway-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
@@ -640,7 +636,7 @@
         left: 0;
         top: 0;
         height: 100vh;
-        width: 280px;
+        width: 282px;
         z-index: 80;
         box-shadow: var(--shadow-hero);
       }
@@ -685,16 +681,16 @@
         <div>
           <div style="margin-bottom:14px;">
             <span class="badge" style="background:rgba(255,255,255,0.08); color:#eadfe3; border:1px solid rgba(217,182,109,0.28);">
-              &#10022; Edição Completa 2026 • UNEB, UESB, UNIMONTES, UEMG, FUVEST &amp; ENEM
+              &#10022; Edição Completa 2026 • ENEM, UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST
             </span>
           </div>
 
-          <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.8rem); line-height:1.06; font-weight:700; margin-bottom:16px;">
+          <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.85rem); line-height:1.06; font-weight:700; margin-bottom:16px;">
             Sua aprovação em <span style="color:var(--accent-gold); font-style:italic;">Medicina</span> guiada por método clínico e precisão.
           </h1>
 
           <p style="font-size:1rem; color:#ebe0e4; max-width:600px; margin-bottom:24px;">
-            Plataforma integrada com <strong>Ligas de Questões Comentadas + Modo V/F</strong> (UNEB 2026, UESB, UNIMONTES, UEMG, FUVEST, Química 360 &amp; Biologia Digenal), <strong>8 Tratados Teóricos Aprofundados em PDF</strong>, <strong>Esquenta Multicêntrico</strong>, <strong>Simulados Cronometrados</strong>, <strong>Caderno de Erros</strong> e preceptorado clínico do Dr. Senninha.
+            Plataforma integrada com <strong>Ligas de Questões Comentadas</strong> (Evolução Celular, Células-Tronco &amp; Terapia Gênica, Química 360 UNEB/UESB, UNIMONTES, UEMG, FUVEST e Spoiler UNEB Biologia), <strong>10 Apostilas Teóricas Completas</strong>, <strong>Esquenta Multicêntrico Turbinado</strong>, <strong>Simulados</strong>, <strong>Caderno de Erros</strong> e acompanhamento oficial do <strong>Senninha</strong>.
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -704,12 +700,12 @@
 
           <div class="welcome-kpis">
             <div>
-              <div style="font-size:1.45rem; font-weight:800; color:var(--accent-gold);">+140</div>
+              <div style="font-size:1.45rem; font-weight:800; color:var(--accent-gold);">+120</div>
               <div style="font-size:0.75rem; color:#d9c8cf;">Questões Comentadas &amp; V/F</div>
             </div>
             <div>
-              <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">8 Tratados</div>
-              <div style="font-size:0.75rem; color:#d9c8cf;">Apostilas PDF Enciclopédicas</div>
+              <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">10</div>
+              <div style="font-size:0.75rem; color:#d9c8cf;">Apostilas PDF Aprofundadas</div>
             </div>
             <div>
               <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">5 Bancas</div>
@@ -722,32 +718,34 @@
           </div>
         </div>
 
-        <div class="senninha-card">
+        <div class="senninha-welcome-card">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; font-weight:700;">
-            <span class="badge badge-plum">Preceptor Acadêmico</span>
+            <span class="badge" style="background:var(--bg-burgundy); color:#ffffff;">Preceptor Virtual</span>
             <span style="color:var(--status-emerald);">&#9679; Online 24h</span>
           </div>
 
-          <div class="senninha-ring" data-senninha-avatar="true"></div>
+          <div class="senninha-frame" style="width:172px; height:172px; margin:14px auto 16px;">
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha — Preceptor Virtual Oficial" />
+          </div>
 
-          <h2 style="font-size:1.85rem; color:var(--bg-burgundy); margin-bottom:6px;">Dr. Senninha</h2>
+          <h2 style="font-size:1.85rem; color:var(--bg-burgundy); margin-bottom:6px;">Olá, futuro(a) colega!</h2>
           <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;">
-            "Eu sou o <strong>Dr. Senninha</strong>. Acompanho seu raciocínio clínico nas ligas de questões, diagnóstico de erros e revisão teórica aprofundada para Medicina."
+            "Eu sou o <strong>Senninha</strong>. Vou acompanhar suas ligas de questões, revisar seus erros e calibrar seu ritmo para o vestibular de Medicina."
           </p>
 
           <div style="background:var(--surface-muted); border-radius:14px; padding:13px 15px; text-align:left; font-size:0.8rem; color:var(--ink-dark);">
-            <div style="font-weight:800; color:var(--bg-burgundy); margin-bottom:6px;">Destaques desta Edição:</div>
-            <div>&#10003; Bancas UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST</div>
-            <div>&#10003; 8 Apostilas PDF Enciclopédicas (Impressão Limpa A4)</div>
-            <div>&#10003; Esquenta Multicêntrico com Provas Cronometradas</div>
-            <div>&#10003; Caderno de Erros &amp; Radar de Notas de Corte</div>
+            <div style="font-weight:800; color:var(--bg-burgundy); margin-bottom:6px;">Novidades desta atualização:</div>
+            <div>&#10003; Liga Evolução Celular &amp; Endossimbiose (Digenal/UNEB)</div>
+            <div>&#10003; Liga Células-Tronco, Clonagem &amp; Terapia Gênica</div>
+            <div>&#10003; Liga Química 360 UNEB, UESB, UNIMONTES &amp; FUVEST</div>
+            <div>&#10003; 10 Apostilas PDF Aprofundadas &amp; Modo V ou F Rápido</div>
           </div>
         </div>
       </div>
 
       <footer style="max-width:1180px; width:100%; margin:36px auto 0; padding-top:16px; border-top:1px solid rgba(234,223,227,0.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.75rem; color:#d7c4cc;">
         <span>&copy; 2026 Dr. Robert Senna &bull; Plataforma de Preparação para Medicina</span>
-        <span>Bahia &bull; Minas Gerais &bull; São Paulo &bull; ENEM</span>
+        <span>Foco em Alta Performance &bull; Bahia, Minas Gerais &amp; Brasil</span>
       </footer>
     </div>
   </section>
@@ -760,10 +758,12 @@
       <div class="auth-aside">
         <div>
           <button type="button" class="btn btn-outline-light btn-sm" style="margin-bottom:20px;" onclick="navigateTo('welcome')">&larr; Voltar ao início</button>
-          <div class="senninha-ring" style="width:120px; height:120px; margin:0 0 16px;" data-senninha-avatar="true"></div>
+          <div class="senninha-frame" style="width:124px; height:124px; margin:0 0 16px;">
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha — Portal do Vestibulando" />
+          </div>
           <h2 style="font-size:2rem; line-height:1.1; margin-bottom:10px;">Portal do Vestibulando</h2>
           <p style="font-size:0.84rem; color:#ebe0e4;">
-            Seu progresso, XP, anotações, simulados, redações e histórico do Caderno de Erros ficam salvos localmente no navegador com opção de backup em JSON.
+            Seu progresso, XP, anotações, simulados e histórico do Caderno de Erros ficam salvos localmente no seu navegador com opção de backup em JSON.
           </p>
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.16); padding-top:14px; margin-top:24px; font-size:0.8rem; color:var(--accent-gold); font-style:italic;">
@@ -775,7 +775,7 @@
         <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--bg-plum); margin-bottom:4px;">IDENTIFICAÇÃO DO ALUNO</div>
         <h2 style="font-size:2rem; color:var(--bg-burgundy); line-height:1.1; margin-bottom:6px;">Acesse sua Área de Estudos</h2>
         <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:20px;">
-          Preencha seus dados e selecione sua universidade alvo para calibrar seu plano de estudos.
+          Preencha seus dados para personalizar seu plano e meta de nota de corte.
         </p>
 
         <form id="login-form" onsubmit="return handleLoginSubmit(event)">
@@ -829,7 +829,9 @@
     <div class="pathway-page">
       <div class="pathway-top">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div class="senninha-ring" style="width:52px; height:52px; margin:0;" data-senninha-avatar="true"></div>
+          <div class="senninha-frame" style="width:52px; height:52px;">
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" />
+          </div>
           <div>
             <div id="pathway-welcome-line" style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">Bem-vindo(a), Robert Sena</div>
             <h2 style="font-size:1.68rem; color:var(--bg-burgundy); line-height:1.1;">Escolha sua Trilha de Preparação</h2>
@@ -842,39 +844,39 @@
         <div class="pathway-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <span class="badge badge-plum">Estaduais BA &amp; MG</span>
+              <span class="badge" style="background:var(--bg-burgundy); color:#ffffff;">Mais Escolhida BA/MG</span>
               <span style="font-size:1.1rem;">&#127919;</span>
             </div>
-            <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Foco Total UNEB &amp; Estaduais BA/MG</h3>
+            <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Foco Total UNEB, UESB &amp; Estaduais</h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
-              Preparação cirúrgica para <strong>UNEB, UESB, UNIMONTES e UEMG</strong>, priorizando Biologia/Química com peso 2, Fisiologia descritiva, História Regional e Redação Dissertativa.
+              Preparação direcionada para <strong>UNEB, UESB, UNIMONTES e UEMG</strong>, com ênfase em Biologia (Digenal/Fisiologia), Química 360, Redação Dissertativa e História/Geografia Regional.
             </p>
             <ul style="list-style:none; font-size:0.83rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-              <li>&#8226; Ligas UNEB, UESB, UNIMONTES &amp; UEMG Comentadas</li>
+              <li>&#8226; Ligas de Questões UNEB, UESB, UNIMONTES &amp; UEMG</li>
               <li>&#8226; Esquenta Multicêntrico com Provas Cronometradas</li>
-              <li>&#8226; Apostilas de História BA/MG &amp; Obras Obrigatórias</li>
+              <li>&#8226; Checklist de Reta Final &amp; Assuntos Recorrentes</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="selectTrack('Foco Total UNEB & Estaduais BA/MG')">Selecionar Estaduais BA/MG &rarr;</button>
+          <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="selectTrack('Foco Total UNEB, UESB & Estaduais')">Selecionar Trilha Estaduais &rarr;</button>
         </div>
 
         <div class="pathway-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <span class="badge badge-plum">Alta Complexidade &amp; TRI</span>
+              <span class="badge badge-plum">TRI &amp; Alta Nota</span>
               <span style="font-size:1.1rem;">&#129658;</span>
             </div>
-            <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Foco ENEM / SISU &amp; FUVEST</h3>
+            <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Foco ENEM / SISU &amp; FUVEST Medicina</h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
-              Elevação de teto técnico combinando a 1ª Fase da <strong>FUVEST (USP)</strong> e o <strong>ENEM/SISU (UFBA/UESC)</strong>: biologia experimental, exatas analíticas e redação 960+.
+              Estratégia orientada para 800+ no ENEM (UFBA, UESC, UNEB via SISU) e 1ª Fase da <strong>FUVEST (USP)</strong>, priorizando Biologia experimental, Química analítica e Redação 960+.
             </p>
             <ul style="list-style:none; font-size:0.83rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-              <li>&#8226; Questões FUVEST 1ª Fase + Biologia &amp; Química 360</li>
+              <li>&#8226; Questões FUVEST 1ª Fase &amp; ENEM Comentadas</li>
               <li>&#8226; Simulador de Pesos &amp; Notas de Corte SISU/FUVEST</li>
-              <li>&#8226; Dossiê de Obras Obrigatórias FUVEST &amp; UNEB</li>
+              <li>&#8226; Gestão de Tempo &amp; Caderno de Erros</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-outline" style="width:100%; background:#f6f1f3;" onclick="selectTrack('Foco ENEM / SISU & FUVEST')">Selecionar ENEM &amp; FUVEST &rarr;</button>
+          <button type="button" class="btn btn-outline" style="width:100%; background:#f6f1f3;" onclick="selectTrack('Foco ENEM / SISU & FUVEST Medicina')">Selecionar Trilha ENEM/FUVEST &rarr;</button>
         </div>
 
         <div class="pathway-card gold-ring">
@@ -885,15 +887,15 @@
             </div>
             <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Trilha Híbrida 360° Medicina</h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
-              Acesso irrestrito às 5 bancas (<strong>UNEB, UESB, UNIMONTES, UEMG e FUVEST</strong>), 8 Tratados PDF Enciclopédicos, Esquenta Multicêntrico, Oficina de Redação e Simulados.
+              Combina todas as Ligas de Questões (<strong>UNEB, UESB, UNIMONTES, UEMG, FUVEST e ENEM</strong>), 10 Apostilas PDF completas, Redação e Simulados Mistos.
             </p>
             <ul style="list-style:none; font-size:0.83rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-              <li>&#8226; Todas as Ligas + Modo V/F Rápido</li>
-              <li>&#8226; 8 Tratados PDF Aprofundados (Impressão A4)</li>
-              <li>&#8226; Cronograma Semanal &amp; Caderno de Erros Inteligente</li>
+              <li>&#8226; Acesso total às Coleções de Ligas + Modo V/F</li>
+              <li>&#8226; Biblioteca Teórica Aprofundada (10 Tratados PDF)</li>
+              <li>&#8226; Cronograma Semanal Adaptativo</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-gold" style="width:100%;" onclick="selectTrack('Trilha Híbrida 360° Medicina')">Selecionar Trilha Híbrida &rarr;</button>
+          <button type="button" class="btn btn-gold" style="width:100%;" onclick="selectTrack('Trilha Híbrida: ENEM + UNEB, UESB, MG & FUVEST')">Selecionar Trilha Híbrida &rarr;</button>
         </div>
       </div>
     </div>
@@ -908,7 +910,7 @@
         <button type="button" class="btn btn-outline-light btn-sm" onclick="toggleMobileSidebar()" aria-label="Menu">&#9776;</button>
         <div>
           <div class="font-display" style="font-size:1.08rem; font-weight:700; color:var(--accent-gold); line-height:1.1;">Dr. Robert Senna</div>
-          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Biblioteca &amp; PDFs</div>
+          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Esquenta UNEB &amp; Estaduais</div>
         </div>
       </div>
       <span id="mobile-xp-badge" class="badge badge-gold">15 XP</span>
@@ -926,10 +928,12 @@
           </div>
 
           <div class="sidebar-student">
-            <div class="senninha-ring" style="width:46px; height:46px; margin:0;" data-senninha-avatar="true"></div>
+            <div class="senninha-frame" style="width:48px; height:48px;">
+              <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" />
+            </div>
             <div style="min-width:0;">
               <div id="sidebar-name" style="font-size:0.84rem; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Robert Sena</div>
-              <div id="sidebar-track" style="font-size:0.69rem; color:#d7c4cc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Trilha Híbrida 360° Medicina</div>
+              <div id="sidebar-track" style="font-size:0.69rem; color:#d7c4cc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Trilha Híbrida: ENEM + UNEB...</div>
               <div style="margin-top:4px; display:flex; align-items:center; gap:6px;">
                 <span id="sidebar-xp" class="badge badge-gold" style="padding:1px 7px; font-size:0.68rem;">15 XP</span>
                 <span id="sidebar-rank" style="font-size:0.68rem; color:#b8e3cf;">Calouro(a) Medicina &#127793;</span>
@@ -939,9 +943,9 @@
 
           <nav class="sidebar-nav" id="app-sidebar-nav">
             <button type="button" class="nav-btn" data-sec="painel" onclick="switchSection('painel')"><span>&#128202; Painel &amp; Desempenho</span></button>
-            <button type="button" class="nav-btn" data-sec="ligas" onclick="switchSection('ligas')"><span>&#127942; Ligas de Questões</span><span class="nav-pill">+140</span></button>
-            <button type="button" class="nav-btn" data-sec="esquenta" onclick="switchSection('esquenta')"><span>&#128293; Esquenta 5 Bancas</span><span class="nav-pill">PRO</span></button>
-            <button type="button" class="nav-btn active" data-sec="biblioteca" onclick="switchSection('biblioteca')"><span>&#128218; Biblioteca &amp; PDFs</span><span class="nav-pill">8</span></button>
+            <button type="button" class="nav-btn" data-sec="ligas" onclick="switchSection('ligas')"><span>&#127942; Ligas de Questões</span><span class="nav-pill">+120</span></button>
+            <button type="button" class="nav-btn active" data-sec="esquenta" onclick="switchSection('esquenta')"><span>&#128293; Esquenta UNEB</span><span class="nav-pill">PRO</span></button>
+            <button type="button" class="nav-btn" data-sec="biblioteca" onclick="switchSection('biblioteca')"><span>&#128218; Biblioteca &amp; PDFs</span><span class="nav-pill">10</span></button>
             <button type="button" class="nav-btn" data-sec="simulados" onclick="switchSection('simulados')"><span>&#9201; Simulados Cronometrados</span></button>
             <button type="button" class="nav-btn" data-sec="erros" onclick="switchSection('erros')"><span>&#129658; Caderno de Erros</span><span class="nav-pill" id="sidebar-err-badge">0</span></button>
             <button type="button" class="nav-btn" data-sec="redacao" onclick="switchSection('redacao')"><span>&#9997; Oficina de Redação</span></button>
@@ -970,8 +974,8 @@
                 <p id="painel-sub" style="font-size:0.88rem; color:#f0e2e7; margin-top:4px;">Alvo: UNEB - Medicina (BA) • Ampla Concorrência • Trilha Híbrida 360° Medicina</p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('biblioteca')">Estudar Tratados PDF</button>
-                <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('ligas')">Treinar Ligas</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('ligas')">Treinar Ligas (+120)</button>
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('biblioteca')">Abrir 10 PDFs</button>
               </div>
             </div>
           </div>
@@ -981,21 +985,23 @@
           <div class="grid-2">
             <div class="surface-card">
               <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-                <div class="senninha-ring" style="width:54px; height:54px; margin:0;" data-senninha-avatar="true"></div>
+                <div class="senninha-frame" style="width:54px; height:54px;">
+                  <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" />
+                </div>
                 <div>
-                  <h3 style="font-size:1.45rem; color:var(--bg-burgundy); line-height:1.1;">Parecer do Preceptor — Dr. Senninha</h3>
+                  <h3 style="font-size:1.45rem; color:var(--bg-burgundy); line-height:1.1;">Parecer do Preceptor — Senninha</h3>
                   <span style="font-size:0.76rem; color:var(--ink-muted);">Análise contínua de desempenho e retenção</span>
                 </div>
               </div>
               <div id="painel-senninha-msg" class="note-box-gold" style="margin:0 0 12px;"></div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-burgundy btn-sm" onclick="switchSection('esquenta')">Abrir Esquenta 5 Bancas</button>
+                <button type="button" class="btn btn-burgundy btn-sm" onclick="switchSection('esquenta')">Abrir Esquenta UNEB &amp; Estaduais</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('erros')">Revisar Caderno de Erros</button>
               </div>
             </div>
 
             <div class="surface-card">
-              <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-bottom:10px;">Aproveitamento por Banca / Vestibular</h3>
+              <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-bottom:10px;">Aproveitamento por Banca / Coleção</h3>
               <div id="painel-banca-bars"></div>
             </div>
           </div>
@@ -1006,7 +1012,7 @@
           <div class="surface-card" style="margin-bottom:18px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
               <div>
-                <span class="badge badge-plum">Banco Multicêntrico Comentado + Modo V/F</span>
+                <span class="badge badge-plum">Banco Multicêntrico Comentado + Modo V ou F Rápido</span>
                 <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Ligas de Questões — Resolução Passo a Passo</h2>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1017,9 +1023,9 @@
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;" id="banca-filter-bar">
-              <button type="button" class="btn btn-burgundy btn-xs" data-banca="ALL" onclick="selectBancaFilter('ALL')">Todas as Bancas</button>
-              <button type="button" class="btn btn-outline btn-xs" data-banca="UNEB" onclick="selectBancaFilter('UNEB')">UNEB 2026</button>
-              <button type="button" class="btn btn-outline btn-xs" data-banca="UESB" onclick="selectBancaFilter('UESB')">UESB (Medicina)</button>
+              <button type="button" class="btn btn-burgundy btn-xs" data-banca="ALL" onclick="selectBancaFilter('ALL')">Todas as Ligas</button>
+              <button type="button" class="btn btn-outline btn-xs" data-banca="UNEB" onclick="selectBancaFilter('UNEB')">UNEB 2026 (1º &amp; 2º Dias)</button>
+              <button type="button" class="btn btn-outline btn-xs" data-banca="UESB" onclick="selectBancaFilter('UESB')">UESB (Medicina Peso 2)</button>
               <button type="button" class="btn btn-outline btn-xs" data-banca="UNIMONTES" onclick="selectBancaFilter('UNIMONTES')">UNIMONTES (PAES/Med)</button>
               <button type="button" class="btn btn-outline btn-xs" data-banca="UEMG" onclick="selectBancaFilter('UEMG')">UEMG (Passos)</button>
               <button type="button" class="btn btn-outline btn-xs" data-banca="FUVEST" onclick="selectBancaFilter('FUVEST')">FUVEST (1ª Fase)</button>
@@ -1045,11 +1051,11 @@
           <div id="league-questions-container"></div>
         </section>
 
-        <!-- ==================== 3. ESQUENTA MULTICÊNTRICO (5 BANCAS) ==================== -->
-        <section id="sec-esquenta" class="tab-pane">
+        <!-- ==================== 3. ESQUENTA UNEB & ESTADUAIS (MATCHING SCREENSHOT) ==================== -->
+        <section id="sec-esquenta" class="tab-pane active">
           <div class="hero-banner">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-              <span class="badge badge-gold">&#128293; OPERAÇÃO MEDICINA • ESQUENTA MULTICÊNTRICO</span>
+              <span class="badge badge-gold">&#128293; OPERAÇÃO MEDICINA UNEB</span>
               <div style="display:flex; flex-wrap:wrap; gap:6px;" id="esquenta-banca-switcher">
                 <button type="button" class="btn btn-gold btn-xs" data-esq-banca="UNEB" onclick="switchEsquentaBanca('UNEB')">UNEB (BA)</button>
                 <button type="button" class="btn btn-outline-light btn-xs" data-esq-banca="UESB" onclick="switchEsquentaBanca('UESB')">UESB (BA)</button>
@@ -1061,11 +1067,11 @@
 
             <div class="grid-2" style="gap:24px; align-items:center;">
               <div>
-                <h2 id="esq-hero-title" style="font-size:clamp(2rem, 3.4vw, 2.8rem); line-height:1.06; margin-bottom:10px;">
+                <h2 id="esq-hero-title" style="font-size:clamp(2.1rem, 3.6vw, 3rem); line-height:1.05; margin-bottom:10px;">
                   Esquenta UNEB: Reta Final &amp; Alta Incidência
                 </h2>
                 <p id="esq-hero-desc" style="font-size:0.9rem; color:#f0e2e7;">
-                  Mapeamento estatístico de assuntos mais cobrados, listas revisionais direcionadas, checklist de materiais e provas cronometradas com correção exclusivamente pós-prova.
+                  Treinamento completo para o vestibular da Universidade do Estado da Bahia: mapa de assuntos mais cobrados, listas revisionais direcionadas, checklist de materiais obrigatórios e provas antigas cronometradas com correção exclusivamente pós-prova.
                 </p>
               </div>
 
@@ -1082,9 +1088,9 @@
 
           <div id="esq-panel-recorrentes" class="esq-panel">
             <div class="surface-card">
-              <h3 id="esq-inc-heading" style="font-size:1.65rem; color:var(--bg-burgundy); margin-bottom:4px;">Raio-X de Incidência</h3>
+              <h3 id="esq-inc-heading" style="font-size:1.65rem; color:var(--bg-burgundy); margin-bottom:4px;">Raio-X de Incidência UNEB (Últimas 8 Edições)</h3>
               <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;">
-                Conteúdos de maior peso para candidatos a Medicina nesta banca, com acesso direto às questões comentadas e apostilas PDF aprofundadas.
+                Mapeamento estatístico dos conteúdos de maior peso para candidatos a Medicina, com acesso direto às questões comentadas e apostilas PDF aprofundadas.
               </p>
               <div id="esq-recorrentes-list"></div>
             </div>
@@ -1145,13 +1151,13 @@
           </div>
         </section>
 
-        <!-- ==================== 4. BIBLIOTECA & 8 TRATADOS PDF ENCICLOPÉDICOS ==================== -->
-        <section id="sec-biblioteca" class="tab-pane active">
+        <!-- ==================== 4. BIBLIOTECA & 10 APOSTILAS PDF APROFUNDADAS ==================== -->
+        <section id="sec-biblioteca" class="tab-pane">
           <div class="surface-card no-print" style="margin-bottom:18px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
               <div>
-                <span class="badge badge-gold">8 Tratados Teóricos Aprofundados • Padrão Universitário &amp; Vestibular</span>
-                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Biblioteca &amp; Apostilas PDF Enciclopédicas</h2>
+                <span class="badge badge-gold">10 Apostilas PDF Aprofundadas • Padrão Universitário &amp; Vestibular</span>
+                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Biblioteca &amp; Tratados Teóricos Completos</h2>
                 <p style="font-size:0.86rem; color:var(--ink-muted);">
                   Material completo com fundamentos bioquímicos/físicos detalhados, tabelas comparativas, formulários completos, correlações clínicas médicas, pegadinhas de banca e impressão limpa A4.
                 </p>
@@ -1213,7 +1219,7 @@
                 <span class="badge badge-crimson">Revisão Ativa &amp; Diagnóstico de Causa</span>
                 <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Caderno de Erros Automatizado</h2>
                 <p style="font-size:0.86rem; color:var(--ink-muted);">
-                  Classifique o motivo do erro (Conteúdo, Atenção, Tempo ou Pegadinha) e refaça a questão até dominar o conceito.
+                  Classifique o motivo do erro (Falta de Conteúdo, Atenção/Leitura, Pegadinha da Banca ou Gestão de Tempo) e domine cada questão.
                 </p>
               </div>
               <button type="button" class="btn btn-outline btn-sm" onclick="clearErrorNotebook()">Limpar Caderno</button>
@@ -1297,7 +1303,7 @@
           <div class="surface-card" style="max-width:600px; margin:0 auto; text-align:center;">
             <span class="badge badge-gold" style="margin-bottom:8px;">Concentração Profunda</span>
             <h2 style="font-size:2rem; color:var(--bg-burgundy);">Sala de Foco (Pomodoro)</h2>
-            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:18px;">Blocos cronometrados para resolução de ligas, estudo dos 8 Tratados PDF e escrita de redação.</p>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:18px;">Blocos cronometrados para resolução de ligas, estudo das 10 Apostilas PDF e escrita de redação.</p>
             <div id="pomo-display" style="font-size:3.2rem; font-weight:800; color:var(--bg-burgundy); font-variant-numeric:tabular-nums; margin-bottom:16px;">25:00</div>
             <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <button type="button" class="btn btn-burgundy btn-sm" onclick="togglePomodoro()">Iniciar / Pausar</button>
@@ -1380,12 +1386,31 @@
           </div>
         </section>
 
-        <!-- ==================== 12. CONQUISTAS & BACKUP JSON ==================== -->
+        <!-- ==================== 12. CONQUISTAS, SENNINHA ASSET & BACKUP JSON ==================== -->
         <section id="sec-backup" class="tab-pane">
           <div class="surface-card" style="margin-bottom:18px;">
             <span class="badge badge-gold">Medalhas Clínicas</span>
             <h2 style="font-size:1.95rem; color:var(--bg-burgundy); margin:6px 0 12px;">Suas Conquistas</h2>
             <div class="grid-3" id="medals-grid"></div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom:18px;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+              <div class="senninha-frame" style="width:68px; height:68px;">
+                <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha Oficial" />
+              </div>
+              <div>
+                <span class="badge badge-plum">Identidade Oficial Preservada</span>
+                <h3 style="font-size:1.45rem; color:var(--bg-burgundy);">Imagem Oficial do Senninha</h3>
+                <p style="font-size:0.84rem; color:var(--ink-muted);">
+                  O retrato oficial (<code>43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png</code>) é mantido de forma idêntica em todas as telas. Caso abra o HTML isolado em outra pasta, você pode vincular o arquivo oficial abaixo para salvá-lo no seu backup local:
+                </p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <input type="file" id="senninha-file-input" accept="image/*" class="form-input" style="max-width:340px;" onchange="handleSenninhaUpload(event)" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetSenninhaAsset()">Restaurar Caminho Oficial Padrão</button>
+            </div>
           </div>
 
           <div class="surface-card">
@@ -1406,7 +1431,7 @@
     </div>
   </section>
 
-  <!-- MODAL LEITOR EXPANDIDO PARA OS 8 TRATADOS PDF -->
+  <!-- MODAL LEITOR EXPANDIDO PARA AS 10 APOSTILAS PDF -->
   <div id="guide-modal" class="modal-backdrop" onclick="if(event.target===this) closeGuideModal()">
     <div class="modal-paper">
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid var(--border-soft);">
@@ -1427,14 +1452,15 @@
     "use strict";
 
     /* =====================================================================
-       1. ANTI-FREEZE STORAGE & ERROR BOUNDARY
+       1. ANTI-FREEZE STORAGE & GLOBAL ERROR BOUNDARY
     ===================================================================== */
     window.onerror = function (msg, url, line) {
       console.error("Erro capturado:", msg, "linha:", line);
       return true;
     };
 
-    const STORAGE_KEY = "rs_med_prep_v2026_pro";
+    const STORAGE_KEY = "rs_med_prep_v2026_official";
+    const OFFICIAL_SENNINHA_SRC = "43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png";
 
     const safeStorage = (function () {
       const mem = Object.create(null);
@@ -1477,93 +1503,49 @@
     }
 
     /* =====================================================================
-       2. DR. SENNINHA AUTHENTIC PORTRAIT (FAITHFUL TO ORIGINAL ARTWORK)
+       2. UNIFIED OFFICIAL SENNINHA ASSET SYNCHRONIZATION
     ===================================================================== */
-    const SENNINHA_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
-      '<defs>' +
-      '<radialGradient id="bgGrad" cx="50%" cy="42%" r="60%">' +
-      '<stop offset="0%" stop-color="#4e162b"/>' +
-      '<stop offset="65%" stop-color="#2b0b17"/>' +
-      '<stop offset="100%" stop-color="#19040c"/>' +
-      '</radialGradient>' +
-      '<linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-      '<stop offset="0%" stop-color="#f7f2f4"/>' +
-      '<stop offset="100%" stop-color="#dcd2d6"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="skinGrad" x1="30%" y1="15%" x2="75%" y2="85%">' +
-      '<stop offset="0%" stop-color="#f6cbb0"/>' +
-      '<stop offset="100%" stop-color="#df9e7c"/>' +
-      '</linearGradient>' +
-      '</defs>' +
-      '<rect width="240" height="240" fill="url(#bgGrad)"/>' +
-      /* Burgundy/Crimson ECG Heartbeat Monitor Line */
-      '<polyline points="4,132 36,132 48,104 60,156 72,88 86,148 96,132 146,132 158,96 170,154 182,112 192,132 236,132" fill="none" stroke="#9e2a47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>' +
-      '<polyline points="4,132 36,132 48,104 60,156 72,88 86,148 96,132 146,132 158,96 170,154 182,112 192,132 236,132" fill="none" stroke="#e05a7a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>' +
-      /* Dark Shirt Underneath Coat */
-      '<path d="M52 240 C58 175, 86 158, 120 158 C154 158, 182 175, 188 240 Z" fill="#181216"/>' +
-      /* White Medical Coat & Lapels */
-      '<path d="M40 240 C46 174, 74 156, 102 154 L120 212 L138 154 C166 156, 194 174, 200 240 Z" fill="url(#coatGrad)" stroke="#3b2630" stroke-width="2"/>' +
-      '<polygon points="94,154 78,194 98,204 114,240 120,212" fill="#ebe3e6" stroke="#8b7680" stroke-width="1.4"/>' +
-      '<polygon points="146,154 162,194 142,204 126,240 120,212" fill="#ebe3e6" stroke="#8b7680" stroke-width="1.4"/>' +
-      /* Stethoscope Tubing & Chestpiece */
-      '<path d="M84 162 C78 190, 86 212, 104 218" fill="none" stroke="#221d21" stroke-width="5.5" stroke-linecap="round"/>' +
-      '<path d="M156 162 C162 190, 152 212, 134 216" fill="none" stroke="#221d21" stroke-width="5.5" stroke-linecap="round"/>' +
-      '<circle cx="104" cy="218" r="11" fill="#c7ccd1" stroke="#383438" stroke-width="2.5"/>' +
-      '<circle cx="104" cy="218" r="5.5" fill="#70757a"/>' +
-      /* Neck */
-      '<rect x="106" y="132" width="28" height="28" rx="10" fill="#d99775"/>' +
-      /* Ears */
-      '<ellipse cx="77" cy="108" rx="7" ry="11" fill="#e6a684" stroke="#42211d" stroke-width="1.6"/>' +
-      '<ellipse cx="163" cy="108" rx="7" ry="11" fill="#e6a684" stroke="#42211d" stroke-width="1.6"/>' +
-      /* Head & Jawline */
-      '<path d="M80 86 C80 56, 160 56, 160 86 C160 120, 144 144, 120 146 C96 144, 80 120, 80 86 Z" fill="url(#skinGrad)" stroke="#3d1e1b" stroke-width="2"/>' +
-      /* Dense Curly Dark Hair */
-      '<g fill="#1b0e12" stroke="#12080b" stroke-width="1.2">' +
-      '<circle cx="80" cy="78" r="16"/><circle cx="92" cy="60" r="18"/><circle cx="110" cy="50" r="20"/>' +
-      '<circle cx="130" cy="50" r="20"/><circle cx="148" cy="60" r="18"/><circle cx="160" cy="78" r="16"/>' +
-      '<circle cx="75" cy="96" r="13"/><circle cx="165" cy="96" r="13"/><circle cx="102" cy="66" r="16"/>' +
-      '<circle cx="120" cy="62" r="17"/><circle cx="138" cy="66" r="16"/><circle cx="88" cy="74" r="14"/>' +
-      '<circle cx="152" cy="74" r="14"/>' +
-      '</g>' +
-      /* Expressive Eyebrows & Warm Confident Eyes */
-      '<path d="M92 92 Q102 87 111 91" fill="none" stroke="#241214" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M129 91 Q138 87 148 92" fill="none" stroke="#241214" stroke-width="3" stroke-linecap="round"/>' +
-      '<ellipse cx="102" cy="103" rx="6.5" ry="5.5" fill="#ffffff"/>' +
-      '<ellipse cx="138" cy="103" rx="6.5" ry="5.5" fill="#ffffff"/>' +
-      '<circle cx="103" cy="103" r="4.2" fill="#2b1615"/>' +
-      '<circle cx="139" cy="103" r="4.2" fill="#2b1615"/>' +
-      '<circle cx="104.5" cy="101.5" r="1.4" fill="#ffffff"/>' +
-      '<circle cx="140.5" cy="101.5" r="1.4" fill="#ffffff"/>' +
-      /* Subtle Nose & Calm Confident Smile */
-      '<path d="M118 106 Q116 115 121 117" fill="none" stroke="#b87658" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M108 126 Q120 133 132 125" fill="none" stroke="#6b2c2a" stroke-width="2.4" stroke-linecap="round"/>' +
-      /* Left Forearm & Hand Resting Thoughtfully on Chin */
-      '<path d="M142 142 C152 140, 162 146, 160 156 C158 164, 146 164, 136 158 C130 154, 132 144, 142 142 Z" fill="url(#skinGrad)" stroke="#3d1e1b" stroke-width="1.8"/>' +
-      '<path d="M138 145 Q148 147 154 146" fill="none" stroke="#b87658" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<path d="M137 151 Q147 153 153 152" fill="none" stroke="#b87658" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<path d="M148 162 L176 240 L144 240 L132 166 Z" fill="url(#coatGrad)" stroke="#3b2630" stroke-width="1.8"/>' +
-      /* Watch Cuff Detail */
-      '<rect x="135" y="159" width="18" height="6" rx="2" transform="rotate(-14 135 159)" fill="#5c4b51"/>' +
-      '</svg>'
-    );
-
-    function renderAllSenninhaAvatars() {
-      document.querySelectorAll("[data-senninha-avatar]").forEach(function (el) {
-        const img = document.createElement("img");
-        img.alt = "Dr. Senninha — Preceptor Acadêmico";
-        img.src = "senninha.png";
+    function syncSenninhaOfficialImages(customSrc) {
+      const targetSrc = customSrc || state.senninhaCustomSrc || OFFICIAL_SENNINHA_SRC;
+      const fallbacks = [OFFICIAL_SENNINHA_SRC, "senninha.png", "senninha.jpg"];
+      document.querySelectorAll("img[data-senninha-avatar]").forEach(function (img) {
+        let attempt = 0;
+        img.src = targetSrc;
         img.onerror = function () {
-          this.onerror = null;
-          this.src = SENNINHA_DATA_URI;
+          attempt++;
+          if (attempt < fallbacks.length) {
+            this.src = fallbacks[attempt];
+          } else {
+            this.onerror = null;
+          }
         };
-        el.innerHTML = "";
-        el.appendChild(img);
       });
     }
 
+    window.handleSenninhaUpload = function (ev) {
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (e && e.target && e.target.result) {
+          state.senninhaCustomSrc = e.target.result;
+          persistState();
+          syncSenninhaOfficialImages(state.senninhaCustomSrc);
+          showToast("Imagem oficial do Senninha aplicada em toda a plataforma!");
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.resetSenninhaAsset = function () {
+      state.senninhaCustomSrc = "";
+      persistState();
+      syncSenninhaOfficialImages(OFFICIAL_SENNINHA_SRC);
+      showToast("Caminho oficial 43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png restaurado.");
+    };
+
     /* =====================================================================
-       3. QUESTION BANK (UNEB, UESB, UNIMONTES, UEMG, FUVEST, QUÍMICA 360, DIGENAL)
+       3. EXPANDED QUESTION BANK (UNEB, UESB, UNIMONTES, UEMG, FUVEST, 360, DIGENAL)
     ===================================================================== */
     const QUESTIONS = [
       /* --- UNEB 2026 --- */
@@ -1641,6 +1623,21 @@
         vfStmt: "A Baía de Todos-os-Santos oferecia abrigo portuário seguro e posição central na costa atlântica para o Governo-Geral.",
         vfAns: true,
         explain: "Salvador reunia defesa natural, porto amplo e centralidade administrativa."
+      },
+      {
+        id: "uneb_08", banca: "UNEB", code: "UNEB 2026 • 1º Dia Q12", disc: "Literatura", topic: "Niketche (Paulina Chiziane)",
+        prompt: "No romance 'Niketche: Uma História de Poligamia', de Paulina Chiziane, a protagonista Rami promove uma transformação decisiva na relação entre as cinco esposas de Tony ao:",
+        alts: [
+          "Transformar a rivalidade feminina em sororidade, independência financeira e organização solidária.",
+          "Aceitar passivamente o abandono sem questionar as estruturas patriarcais.",
+          "Mudar-se para Portugal rompendo com suas raízes moçambicanas.",
+          "Impor o isolamento individual de cada esposa.",
+          "Defende a submissão econômica absoluta ao marido."
+        ],
+        correct: 0,
+        vfStmt: "Rami articula as esposas de Tony promovendo autonomia econômica e consciência crítica sobre a poligamia deturpada.",
+        vfAns: true,
+        explain: "A obra denuncia o uso oportunista da poligamia masculina e exalta a união e emancipação das mulheres moçambicanas."
       },
 
       /* --- UESB (MEDICINA - PESO 2 NATUREZA) --- */
@@ -1849,7 +1846,7 @@
 
       /* --- FUVEST (1ª FASE - ALTA COMPLEXIDADE) --- */
       {
-        id: "fuv_01", banca: "FUVEST", code: "FUVEST • 1ª Fase Bio Q01", disc: "Biologia", topic: "Genética Molecular & CRISPR/PCR",
+        id: "fuv_01", banca: "FUVEST", code: "FUVEST • 1ª Fase Bio Q01", disc: "Biologia", topic: "Genética Molecular & PCR",
         prompt: "(FUVEST 1ª Fase) Na técnica de PCR (Reação em Cadeia da Polimerase) utilizada em diagnóstico molecular, emprega-se a enzima Taq DNA polimerase (extraída da bactéria termófila Thermus aquaticus) em vez da DNA polimerase humana porque a Taq polimerase:",
         alts: [
           "Resiste à etapa de desnaturação térmica do DNA (~94 °C) sem perder sua estrutura terciária funcional durante os ciclos de aquecimento.",
@@ -1864,7 +1861,7 @@
         explain: "A DNA polimerase humana desnaturaria a 94 °C; a Taq polimerase permanece ativa após múltiplos ciclos térmicos."
       },
       {
-        id: "fuv_02", banca: "FUVEST", code: "FUVEST • 1ª Fase Bio Q02", disc: "Biologia", topic: "Ecologia & Fluxo de Energia",
+        id: "fuv_02", banca: "FUVEST", code: "FUVEST • 1ª Fase Bio Q02", disc: "Biologia", topic: "Ecologia & Magnificação Trófica",
         prompt: "(FUVEST 1ª Fase) Em um ecossistema aquático contaminado por mercúrio orgânico (metilmercúrio), observam-se dois fenômenos distintos ao longo da cadeia alimentar (fitoplâncton → zooplâncton → peixes planctófagos → aves piscívoras). A transferência de energia e a concentração de mercúrio por unidade de massa tecidual, respectivamente:",
         alts: [
           "Diminuem a cada nível trófico (eficiência ecológica ~10%) e aumentam progressivamente nos níveis superiores (magnificação trófica / biomagnificação).",
@@ -1897,8 +1894,8 @@
         explain: "E_pg = E_pel ⇒ m·g·H = (k·x²)/2 ⇒ 100 = 500·x² ⇒ x = √0,20 ≈ 0,447 m ≈ 0,45 m."
       },
       {
-        id: "fuv_05", banca: "FUVEST", code: "FUVEST • 1ª Fase Lit Q05", disc: "Literatura", topic: "Obras Obrigatórias FUVEST (Autoria Feminina)",
-        prompt: "(FUVEST 1ª Fase) Nas listas de obras obrigatórias da FUVEST (marcadas pela presença histórica de autoras de língua portuguesa como Rachel de Queiroz, Lygia Fagundes Telles, Conceição Evaristo, Sophia de Mello Breyner Andresen e Paulina Chiziane), destaca-se como traço comum:",
+        id: "fuv_05", banca: "FUVEST", code: "FUVEST • 1ª Fase Lit Q05", disc: "Literatura", topic: "Obras Obrigatórias FUVEST",
+        prompt: "(FUVEST 1ª Fase) Nas listas de obras obrigatórias da FUVEST (marcadas pela presença de autoras de língua portuguesa como Rachel de Queiroz, Lygia Fagundes Telles, Conceição Evaristo, Sophia de Mello Breyner Andresen e Paulina Chiziane), destaca-se como traço comum:",
         alts: [
           "A articulação entre subjetividade, memória histórica e crítica às estruturas sociais patriarcais, coloniais ou excludentes.",
           "A defesa do escapismo árcade desvinculado de questões sociais e históricas.",
@@ -1979,19 +1976,19 @@
     ];
 
     /* =====================================================================
-       4. 8 TRATADOS PDF ENCICLOPÉDICOS (TEXTBOOK-GRADE + PRINT A4)
+       4. 10 APOSTILAS PDF APROFUNDADAS (TEXTBOOK-GRADE + PRINT A4)
     ===================================================================== */
     const GUIDES = [
       {
         id: "pdf01",
-        title: "Tratado 01 • Biologia Celular, Bioenergética & Endossimbiose",
+        title: "Apostila 01 • Evolução Celular, Bioenergética & Endossimbiose",
         html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 01 • Citologia, Bioenergética &amp; Evolução Celular (UNEB • UESB • FUVEST)</span>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 01 • Citologia, Bioenergética &amp; Evolução Celular (UNEB • UESB • FUVEST)</span>
           <h2>Biologia Celular, Bioenergética &amp; Teoria Endossimbiótica</h2>
-          <p style="color:var(--ink-muted); font-style:italic;">Manual de referência para candidatos à Medicina: organização supramolecular de membranas, mecanismos de transporte transmembrana, respiração aeróbia mitocondrial, leis morfométricas de Spencer e Driesch, e endossimbiose sequencial de Lynn Margulis.</p>
+          <p style="color:var(--ink-muted); font-style:italic;">Tratado completo para candidatos à Medicina: arquitetura supramolecular da membrana plasmática, transporte ativo e passivo, fosforilação oxidativa mitocondrial, leis morfométricas de Spencer e Driesch, e endossimbiose sequencial de Lynn Margulis.</p>
 
           <div class="guide-toc">
-            <strong>Sumário do Capítulo:</strong> 1. Arquitetura da Membrana Plasmática (Modelo do Mosaico Fluido) • 2. Transporte Passivo vs. Transporte Ativo (Bomba Na⁺/K⁺ ATPase) • 3. Bioenergética Mitocondrial &amp; Fosforilação Oxidativa • 4. Leis de Spencer, Driesch &amp; Ciclo de Bizzozero • 5. Teoria Endossimbiótica Sequencial &amp; Patologias Mitocondriais.
+            <strong>Sumário do Tratado:</strong> 1. Arquitetura da Membrana Plasmática (Modelo do Mosaico Fluido) • 2. Transporte Passivo vs. Transporte Ativo (Bomba Na⁺/K⁺ ATPase) • 3. Bioenergética Mitocondrial &amp; Fosforilação Oxidativa • 4. Leis de Spencer, Driesch &amp; Ciclo de Bizzozero • 5. Teoria Endossimbiótica Sequencial &amp; Patologias Mitocondriais.
           </div>
 
           <h3>1. Arquitetura da Membrana Plasmática &amp; Mosaico Fluido</h3>
@@ -2016,7 +2013,6 @@
           </table>
 
           <h3>3. Bioenergética Celular: Glicólise, Ciclo de Krebs &amp; Fosforilação Oxidativa</h3>
-          <p>A oxidação completa de 1 mol de glicose (C₆H₁₂O₆ + 6 O₂ &rarr; 6 CO₂ + 6 H₂O) ocorre em três etapas compartimentalizadas com precisão:</p>
           <div class="formula-sheet">1. GLICÓLISE (Citosol — Anaeróbia):
    Glicose (6C) &rarr; 2 Piruvatos (3C) + 2 ATP (saldo líquido: produz 4, consome 2) + 2 NADH.
 2. OXIDAÇÃO DO PIRUVATO &amp; CICLO DE KREBS / ÁCIDO CÍTRICO (Matriz Mitocondrial):
@@ -2057,9 +2053,9 @@
       },
       {
         id: "pdf02",
-        title: "Tratado 02 • Biotecnologia, Genética Molecular & CRISPR-Cas9",
+        title: "Apostila 02 • Células-Tronco, Clonagem, PCR & CRISPR-Cas9",
         html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 02 • Engenharia Genética &amp; Terapias Avançadas (FUVEST • UNEB • UEMG)</span>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 02 • Biotecnologia Médica &amp; Genética Molecular (FUVEST • UNEB • UEMG)</span>
           <h2>Biotecnologia Médica: Células-Tronco, PCR, DNA Recombinante &amp; CRISPR-Cas9</h2>
           <p style="color:var(--ink-muted); font-style:italic;">Estudo aprofundado das ferramentas de biologia molecular cobradas nas provas de Medicina: potencialidade de diferenciação celular, reprogramação iPS, termociclagem por PCR, enzimas de restrição e edição genômica precisa.</p>
 
@@ -2102,9 +2098,9 @@
       },
       {
         id: "pdf03",
-        title: "Tratado 03 • Fisiologia Humana Integrada (Cardio, Renal & Endócrino)",
+        title: "Apostila 03 • Fisiologia Humana Integrada (Cardio, Renal & Endócrino)",
         html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 03 • Fisiologia Médica Integrada (UNIMONTES • UESB • UEMG • FUVEST)</span>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 03 • Fisiologia Médica Integrada (UNIMONTES • UESB • UEMG • FUVEST)</span>
           <h2>Fisiologia Humana Integrada: Sistemas Cardiovascular, Renal &amp; Neuroendócrino</h2>
           <p style="color:var(--ink-muted); font-style:italic;">Tratado clínico-fisiológico completo sobre hemodinâmica, automatismo cardíaco, ciclo cardíaco e bulhas, filtração glomerular, regulação hormonal da volemia/pressão arterial e eixos endócrinos.</p>
 
@@ -2142,11 +2138,11 @@
       },
       {
         id: "pdf04",
-        title: "Tratado 04 • Química Geral, Físico-Química & Eletroquímica 360",
+        title: "Apostila 04 • Química 360° (Geral, Físico-Química & Eletroquímica)",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 04 • Química 360° (UNEB • UESB • UNIMONTES • UEMG • FUVEST)</span>
+          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 04 • Química 360° (UNEB • UESB • UNIMONTES • UEMG • FUVEST)</span>
           <h2>Química Geral, Físico-Química &amp; Eletroquímica 360°</h2>
-          <p style="color:var(--ink-muted); font-style:italic;">Compêndio completo de cálculos químicos e físico-químicos de alta incidência: curvas de aquecimento, geometria VSEPR/polaridade, estequiometria com pureza e rendimento, concentração de soluções, termoquímica, cinética, equilíbrio químico/tampão e pilhas/eletrólise.</p>
+          <p style="color:var(--ink-muted); font-style:italic;">Compêndio completo de cálculos químicos e físico-químicos de alta incidência: curvas de aquecimento, geometria VSEPR/polaridade, estequiometria com pureza e rendimento, concentração de soluções, termoquímica, equilíbrio químico/tampão e pilhas/eletrólise.</p>
 
           <h3>1. Misturas Eutéticas, Azeotrópicas &amp; Geometria Molecular (VSEPR)</h3>
           <ul>
@@ -2200,9 +2196,9 @@
       },
       {
         id: "pdf05",
-        title: "Tratado 05 • Química Orgânica, Mecanismos & Isomeria",
+        title: "Apostila 05 • Química Orgânica, Fármacos & Estereoisomeria",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 05 • Química Orgânica Avançada (UNIMONTES • UNEB • UESB • FUVEST)</span>
+          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 05 • Química Orgânica Avançada (UNIMONTES • UNEB • UESB • FUVEST)</span>
           <h2>Química Orgânica: Funções em Fármacos, Estereoisomeria &amp; Reações Orgânicas</h2>
           <p style="color:var(--ink-muted); font-style:italic;">Abordagem sistemática da química do carbono aplicada à Medicina: reconhecimento funcional em princípios ativos, caráter ácido-base orgânico, isomeria espacial (geométrica e óptica) e principais reações de substituição, adição e eliminação.</p>
 
@@ -2242,9 +2238,9 @@
       },
       {
         id: "pdf06",
-        title: "Tratado 06 • Física Clássica, Termodinâmica & Eletromagnetismo",
+        title: "Apostila 06 • Física Clássica, Termodinâmica & Eletromagnetismo",
         html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Tratado 06 • Física Completa (FUVEST • UNEB • UESB • UEMG)</span>
+          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 06 • Física Completa (FUVEST • UNEB • UESB • UEMG)</span>
           <h2>Física Clássica: Mecânica, Termodinâmica, Óptica, Ondulatória &amp; Eletrodinâmica</h2>
           <p style="color:var(--ink-muted); font-style:italic;">Síntese analítica de todas as equações vetoriais e escalares essenciais para a prova de Ciências da Natureza, com foco em conservação de energia, máquinas térmicas, acústica fisiológica, óptica da visão e circuitos residenciais/biomédicos.</p>
 
@@ -2279,9 +2275,46 @@
       },
       {
         id: "pdf07",
-        title: "Tratado 07 • Literatura Obrigatória & Regional (UNEB • UESB • FUVEST)",
+        title: "Apostila 07 • Matemática & Estatística para Vestibulares Médicos",
         html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Tratado 07 • Dossiê Literário Multicêntrico (UNEB • UESB • UNIMONTES • FUVEST)</span>
+          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 07 • Matemática Estratégica (UNEB • UNIMONTES • UEMG • FUVEST)</span>
+          <h2>Matemática &amp; Estatística: Funções, Geometria, Combinatória &amp; Logaritmos</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Formulário comentado e técnicas de resolução rápida para otimização quadrática, geometria plana e espacial, logaritmos em farmacocinética, análise combinatória e probabilidade condicional.</p>
+
+          <h3>1. Funções, Otimização Quadrática &amp; Logaritmos</h3>
+          <div class="formula-sheet">• Função Quadrática f(x) = a·x² + b·x + c (a &ne; 0):
+  - Vértice (Ponto de Máximo se a &lt; 0, ou Mínimo se a &gt; 0):
+    x_v = -b / (2a)   |   y_v = -Δ / (4a) = f(x_v)
+• Logaritmos (b &gt; 0, b &ne; 1, a &gt; 0):
+  - Definição: log_b(a) = x  &hArr;  bˣ = a
+  - Propriedades Operatórias: log(A·B) = log A + log B  |  log(A/B) = log A - log B  |  log(Aⁿ) = n · log A
+  - Mudança de Base: log_b(a) = log_c(a) / log_c(b)</div>
+
+          <h3>2. Geometria Plana &amp; Espacial</h3>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Figura / Sólido</th><th>Fórmulas de Área / Volume</th><th>Aplicação em Prova</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Triângulo Qualquer / Equilátero</strong></td><td><code>A = (b&middot;h)/2</code> | <code>A_eq = L²&radic;3 / 4</code> | <code>h_eq = L&radic;3 / 2</code></td><td>Divisão de terrenos, hexágonos regulares (6 triângulos equiláteros).</td></tr>
+              <tr><td><strong>Trapézio &amp; Círculo</strong></td><td><code>A_trap = (B + b)&middot;h / 2</code> | <code>A_circ = &pi;R²</code> | <code>C = 2&pi;R</code></td><td>Cálculo de revestimento com perda percentual e lotes fechados (UNEB).</td></tr>
+              <tr><td><strong>Prisma &amp; Cilindro</strong></td><td><code>V = A_base &middot; h</code> | <code>A_lat(cil) = 2&pi;R&middot;h</code></td><td>Capacidade de reservatórios hospitalares e frascos cilíndricos.</td></tr>
+              <tr><td><strong>Pirâmide, Cone &amp; Esfera</strong></td><td><code>V_pir/cone = (A_base &middot; h)/3</code> | <code>V_esf = (4/3)&pi;R³</code> | <code>A_esf = 4&pi;R²</code></td><td>Relação área/volume celular e geometria molecular.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>3. Análise Combinatória &amp; Probabilidade</h3>
+          <ul>
+            <li><strong>Arranjo vs. Combinação:</strong> Se a ordem dos elementos escolhidos importa (pódio, senhas, cargos distintos), use <strong>Arranjo</strong> <code>A(n,p) = n! / (n-p)!</code>. Se a ordem <strong>NÃO</strong> importa (comissões médicas, equipes de plantão), use <strong>Combinação</strong> <code>C(n,p) = n! / [p! &middot; (n-p)!]</code>.</li>
+            <li><strong>Probabilidade Condicional:</strong> <code>P(A|B) = P(A &cap; B) / P(B)</code> — muito cobrada em testes diagnósticos (sensibilidade, especificidade e valor preditivo positivo).</li>
+          </ul>
+        `
+      },
+      {
+        id: "pdf08",
+        title: "Apostila 08 • Literatura Obrigatória (UNEB, UESB & Lista FUVEST)",
+        html: `
+          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 08 • Dossiê Literário Multicêntrico (UNEB • UESB • UNIMONTES • FUVEST)</span>
           <h2>Análise Crítica das Obras Literárias Obrigatórias: Bahia, Minas &amp; FUVEST</h2>
           <p style="color:var(--ink-muted); font-style:italic;">Estudo aprofundado de enredo, foco narrativo, construção de personagens, contexto histórico e eixos temáticos cobrados nas provas de Linguagens e Literatura.</p>
 
@@ -2309,12 +2342,12 @@
         `
       },
       {
-        id: "pdf08",
-        title: "Tratado 08 • História/Geografia Regional (BA & MG) & Manual de Redação",
+        id: "pdf09",
+        title: "Apostila 09 • História & Geografia Regional (Bahia & Minas Gerais)",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 08 • Ciências Humanas Regionais &amp; Engenharia da Redação Nota Máxima</span>
-          <h2>História &amp; Geografia Regional (Bahia e Minas Gerais) + Manual de Redação</h2>
-          <p style="color:var(--ink-muted); font-style:italic;">Dossiê integrado dos marcos históricos e geográficos da Bahia (UNEB/UESB) e de Minas Gerais (UNIMONTES/UEMG), acompanhado da estrutura dissertativa comparada para UNEB, UESB, FUVEST e ENEM.</p>
+          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 09 • Ciências Humanas Regionais (UNEB • UESB • UNIMONTES • UEMG)</span>
+          <h2>História &amp; Geografia Regional: Bahia &amp; Minas Gerais</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Dossiê integrado dos marcos históricos, econômicos e morfoclimáticos da Bahia (UNEB/UESB) e de Minas Gerais (UNIMONTES/UEMG).</p>
 
           <h3>1. Eixos Decisivos de História &amp; Geografia da Bahia (UNEB &amp; UESB)</h3>
           <ul>
@@ -2330,8 +2363,17 @@
             <li><strong>Geografia do Norte de Minas (UNIMONTES):</strong> Montes Claros e o vale do médio São Francisco situam-se na <strong>faixa de transição morfoclimática entre o Cerrado e a Caatinga</strong> (semiárido mineiro / polígono das secas), destacando-se a fruticultura irrigada do <strong>Projeto Jaíba</strong> e os impactos socioambientais do barramento e transposição hidrográfica.</li>
             <li><strong>Sudoeste Mineiro (UEMG Passos):</strong> Integrado à bacia hidrográfica do <strong>Rio Grande</strong> (reservatório de Furnas), com forte agroindústria cafeeira, laticínios e turismo ecológico na Serra da Canastra.</li>
           </ul>
+        `
+      },
+      {
+        id: "pdf10",
+        title: "Apostila 10 • Manual de Redação Nota Máxima (UNEB, UESB, FUVEST & ENEM)",
+        html: `
+          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 10 • Engenharia da Dissertação Nota Máxima (Todas as Bancas)</span>
+          <h2>Manual de Redação Nota Máxima: UNEB, UESB, UNIMONTES, UEMG, FUVEST &amp; ENEM</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Arquitetura parágrafo a parágrafo, repertórios socioculturais interdisciplinares (saúde, filosofia, direito e literatura) e tabela comparativa de critérios entre as principais bancas de Medicina.</p>
 
-          <h3>3. Arquitetura Comparativa da Redação Nota Máxima</h3>
+          <h3>1. Arquitetura Comparativa por Banca</h3>
           <table class="guide-table">
             <thead>
               <tr><th>Banca</th><th>Extensão</th><th>Critérios Específicos de Avaliação</th></tr>
@@ -2343,6 +2385,16 @@
               <tr><td><strong>ENEM</strong></td><td><strong>8 a 30 linhas</strong> (meta: 28–30)</td><td>5 Competências (200 pts cada = 1000). A Competência 5 exige <strong>Proposta de Intervenção completa</strong>: Agente + Ação + Meio/Modo + Efeito/Finalidade + Detalhamento de um dos elementos.</td></tr>
             </tbody>
           </table>
+
+          <h3>2. Estrutura-Modelo de Alta Densidade (24 a 28 Linhas)</h3>
+          <div class="formula-sheet">• INTRODUÇÃO (5 a 6 linhas):
+  [Contextualização / Repertório legitimado] + [Ponte crítica conectando ao recorte temático] + [Tese explícita com 2 eixos causais: D1 e D2].
+• DESENVOLVIMENTO 1 (7 a 8 linhas):
+  [Tópico frasal retomando Eixo 1] + [Fundamentação teórica/histórica/jurídica] + [Análise crítica de causa e consequência] + [Fechamento do parágrafo].
+• DESENVOLVIMENTO 2 (7 a 8 linhas):
+  [Conectivo interparágrafo: Ademais / Paralelamente] + [Tópico frasal retomando Eixo 2] + [Repertório sociocultural produtivo] + [Aprofundamento argumentativo].
+• CONCLUSÃO (5 a 6 linhas):
+  [Conectivo conclusivo: Portanto / Diante do exposto] + [Retomada da tese] + [Síntese resolutiva / Proposta detalhada (Agente + Ação + Meio + Finalidade + Detalhamento)].</div>
         `
       }
     ];
@@ -2353,30 +2405,30 @@
     const ESQUENTA_DATA = {
       UNEB: {
         title: "Esquenta UNEB: Reta Final & Alta Incidência",
-        desc: "Mapeamento completo para a Universidade do Estado da Bahia (CPS/IDCAP): Biologia, Química 360, Obras Literárias Baianas, História da Bahia e Redação (20–30 linhas).",
+        desc: "Treinamento completo para o vestibular da Universidade do Estado da Bahia: mapa de assuntos mais cobrados, listas revisionais direcionadas, checklist de materiais obrigatórios e provas antigas cronometradas com correção exclusivamente pós-prova.",
         struct: `
-          <div style="font-weight:800; color:var(--accent-gold); margin-bottom:8px;">Estrutura Oficial UNEB (Medicina):</div>
-          <div style="margin-bottom:5px;">&#8226; <strong>1º Dia (4h30):</strong> Português/Lit. (15) + Língua Estrangeira (10) + Humanas (20) + Redação (20–30 linhas)</div>
-          <div style="margin-bottom:5px;">&#8226; <strong>2º Dia (4h00):</strong> Matemática (15) + Natureza (25: Bio, Quím, Fís)</div>
-          <div>&#8226; <strong>Meta Medicina Salvador:</strong> 76%–82% acertos + Redação &ge; 8,5</div>
+          <div style="font-weight:800; color:var(--accent-gold); margin-bottom:8px;">Estrutura Oficial UNEB:</div>
+          <div style="margin-bottom:5px;">&#8226; <strong>1º Dia (4h30):</strong> Português/Lit. (25) + Inglês/Esp. (15) + Ciências Humanas (20) + Redação</div>
+          <div style="margin-bottom:5px;">&#8226; <strong>2º Dia (4h00):</strong> Matemática (15) + Ciências da Natureza (25: Bio, Quím, Fís)</div>
+          <div>&#8226; <strong>Peso Medicina:</strong> Natureza &amp; Redação decisivos!</div>
         `,
         incidence: [
           { area: "Biologia (Evolução, Citologia, Fisiologia, Ecologia & Genética)", pct: 95, tip: "Endossimbiose, leis de Spencer/Driesch, fisiologia digestória/renal e genética mendeliana.", bancaFilter: "UNEB", guide: "pdf01" },
           { area: "Química (Funções Orgânicas, Estequiometria, Nox, Termo & pH)", pct: 93, tip: "Identificação de funções no AAS/fármacos, cálculo de Nox, polímeros e soluções.", bancaFilter: "QUIMICA360", guide: "pdf04" },
-          { area: "Literatura Baiana & Redação (20 a 30 linhas)", pct: 91, tip: "Capitães da Areia, Torto Arado, Niketche, Olhos d'Água e dissertação argumentativa.", bancaFilter: "UNEB", guide: "pdf07" },
-          { area: "História da Bahia, Brasil & Geopolítica", pct: 88, tip: "Salvador (1549), Conjuração Baiana, 2 de Julho, Canudos e Era Vargas.", bancaFilter: "UNEB", guide: "pdf08" },
+          { area: "Literatura Baiana & Redação (20 a 30 linhas)", pct: 91, tip: "Capitães da Areia, Torto Arado, Niketche, Olhos d'Água e dissertação argumentativa.", bancaFilter: "UNEB", guide: "pdf08" },
+          { area: "História da Bahia, Brasil & Geopolítica", pct: 88, tip: "Salvador (1549), Conjuração Baiana, 2 de Julho, Canudos e Era Vargas.", bancaFilter: "UNEB", guide: "pdf09" },
           { area: "Matemática & Física Aplicada (2º Dia)", pct: 85, tip: "Geometria plana/espacial, otimização quadrática, tubos sonoros, calorimetria e circuitos.", bancaFilter: "UNEB", guide: "pdf06" }
         ],
         lists: [
-          { id: "uneb_l1", title: "Lista UNEB 01: Natureza 2º Dia (Bio & Quím)", items: ["Citologia & Endossimbiose (Tratado 01)", "Fisiologia humana e genética mendeliana", "Funções orgânicas (AAS), ΔNox, polímeros e pH", "Macetes Química 360 (Eutética/Azeotrópica, CRAO)"], banca: "UNEB", guide: "pdf04" },
+          { id: "uneb_l1", title: "Lista UNEB 01: Natureza 2º Dia (Bio & Quím)", items: ["Citologia & Endossimbiose (Apostila 01)", "Fisiologia humana e genética mendeliana", "Funções orgânicas (AAS), ΔNox, polímeros e pH", "Macetes Química 360 (Eutética/Azeotrópica, CRAO)"], banca: "UNEB", guide: "pdf04" },
           { id: "uneb_l2", title: "Lista UNEB 02: Exatas 2º Dia (Mat & Fís)", items: ["Trapézio + perda percentual, MMC e regra de três", "Otimização quadrática e análise combinatória", "Tubo sonoro fechado (canal auditivo) e calorimetria", "Lâmpadas em série e óptica da visão"], banca: "UNEB", guide: "pdf06" },
-          { id: "uneb_l3", title: "Lista UNEB 03: Obras Literárias & Gramática", items: ["Capitães da Areia (lirismo e denúncia social)", "Torto Arado (Tobias e Belonísia) & Niketche (Rami)", "Olhos d'Água ('Di Lixão' e 'Maria')", "Pronome relativo vs. conjunção integrante"], banca: "UNEB", guide: "pdf07" },
-          { id: "uneb_l4", title: "Lista UNEB 04: História da Bahia & Atualidades", items: ["Fundação de Salvador (1549) e Baía de Todos-os-Santos", "Conjuração Baiana (1798) e Independência (2 de Julho)", "Canudos e Era Vargas", "Geopolítica do Atlântico Sul"], banca: "UNEB", guide: "pdf08" }
+          { id: "uneb_l3", title: "Lista UNEB 03: Obras Literárias & Gramática", items: ["Capitães da Areia (lirismo e denúncia social)", "Torto Arado (Tobias e Belonísia) & Niketche (Rami)", "Olhos d'Água ('Di Lixão' e 'Maria')", "Pronome relativo vs. conjunção integrante"], banca: "UNEB", guide: "pdf08" },
+          { id: "uneb_l4", title: "Lista UNEB 04: História da Bahia & Atualidades", items: ["Fundação de Salvador (1549) e Baía de Todos-os-Santos", "Conjuração Baiana (1798) e Independência (2 de Julho)", "Canudos e Era Vargas", "Geopolítica do Atlântico Sul"], banca: "UNEB", guide: "pdf09" }
         ],
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico UNEB (D-30 ao Dia D)</h3>
           <div class="note-box-gold" style="margin-top:0;">
-            <strong>D-30 a D-15:</strong> Resolver integralmente as Ligas UNEB 2026 (1º e 2º Dias) e Química 360; estudar os Tratados 01, 04, 07 e 08.
+            <strong>D-30 a D-15:</strong> Resolver integralmente as Ligas UNEB 2026 (1º e 2º Dias) e Química 360; estudar as Apostilas 01, 04, 08 e 09.
           </div>
           <div class="note-box-gold" style="background:linear-gradient(135deg, #220812, var(--bg-plum));">
             <strong>D-7 a Véspera:</strong> Treinar 2 redações na faixa exata de 20 a 30 linhas; revisar macetes de Física e Química; separar documento original + caneta transparente.
@@ -2395,8 +2447,8 @@
         incidence: [
           { area: "Biologia Peso 2 (Fisiologia Humana, Imunologia, Citologia & Ecologia)", pct: 96, tip: "Regulação renal (ADH/Aldosterona), imunização (soro vs. vacina), bioenergética e biomas baianos.", bancaFilter: "UESB", guide: "pdf03" },
           { area: "Química Peso 2 (Estequiometria, Termoquímica, Soluções & Orgânica)", pct: 95, tip: "Cálculos com pureza e rendimento, Lei de Hess, calor de combustão e funções orgânicas.", bancaFilter: "UESB", guide: "pdf04" },
-          { area: "Redação Peso 2 & Literatura Regional Baiana", pct: 90, tip: "Dissertação argumentativa densa e leitura de autores baianos e modernistas.", bancaFilter: "UESB", guide: "pdf07" },
-          { area: "História & Geografia do Sudoeste Baiano / Planalto da Conquista", pct: 84, tip: "Ocupação sertanista, pecuária, cafeicultura de altitude e semiárido baiano.", bancaFilter: "UESB", guide: "pdf08" }
+          { area: "Redação Peso 2 & Literatura Regional Baiana", pct: 90, tip: "Dissertação argumentativa densa e leitura de autores baianos e modernistas.", bancaFilter: "UESB", guide: "pdf08" },
+          { area: "História & Geografia do Sudoeste Baiano / Planalto da Conquista", pct: 84, tip: "Ocupação sertanista, pecuária, cafeicultura de altitude e semiárido baiano.", bancaFilter: "UESB", guide: "pdf09" }
         ],
         lists: [
           { id: "uesb_l1", title: "Lista UESB 01: Fisiologia & Imunologia (Peso 2)", items: ["ADH, aquaporinas e concentração urinária no néfron", "Soro antiofídico (imunidade passiva) vs. vacinas (ativa)", "Ciclo cardíaco, bulhas e hematose pulmonar", "Ecologia de populações e ciclos biogeoquímicos"], banca: "UESB", guide: "pdf03" },
@@ -2424,8 +2476,8 @@
         incidence: [
           { area: "Biologia Descritiva (Fisiologia Cardiovascular, Histologia & Parasitologia)", pct: 95, tip: "Bulhas cardíacas, tecidos conjuntivos/cartilaginosos, parasitoses endêmicas e fisiologia.", bancaFilter: "UNIMONTES", guide: "pdf03" },
           { area: "Química Clássica (Isomeria Óptica, Soluções, Equilíbrio & Inorgânica)", pct: 92, tip: "Carbono quiral (ácido lático), diluição clínica C₁V₁=C₂V₂, funções inorgânicas e estequiometria.", bancaFilter: "UNIMONTES", guide: "pdf05" },
-          { area: "Matemática & Física Objetiva", pct: 86, tip: "Logaritmos e decaimento exponencial, geometria analítica/plana, cinemática e eletrodinâmica.", bancaFilter: "UNIMONTES", guide: "pdf06" },
-          { area: "Geografia & História de Minas Gerais (Norte de Minas / São Francisco)", pct: 83, tip: "Transição Cerrado–Caatinga, bacia do São Francisco, Projeto Jaíba e ciclo do ouro.", bancaFilter: "UNIMONTES", guide: "pdf08" }
+          { area: "Matemática & Física Objetiva", pct: 86, tip: "Logaritmos e decaimento exponencial, geometria analítica/plana, cinemática e eletrodinâmica.", bancaFilter: "UNIMONTES", guide: "pdf07" },
+          { area: "Geografia & História de Minas Gerais (Norte de Minas / São Francisco)", pct: 83, tip: "Transição Cerrado–Caatinga, bacia do São Francisco, Projeto Jaíba e ciclo do ouro.", bancaFilter: "UNIMONTES", guide: "pdf09" }
         ],
         lists: [
           { id: "unim_l1", title: "Lista UNIMONTES 01: Anatomia, Histologia & Fisiologia", items: ["Ciclo cardíaco: 1ª e 2ª bulhas e valvas AV/semilunares", "Tecido cartilaginoso (pericôndrio/avascular) e tecido ósseo", "Endocrinologia e fisiologia digestória/renal", "Parasitoses humanas (Chagas, esquistossomose, leishmaniose)"], banca: "UNIMONTES", guide: "pdf03" },
@@ -2434,7 +2486,7 @@
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico UNIMONTES</h3>
           <div class="note-box-gold" style="margin-top:0;">
-            <strong>Estilo UNIMONTES:</strong> Diferente do ENEM, os enunciados são curtos e cobram nomenclatura anatômica, histológica e química exata. Revise os Tratados 03 e 05.
+            <strong>Estilo UNIMONTES:</strong> Diferente do ENEM, os enunciados são curtos e cobram nomenclatura anatômica, histológica e química exata. Revise as Apostilas 03 e 05.
           </div>
         `
       },
@@ -2475,11 +2527,11 @@
           { area: "Biologia Experimental, Molecular & Ecologia Quantitativa", pct: 96, tip: "PCR/Taq polimerase, CRISPR, magnificação trófica, fluxo de energia e análise de experimentos.", bancaFilter: "FUVEST", guide: "pdf02" },
           { area: "Físico-Química & Equilíbrio Químico Analítico", pct: 94, tip: "Cálculo de Kc/Kp, eletroquímica, termoquímica, estequiometria avançada e isomeria.", bancaFilter: "FUVEST", guide: "pdf04" },
           { area: "Mecânica, Energia & Eletromagnetismo", pct: 91, tip: "Conservação de energia mecânica, leis de Newton, circuitos e óptica geométrica.", bancaFilter: "FUVEST", guide: "pdf06" },
-          { area: "Obras Obrigatórias FUVEST & Intertextualidade", pct: 89, tip: "Leitura analítica das obras de autoria feminina e diálogo histórico-social.", bancaFilter: "FUVEST", guide: "pdf07" }
+          { area: "Obras Obrigatórias FUVEST & Intertextualidade", pct: 89, tip: "Leitura analítica das obras de autoria feminina e diálogo histórico-social.", bancaFilter: "FUVEST", guide: "pdf08" }
         ],
         lists: [
           { id: "fuv_l1", title: "Lista FUVEST 01: Biologia Molecular & Ecologia", items: ["PCR, Taq DNA polimerase e engenharia genética", "Magnificação trófica (mercúrio/DDT) vs. pirâmide de energia", "Endossimbiose e fisiologia comparada", "Interpretação de gráficos experimentais"], banca: "FUVEST", guide: "pdf02" },
-          { id: "fuv_l2", title: "Lista FUVEST 02: Exatas & Obras Obrigatórias", items: ["Cálculo de Kc/Kp em equilíbrio gasoso", "Conservação de energia mecânica com molas/rampas", "Análise das obras obrigatórias de autoria feminina", "Redação FUVEST: articulação conceitual sem clichês"], banca: "FUVEST", guide: "pdf07" }
+          { id: "fuv_l2", title: "Lista FUVEST 02: Exatas & Obras Obrigatórias", items: ["Cálculo de Kc/Kp em equilíbrio gasoso", "Conservação de energia mecânica com molas/rampas", "Análise das obras obrigatórias de autoria feminina", "Redação FUVEST: articulação conceitual sem clichês"], banca: "FUVEST", guide: "pdf08" }
         ],
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico FUVEST (5h00 para 90 Questões)</h3>
@@ -2495,11 +2547,11 @@
       "Cartão de Confirmação de Inscrição impresso com local, prédio e sala conferidos",
       "Mínimo 2 canetas esferográficas de tinta azul ou preta fabricadas em material TRANSPARENTE",
       "Garrafa de água transparente sem rótulo e lanche energético leve em embalagem transparente",
-      "Fichamento das obras literárias obrigatórias (UNEB/UESB e Lista FUVEST — Tratado 07)",
-      "Quadro de macetes Química 360 (Eutética/Azeotrópica, CRAO, AXE, M=1000·d·τ/MM — Tratado 04)",
-      "Formulário de Física & Mecânica (tubos sonoros, circuitos, óptica, energia — Tratado 06)",
-      "Resumo de Biologia Celular, Bioenergética & Fisiologia Integrada (Tratados 01 e 03)",
-      "Esqueleto de Redação Nota Máxima treinado para 20 a 30 linhas (Tratado 08)",
+      "Fichamento das obras literárias obrigatórias (UNEB/UESB e Lista FUVEST — Apostila 08)",
+      "Quadro de macetes Química 360 (Eutética/Azeotrópica, CRAO, AXE, M=1000·d·τ/MM — Apostila 04)",
+      "Formulário de Física & Mecânica (tubos sonoros, circuitos, óptica, energia — Apostila 06)",
+      "Resumo de Biologia Celular, Bioenergética & Fisiologia Integrada (Apostilas 01 e 03)",
+      "Esqueleto de Redação Nota Máxima treinado para 20 a 30 linhas (Apostila 10)",
       "Relógio analógico simples / controle de ritmo sem qualquer aparelho eletrônico ligado"
     ];
 
@@ -2527,11 +2579,11 @@
     };
 
     const SCHEDULE_DATA = [
-      { day: "Segunda-feira", tasks: ["Biologia Celular & Bioenergética (Tratado 01 + Liga Digenal/FUVEST)", "10 questões comentadas de Biologia", "Revisar Caderno de Erros"] },
-      { day: "Terça-feira", tasks: ["Química 360 & Físico-Química (Tratado 04 + Liga Química 360/UESB)", "10 questões comentadas de Química", "Treinar cálculos com pureza e pH"] },
-      { day: "Quarta-feira", tasks: ["Literatura Obrigatória BA/FUVEST & Gramática (Tratado 07)", "10 questões do 1º Dia UNEB/FUVEST", "Planejar tese e repertórios de redação"] },
-      { day: "Quinta-feira", tasks: ["Fisiologia Humana & Biotecnologia (Tratados 02 e 03 + Liga UNIMONTES/UEMG)", "10 questões de Fisiologia e Bioquímica", "Sessão Pomodoro 50 min"] },
-      { day: "Sexta-feira", tasks: ["Física Clássica & Química Orgânica (Tratados 05 e 06 + Liga UNEB 2º Dia)", "10 questões de Exatas e Orgânica", "Redigir 1 redação completa (20–30 linhas)"] },
+      { day: "Segunda-feira", tasks: ["Biologia Celular & Bioenergética (Apostila 01 + Liga Digenal/FUVEST)", "10 questões comentadas de Biologia", "Revisar Caderno de Erros"] },
+      { day: "Terça-feira", tasks: ["Química 360 & Físico-Química (Apostila 04 + Liga Química 360/UESB)", "10 questões comentadas de Química", "Treinar cálculos com pureza e pH"] },
+      { day: "Quarta-feira", tasks: ["Literatura Obrigatória BA/FUVEST & Gramática (Apostila 08)", "10 questões do 1º Dia UNEB/FUVEST", "Planejar tese e repertórios de redação"] },
+      { day: "Quinta-feira", tasks: ["Fisiologia Humana & Biotecnologia (Apostilas 02 e 03 + Liga UNIMONTES/UEMG)", "10 questões de Fisiologia e Bioquímica", "Sessão Pomodoro 50 min"] },
+      { day: "Sexta-feira", tasks: ["Física Clássica & Química Orgânica (Apostilas 05 e 06 + Liga UNEB 2º Dia)", "10 questões de Exatas e Orgânica", "Redigir 1 redação completa (20–30 linhas)"] },
       { day: "Sábado / Domingo", tasks: ["Simulado Cronometrado (UNEB, UESB, UNIMONTES, UEMG ou FUVEST)", "Diagnosticar erros e atualizar notas pessoais", "Sono reparador (8h) e respiração 4-7-8"] }
     ];
 
@@ -2553,7 +2605,7 @@
 
     const state = {
       screen: "welcome",
-      section: "biblioteca",
+      section: "esquenta",
       esqBanca: "UNEB",
       esqMode: "recorrentes",
       bancaFilter: "ALL",
@@ -2564,13 +2616,14 @@
       showAllExplain: false,
       activeGuide: "pdf01",
       errBancaFilter: "ALL",
+      senninhaCustomSrc: typeof saved.senninhaCustomSrc === "string" ? saved.senninhaCustomSrc : "",
 
       student: Object.assign({
         name: "Robert Sena",
         email: "rv@gmail.com",
         uni: "UNEB - Medicina (BA)",
         modality: "Ampla Concorrência",
-        track: "Trilha Híbrida 360° Medicina"
+        track: "Trilha Híbrida: ENEM + UNEB, UESB, MG & FUVEST"
       }, saved.student || {}),
 
       xp: typeof saved.xp === "number" ? saved.xp : 15,
@@ -2614,7 +2667,8 @@
         essayTheme: state.essayTheme,
         essay: state.essay,
         health: state.health,
-        pomoCycles: state.pomoCycles
+        pomoCycles: state.pomoCycles,
+        senninhaCustomSrc: state.senninhaCustomSrc
       }));
     }
 
@@ -2671,10 +2725,10 @@
           if (mEl) mEl.value = state.student.modality;
         } else if (target === "pathway") {
           const wEl = document.getElementById("pathway-welcome-line");
-          if (wEl) wEl.textContent = "Bem-vindo(a), " + state.student.name + " • Alvo: " + state.student.uni;
+          if (wEl) wEl.textContent = "Bem-vindo(a), " + state.student.name;
         } else if (target === "app") {
           updateChrome();
-          window.switchSection(state.section || "biblioteca");
+          window.switchSection(state.section || "esquenta");
         }
 
         window.scrollTo(0, 0);
@@ -2714,10 +2768,10 @@
 
     window.quickStudentLogin = function () {
       state.student.name = state.student.name || "Robert Sena";
-      state.student.track = state.student.track || "Trilha Híbrida 360° Medicina";
+      state.student.track = state.student.track || "Trilha Híbrida: ENEM + UNEB, UESB, MG & FUVEST";
       persistState();
       window.navigateTo("app");
-      window.switchSection("biblioteca");
+      window.switchSection("esquenta");
       showToast("Bem-vindo(a) de volta, " + state.student.name + "!");
     };
 
@@ -2726,7 +2780,7 @@
       state.xp += 15;
       persistState();
       window.navigateTo("app");
-      window.switchSection("biblioteca");
+      window.switchSection("esquenta");
       showToast("Trilha ativada: " + trackName);
     };
 
@@ -2743,8 +2797,8 @@
 
         let pane = document.getElementById("sec-" + secKey);
         if (!pane) {
-          secKey = "biblioteca";
-          pane = document.getElementById("sec-biblioteca");
+          secKey = "esquenta";
+          pane = document.getElementById("sec-esquenta");
         }
         pane.classList.add("active");
         state.section = secKey;
@@ -2810,11 +2864,11 @@
       const msgEl = document.getElementById("painel-senninha-msg");
       if (msgEl) {
         if (state.errorIds.length > 0) {
-          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Há <strong>" + state.errorIds.length + " questão(ões)</strong> registradas no Caderno de Erros. Classifique a etiologia de cada falha e revise o Tratado PDF correspondente antes do próximo simulado.";
+          msgEl.innerHTML = "<strong>Diagnóstico do Senninha:</strong> Há <strong>" + state.errorIds.length + " questão(ões)</strong> registradas no Caderno de Erros. Classifique o motivo de cada falha e revise a Apostila PDF correspondente antes do próximo simulado.";
         } else if (answeredKeys.length === 0) {
-          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Inicie pela leitura estratégica de um dos <strong>8 Tratados PDF Enciclopédicos</strong> e valide a retenção resolvendo 10 questões da sua banca alvo.";
+          msgEl.innerHTML = "<strong>Diagnóstico do Senninha:</strong> Comece pelo <strong>Esquenta UNEB &amp; Estaduais</strong> ou resolva 10 questões comentadas da sua banca alvo para calibrarmos sua taxa de acerto!";
         } else {
-          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Desempenho consistente com <strong>" + rate + "% de acerto</strong>. Mantenha o equilíbrio entre revisão teórica aprofundada e simulados cronometrados.";
+          msgEl.innerHTML = "<strong>Diagnóstico do Senninha:</strong> Excelente ritmo com <strong>" + rate + "% de acerto</strong>! Continue alternando as Ligas de Questões com as 10 Apostilas PDF Aprofundadas.";
         }
       }
 
@@ -2900,7 +2954,7 @@
       if (hTitle) hTitle.textContent = data.title;
       if (hDesc) hDesc.textContent = data.desc;
       if (hStruct) hStruct.innerHTML = data.struct;
-      if (incHead) incHead.textContent = "Raio-X de Incidência • Banca " + b;
+      if (incHead) incHead.textContent = b === "UNEB" ? "Raio-X de Incidência UNEB (Últimas 8 Edições)" : "Raio-X de Incidência • Banca " + b;
 
       const recBox = document.getElementById("esq-recorrentes-list");
       if (recBox) {
@@ -2915,7 +2969,7 @@
               <div class="bar-track" style="margin-bottom:10px;"><div class="bar-fill" style="width:${item.pct}%;"></div></div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-burgundy btn-sm" onclick="jumpToBancaLeague('${item.bancaFilter}')">Resolver Questões ${item.bancaFilter}</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${item.guide}')">Abrir Tratado PDF</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${item.guide}')">Abrir Apostila PDF</button>
               </div>
             </div>
           `;
@@ -2942,7 +2996,7 @@
               <div style="margin-bottom:12px;">${itemsHtml}</div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-burgundy btn-sm" onclick="jumpToBancaLeague('${lst.banca}')">Treinar Questões &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${lst.guide}')">Estudar Tratado PDF</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${lst.guide}')">Estudar Apostila PDF</button>
               </div>
             </div>
           `;
@@ -3092,7 +3146,7 @@
         banner.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <h3 style="font-size:1.42rem; color:var(--bg-burgundy);">Banca Selecionada: ${state.bancaFilter === "ALL" ? "Todas (UNEB • UESB • UNIMONTES • UEMG • FUVEST • 360 • Digenal)" : state.bancaFilter}</h3>
+              <h3 style="font-size:1.42rem; color:var(--bg-burgundy);">Banca Selecionada: ${state.bancaFilter === "ALL" ? "Todas (UNEB • UESB • UNIMONTES • UEMG • FUVEST • Química 360 • Digenal)" : state.bancaFilter}</h3>
               <p style="font-size:0.84rem; color:#45363b;">Cada questão errada é enviada automaticamente ao seu Caderno de Erros.</p>
             </div>
             <span class="badge badge-plum">Acertos no filtro: ${hits}/${answered} (Exibindo ${filtered.length})</span>
@@ -3120,7 +3174,7 @@
                   <span class="badge badge-plum">${q.banca}</span>
                   <span class="badge badge-gold-soft">${q.code} • ${q.disc} (${q.topic})</span>
                 </div>
-                ${hasVF ? (vfPicked === q.vfAns ? '<span class="badge badge-emerald">&#10003; Correto (+10 XP)</span>' : '<span class="badge badge-crimson">&#10007; Incorreto</span>') : '<span style="font-size:0.78rem; color:var(--ink-muted);">Modo V/F Rápido</span>'}
+                ${hasVF ? (vfPicked === q.vfAns ? '<span class="badge badge-emerald">&#10003; Correto (+10 XP)</span>' : '<span class="badge badge-crimson">&#10007; Incorreto</span>') : '<span style="font-size:0.78rem; color:var(--ink-muted);">Modo V ou F Rápido</span>'}
               </div>
               <div class="q-prompt"><strong>Julgue (V ou F):</strong> ${q.vfStmt}</div>
               <div style="display:flex; gap:10px;">
@@ -3169,7 +3223,7 @@
     }
 
     /* =====================================================================
-       11. BIBLIOTECA & 8 TRATADOS PDF ENCICLOPÉDICOS
+       11. BIBLIOTECA & 10 APOSTILAS PDF APROFUNDADAS
     ===================================================================== */
     window.selectGuide = function (gId) {
       state.activeGuide = gId;
@@ -3306,34 +3360,31 @@
 
       renderSimulados();
       renderEsquenta();
-      showToast("Simulado corrigido!");
+      showToast("Prova corrigida: " + hits + "/" + qs.length + " acertos!");
     };
 
-    function renderExamQuestionsInto(targetId, isEsq) {
-      const box = document.getElementById(targetId);
+    function renderExamQuestionsInto(containerId, defaultUnebPreview) {
+      const box = document.getElementById(containerId);
       if (!box) return;
-      if (!state.examType) {
-        if (isEsq) {
-          box.innerHTML = '<div class="surface-card" style="text-align:center; padding:28px;">Escolha uma banca acima (<strong>UNEB, UESB, UNIMONTES, UEMG ou FUVEST</strong>) para iniciar a prova cronometrada.</div>';
-        }
-        return;
-      }
+      if (!state.examType && !defaultUnebPreview) return;
 
-      const qs = getExamQuestions(state.examType);
+      const type = state.examType || state.esqBanca || "UNEB";
+      const qs = getExamQuestions(type);
       const letters = ["A", "B", "C", "D", "E"];
-      box.innerHTML = qs.map(function (q, idx) {
+
+      box.innerHTML = qs.map(function (q, index) {
         const picked = state.examAnswers[q.id];
-        const altsHtml = q.alts.map(function (alt, aIdx) {
+        const altsHtml = q.alts.map(function (alt, idx) {
           let cls = "alt-btn";
           if (!state.examDone) {
-            if (picked === aIdx) cls += " picked";
+            if (picked === idx) cls += " picked";
           } else {
-            if (aIdx === q.correct) cls += " correct";
-            else if (picked === aIdx) cls += " wrong";
+            if (idx === q.correct) cls += " correct";
+            else if (picked === idx) cls += " wrong";
           }
           return `
-            <button type="button" class="${cls}" onclick="pickExamAlt('${q.id}', ${aIdx})">
-              <span class="alt-badge">${letters[aIdx]}</span>
+            <button type="button" class="${cls}" onclick="pickExamAlt('${q.id}', ${idx})">
+              <span class="alt-badge">${letters[idx]}</span>
               <span>${alt}</span>
             </button>
           `;
@@ -3342,8 +3393,8 @@
         return `
           <article class="q-card">
             <div class="q-head">
-              <span class="badge badge-plum">Questão ${idx + 1} • ${q.banca} (${q.disc})</span>
-              <span style="font-size:0.78rem; color:var(--ink-muted);">${state.examDone ? (picked === q.correct ? "Acertou" : "Errou / Em branco") : (picked !== undefined ? "Marcada: " + letters[picked] : "Em aberto")}</span>
+              <span class="badge badge-plum">Questão ${index + 1} • ${q.code} (${q.disc})</span>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">${state.examDone ? (picked === q.correct ? "Acertou" : "Errou / Em branco") : "Em andamento"}</span>
             </div>
             <div class="q-prompt">${q.prompt}</div>
             <div class="alt-list">${altsHtml}</div>
@@ -3355,34 +3406,35 @@
 
     function renderSimulados() {
       updateExamClockDisplays();
-      renderExamQuestionsInto("sim-questions-container", false);
+      if (state.examType) renderExamQuestionsInto("sim-questions-container", false);
     }
 
     /* =====================================================================
        13. CADERNO DE ERROS
     ===================================================================== */
-    window.setErrorFilter = function (b) {
-      state.errBancaFilter = b;
+    window.setErrorFilter = function (banca) {
+      state.errBancaFilter = banca;
       renderErros();
     };
 
-    window.saveErrorNote = function (qId, text) {
-      state.errorNotes[qId] = text;
+    window.saveErrorNote = function (qId, val) {
+      state.errorNotes[qId] = val;
       persistState();
     };
 
-    window.saveErrorReason = function (qId, reason) {
-      state.errorReasons[qId] = reason;
+    window.saveErrorReason = function (qId, val) {
+      state.errorReasons[qId] = val;
       persistState();
+      showToast("Causa do erro registrada!");
     };
 
-    window.resolveErrorItem = function (qId) {
+    window.markErrorMastered = function (qId) {
       state.errorIds = state.errorIds.filter(function (id) { return id !== qId; });
       state.xp += 10;
       persistState();
       updateChrome();
       renderErros();
-      showToast("Questão dominada (+10 XP)!");
+      showToast("Questão marcada como dominada (+10 XP)!");
     };
 
     window.clearErrorNotebook = function () {
@@ -3390,55 +3442,53 @@
       persistState();
       updateChrome();
       renderErros();
-      showToast("Caderno de erros limpo.");
+      showToast("Caderno de Erros limpo.");
     };
 
     function renderErros() {
       const box = document.getElementById("err-notebook-container");
       if (!box) return;
-      const items = state.errorIds
+
+      const list = state.errorIds
         .map(function (id) { return QUESTIONS.find(function (q) { return q.id === id; }); })
         .filter(function (q) {
           if (!q) return false;
-          return state.errBancaFilter === "ALL" || q.banca === state.errBancaFilter;
+          if (state.errBancaFilter !== "ALL" && q.banca !== state.errBancaFilter) return false;
+          return true;
         });
 
-      if (!items.length) {
-        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:34px;">Nenhuma questão pendente no Caderno de Erros para este filtro. Excelente!</div>';
+      if (!list.length) {
+        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:32px 20px;"><h3 style="font-size:1.5rem; color:var(--bg-burgundy);">Nenhuma questão pendente neste filtro!</h3><p style="font-size:0.86rem; color:var(--ink-muted);">Sempre que você errar uma questão nas Ligas ou nos Simulados, ela aparecerá automaticamente aqui para revisão ativa.</p></div>';
         return;
       }
 
-      const letters = ["A", "B", "C", "D", "E"];
-      box.innerHTML = items.map(function (q) {
+      const reasons = ["Falta de Conteúdo", "Atenção / Leitura", "Pegadinha da Banca", "Gestão de Tempo"];
+      box.innerHTML = list.map(function (q) {
         const note = state.errorNotes[q.id] || "";
-        const reason = state.errorReasons[q.id] || "Lacuna de Conteúdo";
+        const curReason = state.errorReasons[q.id] || "Falta de Conteúdo";
+        const opts = reasons.map(function (r) {
+          return `<option value="${r}" ${curReason === r ? "selected" : ""}>${r}</option>`;
+        }).join("");
+
         return `
-          <article class="q-card" style="border-left:4px solid var(--status-crimson);">
+          <article class="q-card">
             <div class="q-head">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <span class="badge badge-crimson">${q.banca}</span>
-                <span class="badge badge-gold-soft">${q.code} • ${q.disc}</span>
+                <span class="badge badge-plum">${q.code} • ${q.disc}</span>
               </div>
-              <button type="button" class="btn btn-burgundy btn-sm" onclick="resolveErrorItem('${q.id}')">&#10003; Marcar como Dominada (+10 XP)</button>
+              <button type="button" class="btn btn-burgundy btn-sm" onclick="markErrorMastered('${q.id}')">&#10003; Dominei (+10 XP)</button>
             </div>
             <div class="q-prompt">${q.prompt}</div>
-            <div class="explain-box" style="margin-bottom:10px;">
-              <strong>Gabarito (${letters[q.correct]}):</strong> ${q.alts[q.correct]}<br/>
-              <strong>Explicação:</strong> ${q.explain}
-            </div>
+            <div class="explain-box" style="margin-bottom:10px;"><strong>Gabarito &amp; Resolução:</strong> ${q.explain}</div>
             <div class="grid-2" style="gap:10px;">
               <div>
-                <label class="form-label">Causa Diagnóstica do Erro:</label>
-                <select class="form-input" onchange="saveErrorReason('${q.id}', this.value)">
-                  <option ${reason === "Lacuna de Conteúdo" ? "selected" : ""}>Lacuna de Conteúdo</option>
-                  <option ${reason === "Falta de Atenção / Leitura" ? "selected" : ""}>Falta de Atenção / Leitura</option>
-                  <option ${reason === "Pegadinha da Banca" ? "selected" : ""}>Pegadinha da Banca</option>
-                  <option ${reason === "Pressão de Tempo" ? "selected" : ""}>Pressão de Tempo</option>
-                </select>
+                <label class="form-label">Diagnóstico da Causa do Erro:</label>
+                <select class="form-input" onchange="saveErrorReason('${q.id}', this.value)">${opts}</select>
               </div>
               <div>
-                <label class="form-label">Regra de Ouro / Aprendizado:</label>
-                <input type="text" class="form-input" value="${note.replace(/"/g, "&quot;")}" placeholder="Escreva o macete para nunca mais errar..." oninput="saveErrorNote('${q.id}', this.value)" />
+                <label class="form-label">Regra / Macete para não errar novamente:</label>
+                <input type="text" class="form-input" value="${note.replace(/"/g, "&quot;")}" placeholder="Anote o conceito ou fórmula..." oninput="saveErrorNote('${q.id}', this.value)" />
               </div>
             </div>
           </article>
@@ -3451,65 +3501,66 @@
     ===================================================================== */
     window.onEssayThemeChange = function () {
       const sel = document.getElementById("essay-theme-select");
-      state.essayTheme = sel ? sel.value : "uneb";
+      if (sel) state.essayTheme = sel.value;
       persistState();
       renderRedacao();
     };
 
-    window.updateEssayRubric = function () {
-      const checks = document.querySelectorAll(".essay-rub:checked").length;
-      const score = (checks * 2.0).toFixed(1).replace(".", ",");
-      const el = document.getElementById("essay-rubric-score");
-      if (el) el.textContent = "Nota estimada: " + score + " / 10,0";
-    };
-
-    function renderRedacao() {
-      const sel = document.getElementById("essay-theme-select");
-      if (sel) sel.value = state.essayTheme || "uneb";
-      const t = ESSAY_THEMES[state.essayTheme] || ESSAY_THEMES.uneb;
-      const titleEl = document.getElementById("essay-theme-title");
-      const metaEl = document.getElementById("essay-theme-meta");
-      const repEl = document.getElementById("essay-repertoire-box");
-      if (titleEl) titleEl.textContent = t.title;
-      if (metaEl) metaEl.textContent = t.meta;
-      if (repEl) repEl.innerHTML = t.rep;
-
-      const ta = document.getElementById("essay-textarea");
-      if (ta) {
-        ta.value = state.essay || "";
-        window.onEssayInput();
-      }
-    }
-
     window.onEssayInput = function () {
       const ta = document.getElementById("essay-textarea");
-      if (!ta) return;
-      state.essay = ta.value;
+      state.essay = ta ? ta.value : "";
       persistState();
-      const words = state.essay.trim() ? state.essay.trim().split(/\s+/).length : 0;
-      const lines = Math.round(words / 10);
-      const badge = document.getElementById("essay-line-status");
-      if (badge) {
-        badge.textContent = words + " palavras • ~" + lines + " linhas (meta: 20–30)";
-        badge.className = (lines >= 20 && lines <= 30) ? "badge badge-emerald" : "badge badge-gold";
-      }
+      updateEssayCounter();
     };
 
+    window.updateEssayRubric = function () {
+      let pts = 0;
+      document.querySelectorAll(".essay-rub").forEach(function (cb) {
+        if (cb.checked) pts += 2.0;
+      });
+      const out = document.getElementById("essay-rubric-score");
+      if (out) out.textContent = "Nota estimada: " + pts.toFixed(1).replace(".", ",") + " / 10,0";
+    };
+
+    function updateEssayCounter() {
+      const words = state.essay.trim() ? state.essay.trim().split(/\s+/).length : 0;
+      const lines = Math.round(words / 11);
+      const badge = document.getElementById("essay-line-status");
+      if (badge) badge.textContent = words + " palavras • ~" + lines + " linhas (meta: 20–30)";
+    }
+
     window.saveEssayWithXP = function () {
-      window.onEssayInput();
       state.xp += 25;
       persistState();
       updateChrome();
       showToast("Redação salva com sucesso (+25 XP)!");
     };
 
+    function renderRedacao() {
+      const sel = document.getElementById("essay-theme-select");
+      if (sel) sel.value = state.essayTheme || "uneb";
+      const th = ESSAY_THEMES[state.essayTheme] || ESSAY_THEMES.uneb;
+      const tEl = document.getElementById("essay-theme-title");
+      const mEl = document.getElementById("essay-theme-meta");
+      const rEl = document.getElementById("essay-repertoire-box");
+      if (tEl) tEl.textContent = th.title;
+      if (mEl) mEl.textContent = th.meta;
+      if (rEl) rEl.innerHTML = th.rep;
+
+      const ta = document.getElementById("essay-textarea");
+      if (ta) ta.value = state.essay;
+      updateEssayCounter();
+      window.updateEssayRubric();
+    }
+
     function renderCronograma() {
       const sub = document.getElementById("cronograma-sub");
-      if (sub) sub.textContent = "Alinhado à " + state.student.track + " (" + state.student.uni + "). Marque suas metas concluídas:";
+      if (sub) sub.textContent = "Ajustado para: " + state.student.track + " (Alvo: " + state.student.uni + ").";
       const grid = document.getElementById("cronograma-grid");
       if (!grid) return;
-      grid.innerHTML = SCHEDULE_DATA.map(function (d, dIdx) {
-        const tasksHtml = d.tasks.map(function (t, tIdx) {
+
+      grid.innerHTML = SCHEDULE_DATA.map(function (block, dIdx) {
+        const items = block.tasks.map(function (t, tIdx) {
           const k = "sched_" + dIdx + "_" + tIdx;
           const chk = Boolean(state.schedDone[k]);
           return `
@@ -3519,16 +3570,22 @@
             </label>
           `;
         }).join("");
-        return `<div class="surface-card"><h3 style="font-size:1.38rem; color:var(--bg-burgundy); margin-bottom:8px;">${d.day}</h3>${tasksHtml}</div>`;
+        return `
+          <div class="surface-card">
+            <span class="badge badge-gold-soft" style="margin-bottom:6px;">Meta Diária</span>
+            <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-bottom:8px;">${block.day}</h3>
+            ${items}
+          </div>
+        `;
       }).join("");
     }
 
     function updatePomodoroDisplay() {
       const m = Math.floor(state.pomoSeconds / 60);
       const s = state.pomoSeconds % 60;
-      const el = document.getElementById("pomo-display");
+      const disp = document.getElementById("pomo-display");
       const cyc = document.getElementById("pomo-cycles");
-      if (el) el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      if (disp) disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       if (cyc) cyc.textContent = String(state.pomoCycles);
     }
 
@@ -3558,7 +3615,7 @@
           persistState();
           updateChrome();
           updatePomodoroDisplay();
-          showToast("Sessão Pomodoro concluída (+20 XP)!");
+          showToast("Ciclo Pomodoro concluído (+20 XP)!");
         }
       }, 1000);
     };
@@ -3569,17 +3626,17 @@
       const hum = parseFloat((document.getElementById("calc-hum") || {}).value) || 0;
       const red = parseFloat((document.getElementById("calc-red") || {}).value) || 0;
 
-      const unebScore = ((nat * 0.35 + mat * 0.20 + hum * 0.25 + (red * 10) * 0.20)).toFixed(1);
-      const uesbScore = (((nat * 2) + mat + hum + (red * 10 * 2)) / 6).toFixed(1);
+      const uesbPonderado = ((nat * 2 + mat * 1 + hum * 1 + (red * 10) * 2) / 6).toFixed(1);
+      const unebMedia = ((nat + mat + hum + red * 10) / 4).toFixed(1);
       const fuvest90 = Math.round(((nat + mat + hum) / 300) * 90);
 
       const box = document.getElementById("calc-output-box");
       if (box) {
         box.innerHTML = `
-          <strong>Projeção Competitiva Atual:</strong><br/>
-          &bull; <strong>UNEB (Índice Geral):</strong> ${unebScore}% (Meta Ampla: ~78%+) &nbsp;|&nbsp;
-          &bull; <strong>UESB (Ponderada Peso 2):</strong> ${uesbScore}% &nbsp;|&nbsp;
-          &bull; <strong>FUVEST (1ª Fase):</strong> ~${fuvest90}/90 acertos (Corte Medicina: 78–82).
+          <strong>Projeção Estimada de Desempenho:</strong><br/>
+          &bull; <strong>UNEB / UNIMONTES / UEMG (Média Geral):</strong> ${unebMedia}% (Meta Ampla: &ge; 78%)<br/>
+          &bull; <strong>UESB Medicina (Peso 2 Natureza &amp; Redação):</strong> ${uesbPonderado}% ponderado (Meta Ampla: &ge; 77%)<br/>
+          &bull; <strong>FUVEST 1ª Fase (Projeção em 90 questões):</strong> ~${fuvest90} / 90 acertos (Corte Medicina: 78–82)
         `;
       }
     };
@@ -3595,26 +3652,30 @@
         return;
       }
       state.breathRunning = true;
-      let tick = 0;
+      let step = 0;
+      const seq = [
+        { label: "Inspire profundamente pelo nariz", sec: 4 },
+        { label: "Segure o ar nos pulmões", sec: 7 },
+        { label: "Expire lentamente pela boca", sec: 8 }
+      ];
+      let rem = seq[0].sec;
+      if (phaseEl) phaseEl.textContent = seq[0].label;
+      if (countEl) countEl.textContent = rem + "s";
+
       state.breathTimer = setInterval(function () {
-        const mod = tick % 19;
-        if (mod < 4) {
-          if (phaseEl) phaseEl.textContent = "Inspire pelo nariz...";
-          if (countEl) countEl.textContent = String(4 - mod) + "s";
-        } else if (mod < 11) {
-          if (phaseEl) phaseEl.textContent = "Segure o ar...";
-          if (countEl) countEl.textContent = String(11 - mod) + "s";
-        } else {
-          if (phaseEl) phaseEl.textContent = "Expire lentamente pela boca...";
-          if (countEl) countEl.textContent = String(19 - mod) + "s";
+        rem--;
+        if (rem <= 0) {
+          step = (step + 1) % seq.length;
+          rem = seq[step].sec;
         }
-        tick++;
+        if (phaseEl) phaseEl.textContent = seq[step].label;
+        if (countEl) countEl.textContent = rem + "s";
       }, 1000);
     };
 
     function renderSaude() {
       const ta = document.getElementById("saude-textarea");
-      if (ta) ta.value = state.health || "";
+      if (ta) ta.value = state.health;
     }
 
     window.saveHealthDiary = function () {
@@ -3623,74 +3684,72 @@
       state.xp += 10;
       persistState();
       updateChrome();
-      showToast("Diário de sono e saúde salvo (+10 XP)!");
+      showToast("Registro salvo (+10 XP)!");
     };
 
     function renderMedals() {
       const grid = document.getElementById("medals-grid");
       if (!grid) return;
-      const ansCount = Object.keys(state.answers).length;
       const medals = [
-        { title: "Iniciação Médica", desc: "Realizar acesso na plataforma", ok: true },
-        { title: "Raciocínio Clínico", desc: "Resolver ao menos 5 questões nas Ligas", ok: ansCount >= 5 },
-        { title: "Domínio Enciclopédico", desc: "Acumular 150 XP ou mais", ok: state.xp >= 150 },
-        { title: "Cirurgião de Erros", desc: "Revisar e zerar o Caderno de Erros após praticar", ok: ansCount >= 3 && state.errorIds.length === 0 },
-        { title: "Dissertação Nota Máxima", desc: "Redigir 180+ palavras na Oficina de Redação", ok: (state.essay || "").trim().split(/\s+/).length >= 180 },
-        { title: "Residente Chefe 2026", desc: "Alcançar 500 XP acumulados", ok: state.xp >= 500 }
+        { icon: "\uD83E\uDE7A", title: "Jaleco & Estetoscópio", desc: "Iniciou a jornada na plataforma Dr. Robert Senna.", ok: true },
+        { icon: "\uD83D\uDD25", title: "Operação Estaduais & FUVEST", desc: "Acumulou 50+ XP treinando nas ligas e simulados.", ok: state.xp >= 50 },
+        { icon: "\uD83C\uDFC6", title: "Precisão Clínica 360°", desc: "Alcançou 200+ XP com domínio multicêntrico.", ok: state.xp >= 200 }
       ];
       grid.innerHTML = medals.map(function (m) {
         return `
-          <div class="surface-card" style="background:${m.ok ? "#eef8f3" : "var(--surface-muted)"}; border-color:${m.ok ? "var(--status-emerald)" : "var(--border-soft)"};">
-            <span class="badge ${m.ok ? "badge-emerald" : "badge-plum"}" style="margin-bottom:6px;">${m.ok ? "Conquistada" : "Em andamento"}</span>
-            <h4 style="font-size:1.02rem; color:var(--bg-burgundy); margin-bottom:4px;">${m.title}</h4>
-            <p style="font-size:0.82rem; color:var(--ink-muted);">${m.desc}</p>
+          <div class="surface-card" style="opacity:${m.ok ? "1" : "0.52"};">
+            <div style="font-size:1.75rem; margin-bottom:6px;">${m.icon}</div>
+            <h4 style="font-size:1.05rem; color:var(--bg-burgundy); margin-bottom:4px;">${m.title}</h4>
+            <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:8px;">${m.desc}</p>
+            <span class="badge ${m.ok ? "badge-emerald" : "badge-plum"}">${m.ok ? "Desbloqueada" : "Bloqueada"}</span>
           </div>
         `;
       }).join("");
     }
 
     window.exportBackupJSON = function () {
-      const ta = document.getElementById("backup-json-area");
-      if (!ta) return;
-      ta.value = JSON.stringify({
-        student: state.student,
-        xp: state.xp,
-        answers: state.answers,
-        vfAnswers: state.vfAnswers,
-        errorIds: state.errorIds,
-        errorNotes: state.errorNotes,
-        errorReasons: state.errorReasons,
-        checklist: state.checklist,
-        schedDone: state.schedDone,
-        essayTheme: state.essayTheme,
-        essay: state.essay,
-        health: state.health,
-        pomoCycles: state.pomoCycles
-      }, null, 2);
-      showToast("Backup JSON gerado com sucesso!");
+      const area = document.getElementById("backup-json-area");
+      if (area) {
+        area.value = JSON.stringify({
+          student: state.student,
+          xp: state.xp,
+          answers: state.answers,
+          vfAnswers: state.vfAnswers,
+          errorIds: state.errorIds,
+          errorNotes: state.errorNotes,
+          errorReasons: state.errorReasons,
+          checklist: state.checklist,
+          schedDone: state.schedDone,
+          essayTheme: state.essayTheme,
+          essay: state.essay,
+          health: state.health,
+          pomoCycles: state.pomoCycles
+        }, null, 2);
+      }
+      showToast("Backup JSON gerado na caixa abaixo!");
     };
 
     window.importBackupJSON = function () {
+      const area = document.getElementById("backup-json-area");
+      if (!area || !area.value.trim()) return;
       try {
-        const ta = document.getElementById("backup-json-area");
-        const parsed = JSON.parse(ta ? ta.value : "");
-        if (!parsed || typeof parsed !== "object") throw new Error("Inválido");
-        if (parsed.student) state.student = Object.assign(state.student, parsed.student);
-        if (typeof parsed.xp === "number") state.xp = parsed.xp;
-        if (parsed.answers) state.answers = parsed.answers;
-        if (parsed.vfAnswers) state.vfAnswers = parsed.vfAnswers;
-        if (Array.isArray(parsed.errorIds)) state.errorIds = parsed.errorIds;
-        if (parsed.errorNotes) state.errorNotes = parsed.errorNotes;
-        if (parsed.errorReasons) state.errorReasons = parsed.errorReasons;
-        if (parsed.checklist) state.checklist = parsed.checklist;
-        if (parsed.schedDone) state.schedDone = parsed.schedDone;
-        if (parsed.essayTheme) state.essayTheme = parsed.essayTheme;
-        if (typeof parsed.essay === "string") state.essay = parsed.essay;
-        if (typeof parsed.health === "string") state.health = parsed.health;
-        if (typeof parsed.pomoCycles === "number") state.pomoCycles = parsed.pomoCycles;
+        const obj = JSON.parse(area.value);
+        if (obj.student) state.student = obj.student;
+        if (typeof obj.xp === "number") state.xp = obj.xp;
+        if (obj.answers) state.answers = obj.answers;
+        if (obj.vfAnswers) state.vfAnswers = obj.vfAnswers;
+        if (Array.isArray(obj.errorIds)) state.errorIds = obj.errorIds;
+        if (obj.errorNotes) state.errorNotes = obj.errorNotes;
+        if (obj.errorReasons) state.errorReasons = obj.errorReasons;
+        if (obj.checklist) state.checklist = obj.checklist;
+        if (obj.schedDone) state.schedDone = obj.schedDone;
+        if (obj.essayTheme) state.essayTheme = obj.essayTheme;
+        if (typeof obj.essay === "string") state.essay = obj.essay;
+        if (typeof obj.health === "string") state.health = obj.health;
+        if (typeof obj.pomoCycles === "number") state.pomoCycles = obj.pomoCycles;
         persistState();
         updateChrome();
-        window.switchSection(state.section);
+        renderMedals();
         showToast("Backup restaurado com sucesso!");
       } catch (e) {
         showToast("JSON inválido. Verifique o conteúdo colado.", true);
@@ -3711,18 +3770,17 @@
       state.pomoCycles = 0;
       persistState();
       updateChrome();
-      window.switchSection(state.section);
-      showToast("Progresso reiniciado.");
+      renderMedals();
+      showToast("Progresso reiniciado com segurança.");
     };
 
     /* =====================================================================
-       15. CLEAN INITIALIZATION
+       15. BOOTSTRAP ON DOM READY
     ===================================================================== */
     function initPlatform() {
-      renderAllSenninhaAvatars();
+      syncSenninhaOfficialImages();
       updateChrome();
       updatePomodoroDisplay();
-      renderBiblioteca();
       window.navigateTo("welcome");
     }
 
