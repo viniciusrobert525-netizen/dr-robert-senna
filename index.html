@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Robert Senna | Preparação para Medicina — UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST</title>
+  <title>Dr. Robert Senna | Preparação para Medicina — Edição 360° 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-burgundy: #35101f;
@@ -39,20 +39,20 @@
 
     html, body {
       min-height: 100%;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-cream);
       color: var(--ink-dark);
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, .font-display {
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       letter-spacing: -0.015em;
     }
 
-    /* ==================== ZERO-FREEZE SCREEN ROUTING ==================== */
+    /* ==================== ZERO-FREEZE 4-SCREEN ARCHITECTURE ==================== */
     .screen {
       display: none;
       width: 100%;
@@ -60,15 +60,12 @@
     }
 
     .screen.active {
-      display: block;
-      animation: screenReveal 0.18s ease-out;
-    }
-
-    #screen-login.active {
       display: flex;
+      flex-direction: column;
+      animation: screenFade 0.18s ease-out;
     }
 
-    @keyframes screenReveal {
+    @keyframes screenFade {
       from { opacity: 0.45; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -169,9 +166,35 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
+    /* ==================== DR. SENNINHA AUTHENTIC PORTRAIT CONTAINER ==================== */
+    .senninha-ring {
+      width: 168px;
+      height: 168px;
+      margin: 12px auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--bg-plum));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(53, 16, 31, 0.28);
+      flex-shrink: 0;
+    }
+
+    .senninha-ring img,
+    .senninha-ring svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* ==================== SCREEN 1: #welcome ==================== */
     .welcome-wrap {
       min-height: 100vh;
+      width: 100%;
       background: radial-gradient(circle at 80% 18%, #5b1d34 0%, #37101f 58%, #220711 100%);
       color: #ffffff;
       padding: 20px 24px 48px;
@@ -237,27 +260,6 @@
       border: 1.5px solid rgba(217, 182, 109, 0.55);
     }
 
-    .senninha-ring {
-      width: 160px;
-      height: 160px;
-      margin: 12px auto 16px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent-gold), var(--bg-plum));
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 26px rgba(53, 16, 31, 0.24);
-    }
-
-    .senninha-ring svg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
     /* ==================== SCREEN 2: #login ==================== */
     .auth-page {
       min-height: 100vh;
@@ -307,6 +309,7 @@
     /* ==================== SCREEN 3: #pathway ==================== */
     .pathway-page {
       min-height: 100vh;
+      width: 100%;
       background: var(--bg-cream);
       padding: 28px 20px 54px;
     }
@@ -429,9 +432,9 @@
 
     .app-content { flex: 1; min-width: 0; padding: 24px 28px 64px; }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: screenReveal 0.18s ease-out; }
+    .tab-pane.active { display: block; animation: screenFade 0.18s ease-out; }
 
-    /* ==================== BANNERS, QUESTIONS & GUIDES ==================== */
+    /* ==================== BANNERS, QUESTIONS & TEXTBOOK GUIDES ==================== */
     .hero-banner {
       background: linear-gradient(125deg, var(--bg-burgundy) 0%, var(--bg-plum) 100%);
       color: #ffffff;
@@ -515,12 +518,27 @@
       color: #2f252b;
     }
 
-    .guide-sheet h2 { font-size: 1.95rem; color: var(--bg-burgundy); margin-bottom: 6px; }
-    .guide-sheet h3 { font-size: 1.42rem; color: var(--bg-burgundy); margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-gold); }
+    /* ENCYCLOPEDIC PDF HANDBOOK STYLING */
+    .guide-sheet h2 { font-size: 2.05rem; color: var(--bg-burgundy); margin-bottom: 6px; line-height: 1.15; }
+    .guide-sheet h3 { font-size: 1.48rem; color: var(--bg-burgundy); margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--accent-gold); }
+    .guide-sheet h4 { font-size: 1.05rem; font-weight: 800; color: var(--bg-plum); margin: 16px 0 6px; }
+    .guide-sheet p { font-size: 0.93rem; color: #2b242c; margin-bottom: 12px; text-align: justify; }
+    .guide-sheet ul, .guide-sheet ol { margin: 8px 0 14px 20px; font-size: 0.92rem; color: #2b242c; }
+    .guide-sheet li { margin-bottom: 6px; }
 
-    .guide-table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 0.85rem; }
-    .guide-table th { background: var(--bg-burgundy); color: var(--accent-gold); padding: 9px 12px; text-align: left; }
-    .guide-table td { border: 1px solid var(--border-soft); padding: 8px 12px; vertical-align: top; }
+    .guide-toc {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--bg-plum);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0 20px;
+      font-size: 0.84rem;
+    }
+
+    .guide-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+    .guide-table th { background: var(--bg-burgundy); color: var(--accent-gold); padding: 10px 12px; text-align: left; }
+    .guide-table td { border: 1px solid var(--border-soft); padding: 9px 12px; vertical-align: top; }
     .guide-table tr:nth-child(even) td { background: var(--bg-cream); }
 
     .note-box-gold {
@@ -528,9 +546,9 @@
       color: #ffffff;
       border-left: 5px solid var(--accent-gold);
       border-radius: var(--radius-md);
-      padding: 15px 18px;
-      margin: 14px 0;
-      font-size: 0.88rem;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.9rem;
     }
 
     .note-box-warn {
@@ -538,21 +556,32 @@
       border: 1px solid #f0c9c9;
       border-left: 5px solid var(--status-crimson);
       border-radius: var(--radius-md);
-      padding: 13px 16px;
-      margin: 12px 0;
-      font-size: 0.87rem;
+      padding: 14px 17px;
+      margin: 14px 0;
+      font-size: 0.89rem;
+    }
+
+    .note-box-clinical {
+      background: #eef8f3;
+      border: 1px solid #c3e4d4;
+      border-left: 5px solid var(--status-emerald);
+      border-radius: var(--radius-md);
+      padding: 14px 17px;
+      margin: 14px 0;
+      font-size: 0.89rem;
     }
 
     .formula-sheet {
       background: var(--surface-muted);
       border: 1px dashed var(--bg-plum);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 15px 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       white-space: pre-wrap;
       color: var(--bg-burgundy);
-      margin: 12px 0;
+      margin: 14px 0;
+      line-height: 1.65;
     }
 
     .bar-track { height: 9px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
@@ -575,10 +604,10 @@
 
     .modal-paper {
       background: #ffffff;
-      max-width: 920px;
+      max-width: 960px;
       width: 100%;
       border-radius: 20px;
-      padding: 28px 32px;
+      padding: 32px 36px;
       box-shadow: var(--shadow-hero);
       border: 2px solid var(--accent-gold);
       margin: 20px auto;
@@ -599,7 +628,7 @@
       display: none;
     }
 
-    .toast-popup.show { display: block; animation: screenReveal 0.18s ease; }
+    .toast-popup.show { display: block; animation: screenFade 0.18s ease; }
 
     @media (max-width: 960px) {
       .welcome-grid, .auth-card, .pathway-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
@@ -621,7 +650,7 @@
 
     @media print {
       @page { size: A4; margin: 16mm; }
-      body { background: #ffffff !important; color: #111111 !important; font-size: 11pt; }
+      body { background: #ffffff !important; color: #111111 !important; font-size: 10.5pt; }
       .app-sidebar, .mobile-bar, .no-print, .toast-popup { display: none !important; }
       .screen { display: block !important; }
       .app-layout { display: block !important; }
@@ -629,6 +658,8 @@
       .surface-card, .modal-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
       .note-box-gold { background: #f8f2f4 !important; color: #1a1a1a !important; border: 1px solid #35101f !important; }
       .modal-backdrop.open { position: static !important; background: transparent !important; padding: 0 !important; display: block !important; }
+      h3 { page-break-after: avoid; }
+      table, .note-box-gold, .note-box-warn, .note-box-clinical, .formula-sheet { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -663,7 +694,7 @@
           </h1>
 
           <p style="font-size:1rem; color:#ebe0e4; max-width:600px; margin-bottom:24px;">
-            Plataforma integrada com <strong>Ligas de Questões Comentadas + Modo V/F</strong> (UNEB 2026, UESB, UNIMONTES, UEMG, FUVEST, Química 360 &amp; Biologia Digenal), <strong>10 Apostilas PDF Aprofundadas</strong>, <strong>Esquenta Multicêntrico</strong>, <strong>Simulados Cronometrados</strong>, <strong>Caderno de Erros</strong> e mentoria do Dr. Senninha.
+            Plataforma integrada com <strong>Ligas de Questões Comentadas + Modo V/F</strong> (UNEB 2026, UESB, UNIMONTES, UEMG, FUVEST, Química 360 &amp; Biologia Digenal), <strong>8 Tratados Teóricos Aprofundados em PDF</strong>, <strong>Esquenta Multicêntrico</strong>, <strong>Simulados Cronometrados</strong>, <strong>Caderno de Erros</strong> e preceptorado clínico do Dr. Senninha.
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -677,8 +708,8 @@
               <div style="font-size:0.75rem; color:#d9c8cf;">Questões Comentadas &amp; V/F</div>
             </div>
             <div>
-              <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">10</div>
-              <div style="font-size:0.75rem; color:#d9c8cf;">Apostilas PDF Aprofundadas</div>
+              <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">8 Tratados</div>
+              <div style="font-size:0.75rem; color:#d9c8cf;">Apostilas PDF Enciclopédicas</div>
             </div>
             <div>
               <div style="font-size:1.45rem; font-weight:800; color:#ffffff;">5 Bancas</div>
@@ -693,23 +724,23 @@
 
         <div class="senninha-card">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; font-weight:700;">
-            <span class="badge badge-plum">Preceptor Virtual</span>
+            <span class="badge badge-plum">Preceptor Acadêmico</span>
             <span style="color:var(--status-emerald);">&#9679; Online 24h</span>
           </div>
 
-          <div class="senninha-ring" data-senninha-mood="happy"></div>
+          <div class="senninha-ring" data-senninha-avatar="true"></div>
 
-          <h2 style="font-size:1.85rem; color:var(--bg-burgundy); margin-bottom:6px;">Olá, futuro(a) colega!</h2>
-          <p style="font-size:0.86rem; color:var(--ink-muted); font-style:italic; margin-bottom:16px;">
-            "Eu sou o <strong>Senninha</strong>. Vou calibrar seu ritmo para as provas da Bahia, Minas Gerais e São Paulo, revisando cada erro até a aprovação."
+          <h2 style="font-size:1.85rem; color:var(--bg-burgundy); margin-bottom:6px;">Dr. Senninha</h2>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;">
+            "Eu sou o <strong>Dr. Senninha</strong>. Acompanho seu raciocínio clínico nas ligas de questões, diagnóstico de erros e revisão teórica aprofundada para Medicina."
           </p>
 
           <div style="background:var(--surface-muted); border-radius:14px; padding:13px 15px; text-align:left; font-size:0.8rem; color:var(--ink-dark);">
-            <div style="font-weight:800; color:var(--bg-burgundy); margin-bottom:6px;">Atualização 360° Medicina:</div>
+            <div style="font-weight:800; color:var(--bg-burgundy); margin-bottom:6px;">Destaques desta Edição:</div>
             <div>&#10003; Bancas UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST</div>
+            <div>&#10003; 8 Apostilas PDF Enciclopédicas (Impressão Limpa A4)</div>
             <div>&#10003; Esquenta Multicêntrico com Provas Cronometradas</div>
-            <div>&#10003; 10 Apostilas PDF Densas com Impressão Limpa A4</div>
-            <div>&#10003; Calculadora de Pesos &amp; Notas de Corte Medicina</div>
+            <div>&#10003; Caderno de Erros &amp; Radar de Notas de Corte</div>
           </div>
         </div>
       </div>
@@ -729,10 +760,10 @@
       <div class="auth-aside">
         <div>
           <button type="button" class="btn btn-outline-light btn-sm" style="margin-bottom:20px;" onclick="navigateTo('welcome')">&larr; Voltar ao início</button>
-          <div class="senninha-ring" style="width:112px; height:112px; margin:0 0 16px;" data-senninha-mood="neutral"></div>
+          <div class="senninha-ring" style="width:120px; height:120px; margin:0 0 16px;" data-senninha-avatar="true"></div>
           <h2 style="font-size:2rem; line-height:1.1; margin-bottom:10px;">Portal do Vestibulando</h2>
           <p style="font-size:0.84rem; color:#ebe0e4;">
-            Seu progresso, XP, anotações, simulados, redações e histórico do Caderno de Erros ficam salvos localmente no navegador com backup em JSON.
+            Seu progresso, XP, anotações, simulados, redações e histórico do Caderno de Erros ficam salvos localmente no navegador com opção de backup em JSON.
           </p>
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.16); padding-top:14px; margin-top:24px; font-size:0.8rem; color:var(--accent-gold); font-style:italic;">
@@ -744,7 +775,7 @@
         <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--bg-plum); margin-bottom:4px;">IDENTIFICAÇÃO DO ALUNO</div>
         <h2 style="font-size:2rem; color:var(--bg-burgundy); line-height:1.1; margin-bottom:6px;">Acesse sua Área de Estudos</h2>
         <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:20px;">
-          Escolha sua universidade alvo principal (BA, MG, SP ou SISU) para personalizar seu painel.
+          Preencha seus dados e selecione sua universidade alvo para calibrar seu plano de estudos.
         </p>
 
         <form id="login-form" onsubmit="return handleLoginSubmit(event)">
@@ -798,7 +829,7 @@
     <div class="pathway-page">
       <div class="pathway-top">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div class="senninha-ring" style="width:50px; height:50px; margin:0; flex-shrink:0;" data-senninha-mood="happy"></div>
+          <div class="senninha-ring" style="width:52px; height:52px; margin:0;" data-senninha-avatar="true"></div>
           <div>
             <div id="pathway-welcome-line" style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">Bem-vindo(a), Robert Sena</div>
             <h2 style="font-size:1.68rem; color:var(--bg-burgundy); line-height:1.1;">Escolha sua Trilha de Preparação</h2>
@@ -854,11 +885,11 @@
             </div>
             <h3 style="font-size:1.62rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:10px;">Trilha Híbrida 360° Medicina</h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
-              Acesso irrestrito às 5 bancas (<strong>UNEB, UESB, UNIMONTES, UEMG e FUVEST</strong>), 10 Apostilas PDF Aprofundadas, Esquenta Multicêntrico, Oficina de Redação e Simulados.
+              Acesso irrestrito às 5 bancas (<strong>UNEB, UESB, UNIMONTES, UEMG e FUVEST</strong>), 8 Tratados PDF Enciclopédicos, Esquenta Multicêntrico, Oficina de Redação e Simulados.
             </p>
             <ul style="list-style:none; font-size:0.83rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
               <li>&#8226; Todas as Ligas + Modo V/F Rápido</li>
-              <li>&#8226; 10 Apostilas PDF Aprofundadas (Impressão A4)</li>
+              <li>&#8226; 8 Tratados PDF Aprofundados (Impressão A4)</li>
               <li>&#8226; Cronograma Semanal &amp; Caderno de Erros Inteligente</li>
             </ul>
           </div>
@@ -877,7 +908,7 @@
         <button type="button" class="btn btn-outline-light btn-sm" onclick="toggleMobileSidebar()" aria-label="Menu">&#9776;</button>
         <div>
           <div class="font-display" style="font-size:1.08rem; font-weight:700; color:var(--accent-gold); line-height:1.1;">Dr. Robert Senna</div>
-          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Esquenta Multicêntrico</div>
+          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Biblioteca &amp; PDFs</div>
         </div>
       </div>
       <span id="mobile-xp-badge" class="badge badge-gold">15 XP</span>
@@ -895,7 +926,7 @@
           </div>
 
           <div class="sidebar-student">
-            <div class="senninha-ring" style="width:44px; height:44px; margin:0; flex-shrink:0;" data-senninha-mood="happy"></div>
+            <div class="senninha-ring" style="width:46px; height:46px; margin:0;" data-senninha-avatar="true"></div>
             <div style="min-width:0;">
               <div id="sidebar-name" style="font-size:0.84rem; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Robert Sena</div>
               <div id="sidebar-track" style="font-size:0.69rem; color:#d7c4cc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Trilha Híbrida 360° Medicina</div>
@@ -909,8 +940,8 @@
           <nav class="sidebar-nav" id="app-sidebar-nav">
             <button type="button" class="nav-btn" data-sec="painel" onclick="switchSection('painel')"><span>&#128202; Painel &amp; Desempenho</span></button>
             <button type="button" class="nav-btn" data-sec="ligas" onclick="switchSection('ligas')"><span>&#127942; Ligas de Questões</span><span class="nav-pill">+140</span></button>
-            <button type="button" class="nav-btn active" data-sec="esquenta" onclick="switchSection('esquenta')"><span>&#128293; Esquenta 5 Bancas</span><span class="nav-pill">PRO</span></button>
-            <button type="button" class="nav-btn" data-sec="biblioteca" onclick="switchSection('biblioteca')"><span>&#128218; Biblioteca &amp; PDFs</span><span class="nav-pill">10</span></button>
+            <button type="button" class="nav-btn" data-sec="esquenta" onclick="switchSection('esquenta')"><span>&#128293; Esquenta 5 Bancas</span><span class="nav-pill">PRO</span></button>
+            <button type="button" class="nav-btn active" data-sec="biblioteca" onclick="switchSection('biblioteca')"><span>&#128218; Biblioteca &amp; PDFs</span><span class="nav-pill">8</span></button>
             <button type="button" class="nav-btn" data-sec="simulados" onclick="switchSection('simulados')"><span>&#9201; Simulados Cronometrados</span></button>
             <button type="button" class="nav-btn" data-sec="erros" onclick="switchSection('erros')"><span>&#129658; Caderno de Erros</span><span class="nav-pill" id="sidebar-err-badge">0</span></button>
             <button type="button" class="nav-btn" data-sec="redacao" onclick="switchSection('redacao')"><span>&#9997; Oficina de Redação</span></button>
@@ -939,7 +970,7 @@
                 <p id="painel-sub" style="font-size:0.88rem; color:#f0e2e7; margin-top:4px;">Alvo: UNEB - Medicina (BA) • Ampla Concorrência • Trilha Híbrida 360° Medicina</p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('esquenta')">Abrir Esquenta 5 Bancas</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('biblioteca')">Estudar Tratados PDF</button>
                 <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('ligas')">Treinar Ligas</button>
               </div>
             </div>
@@ -949,10 +980,16 @@
 
           <div class="grid-2">
             <div class="surface-card">
-              <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-bottom:10px;">Diagnóstico Clínico do Dr. Senninha</h3>
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <div class="senninha-ring" style="width:54px; height:54px; margin:0;" data-senninha-avatar="true"></div>
+                <div>
+                  <h3 style="font-size:1.45rem; color:var(--bg-burgundy); line-height:1.1;">Parecer do Preceptor — Dr. Senninha</h3>
+                  <span style="font-size:0.76rem; color:var(--ink-muted);">Análise contínua de desempenho e retenção</span>
+                </div>
+              </div>
               <div id="painel-senninha-msg" class="note-box-gold" style="margin:0 0 12px;"></div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn btn-burgundy btn-sm" onclick="switchSection('biblioteca')">Estudar 10 Apostilas PDF</button>
+                <button type="button" class="btn btn-burgundy btn-sm" onclick="switchSection('esquenta')">Abrir Esquenta 5 Bancas</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('erros')">Revisar Caderno de Erros</button>
               </div>
             </div>
@@ -1009,7 +1046,7 @@
         </section>
 
         <!-- ==================== 3. ESQUENTA MULTICÊNTRICO (5 BANCAS) ==================== -->
-        <section id="sec-esquenta" class="tab-pane active">
+        <section id="sec-esquenta" class="tab-pane">
           <div class="hero-banner">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
               <span class="badge badge-gold">&#128293; OPERAÇÃO MEDICINA • ESQUENTA MULTICÊNTRICO</span>
@@ -1047,7 +1084,7 @@
             <div class="surface-card">
               <h3 id="esq-inc-heading" style="font-size:1.65rem; color:var(--bg-burgundy); margin-bottom:4px;">Raio-X de Incidência</h3>
               <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;">
-                Conteúdos de maior peso para candidatos a Medicina nesta banca, com acesso direto às questões comentadas e apostilas PDF.
+                Conteúdos de maior peso para candidatos a Medicina nesta banca, com acesso direto às questões comentadas e apostilas PDF aprofundadas.
               </p>
               <div id="esq-recorrentes-list"></div>
             </div>
@@ -1108,15 +1145,15 @@
           </div>
         </section>
 
-        <!-- ==================== 4. BIBLIOTECA & 10 APOSTILAS PDF ==================== -->
-        <section id="sec-biblioteca" class="tab-pane">
+        <!-- ==================== 4. BIBLIOTECA & 8 TRATADOS PDF ENCICLOPÉDICOS ==================== -->
+        <section id="sec-biblioteca" class="tab-pane active">
           <div class="surface-card no-print" style="margin-bottom:18px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
               <div>
-                <span class="badge badge-gold">10 Apostilas Teóricas Aprofundadas • Padrão Textbook</span>
-                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Biblioteca &amp; Apostilas PDF Aprofundadas</h2>
-                <p style="font-size:0.85rem; color:var(--ink-muted);">
-                  Capítulos completos com tabelas comparativas, macetes, pegadinhas de banca, checkpoints diagnósticos, leitor em tela cheia e impressão A4 limpa.
+                <span class="badge badge-gold">8 Tratados Teóricos Aprofundados • Padrão Universitário &amp; Vestibular</span>
+                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Biblioteca &amp; Apostilas PDF Enciclopédicas</h2>
+                <p style="font-size:0.86rem; color:var(--ink-muted);">
+                  Material completo com fundamentos bioquímicos/físicos detalhados, tabelas comparativas, formulários completos, correlações clínicas médicas, pegadinhas de banca e impressão limpa A4.
                 </p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1260,7 +1297,7 @@
           <div class="surface-card" style="max-width:600px; margin:0 auto; text-align:center;">
             <span class="badge badge-gold" style="margin-bottom:8px;">Concentração Profunda</span>
             <h2 style="font-size:2rem; color:var(--bg-burgundy);">Sala de Foco (Pomodoro)</h2>
-            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:18px;">Blocos cronometrados para resolução de ligas, leitura das 10 apostilas e escrita de redação.</p>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:18px;">Blocos cronometrados para resolução de ligas, estudo dos 8 Tratados PDF e escrita de redação.</p>
             <div id="pomo-display" style="font-size:3.2rem; font-weight:800; color:var(--bg-burgundy); font-variant-numeric:tabular-nums; margin-bottom:16px;">25:00</div>
             <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <button type="button" class="btn btn-burgundy btn-sm" onclick="togglePomodoro()">Iniciar / Pausar</button>
@@ -1369,7 +1406,7 @@
     </div>
   </section>
 
-  <!-- MODAL LEITOR EXPANDIDO PARA AS 10 APOSTILAS PDF -->
+  <!-- MODAL LEITOR EXPANDIDO PARA OS 8 TRATADOS PDF -->
   <div id="guide-modal" class="modal-backdrop" onclick="if(event.target===this) closeGuideModal()">
     <div class="modal-paper">
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid var(--border-soft);">
@@ -1397,7 +1434,7 @@
       return true;
     };
 
-    const STORAGE_KEY = "rs_med_prep_v2026";
+    const STORAGE_KEY = "rs_med_prep_v2026_pro";
 
     const safeStorage = (function () {
       const mem = Object.create(null);
@@ -1440,59 +1477,93 @@
     }
 
     /* =====================================================================
-       2. DR. SENNINHA INLINE VECTOR SVG MASCOT
+       2. DR. SENNINHA AUTHENTIC PORTRAIT (FAITHFUL TO ORIGINAL ARTWORK)
     ===================================================================== */
-    function buildSenninhaSVG(mood) {
-      const m = mood || "happy";
-      let mouth = '<path d="M78 92 Q90 102 102 92" fill="none" stroke="#571b31" stroke-width="3" stroke-linecap="round"/>';
-      if (m === "neutral") {
-        mouth = '<path d="M80 94 Q90 98 100 94" fill="none" stroke="#571b31" stroke-width="2.8" stroke-linecap="round"/>';
-      }
-      const uid = "sen_" + Math.random().toString(36).slice(2, 8);
-      return `
-        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Dr. Senninha">
-          <defs>
-            <radialGradient id="${uid}_bg" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#571b31"/>
-              <stop offset="100%" stop-color="#220812"/>
-            </radialGradient>
-          </defs>
-          <circle cx="90" cy="90" r="89" fill="url(#${uid}_bg)"/>
-          <polyline points="8,98 34,98 44,76 54,118 65,64 76,112 85,98 118,98 128,74 138,116 148,98 172,98"
-            fill="none" stroke="#d9b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-          <path d="M32 178 C36 134, 60 120, 90 120 C120 120, 144 134, 148 178 Z" fill="#ffffff" stroke="#220812" stroke-width="2.5"/>
-          <polygon points="75,120 90,152 105,120" fill="#35101f"/>
-          <path d="M75 120 L65 142 L78 148 L90 132 L102 148 L115 142 L105 120 Z" fill="#f4eff1" stroke="#d9b66d" stroke-width="1.5"/>
-          <path d="M62 126 C58 148, 66 160, 80 162" fill="none" stroke="#29232a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M118 126 C122 148, 114 160, 100 162" fill="none" stroke="#29232a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="100" cy="162" r="7" fill="#d9b66d" stroke="#220812" stroke-width="2"/>
-          <rect x="80" y="101" width="20" height="21" rx="8" fill="#eab896"/>
-          <ellipse cx="90" cy="77" rx="31" ry="35" fill="#f3c6a5" stroke="#220812" stroke-width="2.2"/>
-          <g fill="#211218">
-            <circle cx="62" cy="54" r="14"/><circle cx="74" cy="42" r="16"/><circle cx="90" cy="38" r="17"/>
-            <circle cx="106" cy="42" r="16"/><circle cx="118" cy="54" r="14"/><circle cx="57" cy="68" r="11"/>
-            <circle cx="123" cy="68" r="11"/><circle cx="82" cy="48" r="14"/><circle cx="99" cy="48" r="14"/>
-          </g>
-          <path d="M67 63 Q75 60 83 63" fill="none" stroke="#220812" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M97 63 Q105 60 113 63" fill="none" stroke="#220812" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="75" cy="74" r="3.2" fill="#220812"/>
-          <circle cx="105" cy="74" r="3.2" fill="#220812"/>
-          <circle cx="76" cy="73" r="1" fill="#ffffff"/>
-          <circle cx="106" cy="73" r="1" fill="#ffffff"/>
-          <path d="M88 77 Q90 84 93 83" fill="none" stroke="#c88d6b" stroke-width="2" stroke-linecap="round"/>
-          ${mouth}
-        </svg>
-      `;
-    }
+    const SENNINHA_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+      '<defs>' +
+      '<radialGradient id="bgGrad" cx="50%" cy="42%" r="60%">' +
+      '<stop offset="0%" stop-color="#4e162b"/>' +
+      '<stop offset="65%" stop-color="#2b0b17"/>' +
+      '<stop offset="100%" stop-color="#19040c"/>' +
+      '</radialGradient>' +
+      '<linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f7f2f4"/>' +
+      '<stop offset="100%" stop-color="#dcd2d6"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="skinGrad" x1="30%" y1="15%" x2="75%" y2="85%">' +
+      '<stop offset="0%" stop-color="#f6cbb0"/>' +
+      '<stop offset="100%" stop-color="#df9e7c"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      '<rect width="240" height="240" fill="url(#bgGrad)"/>' +
+      /* Burgundy/Crimson ECG Heartbeat Monitor Line */
+      '<polyline points="4,132 36,132 48,104 60,156 72,88 86,148 96,132 146,132 158,96 170,154 182,112 192,132 236,132" fill="none" stroke="#9e2a47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>' +
+      '<polyline points="4,132 36,132 48,104 60,156 72,88 86,148 96,132 146,132 158,96 170,154 182,112 192,132 236,132" fill="none" stroke="#e05a7a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>' +
+      /* Dark Shirt Underneath Coat */
+      '<path d="M52 240 C58 175, 86 158, 120 158 C154 158, 182 175, 188 240 Z" fill="#181216"/>' +
+      /* White Medical Coat & Lapels */
+      '<path d="M40 240 C46 174, 74 156, 102 154 L120 212 L138 154 C166 156, 194 174, 200 240 Z" fill="url(#coatGrad)" stroke="#3b2630" stroke-width="2"/>' +
+      '<polygon points="94,154 78,194 98,204 114,240 120,212" fill="#ebe3e6" stroke="#8b7680" stroke-width="1.4"/>' +
+      '<polygon points="146,154 162,194 142,204 126,240 120,212" fill="#ebe3e6" stroke="#8b7680" stroke-width="1.4"/>' +
+      /* Stethoscope Tubing & Chestpiece */
+      '<path d="M84 162 C78 190, 86 212, 104 218" fill="none" stroke="#221d21" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<path d="M156 162 C162 190, 152 212, 134 216" fill="none" stroke="#221d21" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<circle cx="104" cy="218" r="11" fill="#c7ccd1" stroke="#383438" stroke-width="2.5"/>' +
+      '<circle cx="104" cy="218" r="5.5" fill="#70757a"/>' +
+      /* Neck */
+      '<rect x="106" y="132" width="28" height="28" rx="10" fill="#d99775"/>' +
+      /* Ears */
+      '<ellipse cx="77" cy="108" rx="7" ry="11" fill="#e6a684" stroke="#42211d" stroke-width="1.6"/>' +
+      '<ellipse cx="163" cy="108" rx="7" ry="11" fill="#e6a684" stroke="#42211d" stroke-width="1.6"/>' +
+      /* Head & Jawline */
+      '<path d="M80 86 C80 56, 160 56, 160 86 C160 120, 144 144, 120 146 C96 144, 80 120, 80 86 Z" fill="url(#skinGrad)" stroke="#3d1e1b" stroke-width="2"/>' +
+      /* Dense Curly Dark Hair */
+      '<g fill="#1b0e12" stroke="#12080b" stroke-width="1.2">' +
+      '<circle cx="80" cy="78" r="16"/><circle cx="92" cy="60" r="18"/><circle cx="110" cy="50" r="20"/>' +
+      '<circle cx="130" cy="50" r="20"/><circle cx="148" cy="60" r="18"/><circle cx="160" cy="78" r="16"/>' +
+      '<circle cx="75" cy="96" r="13"/><circle cx="165" cy="96" r="13"/><circle cx="102" cy="66" r="16"/>' +
+      '<circle cx="120" cy="62" r="17"/><circle cx="138" cy="66" r="16"/><circle cx="88" cy="74" r="14"/>' +
+      '<circle cx="152" cy="74" r="14"/>' +
+      '</g>' +
+      /* Expressive Eyebrows & Warm Confident Eyes */
+      '<path d="M92 92 Q102 87 111 91" fill="none" stroke="#241214" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M129 91 Q138 87 148 92" fill="none" stroke="#241214" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="102" cy="103" rx="6.5" ry="5.5" fill="#ffffff"/>' +
+      '<ellipse cx="138" cy="103" rx="6.5" ry="5.5" fill="#ffffff"/>' +
+      '<circle cx="103" cy="103" r="4.2" fill="#2b1615"/>' +
+      '<circle cx="139" cy="103" r="4.2" fill="#2b1615"/>' +
+      '<circle cx="104.5" cy="101.5" r="1.4" fill="#ffffff"/>' +
+      '<circle cx="140.5" cy="101.5" r="1.4" fill="#ffffff"/>' +
+      /* Subtle Nose & Calm Confident Smile */
+      '<path d="M118 106 Q116 115 121 117" fill="none" stroke="#b87658" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M108 126 Q120 133 132 125" fill="none" stroke="#6b2c2a" stroke-width="2.4" stroke-linecap="round"/>' +
+      /* Left Forearm & Hand Resting Thoughtfully on Chin */
+      '<path d="M142 142 C152 140, 162 146, 160 156 C158 164, 146 164, 136 158 C130 154, 132 144, 142 142 Z" fill="url(#skinGrad)" stroke="#3d1e1b" stroke-width="1.8"/>' +
+      '<path d="M138 145 Q148 147 154 146" fill="none" stroke="#b87658" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M137 151 Q147 153 153 152" fill="none" stroke="#b87658" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M148 162 L176 240 L144 240 L132 166 Z" fill="url(#coatGrad)" stroke="#3b2630" stroke-width="1.8"/>' +
+      /* Watch Cuff Detail */
+      '<rect x="135" y="159" width="18" height="6" rx="2" transform="rotate(-14 135 159)" fill="#5c4b51"/>' +
+      '</svg>'
+    );
 
     function renderAllSenninhaAvatars() {
-      document.querySelectorAll("[data-senninha-mood]").forEach(function (el) {
-        el.innerHTML = buildSenninhaSVG(el.getAttribute("data-senninha-mood"));
+      document.querySelectorAll("[data-senninha-avatar]").forEach(function (el) {
+        const img = document.createElement("img");
+        img.alt = "Dr. Senninha — Preceptor Acadêmico";
+        img.src = "senninha.png";
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = SENNINHA_DATA_URI;
+        };
+        el.innerHTML = "";
+        el.appendChild(img);
       });
     }
 
     /* =====================================================================
-       3. EXPANDED QUESTION BANK (38 QUESTIONS ACROSS UNEB, UESB, UNIMONTES, UEMG, FUVEST, QUIMICA 360 & DIGENAL)
+       3. QUESTION BANK (UNEB, UESB, UNIMONTES, UEMG, FUVEST, QUÍMICA 360, DIGENAL)
     ===================================================================== */
     const QUESTIONS = [
       /* --- UNEB 2026 --- */
@@ -1908,232 +1979,368 @@
     ];
 
     /* =====================================================================
-       4. 10 APOSTILAS PDF APROFUNDADAS (TEXTBOOK GRADE + PRINT A4)
+       4. 8 TRATADOS PDF ENCICLOPÉDICOS (TEXTBOOK-GRADE + PRINT A4)
     ===================================================================== */
     const GUIDES = [
       {
         id: "pdf01",
-        badge: "Apostila 01 • Citologia & Evolução (UNEB/FUVEST)",
-        title: "01. Evolução Celular, Endossimbiose & Origem dos Eucariotos",
+        title: "Tratado 01 • Biologia Celular, Bioenergética & Endossimbiose",
         html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 01 • Biologia Celular &amp; Evolutiva</span>
-          <h2>Evolução Celular, Endossimbiose &amp; Origem dos Eucariotos</h2>
-          <p style="color:var(--ink-muted); margin-bottom:14px;">Tratado aprofundado sobre a transição procarioto-eucarioto, invaginações de membrana, Teoria Endossimbiótica Sequencial de Lynn Margulis e leis quantitativas de Spencer e Driesch.</p>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 01 • Citologia, Bioenergética &amp; Evolução Celular (UNEB • UESB • FUVEST)</span>
+          <h2>Biologia Celular, Bioenergética &amp; Teoria Endossimbiótica</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Manual de referência para candidatos à Medicina: organização supramolecular de membranas, mecanismos de transporte transmembrana, respiração aeróbia mitocondrial, leis morfométricas de Spencer e Driesch, e endossimbiose sequencial de Lynn Margulis.</p>
 
-          <div class="note-box-gold">
-            <strong>Correlação Clínica &amp; Vestibular:</strong> Mitocôndrias possuem herança exclusivamente <strong>materna</strong> (oócito II fornece o citoplasma do zigoto; as mitocôndrias do espermatozoide são degradadas). Mutações no mtDNA causam miopatias mitocondriais e neuropatia óptica hereditária de Leber (LHON), tema recorrente na FUVEST e UNEB.
+          <div class="guide-toc">
+            <strong>Sumário do Capítulo:</strong> 1. Arquitetura da Membrana Plasmática (Modelo do Mosaico Fluido) • 2. Transporte Passivo vs. Transporte Ativo (Bomba Na⁺/K⁺ ATPase) • 3. Bioenergética Mitocondrial &amp; Fosforilação Oxidativa • 4. Leis de Spencer, Driesch &amp; Ciclo de Bizzozero • 5. Teoria Endossimbiótica Sequencial &amp; Patologias Mitocondriais.
           </div>
 
-          <h3>1. Evidências da Teoria Endossimbiótica (Lynn Margulis)</h3>
+          <h3>1. Arquitetura da Membrana Plasmática &amp; Mosaico Fluido</h3>
+          <p>Proposto por <strong>Singer e Nicolson (1972)</strong>, o modelo do mosaico fluido descreve a membrana plasmática como uma <strong>bicamada fosfolipídica anfipática</strong> (cabeças polares hidrofílicas de fosfato voltadas para os meios extra e intracelular; caudas apolares hidrofóbicas de ácidos graxos voltadas para o interior) na qual se inserem proteínas integrais (transmembrana) e periféricas.</p>
+          <ul>
+            <li><strong>Fluidez da Bicamada:</strong> Regulada pelo grau de insaturação das caudas de ácidos graxos (duplas ligações <em>cis</em> criam dobras que impedem o empacotamento rígido, aumentando a fluidez) e pelo <strong>colesterol</strong> (presente apenas em células animais; atua como "tampão de fluidez", reduzindo a fluidez em altas temperaturas e impedindo a cristalização em baixas temperaturas).</li>
+            <li><strong>Assimetria &amp; Glicocálix:</strong> Oligossacarídeos ligados a lipídios (glicolipídios) e proteínas (glicoproteínas) projetam-se exclusivamente na face externa (não citosólica), formando o <strong>glicocálix</strong> — responsável pelo reconhecimento celular, adesão intercelular, proteção mecânica e determinação dos antígenos do sistema sanguíneo ABO.</li>
+          </ul>
+
+          <h3>2. Mecanismos de Transporte Transmembrana</h3>
           <table class="guide-table">
             <thead>
-              <tr><th>Evidência Estrutural / Molecular</th><th>Explicação Evolutiva</th><th>Comparação com Bactérias</th></tr>
+              <tr><th>Modalidade</th><th>Gasto de ATP</th><th>Sentido do Gradiente</th><th>Mecanismo Molecular &amp; Exemplo Fisiológico</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Dupla Membrana</strong></td><td>Membrana interna deriva da membrana plasmática do endossimbionte; externa deriva da vesícula fagocítica do hospedeiro.</td><td>Composição lipídica com cardiolipina na membrana interna mitocondrial.</td></tr>
-              <tr><td><strong>Genoma Próprio (mtDNA / cpDNA)</strong></td><td>Molécula de DNA circular, dupla fita, desprovida de histonas, com replicação semiconservativa autônoma.</td><td>Idêntico ao cromossomo circular bacteriano (nucleoide).</td></tr>
-              <tr><td><strong>Ribossomos 70S</strong></td><td>Síntese proteica intramitocondrial/plastidial sensível a antibióticos como cloranfenicol e tetraciclina.</td><td>Eucariontes têm 80S no citosol, mas 70S nas organelas endossimbióticas.</td></tr>
+              <tr><td><strong>Difusão Simples</strong></td><td>Não (Passivo)</td><td>A favor (Hiper &rarr; Hipo)</td><td>Passagem direta pela bicamada lipídica de gases apolares (O₂, CO₂, N₂), hormônios esteroides e pequenas moléculas lipossolúveis. Velocidade linear e não saturável.</td></tr>
+              <tr><td><strong>Difusão Facilitada</strong></td><td>Não (Passivo)</td><td>A favor (Hiper &rarr; Hipo)</td><td>Mediada por proteínas canais (aquaporinas, canais iônicos) ou permeases (GLUT-1 a GLUT-4 para glicose). Apresenta cinética de saturação (V<sub>máx</sub>).</td></tr>
+              <tr><td><strong>Osmose</strong></td><td>Não (Passivo)</td><td>Solvente: Hipo &rarr; Hiper</td><td>Difusão líquida de água através de membrana semipermeável. Célula animal em meio hipotônico sofre hemólise/lise; célula vegetal torna-se túrgida sem romper devido à parede celulósica.</td></tr>
+              <tr><td><strong>Transporte Ativo Primário</strong></td><td>Sim (Hidrólise direta de ATP)</td><td>Contra o gradiente</td><td><strong>Bomba de Na⁺/K⁺ ATPase:</strong> exporta <strong>3 íons Na⁺</strong> para o meio extracelular e importa <strong>2 íons K⁺</strong> para o citosol por ATP hidrolisado. Gera potencial eletroquímico negativo interno (~ -70 mV) e mantém o equilíbrio osmótico celular.</td></tr>
+              <tr><td><strong>Transporte Ativo Secundário</strong></td><td>Sim (Indireto, via gradiente de Na⁺)</td><td>Contra o gradiente</td><td><strong>Cotransporte SGLT-1 (Intestino e Túbulo Proximal Renal):</strong> utiliza o influxo favorável de Na⁺ para co-transportar glicose contra seu gradiente de concentração.</td></tr>
             </tbody>
           </table>
 
-          <h3>2. Leis de Spencer, Driesch &amp; Classificação de Bizzozero</h3>
-          <div class="formula-sheet">• Lei de Spencer (Relação Área / Volume):
-  Área superficial cresce com r² | Volume cresce com r³ ⇒ Razão A/V = 3/r.
-  Quando a célula cresce demais, a membrana torna-se insuficiente para as trocas metabólicas, induzindo divisão celular ou especializações (microvilosidades).
-• Lei de Driesch: O volume celular médio de um mesmo tecido é constante; órgãos maiores têm MAIS células, não células maiores.
-• Bizzozero: Lábeis (medula óssea, epiderme) | Estáveis (hepatócitos, osteoblastos) | Permanentes (neurônios, cardiomiócitos).</div>
+          <h3>3. Bioenergética Celular: Glicólise, Ciclo de Krebs &amp; Fosforilação Oxidativa</h3>
+          <p>A oxidação completa de 1 mol de glicose (C₆H₁₂O₆ + 6 O₂ &rarr; 6 CO₂ + 6 H₂O) ocorre em três etapas compartimentalizadas com precisão:</p>
+          <div class="formula-sheet">1. GLICÓLISE (Citosol — Anaeróbia):
+   Glicose (6C) &rarr; 2 Piruvatos (3C) + 2 ATP (saldo líquido: produz 4, consome 2) + 2 NADH.
+2. OXIDAÇÃO DO PIRUVATO &amp; CICLO DE KREBS / ÁCIDO CÍTRICO (Matriz Mitocondrial):
+   • Descarboxilação oxidativa: 2 Piruvatos &rarr; 2 Acetil-CoA (2C) + 2 CO₂ + 2 NADH.
+   • Ciclo de Krebs (2 voltas por glicose): libera 4 CO₂ + 2 GTP (≡ 2 ATP) + 6 NADH + 2 FADH₂.
+3. CADEIA TRANSPORTADORA DE ELÉTRONS &amp; FOSFORILAÇÃO OXIDATIVA (Cristas Mitocondriais):
+   • Complexos I, II, III e IV transferem elétrons do NADH e FADH₂ até o O₂ (aceptor final, reduzido a H₂O).
+   • O bombeamento de prótons (H⁺) da matriz para o espaço intermembranar cria um gradiente eletroquímico (força próton-motriz, teoria quimiosmótica de Peter Mitchell).
+   • O retorno dos H⁺ pela enzima ATP-sintase sintetiza ~26 a 28 ATP (Rendimento total: 30 a 32 ATP/glicose).</div>
 
+          <div class="note-box-clinical">
+            <strong>Correlação Clínica &amp; Toxicológica (Inibidores e Desacopladores):</strong><br/>
+            • <strong>Cianeto (CN⁻) e Monóxido de Carbono (CO):</strong> Inibem o Complexo IV (Citocromo c oxidase), bloqueando a transferência de elétrons ao O₂ e paralisando a síntese de ATP.<br/>
+            • <strong>2,4-Dinitrofenol (DNP) e Termogenina (UCP-1 no tecido adiposo marrom):</strong> São <em>desacopladores</em> que tornam a membrana interna permeável aos prótons H⁺ sem passar pela ATP-sintase; a energia do gradiente dissipa-se integralmente como <strong>calor</strong> (termogênese sem tremor em recém-nascidos).
+          </div>
+
+          <h3>4. Leis Quantitativas de Spencer, Driesch &amp; Classificação de Bizzozero</h3>
+          <div class="formula-sheet">• Lei de Spencer (Relação Superfície / Volume):
+  Para uma célula esférica de raio r: Área = 4πr² e Volume = (4/3)πr³ &rArr; Razão A/V = 3/r.
+  À medida que a célula cresce (↑r), o volume metabólico aumenta ao cubo enquanto a superfície de troca aumenta apenas ao quadrado. Ao atingir um limiar crítico, a célula divide-se (mitose) ou desenvolve microvilosidades (enterócitos) para restaurar a eficiência de absorção.
+• Lei de Driesch (Constância do Volume Celular):
+  Células homólogas de um mesmo tecido possuem volume médio constante independentemente do porte do indivíduo; um fígado humano tem mais hepatócitos que o de um camundongo, não células gigantes.
+• Classificação Proliferativa de Bizzozero:
+  1) Células Lábeis: divisão contínua (células-tronco da medula óssea, epiderme, epitélio gastrointestinal).
+  2) Células Estáveis: quiescentes em G₀, mas retomam mitose mediante estímulo lesivo/hormonal (hepatócitos, osteoblastos, células endoteliais).
+  3) Células Permanentes: diferenciação terminal em G₀ irreversível (neurônios maduros e cardiomiócitos).</div>
+
+          <h3>5. Teoria Endossimbiótica Sequencial (Lynn Margulis)</h3>
+          <p>Mitocôndrias e cloroplastos originaram-se de procariontes ancestrais de vida livre (alfa-proteobactérias aeróbias e cianobactérias fotossintetizantes, respectivamente) englobados por um hospedeiro pré-eucariótico sem serem digeridos, estabelecendo uma endossimbiose obrigatória:</p>
+          <ul>
+            <li><strong>Evidências Moleculares Irrefutáveis:</strong> (a) Dupla membrana lipoproteica (membrana interna bacteriana rica em cardiolipina; membrana externa derivada do fagossomo eucariótico); (b) DNA circular, dupla fita, <strong>desprovido de histonas</strong>; (c) <strong>Ribossomos 70S</strong> (enquanto o citosol eucariótico possui ribossomos 80S), sensíveis a antibióticos antibacterianos como cloranfenicol e tetraciclina; (d) Divisão por fissão binária independente do ciclo mitótico nuclear.</li>
+            <li><strong>Herança Materna:</strong> Na fecundação humana, as mitocôndrias da peça intermediária do espermatozoide são marcadas com ubiquitina e degradadas; todas as mitocôndrias do embrião provêm do citoplasma do ovócito II (herança citoplasmática estritamente materna).</li>
+          </ul>
           <div class="note-box-warn">
-            <strong>Pegadinha de Banca:</strong> Na endossimbiose sequencial, as <strong>mitocôndrias surgiram ANTES dos cloroplastos</strong>. Por isso, todos os eucariotos aeróbios (animais, fungos, plantas e protozoários) possuem mitocôndrias, mas apenas linhagens fotossintetizantes adquiriram cianobactérias precursoras dos plastos.
+            <strong>Pegadinha Clássica (UNEB / FUVEST):</strong> Na evolução endossimbiótica sequencial, as <strong>mitocôndrias surgiram ANTES dos cloroplastos</strong>. Por essa razão, todos os eucariotos aeróbios (animais, fungos, protozoários e plantas) possuem mitocôndrias, mas apenas plantas e algas adquiriram plastos posteriormente.
           </div>
         `
       },
       {
         id: "pdf02",
-        badge: "Apostila 02 • Biotecnologia Médica",
-        title: "02. Células-Tronco, Clonagem, CRISPR & Terapia Gênica",
+        title: "Tratado 02 • Biotecnologia, Genética Molecular & CRISPR-Cas9",
         html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 02 • Biotecnologia &amp; Genética Molecular</span>
-          <h2>Células-Tronco, Clonagem Terapêutica, CRISPR-Cas9 &amp; Terapia Gênica</h2>
-          <p style="color:var(--ink-muted); margin-bottom:14px;">Guia completo sobre potencialidade de diferenciação celular, células iPS (Yamanaka), PCR e edição genômica.</p>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 02 • Engenharia Genética &amp; Terapias Avançadas (FUVEST • UNEB • UEMG)</span>
+          <h2>Biotecnologia Médica: Células-Tronco, PCR, DNA Recombinante &amp; CRISPR-Cas9</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Estudo aprofundado das ferramentas de biologia molecular cobradas nas provas de Medicina: potencialidade de diferenciação celular, reprogramação iPS, termociclagem por PCR, enzimas de restrição e edição genômica precisa.</p>
 
-          <h3>1. Classificação das Células-Tronco por Potencialidade</h3>
+          <h3>1. Hierarquia de Potencialidade das Células-Tronco</h3>
           <table class="guide-table">
             <thead>
-              <tr><th>Tipo</th><th>Capacidade de Diferenciação</th><th>Fonte Biológica</th></tr>
+              <tr><th>Categoria</th><th>Potencial de Diferenciação</th><th>Origem Biológica &amp; Aplicações</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Totipotentes</strong></td><td>Originam TODOS os tecidos embrionários + anexos extraembrionários (placenta/córion), podendo formar um indivíduo completo.</td><td>Zigoto e blastômeros até a fase de mórula (~16–32 células).</td></tr>
-              <tr><td><strong>Pluripotentes</strong></td><td>Originam os 3 folhetos embrionários (ectoderma, mesoderma, endoderma), mas NÃO formam placenta.</td><td>Massa celular interna (embrioblasto) do blastocisto e células <strong>iPS</strong> (reprogramadas).</td></tr>
-              <tr><td><strong>Multipotentes</strong></td><td>Originam linhagens celulares restritas ao tecido de origem.</td><td>Células-tronco hematopoiéticas da medula óssea e mesenquimais.</td></tr>
+              <tr><td><strong>Totipotentes</strong></td><td>Capacidade máxima: originam todos os tecidos embrionários (3 folhetos) <strong>E</strong> os anexos extraembrionários (trofoblasto/placenta, córion, âmnio), podendo gerar um organismo completo.</td><td>Zigoto e blastômeros até a fase de mórula (~16–32 células).</td></tr>
+              <tr><td><strong>Pluripotentes (ESC e iPS)</strong></td><td>Originam qualquer célula derivada do ectoderma, mesoderma e endoderma, mas <strong>NÃO</strong> formam placenta nem indivíduo completo isoladamente.</td><td>Massa celular interna (embrioblasto) do blastocisto e <strong>células iPS</strong> (células somáticas adultas reprogramadas pelos 4 fatores de Yamanaka: Oct4, Sox2, Klf4, c-Myc).</td></tr>
+              <tr><td><strong>Multipotentes</strong></td><td>Diferenciam-se em múltiplas linhagens celulares restritas a um mesmo tecido ou folheto.</td><td>Células-tronco hematopoiéticas da medula óssea (originam hemácias, leucócitos e plaquetas) e células mesenquimais.</td></tr>
+              <tr><td><strong>Unipotentes</strong></td><td>Originam apenas um único tipo celular específico, mantendo capacidade de autorrenovação.</td><td>Espermatogônias e células basais da epiderme.</td></tr>
             </tbody>
           </table>
 
-          <h3>2. PCR, DNA Recombinante &amp; CRISPR-Cas9</h3>
-          <div class="formula-sheet">• PCR (Reação em Cadeia da Polimerase):
-  1) Desnaturação (~94 °C): rompe pontes de hidrogênio do DNA.
-  2) Anelamento (~55 °C): primers específicos hibridizam com as fitas molde.
-  3) Extensão (~72 °C): Taq DNA polimerase (termoestável) sintetiza novas fitas 5'→3'.
-• CRISPR-Cas9: RNA-guia (gRNA) reconhece sequência-alvo específica no genoma e a endonuclease Cas9 realiza corte preciso na dupla fita para edição gênica.</div>
-        `
-      },
-      {
-        id: "pdf03",
-        badge: "Apostila 03 • Fisiologia Médica (UNIMONTES/UESB)",
-        title: "03. Fisiologia Humana Integrada: Cardiovascular, Renal & Endócrino",
-        html: `
-          <span class="badge badge-emerald" style="margin-bottom:8px;">Apostila 03 • Fisiologia Humana (UNIMONTES / UESB / FUVEST)</span>
-          <h2>Fisiologia Humana Integrada: Cardiovascular, Renal &amp; Endócrino</h2>
-          <p style="color:var(--ink-muted); margin-bottom:14px;">Eixo central das provas de Medicina: hemodinâmica, ciclo cardíaco, néfron e eixos neuroendócrinos.</p>
+          <h3>2. Clonagem Reprodutiva vs. Clonagem Terapêutica (Transferência Nuclear)</h3>
+          <p>Na técnica de <strong>Transferência Nuclear de Célula Somática (TNCS)</strong>, remove-se o núcleo haploide (n) de um ovócito II enucleado e insere-se o núcleo diploide (2n) de uma célula somática do paciente/doador. Após estímulo elétrico/químico, o zigoto reconstruído divide-se até o estágio de <strong>blastocisto</strong>:</p>
+          <ul>
+            <li><strong>Clonagem Reprodutiva (ex.: Ovelha Dolly):</strong> O blastocisto é implantado no útero de uma mãe de aluguel para gestação de um clone geneticamente idêntico ao doador do núcleo (exceto pelo DNA mitocondrial, que pertence à doadora do ovócito enucleado!).</li>
+            <li><strong>Clonagem Terapêutica:</strong> As células da massa interna do blastocisto são cultivadas <em>in vitro</em> para gerar tecidos histocompatíveis (sem rejeição imunológica) destinados ao transplante no próprio paciente.</li>
+          </ul>
 
-          <h3>1. Hemodinâmica &amp; Vasos Sanguíneos</h3>
-          <table class="guide-table">
-            <thead>
-              <tr><th>Vaso / Estrutura</th><th>Tipo de Sangue</th><th>Característica Histofisiológica</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Artérias Pulmonares</strong></td><td>Venoso (pobre em O₂)</td><td>Saem do ventrículo direito rumo aos alvéolos pulmonares para hematose.</td></tr>
-              <tr><td><strong>Veias Pulmonares</strong></td><td>Arterial (rico em O₂)</td><td>Retornam dos pulmões desembocando no átrio esquerdo.</td></tr>
-              <tr><td><strong>Capilares Sanguíneos</strong></td><td>Troca gasosa/metabólica</td><td>Parede formada apenas por endotélio (epitélio pavimentoso simples) para difusão máxima.</td></tr>
-            </tbody>
-          </table>
+          <h3>3. Reação em Cadeia da Polimerase (PCR) &amp; Eletroforese</h3>
+          <div class="formula-sheet">Ciclo Automatizado de PCR (Termociclador — Amplificação exponencial 2ⁿ):
+• Etapa 1 — Desnaturação (94 °C a 96 °C): Ruptura das ligações de hidrogênio entre as fitas complementares do DNA molde.
+• Etapa 2 — Anelamento / Hibridização (50 °C a 62 °C): Oligonucleotídeos iniciadores (primers forward e reverse) ligam-se às extremidades 3' das fitas simples.
+• Etapa 3 — Extensão / Polimerização (72 °C): A enzima termoestável Taq DNA polimerase (isolada da bactéria termófila Thermus aquaticus) incorpora desoxirribonucleotídeos (dNTPs) no sentido 5' &rarr; 3'.
+• RT-PCR (Transcrição Reversa): Converte RNA viral (ex.: SARS-CoV-2, HIV) em DNA complementar (cDNA) pela enzima transcriptase reversa antes da amplificação.</div>
 
-          <h3>2. Regulação Renal da Pressão Arterial &amp; Volemia</h3>
-          <div class="note-box-gold">
-            <strong>Eixo ADH vs. Aldosterona vs. ANP:</strong><br/>
-            • <strong>ADH (Neuro-hipófise):</strong> Insere aquaporinas nos ductos coletores → reabsorve H₂O pura → reduz osmolaridade e volume urinário.<br/>
-            • <strong>Aldosterona (Córtex Adrenal — SRAA):</strong> Estimula reabsorção ativa de Na⁺ (e água por osmose) e secreção de K⁺ nos túbulos distais → eleva a volemia e a PA.<br/>
-            • <strong>Peptídeo Natriurético Atrial (ANP):</strong> Secretado pelos átrios cardíacos sob distensão → promove natriurese e reduz a PA.
+          <h3>4. Tecnologia do DNA Recombinante &amp; Edição Genômica CRISPR-Cas9</h3>
+          <ul>
+            <li><strong>Enzimas de Restrição (Endonucleases):</strong> Reconhecem sequências palindrômicas específicas de DNA e realizam cortes gerando extremidades coesivas (<em>sticky ends</em>) ou cegas. A enzima <strong>DNA ligase</strong> une os fragmentos por ligações fosfodiéster, permitindo inserir o gene da insulina humana em plasmídeos bacterianos (<em>E. coli</em>).</li>
+            <li><strong>Sistema CRISPR-Cas9:</strong> Derivado do sistema imune adaptativo de bactérias contra bacteriófagos. Consiste em um <strong>RNA-guia sintético (gRNA)</strong> complementar à sequência genética alvo e na endonuclease <strong>Cas9</strong>, que realiza uma clivagem precisa na dupla fita de DNA, permitindo corrigir mutações pontuais (como na anemia falciforme e beta-talassemia).</li>
+          </ul>
+          <div class="note-box-warn">
+            <strong>Pegadinha FUVEST / UNIMONTES:</strong> Na clonagem por transferência nuclear, o clone possui o mesmo <strong>DNA nuclear</strong> do doador somático, mas seu <strong>DNA mitocondrial (mtDNA)</strong> é herdado da fêmea que doou o ovócito enucleado!
           </div>
         `
       },
       {
-        id: "pdf04",
-        badge: "Apostila 04 • Química 360° Físico-Química",
-        title: "04. Química Geral & Físico-Química: Macetes, Termo, Equilíbrio & Pilhas",
+        id: "pdf03",
+        title: "Tratado 03 • Fisiologia Humana Integrada (Cardio, Renal & Endócrino)",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 04 • Química 360° (UNEB • UESB • UEMG • FUVEST)</span>
-          <h2>Química Geral &amp; Físico-Química: Macetes, Termo, Equilíbrio &amp; Pilhas</h2>
-          <p style="color:var(--ink-muted); margin-bottom:14px;">Compilado de alta performance cobrindo misturas, geometria AXE, estequiometria com pureza/rendimento, Le Chatelier, pH e eletroquímica.</p>
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Tratado 03 • Fisiologia Médica Integrada (UNIMONTES • UESB • UEMG • FUVEST)</span>
+          <h2>Fisiologia Humana Integrada: Sistemas Cardiovascular, Renal &amp; Neuroendócrino</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Tratado clínico-fisiológico completo sobre hemodinâmica, automatismo cardíaco, ciclo cardíaco e bulhas, filtração glomerular, regulação hormonal da volemia/pressão arterial e eixos endócrinos.</p>
 
+          <h3>1. Fisiologia Cardiovascular &amp; Hemodinâmica</h3>
+          <p>O coração humano funciona como duas bombas em série acopladas: o <strong>coração direito</strong> impulsiona sangue venoso (rico em CO₂) para a pequena circulação (pulmonar) sob baixa pressão, enquanto o <strong>coração esquerdo</strong> ejeta sangue arterial (rico em O₂) para a grande circulação (sistêmica) sob alta pressão, razão pela qual a parede muscular (miocárdio) do ventrículo esquerdo é cerca de três vezes mais espessa que a do ventrículo direito.</p>
+          <div class="formula-sheet">• Sistema Excito-Condutor Cardíaco (Automatismo):
+  Nó Sinoatrial (SA — marca-passo fisiológico no átrio direito, ~70–80 bpm) &rarr; Vias Internodais &rarr; Nó Atrioventricular (AV — retardo fisiológico de ~0,1 s para esvaziamento atrial completo) &rarr; Feixe de His &rarr; Ramos Direito e Esquerdo &rarr; Fibras de Purkinje (despolarização rápida dos ventrículos).
+• Bulhas Cardíacas (Ausculta Clínica):
+  - 1ª Bulha ("TUM"): Fechamento das valvas atrioventriculares (Mitral/Bicúspide à esquerda e Tricúspide à direita) no início da sístole ventricular.
+  - 2ª Bulha ("TÁ"): Fechamento das valvas semilunares (Aórtica e Pulmonar) no início da diástole ventricular, impedindo o refluxo sanguíneo para os ventrículos.</div>
+
+          <h3>2. Fisiologia Renal: Néfron &amp; Regulação da Pressão Arterial</h3>
           <table class="guide-table">
             <thead>
-              <tr><th>Macete / Lei</th><th>Fórmula / Regra</th><th>Aplicação Imediata</th></tr>
+              <tr><th>Segmento do Néfron</th><th>Processos Fisiológicos Principais</th><th>Regulação Hormonal</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Eu-tética / Azeo-trópica</strong></td><td><strong>EU</strong> = <strong>F</strong>usão constante | <strong>AZEO</strong> = <strong>E</strong>bulição constante</td><td>Identificação de gráficos de aquecimento de misturas.</td></tr>
-              <tr><td><strong>Molaridade Comercial</strong></td><td>M = (1000 · d · τ) / MM</td><td>HCl 36,5% e d=1,20 g/mL ⇒ M = 12,0 mol/L.</td></tr>
-              <tr><td><strong>Pilha Espontânea (CRAO)</strong></td><td><strong>C</strong>átodo <strong>R</strong>eduz (maior E°_red) | <strong>Â</strong>nodo <strong>O</strong>xida (menor E°_red)</td><td>ΔE° = E°_cátodo - E°_ânodo &gt; 0. Elétrons fluem do ânodo para o cátodo.</td></tr>
-              <tr><td><strong>Le Chatelier</strong></td><td>↑T → endotérmico (ΔH&gt;0) | ↑P → menor n° mols gasosos</td><td>Catalisador acelera ambos os sentidos sem alterar Kc.</td></tr>
+              <tr><td><strong>Corpúsculo Renal (Glomérulo + Cápsula de Bowman)</strong></td><td><strong>Filtração Glomerular:</strong> passagem passiva de água, íons, glicose, aminoácidos e ureia impulsionada pela pressão hidrostática capilar. Proteínas de alto peso molecular (albumina) e células sanguíneas NÃO atravessam a barreira.</td><td>Autorregulação miogênica e feedback tubuloglomerular (mácula densa / arteríola aferente).</td></tr>
+              <tr><td><strong>Túbulo Contorcido Proximal (TCP)</strong></td><td>Reabsorção obrigatória de ~65% da água e Na⁺, <strong>100% da glicose e aminoácidos</strong> (em condições normais) e secreção de H⁺ e fármacos.</td><td>Angiotensina II estimula reabsorção proximal de Na⁺ e H₂O.</td></tr>
+              <tr><td><strong>Alça de Henle (Nefrônica)</strong></td><td><strong>Mecanismo Multiplicador de Contracorrente:</strong> ramo descendente permeável à água; ramo ascendente espesso impermeável à água com cotransporte ativo Na⁺/K⁺/2Cl⁻, criando a hiperosmolaridade da medula renal.</td><td>Diuréticos de alça (furosemida) inibem o transportador Na⁺/K⁺/2Cl⁻.</td></tr>
+              <tr><td><strong>Túbulo Contorcido Distal (TCD) &amp; Ducto Coletor</strong></td><td>Ajuste fino da osmolaridade e do equilíbrio ácido-base (secreção de H⁺ e K⁺, reabsorção de HCO₃⁻).</td><td><strong>ADH (Vasopressina):</strong> insere aquaporinas-2 (reabsorve H₂O pura).<br/><strong>Aldosterona:</strong> reabsorve Na⁺ e excreta K⁺.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="note-box-gold">
+            <strong>Sistema Renina-Angiotensina-Aldosterona (SRAA):</strong> Queda na pressão arterial ou hipovolemia estimula as células justaglomerulares renais a secretarem <strong>renina</strong>, que converte o angiotensinogênio hepático em angiotensina I; nos capilares pulmonares, a enzima <strong>ECA</strong> converte angiotensina I em <strong>angiotensina II</strong> (potente vasoconstritor arteriolar), que estimula o córtex da suprarrenal a secretar <strong>aldosterona</strong>, elevando a reabsorção de Na⁺/H₂O e restaurando a pressão arterial.
+          </div>
+
+          <h3>3. Principais Eixos Neuroendócrinos &amp; Metabolismo</h3>
+          <ul>
+            <li><strong>Homeostase Glicêmica:</strong> Após refeição (hiperglicemia), as células <strong>beta (&beta;)</strong> das ilhotas pancreáticas secretam <strong>insulina</strong>, que promove a translocação de transportadores <strong>GLUT-4</strong> no músculo esquelético e tecido adiposo e estimula a <strong>glicogênese</strong> hepática. No jejum (hipoglicemia), as células <strong>alfa (&alpha;)</strong> secretam <strong>glucagon</strong>, ativando a <strong>glicogenólise</strong> e a <strong>gliconeogênese</strong> hepática.</li>
+            <li><strong>Homeostase do Cálcio:</strong> O <strong>paratormônio (PTH)</strong>, secretado pelas paratireoides na hipocalcemia, estimula osteoclastos (reabsorção óssea), aumenta a reabsorção tubular renal de Ca²⁺ e ativa a vitamina D (calcitriol) para absorção intestinal de Ca²⁺. A <strong>calcitonina</strong> (células C da tireoide) exerce efeito oposto, depositando cálcio nos ossos.</li>
+          </ul>
+        `
+      },
+      {
+        id: "pdf04",
+        title: "Tratado 04 • Química Geral, Físico-Química & Eletroquímica 360",
+        html: `
+          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 04 • Química 360° (UNEB • UESB • UNIMONTES • UEMG • FUVEST)</span>
+          <h2>Química Geral, Físico-Química &amp; Eletroquímica 360°</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Compêndio completo de cálculos químicos e físico-químicos de alta incidência: curvas de aquecimento, geometria VSEPR/polaridade, estequiometria com pureza e rendimento, concentração de soluções, termoquímica, cinética, equilíbrio químico/tampão e pilhas/eletrólise.</p>
+
+          <h3>1. Misturas Eutéticas, Azeotrópicas &amp; Geometria Molecular (VSEPR)</h3>
+          <ul>
+            <li><strong>Mistura Eutética:</strong> Apresenta <strong>temperatura de fusão (TF) constante</strong> e temperatura de ebulição (TE) variável (ex.: liga de solda 63% Sn / 37% Pb).</li>
+            <li><strong>Mistura Azeotrópica:</strong> Apresenta <strong>temperatura de ebulição (TE) constante</strong> e fusão variável; não pode ser separada por destilação fracionada simples (ex.: álcool hidratado 96° GL — 96% etanol / 4% água em volume).</li>
+          </ul>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Fórmula Eletrônica (AXE)</th><th>Geometria Molecular</th><th>Ângulo Aprox.</th><th>Polaridade (Ligantes Iguais)</th><th>Exemplos Clássicos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>AX₂</strong> (0 pares livres)</td><td>Linear</td><td>180°</td><td>Apolar (&mu; = 0)</td><td>CO₂, BeCl₂, CS₂</td></tr>
+              <tr><td><strong>AX₂E ou AX₂E₂</strong></td><td>Angular</td><td>~119° / 104,5°</td><td>Polar (&mu; &ne; 0)</td><td>SO₂, O₃, H₂O, H₂S</td></tr>
+              <tr><td><strong>AX₃</strong> (0 pares livres)</td><td>Trigonal Plana</td><td>120°</td><td>Apolar (&mu; = 0)</td><td>BF₃, SO₃, BH₃</td></tr>
+              <tr><td><strong>AX₃E</strong> (1 par livre)</td><td>Piramidal (Trigonal)</td><td>~107°</td><td>Polar (&mu; &ne; 0)</td><td>NH₃, PH₃, PCl₃</td></tr>
+              <tr><td><strong>AX₄</strong> (0 pares livres)</td><td>Tetraédrica</td><td>109°28'</td><td>Apolar (&mu; = 0)</td><td>CH₄, CCl₄, SiH₄</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2. Formulário Completo de Soluções, Termoquímica &amp; Equilíbrio</h3>
+          <div class="formula-sheet">• SOLUÇÕES &amp; DILUIÇÃO:
+  - Concentração Comum: C = m₁ / V (g/L)  |  Molaridade: M = n₁ / V = m₁ / (MM · V) (mol/L)
+  - Relação Universal: C = M · MM = 1000 · d · τ   &rArr;   M = (1000 · d · τ) / MM  (d em g/mL; τ = título decimal)
+  - Diluição: M₁ · V₁ = M₂ · V₂  (onde V₂ = V₁ + V_água adicionada)
+  - Mistura de Soluções do Mesmo Soluto: M_final · V_final = M₁ · V₁ + M₂ · V₂
+
+• TERMOQUÍMICA:
+  - ΔH_reação = H_produtos - H_reagentes  (ΔH &lt; 0: exotérmica | ΔH &gt; 0: endotérmica)
+  - Por Energia de Ligação: ΔH = Σ E_ligações rompidas (reagentes, +) + Σ E_ligações formadas (produtos, -)
+  - Lei de Hess: ΔH global depende apenas dos estados inicial e final (soma algébrica das etapas).
+
+• EQUILÍBRIO QUÍMICO, pH &amp; SOLUÇÃO TAMPÃO:
+  - Constante Kc = [Produtos]^coef / [Reagentes]^coef  (Sólidos e líquidos puros NÃO entram na expressão!)
+  - pH = -log[H⁺]  |  pOH = -log[OH⁻]  |  pH + pOH = 14 (a 25 °C)
+  - Equação de Henderson-Hasselbalch (Tampão): pH = pKa + log([Sal / Base Conjugada] / [Ácido Fraco])</div>
+
+          <h3>3. Eletroquímica: Pilhas Galvânicas vs. Eletrólise</h3>
+          <p>Em qualquer célula eletroquímica, a <strong>oxidação ocorre sempre no ânodo</strong> e a <strong>redução ocorre sempre no cátodo</strong> (macete: <em>CRAO — Cátodo Reduz, Ânodo Oxida</em>). O que muda entre pilha e eletrólise é a espontaneidade e o sinal dos polos:</p>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Critério</th><th>Pilha Galvânica (Espontânea)</th><th>Eletrólise (Forçada por Gerador)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Variação de Potencial (&Delta;E°)</strong></td><td>&Delta;E° = E°<sub>red(maior)</sub> &minus; E°<sub>red(menor)</sub> &gt; 0 (&Delta;G &lt; 0)</td><td>&Delta;E° &lt; 0 (&Delta;G &gt; 0 — consome energia elétrica)</td></tr>
+              <tr><td><strong>Ânodo (Oxidação)</strong></td><td><strong>Polo Negativo (&minus;)</strong> — espécie de menor E°<sub>red</sub></td><td><strong>Polo Positivo (+)</strong> — atrai ânions</td></tr>
+              <tr><td><strong>Cátodo (Redução)</strong></td><td><strong>Polo Positivo (+)</strong> — espécie de maior E°<sub>red</sub></td><td><strong>Polo Negativo (&minus;)</strong> — atrai cátions</td></tr>
+              <tr><td><strong>Lei de Faraday</strong></td><td colspan="2">Carga Q = i &middot; t (Coulombs) | 1 mol de e⁻ = 1 Faraday &approx; <strong>96.500 C</strong>.</td></tr>
             </tbody>
           </table>
         `
       },
       {
         id: "pdf05",
-        badge: "Apostila 05 • Química Orgânica Médica",
-        title: "05. Química Orgânica Reacional, Funções & Isomeria para Medicina",
+        title: "Tratado 05 • Química Orgânica, Mecanismos & Isomeria",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 05 • Química Orgânica (UNIMONTES / UNEB / FUVEST)</span>
-          <h2>Química Orgânica Reacional, Funções &amp; Isomeria para Medicina</h2>
-          <p style="color:var(--ink-muted); margin-bottom:14px;">Reconhecimento funcional em fármacos, estereoisomeria óptica/geométrica, acidez/basicidade orgânica e reações de esterificação e saponificação.</p>
+          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 05 • Química Orgânica Avançada (UNIMONTES • UNEB • UESB • FUVEST)</span>
+          <h2>Química Orgânica: Funções em Fármacos, Estereoisomeria &amp; Reações Orgânicas</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Abordagem sistemática da química do carbono aplicada à Medicina: reconhecimento funcional em princípios ativos, caráter ácido-base orgânico, isomeria espacial (geométrica e óptica) e principais reações de substituição, adição e eliminação.</p>
 
-          <div class="formula-sheet">• Ordem de Acidez Orgânica (em água):
-  Ácido Sulfônico &gt; Ácido Carboxílico (-COOH) &gt; Fenol (Ar-OH) &gt; Água &gt; Álcool (R-OH).
-• Ordem de Basicidade de Aminas:
-  Amina Secundária &gt; Amina Primária &gt; Amina Terciária &gt; Amônia (NH₃) &gt; Anilina (ressonância reduz disponibilidade do par eletrônico).
-• Isomeria Óptica: N° de isômeros opticamente ativos = 2ⁿ (n = número de carbonos quirais distintos).</div>
+          <h3>1. Reconhecimento Funcional em Fármacos Clássicos</h3>
+          <ul>
+            <li><strong>Ácido Acetilsalicílico (AAS / Aspirina):</strong> Possui um grupo <strong>ácido carboxílico (-COOH)</strong> e um grupo <strong>éster (-OCOCH₃)</strong> ligados ao anel benzênico em posição <em>orto</em> (1,2). <em>Atenção:</em> Não possui função fenol!</li>
+            <li><strong>Paracetamol (Acetaminofeno):</strong> Possui um grupo <strong>fenol (Ar-OH)</strong> e uma <strong>amida secundária (-NH-CO-CH₃)</strong> em posição <em>para</em> (1,4).</li>
+            <li><strong>Adrenalina (Epinefrina):</strong> Apresenta dois grupos <strong>fenol</strong> (catecol), um <strong>álcool secundário</strong> e uma <strong>amina secundária</strong>.</li>
+          </ul>
 
-          <div class="note-box-warn">
-            <strong>Pegadinha Clássica (AAS / Aspirina):</strong> O ácido acetilsalicílico possui <strong>ácido carboxílico (-COOH) e éster (-COO-)</strong>. Ele NÃO possui fenol, pois a hidroxila fenólica do ácido salicílico foi esterificada!
-          </div>
-        `
-      },
-      {
-        id: "pdf06",
-        badge: "Apostila 06 • Física Clássica (FUVEST/UNEB)",
-        title: "06. Física Clássica de Alta Incidência: Mecânica, Termologia & Eletrodinâmica",
-        html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 06 • Física (UNEB • UESB • UEMG • FUVEST)</span>
-          <h2>Física Clássica de Alta Incidência: Mecânica, Termologia &amp; Eletrodinâmica</h2>
-          <div class="formula-sheet">• Conservação da Energia Mecânica: E_pg + E_c + E_pel = constante (em sistemas conservativos).
-• Acústica em Tubos:
-  - Tubo Aberto: f_n = (n · v) / (2L)  (n = 1, 2, 3...)
-  - Tubo Fechado (ex.: canal auditivo): f_n = (n · v) / (4L)  (n = 1, 3, 5... apenas harmônicos ímpares!)
-• Circuitos Elétricos:
-  - Lâmpadas idênticas (P_nom, U_nom) têm R = U_nom² / P_nom.
-  - Ligadas em SÉRIE sob tensão nominal U_nom, N lâmpadas idênticas dissipam P_total = P_nom / N.
-• Óptica da Visão: Miopia (imagem antes da retina → lente divergente, f &lt; 0) | Hipermetropia (imagem após a retina → lente convergente, f &gt; 0).</div>
-        `
-      },
-      {
-        id: "pdf07",
-        badge: "Apostila 07 • Matemática Estratégica",
-        title: "07. Matemática Estratégica: Funções, Geometria, Combinatória & Probabilidade",
-        html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 07 • Matemática (2º Dia UNEB / UESB / UNIMONTES / FUVEST)</span>
-          <h2>Matemática Estratégica: Funções, Geometria, Combinatória &amp; Probabilidade</h2>
-          <div class="formula-sheet">• Otimização Quadrática (Cerca encostada em muro):
-  Perímetro de tela L = 2x + y ⇒ Área máxima ocorre sempre em x = L/4 e y = L/2!
-• Logaritmos em Meia-Vida &amp; pH:
-  - Meia-vida: N(t) = N₀ · (1/2)^(t / t₁/₂)
-  - Propriedades: log(a·b) = log a + log b | log(a/b) = log a - log b | log(aⁿ) = n · log a.
-• Probabilidade Total &amp; Condicional:
-  P(A) = Σ P(B_i) · P(A | B_i) | Permutação de k casais juntos: k! · 2ᵏ.</div>
-        `
-      },
-      {
-        id: "pdf08",
-        badge: "Apostila 08 • Literatura Obrigatória (BA + FUVEST)",
-        title: "08. Literatura Obrigatória & Regional: UNEB, UESB, UNIMONTES e Lista FUVEST",
-        html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 08 • Literatura Obrigatória Multicêntrica</span>
-          <h2>Obras Literárias Obrigatórias: Bahia (UNEB/UESB), Minas (UNIMONTES) &amp; FUVEST</h2>
+          <h3>2. Estereoisomeria Espacial: Geométrica (Cis-Trans / E-Z) &amp; Óptica</h3>
+          <div class="formula-sheet">• ISOMERIA GEOMÉTRICA (Diastereoisômeros):
+  - Cadeia Aberta: exige ligação dupla C=C com ligantes distintos em cada carbono sp² (R₁ &ne; R₂ e R₃ &ne; R₄).
+    * Cis (ou Z): ligantes de maior prioridade/iguais do mesmo lado do plano da dupla (maior momento dipolar &mu;, maior ponto de ebulição).
+    * Trans (ou E): ligantes em lados opostos (mais simétrico, menor ponto de ebulição, maior ponto de fusão por melhor empacotamento cristalino).
+  - Cadeia Fechada (Ciclanos): exige pelo menos dois carbonos do anel com dois ligantes diferentes entre si.
+
+• ISOMERIA ÓPTICA (Enantiômeros &amp; Mistura Racêmica):
+  - Carbono Quiral / Assimétrico (C*): carbono sp³ ligado a 4 átomos ou grupos atômicos TODOS DIFERENTES.
+  - Para n carbonos quirais distintos:
+    * Número de isômeros opticamente ativos (IOA) = 2ⁿ
+    * Número de misturas racêmicas (inativas por compensação externa) = 2ⁿ / 2 = 2ⁿ⁻¹.</div>
+
+          <h3>3. Principais Reações Orgânicas</h3>
           <table class="guide-table">
             <thead>
-              <tr><th>Obra &amp; Autoria</th><th>Banca</th><th>Núcleo Crítico &amp; Temático</th></tr>
+              <tr><th>Reação</th><th>Reagentes &amp; Condições</th><th>Produto Principal &amp; Regra</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Capitães da Areia</strong> (Jorge Amado)</td><td>UNEB / UESB</td><td>Infância abandonada em Salvador, fraternidade no trapiche, lirismo e denúncia social.</td></tr>
-              <tr><td><strong>Torto Arado</strong> (Itamar Vieira Junior)</td><td>UNEB / UESB</td><td>Chapada Diamantina, trabalho análogo à escravidão, ancestralidade Jarê e patriarcado (Tobias/Belonísia).</td></tr>
-              <tr><td><strong>Niketche</strong> (Paulina Chiziane)</td><td>UNEB / FUVEST</td><td>Poligamia em Moçambique, manipulação da tradição e sororidade/emancipação feminina (Rami).</td></tr>
-              <tr><td><strong>Olhos d'Água</strong> (Conceição Evaristo)</td><td>UNEB / FUVEST</td><td>Escrevivência afro-brasileira, racismo estrutural e violência urbana (contos <em>Maria</em> e <em>Di Lixão</em>).</td></tr>
-              <tr><td><strong>Obras de Autoria Feminina FUVEST</strong></td><td>FUVEST (USP)</td><td>Rachel de Queiroz, Lygia Fagundes Telles, Sophia de Mello Breyner e Conceição Evaristo: memória, condição feminina e crítica histórico-social.</td></tr>
+              <tr><td><strong>Esterificação de Fischer</strong></td><td>Ácido Carboxílico + Álcool (catálise H⁺, &Delta;)</td><td>Éster + Água (reação reversível; o -OH sai do ácido e o -H sai do álcool).</td></tr>
+              <tr><td><strong>Saponificação (Hidrólise Alcalina)</strong></td><td>Triglicerídeo (éster) + Base forte (NaOH ou KOH)</td><td>Sal de ácido graxo (<strong>sabão</strong> — anfifílico) + Glicerol (propanotriol).</td></tr>
+              <tr><td><strong>Adição de HX a Alcenos (Markovnikov)</strong></td><td>Alceno assimétrico + HCl ou HBr</td><td>Haleto de alquila: o H⁺ adiciona-se ao carbono da dupla <strong>mais hidrogenado</strong> (formando o carbocátion intermediário mais estável).</td></tr>
+              <tr><td><strong>Oxidação Energética de Alcenos</strong></td><td>Alceno + KMnO₄ concentrado a quente (meio ácido)</td><td>Carbono primário (=CH₂) &rarr; CO₂ + H₂O; Carbono secundário (=CHR) &rarr; Ácido Carboxílico; Carbono terciário (=CR₂) &rarr; Cetona.</td></tr>
             </tbody>
           </table>
         `
       },
       {
-        id: "pdf09",
-        badge: "Apostila 09 • História & Geografia BA & MG",
-        title: "09. História & Geografia Regional: Bahia (UNEB/UESB) e Minas Gerais (UNIMONTES/UEMG)",
+        id: "pdf06",
+        title: "Tratado 06 • Física Clássica, Termodinâmica & Eletromagnetismo",
         html: `
-          <span class="badge badge-plum" style="margin-bottom:8px;">Apostila 09 • Ciências Humanas Regionais BA &amp; MG</span>
-          <h2>Eixos Regionais Decisivos: Bahia &amp; Minas Gerais</h2>
-          <div class="note-box-gold">
-            <strong>Bahia (UNEB &amp; UESB):</strong> Fundação de Salvador (1549) na Baía de Todos-os-Santos; Conjuração Baiana (1798 — caráter popular e abolicionista); Independência da Bahia (2 de Julho de 1823); Canudos (1896–1897 — latifúndio e coronelismo); Cemitério da Pupileira; Planalto da Conquista/Sudoeste Baiano e Chapada Diamantina.
-          </div>
-          <div class="note-box-gold" style="background:linear-gradient(135deg, #220812, var(--bg-plum));">
-            <strong>Minas Gerais (UNIMONTES &amp; UEMG):</strong> Ciclo do Ouro e Inconfidência Mineira (1789); Sedição de Vila Rica (1720); Política do Café com Leite na Primeira República; transição Cerrado–Caatinga no Norte de Minas (Montes Claros / Bacia do Rio São Francisco / Projeto Jaíba) e bacia do Rio Grande no Sul/Sudoeste mineiro (Passos).
-          </div>
+          <span class="badge badge-plum" style="margin-bottom:8px;">Tratado 06 • Física Completa (FUVEST • UNEB • UESB • UEMG)</span>
+          <h2>Física Clássica: Mecânica, Termodinâmica, Óptica, Ondulatória &amp; Eletrodinâmica</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Síntese analítica de todas as equações vetoriais e escalares essenciais para a prova de Ciências da Natureza, com foco em conservação de energia, máquinas térmicas, acústica fisiológica, óptica da visão e circuitos residenciais/biomédicos.</p>
+
+          <h3>1. Mecânica &amp; Conservação de Energia</h3>
+          <div class="formula-sheet">• Cinemática &amp; Dinâmica:
+  - MRUV: v = v₀ + a·t  |  Δs = v₀·t + (a·t²)/2  |  Torricelli: v² = v₀² + 2·a·Δs
+  - Movimento Circular Uniforme (MCU): v = ω·R = 2πR / T  |  a_cp = v² / R = ω²·R  |  F_cp = m·v² / R
+  - Trabalho &amp; Energia: W_F = F · d · cos θ  |  Teorema da Energia Cinética: W_resultante = ΔE_c = (m·v²)/2 - (m·v₀²)/2
+  - Conservação da Energia Mecânica (sistemas sem dissipação): m·g·h_A + (m·v_A²)/2 + (k·x_A²)/2 = m·g·h_B + (m·v_B²)/2 + (k·x_B²)/2
+  - Quantidade de Movimento &amp; Impulso: Q = m·v  |  I = F_m · Δt = ΔQ (conserva-se em sistemas mecanicamente isolados).</div>
+
+          <h3>2. Termologia, Calorimetria &amp; 2ª Lei da Termodinâmica</h3>
+          <ul>
+            <li><strong>Calor Sensível vs. Latente:</strong> <code>Q = m · c · &Delta;T</code> (variação de temperatura sem mudança de fase) e <code>Q = m · L</code> (mudança de estado físico a temperatura constante sob pressão fixa). Em sistemas termicamente isolados (calorímetro ideal): <code>&Sigma; Q_cedido + &Sigma; Q_recebido = 0</code>.</li>
+            <li><strong>1ª Lei da Termodinâmica:</strong> <code>&Delta;U = Q &minus; W</code>. Em transformações isotérmicas de gás ideal (&Delta;T = 0), &Delta;U = 0 e Q = W; em adiabáticas (Q = 0), &Delta;U = &minus;W.</li>
+            <li><strong>Ciclo de Carnot (Rendimento Máximo Teórico):</strong> <code>&eta;_Carnot = 1 &minus; (T_fria / T_quente)</code>, com temperaturas obrigatoriamente em <strong>Kelvin (K = °C + 273)</strong>.</li>
+          </ul>
+
+          <h3>3. Ondulatória, Acústica &amp; Óptica da Visão</h3>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Fenômeno / Sistema</th><th>Equação Fundamental</th><th>Observações Críticas de Banca</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Equação Fundamental da Onda</strong></td><td><code>v = &lambda; &middot; f</code></td><td>Na refração (mudança de meio), a <strong>frequência (f) permanece constante</strong>; alteram-se velocidade (v) e comprimento de onda (&lambda;).</td></tr>
+              <tr><td><strong>Tubos Sonoros Abertos vs. Fechados</strong></td><td>Aberto: <code>f_n = n&middot;v / (2L)</code><br/>Fechado: <code>f_n = n&middot;v / (4L)</code></td><td>Tubo aberto admite todos os harmônicos (n = 1, 2, 3...); tubo fechado admite <strong>apenas harmônicos ímpares</strong> (n = 1, 3, 5...).</td></tr>
+              <tr><td><strong>Equação de Gauss &amp; Vergência</strong></td><td><code>1/f = 1/p + 1/p'</code> | <code>V = 1/f (di)</code></td><td><strong>Miopia:</strong> globo alongado, imagem antes da retina &rarr; corrige-se com <strong>lente divergente (f &lt; 0)</strong>.<br/><strong>Hipermetropia:</strong> imagem após a retina &rarr; <strong>lente convergente (f &gt; 0)</strong>.</td></tr>
+              <tr><td><strong>Circuitos &amp; Potência Elétrica</strong></td><td><code>U = R &middot; i</code> | <code>P = U&middot;i = R&middot;i² = U²/R</code></td><td>N lâmpadas idênticas (P<sub>nom</sub>) ligadas em <strong>série</strong> sob tensão nominal dissipam <code>P_total = P_nom / N</code>; em <strong>paralelo</strong>, dissipam <code>N &middot; P_nom</code>.</td></tr>
+            </tbody>
+          </table>
         `
       },
       {
-        id: "pdf10",
-        badge: "Apostila 10 • Redação Nota Máxima (4 Modelos)",
-        title: "10. Manual de Redação Nota Máxima: UNEB/UESB vs. FUVEST vs. ENEM",
+        id: "pdf07",
+        title: "Tratado 07 • Literatura Obrigatória & Regional (UNEB • UESB • FUVEST)",
         html: `
-          <span class="badge badge-gold" style="margin-bottom:8px;">Apostila 10 • Manual Comparativo de Redação</span>
-          <h2>Arquitetura de Redação Nota Máxima: UNEB/UESB, FUVEST &amp; ENEM</h2>
+          <span class="badge badge-plum" style="margin-bottom:8px;">Tratado 07 • Dossiê Literário Multicêntrico (UNEB • UESB • UNIMONTES • FUVEST)</span>
+          <h2>Análise Crítica das Obras Literárias Obrigatórias: Bahia, Minas &amp; FUVEST</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Estudo aprofundado de enredo, foco narrativo, construção de personagens, contexto histórico e eixos temáticos cobrados nas provas de Linguagens e Literatura.</p>
+
+          <h3>1. Obras Obrigatórias da Bahia (UNEB &amp; UESB)</h3>
           <table class="guide-table">
             <thead>
-              <tr><th>Banca</th><th>Extensão Exigida</th><th>Diferencial Estratégico</th></tr>
+              <tr><th>Obra &amp; Autoria</th><th>Gênero &amp; Contexto</th><th>Análise Crítica &amp; Focos de Prova</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>UNEB / UESB</strong></td><td><strong>20 a 30 linhas</strong> (em prosa)</td><td>Objetividade argumentativa, título opcional/conforme folha, sem obrigatoriedade rígida dos 5 elementos detalhados do ENEM, mas exige fechamento propositivo coerente.</td></tr>
-              <tr><td><strong>UNIMONTES / UEMG</strong></td><td><strong>20 a 30 linhas</strong></td><td>Clareza expositivo-argumentativa, coesão rigorosa e repertório histórico/sociológico pertinente.</td></tr>
-              <tr><td><strong>FUVEST (USP)</strong></td><td><strong>20 a 30 linhas</strong> (folha oficial)</td><td>Densidade filosófica/conceitual, dialogando diretamente com a coletânea interdisciplinar sem cair em fórmulas prontas decoradas.</td></tr>
-              <tr><td><strong>ENEM</strong></td><td><strong>8 a 30 linhas</strong> (meta: 28–30)</td><td>Competência 5 exige Proposta de Intervenção completa: Agente + Ação + Meio/Modo + Efeito + Detalhamento.</td></tr>
+              <tr><td><strong>Capitães da Areia</strong> (1937)<br/><em>Jorge Amado</em></td><td>Romance social (2ª Fase Modernista — Geração de 30)</td><td>Retrata o cotidiano de meninos abandonados no trapiche de Salvador (Pedro Bala, Professor, Sem-Pernas, Dora, João Grande). Combina <strong>lirismo poético</strong> com <strong>denúncia contundente da desigualdade social</strong>, da repressão policial e da omissão estatal na infância pobre baiana.</td></tr>
+              <tr><td><strong>Torto Arado</strong> (2019)<br/><em>Itamar Vieira Junior</em></td><td>Romance contemporâneo (Chapada Diamantina — BA)</td><td>Narrado por Bibiana, Belonísia e pela encantada Santa Rita Pescadeira na fazenda Água Negra. Denuncia a <strong>permanência da escravidão contemporânea</strong> (trabalho análogo à escravidão sem remuneração), a luta pela terra quilombola, a religiosidade afro-indígena do <strong>Jarê</strong> e o patriarcado (violência doméstica de Tobias contra Belonísia).</td></tr>
+              <tr><td><strong>Niketche: Uma História de Poligamia</strong> (2002)<br/><em>Paulina Chiziane</em></td><td>Romance moçambicano contemporâneo</td><td>Narrado em 1ª pessoa por <strong>Rami</strong> (sul de Moçambique), que descobre as outras quatro mulheres de seu marido Tony (Julieta, Luísa, Saly e Mauá). A obra articula o choque cultural entre o sul patrilinear e o norte matrilinear de Moçambique, criticando a manipulação oportunista da tradição poligâmica e exaltando a <strong>sororidade e emancipação econômica feminina</strong>.</td></tr>
+              <tr><td><strong>Olhos d'Água</strong> (2014)<br/><em>Conceição Evaristo</em></td><td>Contos afro-brasileiros (<em>Escrevivência</em>)</td><td>Reúne 15 contos centrados na experiência de mulheres e homens negros marcados pela pobreza, racismo estrutural e violência urbana. Destaques obrigatórios: o conto-título (memória ancestral e a cor das lágrimas da mãe Távora), <em>"Maria"</em> (linchamento injusto de uma trabalhadora doméstica no ônibus) e <em>"Di Lixão"</em> (desamparo infantil).</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2. Lista de Obras Obrigatórias da FUVEST (Autoria Feminina em Língua Portuguesa)</h3>
+          <p>A FUVEST consolidou uma seleção dedicada a grandes escritoras do Brasil, de Portugal e da África lusófona, exigindo leitura comparativa entre subjetividade e história:</p>
+          <ul>
+            <li><strong><em>As Meninas</em> (Lygia Fagundes Telles):</strong> Polifonia entre Lorena, Lia e Ana Clara durante a ditadura militar brasileira nos anos 1970, explorando alienação burguesa, militância estudantil e dependência química.</li>
+            <li><strong><em>Quarto de Despejo</em> (Carolina Maria de Jesus) &amp; <em>Canção para Ninar Menino Grande</em> (Conceição Evaristo):</strong> Diário visceral da fome e exclusão na favela do Canindé (SP) e desconstrução das masculinidades moldadas pelo racismo e machismo.</li>
+            <li><strong><em>Balada de Amor ao Vento</em> (Paulina Chiziane) &amp; <em>A Visão das Plantas</em> (Djaimilia Pereira de Almeida):</strong> Revisão crítica do colonialismo português, escravidão e memória histórica pós-colonial.</li>
+            <li><strong><em>Nebulosas</em> (Narcisa Amália) &amp; <em>Opúsculo Humanitário</em> (Nísia Floresta):</strong> Marcos fundadores do abolicionismo e da defesa da educação emancipatória feminina no Brasil oitocentista.</li>
+          </ul>
+        `
+      },
+      {
+        id: "pdf08",
+        title: "Tratado 08 • História/Geografia Regional (BA & MG) & Manual de Redação",
+        html: `
+          <span class="badge badge-gold" style="margin-bottom:8px;">Tratado 08 • Ciências Humanas Regionais &amp; Engenharia da Redação Nota Máxima</span>
+          <h2>História &amp; Geografia Regional (Bahia e Minas Gerais) + Manual de Redação</h2>
+          <p style="color:var(--ink-muted); font-style:italic;">Dossiê integrado dos marcos históricos e geográficos da Bahia (UNEB/UESB) e de Minas Gerais (UNIMONTES/UEMG), acompanhado da estrutura dissertativa comparada para UNEB, UESB, FUVEST e ENEM.</p>
+
+          <h3>1. Eixos Decisivos de História &amp; Geografia da Bahia (UNEB &amp; UESB)</h3>
+          <ul>
+            <li><strong>Fundação de Salvador (1549) &amp; Governo-Geral:</strong> Escolha estratégica da <strong>Baía de Todos-os-Santos</strong> por Tomé de Sousa devido ao porto natural abrigado, relevo em dois planos (Cidade Alta defensiva e Cidade Baixa portuária) e centralidade na costa atlântica para coordenar a colonização e combater invasões estrangeiras.</li>
+            <li><strong>Conjuração Baiana / Revolta dos Alfaiates (1798):</strong> Movimento republicano, separatista, <strong>popular e abolicionista</strong> (diferente da Inconfidência Mineira, elitista), liderado por alfaiates, soldados e homens negros livres/escravizados (Luís Gonzaga das Virgens, João de Deus, Lucas Dantas e Manuel Faustino).</li>
+            <li><strong>Independência da Bahia (2 de Julho de 1823):</strong> Consolidação militar e popular da independência do Brasil após intensas batalhas no Recôncavo (Cachoeira, Pirajá, Itaparica) contra as tropas portuguesas do general Madeira de Melo.</li>
+            <li><strong>Guerra de Canudos (1896–1897) &amp; Sudoeste Baiano:</strong> Resistência sertaneja liderada por Antônio Conselheiro no Arraial de Belo Monte contra o latifúndio, os impostos republicanos e o coronelismo; no Sudoeste (Planalto da Conquista / Sertão da Ressaca), destaque para a abertura das estradas do sertão, pecuária extensiva e cafeicultura de altitude.</li>
+          </ul>
+
+          <h3>2. Eixos Decisivos de História &amp; Geografia de Minas Gerais (UNIMONTES &amp; UEMG)</h3>
+          <ul>
+            <li><strong>Ciclo do Ouro, Sedição de Vila Rica (1720) &amp; Inconfidência Mineira (1789):</strong> Criação das Casas de Fundição, cobrança do quinto e ameaça da <em>Derrama</em> motivaram a conspiração ilustrada em Vila Rica (Ouro Preto), com Tiradentes, Tomás Antônio Gonzaga e Cláudio Manuel da Costa.</li>
+            <li><strong>Geografia do Norte de Minas (UNIMONTES):</strong> Montes Claros e o vale do médio São Francisco situam-se na <strong>faixa de transição morfoclimática entre o Cerrado e a Caatinga</strong> (semiárido mineiro / polígono das secas), destacando-se a fruticultura irrigada do <strong>Projeto Jaíba</strong> e os impactos socioambientais do barramento e transposição hidrográfica.</li>
+            <li><strong>Sudoeste Mineiro (UEMG Passos):</strong> Integrado à bacia hidrográfica do <strong>Rio Grande</strong> (reservatório de Furnas), com forte agroindústria cafeeira, laticínios e turismo ecológico na Serra da Canastra.</li>
+          </ul>
+
+          <h3>3. Arquitetura Comparativa da Redação Nota Máxima</h3>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Banca</th><th>Extensão</th><th>Critérios Específicos de Avaliação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>UNEB / UESB</strong></td><td><strong>20 a 30 linhas</strong> (em prosa)</td><td>Avaliada de 0,0 a 10,0. Exige tese explícita na introdução, dois parágrafos de desenvolvimento com repertório legitimado e fechamento conclusivo coerente. Não exige os 5 elementos mecânicos do ENEM, priorizando densidade argumentativa e fluidez sintática.</td></tr>
+              <tr><td><strong>UNIMONTES / UEMG</strong></td><td><strong>20 a 30 linhas</strong></td><td>Foco na pertinência temática rigorosa (fuga parcial derruba drasticamente a nota), progressão lógica sem contradições e domínio formal da norma culta.</td></tr>
+              <tr><td><strong>FUVEST (USP)</strong></td><td><strong>20 a 30 linhas</strong> (folha oficial)</td><td>Exige diálogo orgânico e crítico com os textos da coletânea (frequentemente filosóficos, literários ou científicos), rejeitando modelos "engessados" pré-fabricados.</td></tr>
+              <tr><td><strong>ENEM</strong></td><td><strong>8 a 30 linhas</strong> (meta: 28–30)</td><td>5 Competências (200 pts cada = 1000). A Competência 5 exige <strong>Proposta de Intervenção completa</strong>: Agente + Ação + Meio/Modo + Efeito/Finalidade + Detalhamento de um dos elementos.</td></tr>
             </tbody>
           </table>
         `
@@ -2154,22 +2361,22 @@
           <div>&#8226; <strong>Meta Medicina Salvador:</strong> 76%–82% acertos + Redação &ge; 8,5</div>
         `,
         incidence: [
-          { area: "Biologia (Evolução, Citologia, Fisiologia, Ecologia & Genética)", pct: 95, tip: "Procariontes vs. eucariontes, seleção natural, digestão/bile, fitormônios e genética mendeliana.", bancaFilter: "UNEB", guide: "pdf01" },
-          { area: "Química (Funções Orgânicas, Estequiometria, Nox, Termo & pH)", pct: 93, tip: "Identificação de funções no AAS/fármacos, cálculo de Nox, polímeros e pH.", bancaFilter: "QUIMICA360", guide: "pdf04" },
-          { area: "Literatura Baiana & Redação (20 a 30 linhas)", pct: 91, tip: "Capitães da Areia, Torto Arado, Niketche, Olhos d'Água e dissertação argumentativa.", bancaFilter: "UNEB", guide: "pdf08" },
-          { area: "História da Bahia, Brasil & Geopolítica", pct: 88, tip: "Salvador (1549), Canudos, Pupileira, Era Vargas, Bandung e Guerra Híbrida.", bancaFilter: "UNEB", guide: "pdf09" },
+          { area: "Biologia (Evolução, Citologia, Fisiologia, Ecologia & Genética)", pct: 95, tip: "Endossimbiose, leis de Spencer/Driesch, fisiologia digestória/renal e genética mendeliana.", bancaFilter: "UNEB", guide: "pdf01" },
+          { area: "Química (Funções Orgânicas, Estequiometria, Nox, Termo & pH)", pct: 93, tip: "Identificação de funções no AAS/fármacos, cálculo de Nox, polímeros e soluções.", bancaFilter: "QUIMICA360", guide: "pdf04" },
+          { area: "Literatura Baiana & Redação (20 a 30 linhas)", pct: 91, tip: "Capitães da Areia, Torto Arado, Niketche, Olhos d'Água e dissertação argumentativa.", bancaFilter: "UNEB", guide: "pdf07" },
+          { area: "História da Bahia, Brasil & Geopolítica", pct: 88, tip: "Salvador (1549), Conjuração Baiana, 2 de Julho, Canudos e Era Vargas.", bancaFilter: "UNEB", guide: "pdf08" },
           { area: "Matemática & Física Aplicada (2º Dia)", pct: 85, tip: "Geometria plana/espacial, otimização quadrática, tubos sonoros, calorimetria e circuitos.", bancaFilter: "UNEB", guide: "pdf06" }
         ],
         lists: [
-          { id: "uneb_l1", title: "Lista UNEB 01: Natureza 2º Dia (Bio & Quím)", items: ["Citologia & Evolução (Digenal)", "Fisiologia digestória, etileno e genética Aa × Aa", "Funções orgânicas (AAS), ΔNox, polímeros e pH", "Macetes Química 360 (Eutética/Azeotrópica, CRAO)"], banca: "UNEB", guide: "pdf04" },
-          { id: "uneb_l2", title: "Lista UNEB 02: Exatas 2º Dia (Mat & Fís)", items: ["Trapézio + perda percentual, MMC e regra de três", "Otimização quadrática (cerca no muro) e combinatória", "Tubo sonoro fechado (canal auditivo) e calorimetria", "Lâmpadas em série, miopia e torque no bíceps"], banca: "UNEB", guide: "pdf06" },
-          { id: "uneb_l3", title: "Lista UNEB 03: Obras Literárias & Gramática", items: ["Capitães da Areia (lirismo e denúncia social)", "Torto Arado (Tobias e Belonísia) & Niketche (Rami)", "Olhos d'Água ('Di Lixão' e 'Maria')", "Pronome relativo vs. conjunção integrante & Francês"], banca: "UNEB", guide: "pdf08" },
-          { id: "uneb_l4", title: "Lista UNEB 04: História da Bahia & Atualidades", items: ["Fundação de Salvador (1549) e Pupileira", "Abolição tardia, Canudos e Era Vargas (DIP)", "Lei de Anistia (1979) e Conferência de Bandung", "Pré-Sal / 4ª Frota no Atlântico Sul e Guerra Híbrida"], banca: "UNEB", guide: "pdf09" }
+          { id: "uneb_l1", title: "Lista UNEB 01: Natureza 2º Dia (Bio & Quím)", items: ["Citologia & Endossimbiose (Tratado 01)", "Fisiologia humana e genética mendeliana", "Funções orgânicas (AAS), ΔNox, polímeros e pH", "Macetes Química 360 (Eutética/Azeotrópica, CRAO)"], banca: "UNEB", guide: "pdf04" },
+          { id: "uneb_l2", title: "Lista UNEB 02: Exatas 2º Dia (Mat & Fís)", items: ["Trapézio + perda percentual, MMC e regra de três", "Otimização quadrática e análise combinatória", "Tubo sonoro fechado (canal auditivo) e calorimetria", "Lâmpadas em série e óptica da visão"], banca: "UNEB", guide: "pdf06" },
+          { id: "uneb_l3", title: "Lista UNEB 03: Obras Literárias & Gramática", items: ["Capitães da Areia (lirismo e denúncia social)", "Torto Arado (Tobias e Belonísia) & Niketche (Rami)", "Olhos d'Água ('Di Lixão' e 'Maria')", "Pronome relativo vs. conjunção integrante"], banca: "UNEB", guide: "pdf07" },
+          { id: "uneb_l4", title: "Lista UNEB 04: História da Bahia & Atualidades", items: ["Fundação de Salvador (1549) e Baía de Todos-os-Santos", "Conjuração Baiana (1798) e Independência (2 de Julho)", "Canudos e Era Vargas", "Geopolítica do Atlântico Sul"], banca: "UNEB", guide: "pdf08" }
         ],
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico UNEB (D-30 ao Dia D)</h3>
           <div class="note-box-gold" style="margin-top:0;">
-            <strong>D-30 a D-15:</strong> Resolver integralmente as Ligas UNEB 2026 (1º e 2º Dias) e Química 360; fichar as 4 obras literárias obrigatórias.
+            <strong>D-30 a D-15:</strong> Resolver integralmente as Ligas UNEB 2026 (1º e 2º Dias) e Química 360; estudar os Tratados 01, 04, 07 e 08.
           </div>
           <div class="note-box-gold" style="background:linear-gradient(135deg, #220812, var(--bg-plum));">
             <strong>D-7 a Véspera:</strong> Treinar 2 redações na faixa exata de 20 a 30 linhas; revisar macetes de Física e Química; separar documento original + caneta transparente.
@@ -2188,8 +2395,8 @@
         incidence: [
           { area: "Biologia Peso 2 (Fisiologia Humana, Imunologia, Citologia & Ecologia)", pct: 96, tip: "Regulação renal (ADH/Aldosterona), imunização (soro vs. vacina), bioenergética e biomas baianos.", bancaFilter: "UESB", guide: "pdf03" },
           { area: "Química Peso 2 (Estequiometria, Termoquímica, Soluções & Orgânica)", pct: 95, tip: "Cálculos com pureza e rendimento, Lei de Hess, calor de combustão e funções orgânicas.", bancaFilter: "UESB", guide: "pdf04" },
-          { area: "Redação Peso 2 & Literatura Regional Baiana", pct: 90, tip: "Dissertação argumentativa densa e leitura de autores baianos e modernistas.", bancaFilter: "UESB", guide: "pdf10" },
-          { area: "História & Geografia do Sudoeste Baiano / Planalto da Conquista", pct: 84, tip: "Ocupação sertanista, pecuária, cafeicultura de altitude e semiárido baiano.", bancaFilter: "UESB", guide: "pdf09" }
+          { area: "Redação Peso 2 & Literatura Regional Baiana", pct: 90, tip: "Dissertação argumentativa densa e leitura de autores baianos e modernistas.", bancaFilter: "UESB", guide: "pdf07" },
+          { area: "História & Geografia do Sudoeste Baiano / Planalto da Conquista", pct: 84, tip: "Ocupação sertanista, pecuária, cafeicultura de altitude e semiárido baiano.", bancaFilter: "UESB", guide: "pdf08" }
         ],
         lists: [
           { id: "uesb_l1", title: "Lista UESB 01: Fisiologia & Imunologia (Peso 2)", items: ["ADH, aquaporinas e concentração urinária no néfron", "Soro antiofídico (imunidade passiva) vs. vacinas (ativa)", "Ciclo cardíaco, bulhas e hematose pulmonar", "Ecologia de populações e ciclos biogeoquímicos"], banca: "UESB", guide: "pdf03" },
@@ -2201,7 +2408,7 @@
             <strong>Prioridade Máxima:</strong> Como Biologia, Química e Redação têm <strong>Peso 2</strong> em Medicina na UESB, 60% do seu tempo semanal deve ser investido nessas três frentes.
           </div>
           <div class="note-box-warn" style="margin-bottom:0;">
-            <strong>Atenção UESB:</strong> Não negligencie questões de História/Geografia da Bahia (Sertão da Ressaca, Chapada Diamantina e bacia do Rio de Contas).
+            <strong>Atenção UESB:</strong> Não negligencie questões de História/Geografia da Bahia (Planalto da Conquista, Chapada Diamantina e bacia do Rio de Contas).
           </div>
         `
       },
@@ -2217,8 +2424,8 @@
         incidence: [
           { area: "Biologia Descritiva (Fisiologia Cardiovascular, Histologia & Parasitologia)", pct: 95, tip: "Bulhas cardíacas, tecidos conjuntivos/cartilaginosos, parasitoses endêmicas e fisiologia.", bancaFilter: "UNIMONTES", guide: "pdf03" },
           { area: "Química Clássica (Isomeria Óptica, Soluções, Equilíbrio & Inorgânica)", pct: 92, tip: "Carbono quiral (ácido lático), diluição clínica C₁V₁=C₂V₂, funções inorgânicas e estequiometria.", bancaFilter: "UNIMONTES", guide: "pdf05" },
-          { area: "Matemática & Física Objetiva", pct: 86, tip: "Logaritmos e decaimento exponencial, geometria analítica/plana, cinemática e eletrodinâmica.", bancaFilter: "UNIMONTES", guide: "pdf07" },
-          { area: "Geografia & História de Minas Gerais (Norte de Minas / São Francisco)", pct: 83, tip: "Transição Cerrado–Caatinga, bacia do São Francisco, Projeto Jaíba e ciclo do ouro.", bancaFilter: "UNIMONTES", guide: "pdf09" }
+          { area: "Matemática & Física Objetiva", pct: 86, tip: "Logaritmos e decaimento exponencial, geometria analítica/plana, cinemática e eletrodinâmica.", bancaFilter: "UNIMONTES", guide: "pdf06" },
+          { area: "Geografia & História de Minas Gerais (Norte de Minas / São Francisco)", pct: 83, tip: "Transição Cerrado–Caatinga, bacia do São Francisco, Projeto Jaíba e ciclo do ouro.", bancaFilter: "UNIMONTES", guide: "pdf08" }
         ],
         lists: [
           { id: "unim_l1", title: "Lista UNIMONTES 01: Anatomia, Histologia & Fisiologia", items: ["Ciclo cardíaco: 1ª e 2ª bulhas e valvas AV/semilunares", "Tecido cartilaginoso (pericôndrio/avascular) e tecido ósseo", "Endocrinologia e fisiologia digestória/renal", "Parasitoses humanas (Chagas, esquistossomose, leishmaniose)"], banca: "UNIMONTES", guide: "pdf03" },
@@ -2227,7 +2434,7 @@
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico UNIMONTES</h3>
           <div class="note-box-gold" style="margin-top:0;">
-            <strong>Estilo UNIMONTES:</strong> Diferente do ENEM, os enunciados são curtos e cobram nomenclatura anatômica, histológica e química exata. Revise detalhes das Apostilas 03 e 05.
+            <strong>Estilo UNIMONTES:</strong> Diferente do ENEM, os enunciados são curtos e cobram nomenclatura anatômica, histológica e química exata. Revise os Tratados 03 e 05.
           </div>
         `
       },
@@ -2241,7 +2448,7 @@
           <div>&#8226; <strong>Meta Medicina Passos:</strong> 78%–84% de acertos</div>
         `,
         incidence: [
-          { area: "Bioquímica, Enzimas & Fisiologia Clínica", pct: 94, tip: "Inibição enzimática competitiva (estatinas), metabolismo energético e homeostase.", bancaFilter: "UEMG", guide: "pdf02" },
+          { area: "Bioquímica, Enzimas & Fisiologia Clínica", pct: 94, tip: "Inibição enzimática competitiva (estatinas), metabolismo energético e homeostase.", bancaFilter: "UEMG", guide: "pdf01" },
           { area: "Físico-Química Aplicada (Tampão Sanguíneo, pH & Termoquímica)", pct: 91, tip: "Equilíbrio ácido-base H₂CO₃/HCO₃⁻ (acidose e alcalose respiratória) e soluções.", bancaFilter: "UEMG", guide: "pdf04" },
           { area: "Física & Matemática Aplicada à Saúde", pct: 87, tip: "Hidrostática (Teorema de Stevin na coluna sanguínea), porcentagens sucessivas e funções.", bancaFilter: "UEMG", guide: "pdf06" }
         ],
@@ -2268,11 +2475,11 @@
           { area: "Biologia Experimental, Molecular & Ecologia Quantitativa", pct: 96, tip: "PCR/Taq polimerase, CRISPR, magnificação trófica, fluxo de energia e análise de experimentos.", bancaFilter: "FUVEST", guide: "pdf02" },
           { area: "Físico-Química & Equilíbrio Químico Analítico", pct: 94, tip: "Cálculo de Kc/Kp, eletroquímica, termoquímica, estequiometria avançada e isomeria.", bancaFilter: "FUVEST", guide: "pdf04" },
           { area: "Mecânica, Energia & Eletromagnetismo", pct: 91, tip: "Conservação de energia mecânica, leis de Newton, circuitos e óptica geométrica.", bancaFilter: "FUVEST", guide: "pdf06" },
-          { area: "Obras Obrigatórias FUVEST & Intertextualidade", pct: 89, tip: "Leitura analítica das obras de autoria feminina e diálogo histórico-social.", bancaFilter: "FUVEST", guide: "pdf08" }
+          { area: "Obras Obrigatórias FUVEST & Intertextualidade", pct: 89, tip: "Leitura analítica das obras de autoria feminina e diálogo histórico-social.", bancaFilter: "FUVEST", guide: "pdf07" }
         ],
         lists: [
           { id: "fuv_l1", title: "Lista FUVEST 01: Biologia Molecular & Ecologia", items: ["PCR, Taq DNA polimerase e engenharia genética", "Magnificação trófica (mercúrio/DDT) vs. pirâmide de energia", "Endossimbiose e fisiologia comparada", "Interpretação de gráficos experimentais"], banca: "FUVEST", guide: "pdf02" },
-          { id: "fuv_l2", title: "Lista FUVEST 02: Exatas & Obras Obrigatórias", items: ["Cálculo de Kc/Kp em equilíbrio gasoso", "Conservação de energia mecânica com molas/rampas", "Análise das obras obrigatórias de autoria feminina", "Redação FUVEST: articulação conceitual sem clichês"], banca: "FUVEST", guide: "pdf08" }
+          { id: "fuv_l2", title: "Lista FUVEST 02: Exatas & Obras Obrigatórias", items: ["Cálculo de Kc/Kp em equilíbrio gasoso", "Conservação de energia mecânica com molas/rampas", "Análise das obras obrigatórias de autoria feminina", "Redação FUVEST: articulação conceitual sem clichês"], banca: "FUVEST", guide: "pdf07" }
         ],
         roteiro: `
           <h3 style="font-size:1.52rem; color:var(--bg-burgundy); margin-bottom:10px;">Roteiro Estratégico FUVEST (5h00 para 90 Questões)</h3>
@@ -2288,11 +2495,11 @@
       "Cartão de Confirmação de Inscrição impresso com local, prédio e sala conferidos",
       "Mínimo 2 canetas esferográficas de tinta azul ou preta fabricadas em material TRANSPARENTE",
       "Garrafa de água transparente sem rótulo e lanche energético leve em embalagem transparente",
-      "Fichamento das obras literárias obrigatórias (UNEB/UESB e Lista FUVEST — Apostila 08)",
-      "Quadro de macetes Química 360 (Eutética/Azeotrópica, CRAO, AXE, M=1000·d·τ/MM — Apostila 04)",
-      "Formulário de Física & Matemática (tubos sonoros, circuitos, óptica, otimização — Apostilas 06 e 07)",
-      "Resumo de Fisiologia Humana Integrada & Evolução Celular (Apostilas 01 e 03)",
-      "Esqueleto de Redação Nota Máxima treinado para 20 a 30 linhas (Apostila 10)",
+      "Fichamento das obras literárias obrigatórias (UNEB/UESB e Lista FUVEST — Tratado 07)",
+      "Quadro de macetes Química 360 (Eutética/Azeotrópica, CRAO, AXE, M=1000·d·τ/MM — Tratado 04)",
+      "Formulário de Física & Mecânica (tubos sonoros, circuitos, óptica, energia — Tratado 06)",
+      "Resumo de Biologia Celular, Bioenergética & Fisiologia Integrada (Tratados 01 e 03)",
+      "Esqueleto de Redação Nota Máxima treinado para 20 a 30 linhas (Tratado 08)",
       "Relógio analógico simples / controle de ritmo sem qualquer aparelho eletrônico ligado"
     ];
 
@@ -2320,16 +2527,16 @@
     };
 
     const SCHEDULE_DATA = [
-      { day: "Segunda-feira", tasks: ["Biologia Celular & Evolutiva (Apostila 01 + Liga Digenal/FUVEST)", "10 questões comentadas de Biologia", "Revisar Caderno de Erros"] },
-      { day: "Terça-feira", tasks: ["Química 360 & Físico-Química (Apostila 04 + Liga Química 360/UESB)", "10 questões comentadas de Química", "Treinar cálculos com pureza e pH"] },
-      { day: "Quarta-feira", tasks: ["Literatura Obrigatória BA/FUVEST & Gramática (Apostila 08)", "10 questões do 1º Dia UNEB/FUVEST", "Planejar tese e repertórios de redação"] },
-      { day: "Quinta-feira", tasks: ["Fisiologia Humana & Biotecnologia (Apostilas 02 e 03 + Liga UNIMONTES/UEMG)", "10 questões de Fisiologia e Bioquímica", "Sessão Pomodoro 50 min"] },
-      { day: "Sexta-feira", tasks: ["Física & Matemática Aplicada (Apostilas 06 e 07 + Liga UNEB 2º Dia)", "10 questões de Exatas", "Redigir 1 redação completa (20–30 linhas)"] },
+      { day: "Segunda-feira", tasks: ["Biologia Celular & Bioenergética (Tratado 01 + Liga Digenal/FUVEST)", "10 questões comentadas de Biologia", "Revisar Caderno de Erros"] },
+      { day: "Terça-feira", tasks: ["Química 360 & Físico-Química (Tratado 04 + Liga Química 360/UESB)", "10 questões comentadas de Química", "Treinar cálculos com pureza e pH"] },
+      { day: "Quarta-feira", tasks: ["Literatura Obrigatória BA/FUVEST & Gramática (Tratado 07)", "10 questões do 1º Dia UNEB/FUVEST", "Planejar tese e repertórios de redação"] },
+      { day: "Quinta-feira", tasks: ["Fisiologia Humana & Biotecnologia (Tratados 02 e 03 + Liga UNIMONTES/UEMG)", "10 questões de Fisiologia e Bioquímica", "Sessão Pomodoro 50 min"] },
+      { day: "Sexta-feira", tasks: ["Física Clássica & Química Orgânica (Tratados 05 e 06 + Liga UNEB 2º Dia)", "10 questões de Exatas e Orgânica", "Redigir 1 redação completa (20–30 linhas)"] },
       { day: "Sábado / Domingo", tasks: ["Simulado Cronometrado (UNEB, UESB, UNIMONTES, UEMG ou FUVEST)", "Diagnosticar erros e atualizar notas pessoais", "Sono reparador (8h) e respiração 4-7-8"] }
     ];
 
     /* =====================================================================
-       6. GLOBAL STATE & PERSISTENCE (rs_med_prep_v2026)
+       6. GLOBAL STATE & PERSISTENCE
     ===================================================================== */
     function loadSavedState() {
       try {
@@ -2346,7 +2553,7 @@
 
     const state = {
       screen: "welcome",
-      section: "esquenta",
+      section: "biblioteca",
       esqBanca: "UNEB",
       esqMode: "recorrentes",
       bancaFilter: "ALL",
@@ -2467,7 +2674,7 @@
           if (wEl) wEl.textContent = "Bem-vindo(a), " + state.student.name + " • Alvo: " + state.student.uni;
         } else if (target === "app") {
           updateChrome();
-          window.switchSection(state.section || "esquenta");
+          window.switchSection(state.section || "biblioteca");
         }
 
         window.scrollTo(0, 0);
@@ -2510,7 +2717,7 @@
       state.student.track = state.student.track || "Trilha Híbrida 360° Medicina";
       persistState();
       window.navigateTo("app");
-      window.switchSection("esquenta");
+      window.switchSection("biblioteca");
       showToast("Bem-vindo(a) de volta, " + state.student.name + "!");
     };
 
@@ -2519,7 +2726,7 @@
       state.xp += 15;
       persistState();
       window.navigateTo("app");
-      window.switchSection("esquenta");
+      window.switchSection("biblioteca");
       showToast("Trilha ativada: " + trackName);
     };
 
@@ -2536,8 +2743,8 @@
 
         let pane = document.getElementById("sec-" + secKey);
         if (!pane) {
-          secKey = "esquenta";
-          pane = document.getElementById("sec-esquenta");
+          secKey = "biblioteca";
+          pane = document.getElementById("sec-biblioteca");
         }
         pane.classList.add("active");
         state.section = secKey;
@@ -2603,11 +2810,11 @@
       const msgEl = document.getElementById("painel-senninha-msg");
       if (msgEl) {
         if (state.errorIds.length > 0) {
-          msgEl.innerHTML = "<strong>Prescrição do Senninha:</strong> Você tem <strong>" + state.errorIds.length + " questão(ões)</strong> no Caderno de Erros. Classifique o motivo de cada erro e refaça antes do próximo simulado!";
+          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Há <strong>" + state.errorIds.length + " questão(ões)</strong> registradas no Caderno de Erros. Classifique a etiologia de cada falha e revise o Tratado PDF correspondente antes do próximo simulado.";
         } else if (answeredKeys.length === 0) {
-          msgEl.innerHTML = "<strong>Prescrição do Senninha:</strong> Alterne entre <strong>UNEB, UESB, UNIMONTES, UEMG e FUVEST</strong> no Esquenta Multicêntrico e resolva 10 questões da sua banca alvo hoje!";
+          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Inicie pela leitura estratégica de um dos <strong>8 Tratados PDF Enciclopédicos</strong> e valide a retenção resolvendo 10 questões da sua banca alvo.";
         } else {
-          msgEl.innerHTML = "<strong>Prescrição do Senninha:</strong> Ótima evolução! Taxa atual de <strong>" + rate + "%</strong>. Combine as Apostilas PDF Aprofundadas com os simulados cronometrados.";
+          msgEl.innerHTML = "<strong>Conduta Recomendada (Dr. Senninha):</strong> Desempenho consistente com <strong>" + rate + "% de acerto</strong>. Mantenha o equilíbrio entre revisão teórica aprofundada e simulados cronometrados.";
         }
       }
 
@@ -2708,7 +2915,7 @@
               <div class="bar-track" style="margin-bottom:10px;"><div class="bar-fill" style="width:${item.pct}%;"></div></div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-burgundy btn-sm" onclick="jumpToBancaLeague('${item.bancaFilter}')">Resolver Questões ${item.bancaFilter}</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${item.guide}')">Abrir Apostila PDF</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${item.guide}')">Abrir Tratado PDF</button>
               </div>
             </div>
           `;
@@ -2735,7 +2942,7 @@
               <div style="margin-bottom:12px;">${itemsHtml}</div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-burgundy btn-sm" onclick="jumpToBancaLeague('${lst.banca}')">Treinar Questões &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${lst.guide}')">Estudar PDF</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="jumpToGuide('${lst.guide}')">Estudar Tratado PDF</button>
               </div>
             </div>
           `;
@@ -2768,7 +2975,7 @@
     }
 
     /* =====================================================================
-       10. LIGAS DE QUESTÕES (FILTRO POR BANCA + MODO V/F + CADERNO DE ERROS)
+       10. LIGAS DE QUESTÕES
     ===================================================================== */
     window.selectBancaFilter = function (banca) {
       state.bancaFilter = banca;
@@ -2962,7 +3169,7 @@
     }
 
     /* =====================================================================
-       11. BIBLIOTECA & 10 APOSTILAS PDF (READER + MODAL + PRINT A4)
+       11. BIBLIOTECA & 8 TRATADOS PDF ENCICLOPÉDICOS
     ===================================================================== */
     window.selectGuide = function (gId) {
       state.activeGuide = gId;
@@ -3114,19 +3321,19 @@
 
       const qs = getExamQuestions(state.examType);
       const letters = ["A", "B", "C", "D", "E"];
-      box.innerHTML = qs.map(function (q) {
+      box.innerHTML = qs.map(function (q, idx) {
         const picked = state.examAnswers[q.id];
-        const altsHtml = q.alts.map(function (alt, idx) {
+        const altsHtml = q.alts.map(function (alt, aIdx) {
           let cls = "alt-btn";
           if (!state.examDone) {
-            if (picked === idx) cls += " picked";
+            if (picked === aIdx) cls += " picked";
           } else {
-            if (idx === q.correct) cls += " correct";
-            else if (picked === idx) cls += " wrong";
+            if (aIdx === q.correct) cls += " correct";
+            else if (picked === aIdx) cls += " wrong";
           }
           return `
-            <button type="button" class="${cls}" onclick="pickExamAlt('${q.id}', ${idx})">
-              <span class="alt-badge">${letters[idx]}</span>
+            <button type="button" class="${cls}" onclick="pickExamAlt('${q.id}', ${aIdx})">
+              <span class="alt-badge">${letters[aIdx]}</span>
               <span>${alt}</span>
             </button>
           `;
@@ -3135,15 +3342,12 @@
         return `
           <article class="q-card">
             <div class="q-head">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-plum">${q.banca}</span>
-                <span class="badge badge-gold-soft">${q.code} • ${q.disc}</span>
-              </div>
-              <span style="font-size:0.78rem; color:var(--ink-muted);">${picked !== undefined ? "Marcada: " + letters[picked] : "Em branco"}</span>
+              <span class="badge badge-plum">Questão ${idx + 1} • ${q.banca} (${q.disc})</span>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">${state.examDone ? (picked === q.correct ? "Acertou" : "Errou / Em branco") : (picked !== undefined ? "Marcada: " + letters[picked] : "Em aberto")}</span>
             </div>
             <div class="q-prompt">${q.prompt}</div>
             <div class="alt-list">${altsHtml}</div>
-            ${state.examDone ? `<div class="explain-box"><strong>Gabarito &amp; Comentário:</strong> ${q.explain}</div>` : ""}
+            ${state.examDone ? `<div class="explain-box"><strong>Comentário Oficial:</strong> ${q.explain}</div>` : ""}
           </article>
         `;
       }).join("");
@@ -3178,7 +3382,7 @@
       persistState();
       updateChrome();
       renderErros();
-      showToast("Questão dominada e removida do Caderno de Erros (+10 XP)!");
+      showToast("Questão dominada (+10 XP)!");
     };
 
     window.clearErrorNotebook = function () {
@@ -3192,47 +3396,49 @@
     function renderErros() {
       const box = document.getElementById("err-notebook-container");
       if (!box) return;
-      const list = state.errorIds.filter(function (id) {
-        const q = QUESTIONS.find(function (item) { return item.id === id; });
-        if (!q) return false;
-        if (state.errBancaFilter !== "ALL" && q.banca !== state.errBancaFilter) return false;
-        return true;
-      });
+      const items = state.errorIds
+        .map(function (id) { return QUESTIONS.find(function (q) { return q.id === id; }); })
+        .filter(function (q) {
+          if (!q) return false;
+          return state.errBancaFilter === "ALL" || q.banca === state.errBancaFilter;
+        });
 
-      if (!list.length) {
-        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:34px;"><h3 style="font-size:1.55rem; color:var(--bg-burgundy);">Nenhum erro pendente neste filtro</h3><p style="font-size:0.86rem; color:var(--ink-muted);">Questões erradas nas Ligas ou Simulados aparecem aqui automaticamente.</p></div>';
+      if (!items.length) {
+        box.innerHTML = '<div class="surface-card" style="text-align:center; padding:34px;">Nenhuma questão pendente no Caderno de Erros para este filtro. Excelente!</div>';
         return;
       }
 
       const letters = ["A", "B", "C", "D", "E"];
-      box.innerHTML = list.map(function (id) {
-        const q = QUESTIONS.find(function (item) { return item.id === id; });
-        const note = state.errorNotes[id] || "";
-        const reason = state.errorReasons[id] || "Falta de Conteúdo";
+      box.innerHTML = items.map(function (q) {
+        const note = state.errorNotes[q.id] || "";
+        const reason = state.errorReasons[q.id] || "Lacuna de Conteúdo";
         return `
-          <article class="q-card" style="border-left:5px solid var(--status-crimson);">
+          <article class="q-card" style="border-left:4px solid var(--status-crimson);">
             <div class="q-head">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-crimson">${q.banca} • ${q.code}</span>
-                <span class="badge badge-emerald">Gabarito: ${letters[q.correct]}) ${q.alts[q.correct]}</span>
+                <span class="badge badge-crimson">${q.banca}</span>
+                <span class="badge badge-gold-soft">${q.code} • ${q.disc}</span>
               </div>
-              <button type="button" class="btn btn-outline btn-xs" onclick="resolveErrorItem('${id}')">&#10003; Marcar como Dominada (+10 XP)</button>
+              <button type="button" class="btn btn-burgundy btn-sm" onclick="resolveErrorItem('${q.id}')">&#10003; Marcar como Dominada (+10 XP)</button>
             </div>
             <div class="q-prompt">${q.prompt}</div>
-            <div class="explain-box" style="margin-bottom:12px;"><strong>Resolução:</strong> ${q.explain}</div>
+            <div class="explain-box" style="margin-bottom:10px;">
+              <strong>Gabarito (${letters[q.correct]}):</strong> ${q.alts[q.correct]}<br/>
+              <strong>Explicação:</strong> ${q.explain}
+            </div>
             <div class="grid-2" style="gap:10px;">
               <div>
-                <label class="form-label">Causa do Erro:</label>
-                <select class="form-input" onchange="saveErrorReason('${id}', this.value)">
-                  <option ${reason === "Falta de Conteúdo" ? "selected" : ""}>Falta de Conteúdo</option>
-                  <option ${reason === "Atenção / Leitura" ? "selected" : ""}>Atenção / Leitura</option>
+                <label class="form-label">Causa Diagnóstica do Erro:</label>
+                <select class="form-input" onchange="saveErrorReason('${q.id}', this.value)">
+                  <option ${reason === "Lacuna de Conteúdo" ? "selected" : ""}>Lacuna de Conteúdo</option>
+                  <option ${reason === "Falta de Atenção / Leitura" ? "selected" : ""}>Falta de Atenção / Leitura</option>
                   <option ${reason === "Pegadinha da Banca" ? "selected" : ""}>Pegadinha da Banca</option>
-                  <option ${reason === "Gestão de Tempo" ? "selected" : ""}>Gestão de Tempo</option>
+                  <option ${reason === "Pressão de Tempo" ? "selected" : ""}>Pressão de Tempo</option>
                 </select>
               </div>
               <div>
-                <label class="form-label">Anotação / Macete de Revisão:</label>
-                <input type="text" class="form-input" value="${note.replace(/"/g, "&quot;")}" placeholder="Escreva seu lembrete pessoal..." oninput="saveErrorNote('${id}', this.value)" />
+                <label class="form-label">Regra de Ouro / Aprendizado:</label>
+                <input type="text" class="form-input" value="${note.replace(/"/g, "&quot;")}" placeholder="Escreva o macete para nunca mais errar..." oninput="saveErrorNote('${q.id}', this.value)" />
               </div>
             </div>
           </article>
@@ -3241,124 +3447,120 @@
     }
 
     /* =====================================================================
-       14. REDAÇÃO, CRONOGRAMA, POMODORO, CUTOFF CALCULATOR, SAÚDE & BACKUP
+       14. REDAÇÃO, CRONOGRAMA, POMODORO, RADAR, SAÚDE & BACKUP
     ===================================================================== */
     window.onEssayThemeChange = function () {
       const sel = document.getElementById("essay-theme-select");
-      if (!sel) return;
-      state.essayTheme = sel.value;
+      state.essayTheme = sel ? sel.value : "uneb";
       persistState();
       renderRedacao();
     };
+
+    window.updateEssayRubric = function () {
+      const checks = document.querySelectorAll(".essay-rub:checked").length;
+      const score = (checks * 2.0).toFixed(1).replace(".", ",");
+      const el = document.getElementById("essay-rubric-score");
+      if (el) el.textContent = "Nota estimada: " + score + " / 10,0";
+    };
+
+    function renderRedacao() {
+      const sel = document.getElementById("essay-theme-select");
+      if (sel) sel.value = state.essayTheme || "uneb";
+      const t = ESSAY_THEMES[state.essayTheme] || ESSAY_THEMES.uneb;
+      const titleEl = document.getElementById("essay-theme-title");
+      const metaEl = document.getElementById("essay-theme-meta");
+      const repEl = document.getElementById("essay-repertoire-box");
+      if (titleEl) titleEl.textContent = t.title;
+      if (metaEl) metaEl.textContent = t.meta;
+      if (repEl) repEl.innerHTML = t.rep;
+
+      const ta = document.getElementById("essay-textarea");
+      if (ta) {
+        ta.value = state.essay || "";
+        window.onEssayInput();
+      }
+    }
 
     window.onEssayInput = function () {
       const ta = document.getElementById("essay-textarea");
       if (!ta) return;
       state.essay = ta.value;
       persistState();
-      updateEssayCounter();
-    };
-
-    function updateEssayCounter() {
       const words = state.essay.trim() ? state.essay.trim().split(/\s+/).length : 0;
-      const lines = Math.ceil(words / 11);
+      const lines = Math.round(words / 10);
       const badge = document.getElementById("essay-line-status");
-      if (badge) badge.textContent = words + " palavras • ~" + lines + " linhas (meta: 20–30)";
-    }
-
-    window.updateEssayRubric = function () {
-      const checked = document.querySelectorAll(".essay-rub:checked").length;
-      const score = (checked * 2).toFixed(1).replace(".", ",");
-      const el = document.getElementById("essay-rubric-score");
-      if (el) el.textContent = "Nota estimada: " + score + " / 10,0";
+      if (badge) {
+        badge.textContent = words + " palavras • ~" + lines + " linhas (meta: 20–30)";
+        badge.className = (lines >= 20 && lines <= 30) ? "badge badge-emerald" : "badge badge-gold";
+      }
     };
 
     window.saveEssayWithXP = function () {
+      window.onEssayInput();
       state.xp += 25;
       persistState();
       updateChrome();
       showToast("Redação salva com sucesso (+25 XP)!");
     };
 
-    function renderRedacao() {
-      const sel = document.getElementById("essay-theme-select");
-      if (sel) sel.value = state.essayTheme;
-      const info = ESSAY_THEMES[state.essayTheme] || ESSAY_THEMES.uneb;
-      const tEl = document.getElementById("essay-theme-title");
-      const mEl = document.getElementById("essay-theme-meta");
-      const rEl = document.getElementById("essay-repertoire-box");
-      const ta = document.getElementById("essay-textarea");
-      if (tEl) tEl.textContent = info.title;
-      if (mEl) mEl.textContent = info.meta;
-      if (rEl) rEl.innerHTML = info.rep;
-      if (ta) ta.value = state.essay;
-      updateEssayCounter();
-    }
-
     function renderCronograma() {
       const sub = document.getElementById("cronograma-sub");
-      if (sub) sub.textContent = "Personalizado para: " + state.student.track + " (" + state.student.uni + ").";
-      const box = document.getElementById("cronograma-grid");
-      if (!box) return;
-      box.innerHTML = SCHEDULE_DATA.map(function (d, dIdx) {
-        const rows = d.tasks.map(function (t, tIdx) {
+      if (sub) sub.textContent = "Alinhado à " + state.student.track + " (" + state.student.uni + "). Marque suas metas concluídas:";
+      const grid = document.getElementById("cronograma-grid");
+      if (!grid) return;
+      grid.innerHTML = SCHEDULE_DATA.map(function (d, dIdx) {
+        const tasksHtml = d.tasks.map(function (t, tIdx) {
           const k = "sched_" + dIdx + "_" + tIdx;
           const chk = Boolean(state.schedDone[k]);
           return `
-            <label style="display:flex; align-items:flex-start; gap:8px; padding:6px 0; cursor:pointer; font-size:0.85rem;">
+            <label style="display:flex; align-items:flex-start; gap:8px; padding:6px 0; cursor:pointer; font-size:0.84rem;">
               <input type="checkbox" ${chk ? "checked" : ""} onchange="toggleCheckItem('${k}', this.checked)" style="margin-top:3px; accent-color:var(--bg-burgundy);" />
               <span style="${chk ? "text-decoration:line-through; color:var(--ink-muted);" : ""}">${t}</span>
             </label>
           `;
         }).join("");
-        return `
-          <div class="surface-card">
-            <h3 style="font-size:1.38rem; color:var(--bg-burgundy); margin-bottom:8px;">${d.day}</h3>
-            ${rows}
-          </div>
-        `;
+        return `<div class="surface-card"><h3 style="font-size:1.38rem; color:var(--bg-burgundy); margin-bottom:8px;">${d.day}</h3>${tasksHtml}</div>`;
       }).join("");
     }
 
-    function updatePomoUI() {
-      const mm = Math.floor(state.pomoSeconds / 60);
-      const ss = state.pomoSeconds % 60;
-      const d = document.getElementById("pomo-display");
-      const c = document.getElementById("pomo-cycles");
-      if (d) d.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
-      if (c) c.textContent = String(state.pomoCycles);
+    function updatePomodoroDisplay() {
+      const m = Math.floor(state.pomoSeconds / 60);
+      const s = state.pomoSeconds % 60;
+      const el = document.getElementById("pomo-display");
+      const cyc = document.getElementById("pomo-cycles");
+      if (el) el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      if (cyc) cyc.textContent = String(state.pomoCycles);
     }
-
-    window.togglePomodoro = function () {
-      if (state.pomoRunning) {
-        clearInterval(state.pomoTimer);
-        state.pomoRunning = false;
-      } else {
-        state.pomoRunning = true;
-        state.pomoTimer = setInterval(function () {
-          if (state.pomoSeconds > 0) {
-            state.pomoSeconds--;
-            updatePomoUI();
-          } else {
-            clearInterval(state.pomoTimer);
-            state.pomoRunning = false;
-            state.pomoCycles++;
-            state.xp += 30;
-            state.pomoSeconds = 1500;
-            persistState();
-            updateChrome();
-            updatePomoUI();
-            showToast("Ciclo Pomodoro concluído (+30 XP)!");
-          }
-        }, 1000);
-      }
-    };
 
     window.setPomodoroMinutes = function (mins) {
       clearInterval(state.pomoTimer);
       state.pomoRunning = false;
       state.pomoSeconds = mins * 60;
-      updatePomoUI();
+      updatePomodoroDisplay();
+    };
+
+    window.togglePomodoro = function () {
+      if (state.pomoRunning) {
+        clearInterval(state.pomoTimer);
+        state.pomoRunning = false;
+        return;
+      }
+      state.pomoRunning = true;
+      state.pomoTimer = setInterval(function () {
+        if (state.pomoSeconds > 0) {
+          state.pomoSeconds--;
+          updatePomodoroDisplay();
+        } else {
+          clearInterval(state.pomoTimer);
+          state.pomoRunning = false;
+          state.pomoCycles++;
+          state.xp += 20;
+          persistState();
+          updateChrome();
+          updatePomodoroDisplay();
+          showToast("Sessão Pomodoro concluída (+20 XP)!");
+        }
+      }, 1000);
     };
 
     window.calculateCutoffScore = function () {
@@ -3367,17 +3569,17 @@
       const hum = parseFloat((document.getElementById("calc-hum") || {}).value) || 0;
       const red = parseFloat((document.getElementById("calc-red") || {}).value) || 0;
 
-      const uesbWeighted = ((nat * 2 + mat * 1 + hum * 1 + (red * 10) * 2) / 6).toFixed(1);
-      const sisuTri = (510 + (nat * 1.45) + (mat * 0.85) + (hum * 0.72) + (red * 8.2)).toFixed(1);
-      const fuvest1 = Math.round(((nat + mat + hum) / 300) * 90);
+      const unebScore = ((nat * 0.35 + mat * 0.20 + hum * 0.25 + (red * 10) * 0.20)).toFixed(1);
+      const uesbScore = (((nat * 2) + mat + hum + (red * 10 * 2)) / 6).toFixed(1);
+      const fuvest90 = Math.round(((nat + mat + hum) / 300) * 90);
 
-      const out = document.getElementById("calc-output-box");
-      if (out) {
-        out.innerHTML = `
-          <strong>Projeção Estimada de Desempenho:</strong><br/>
-          • <strong>UESB Ponderada (Peso 2 Natureza/Redação):</strong> ${uesbWeighted}% &nbsp;|&nbsp;
-          • <strong>FUVEST 1ª Fase Estimada:</strong> ${fuvest1} / 90 acertos &nbsp;|&nbsp;
-          • <strong>TRI ENEM/SISU Estimada:</strong> ${sisuTri} pts
+      const box = document.getElementById("calc-output-box");
+      if (box) {
+        box.innerHTML = `
+          <strong>Projeção Competitiva Atual:</strong><br/>
+          &bull; <strong>UNEB (Índice Geral):</strong> ${unebScore}% (Meta Ampla: ~78%+) &nbsp;|&nbsp;
+          &bull; <strong>UESB (Ponderada Peso 2):</strong> ${uesbScore}% &nbsp;|&nbsp;
+          &bull; <strong>FUVEST (1ª Fase):</strong> ~${fuvest90}/90 acertos (Corte Medicina: 78–82).
         `;
       }
     };
@@ -3393,81 +3595,102 @@
         return;
       }
       state.breathRunning = true;
-      let sec = 0;
+      let tick = 0;
       state.breathTimer = setInterval(function () {
-        const mod = sec % 19;
+        const mod = tick % 19;
         if (mod < 4) {
-          if (phaseEl) phaseEl.textContent = "Inspire profundamente pelo nariz...";
-          if (countEl) countEl.textContent = String(mod + 1) + " / 4s";
+          if (phaseEl) phaseEl.textContent = "Inspire pelo nariz...";
+          if (countEl) countEl.textContent = String(4 - mod) + "s";
         } else if (mod < 11) {
-          if (phaseEl) phaseEl.textContent = "Segure o ar suavemente...";
-          if (countEl) countEl.textContent = String(mod - 3) + " / 7s";
+          if (phaseEl) phaseEl.textContent = "Segure o ar...";
+          if (countEl) countEl.textContent = String(11 - mod) + "s";
         } else {
           if (phaseEl) phaseEl.textContent = "Expire lentamente pela boca...";
-          if (countEl) countEl.textContent = String(mod - 10) + " / 8s";
+          if (countEl) countEl.textContent = String(19 - mod) + "s";
         }
-        sec++;
+        tick++;
       }, 1000);
     };
 
     function renderSaude() {
       const ta = document.getElementById("saude-textarea");
-      if (ta) ta.value = state.health;
+      if (ta) ta.value = state.health || "";
     }
 
     window.saveHealthDiary = function () {
       const ta = document.getElementById("saude-textarea");
-      if (ta) state.health = ta.value;
+      state.health = ta ? ta.value : "";
+      state.xp += 10;
       persistState();
-      showToast("Registro de sono e bem-estar salvo!");
+      updateChrome();
+      showToast("Diário de sono e saúde salvo (+10 XP)!");
     };
 
     function renderMedals() {
-      const box = document.getElementById("medals-grid");
-      if (!box) return;
-      const answered = Object.keys(state.answers).length;
+      const grid = document.getElementById("medals-grid");
+      if (!grid) return;
+      const ansCount = Object.keys(state.answers).length;
       const medals = [
-        { title: "Jaleco Iniciante", desc: "Realizar cadastro na plataforma", unlocked: true },
-        { title: "Clínico de 10 Questões", desc: "Resolver ao menos 10 questões", unlocked: answered >= 10 },
-        { title: "Mestre Multicêntrico", desc: "Alcançar 250 XP acumulados", unlocked: state.xp >= 250 }
+        { title: "Iniciação Médica", desc: "Realizar acesso na plataforma", ok: true },
+        { title: "Raciocínio Clínico", desc: "Resolver ao menos 5 questões nas Ligas", ok: ansCount >= 5 },
+        { title: "Domínio Enciclopédico", desc: "Acumular 150 XP ou mais", ok: state.xp >= 150 },
+        { title: "Cirurgião de Erros", desc: "Revisar e zerar o Caderno de Erros após praticar", ok: ansCount >= 3 && state.errorIds.length === 0 },
+        { title: "Dissertação Nota Máxima", desc: "Redigir 180+ palavras na Oficina de Redação", ok: (state.essay || "").trim().split(/\s+/).length >= 180 },
+        { title: "Residente Chefe 2026", desc: "Alcançar 500 XP acumulados", ok: state.xp >= 500 }
       ];
-      box.innerHTML = medals.map(function (m) {
+      grid.innerHTML = medals.map(function (m) {
         return `
-          <div class="surface-card" style="background:${m.unlocked ? "var(--accent-gold-soft)" : "var(--surface-muted)"}; opacity:${m.unlocked ? "1" : "0.65"};">
-            <span class="badge ${m.unlocked ? "badge-emerald" : "badge-plum"}">${m.unlocked ? "Desbloqueada" : "Bloqueada"}</span>
-            <h4 style="font-size:1.05rem; color:var(--bg-burgundy); margin:6px 0 4px;">${m.title}</h4>
-            <p style="font-size:0.8rem; color:var(--ink-muted);">${m.desc}</p>
+          <div class="surface-card" style="background:${m.ok ? "#eef8f3" : "var(--surface-muted)"}; border-color:${m.ok ? "var(--status-emerald)" : "var(--border-soft)"};">
+            <span class="badge ${m.ok ? "badge-emerald" : "badge-plum"}" style="margin-bottom:6px;">${m.ok ? "Conquistada" : "Em andamento"}</span>
+            <h4 style="font-size:1.02rem; color:var(--bg-burgundy); margin-bottom:4px;">${m.title}</h4>
+            <p style="font-size:0.82rem; color:var(--ink-muted);">${m.desc}</p>
           </div>
         `;
       }).join("");
     }
 
     window.exportBackupJSON = function () {
-      const area = document.getElementById("backup-json-area");
-      if (!area) return;
-      area.value = safeStorage.get(STORAGE_KEY) || "{}";
-      showToast("Backup JSON gerado!");
+      const ta = document.getElementById("backup-json-area");
+      if (!ta) return;
+      ta.value = JSON.stringify({
+        student: state.student,
+        xp: state.xp,
+        answers: state.answers,
+        vfAnswers: state.vfAnswers,
+        errorIds: state.errorIds,
+        errorNotes: state.errorNotes,
+        errorReasons: state.errorReasons,
+        checklist: state.checklist,
+        schedDone: state.schedDone,
+        essayTheme: state.essayTheme,
+        essay: state.essay,
+        health: state.health,
+        pomoCycles: state.pomoCycles
+      }, null, 2);
+      showToast("Backup JSON gerado com sucesso!");
     };
 
     window.importBackupJSON = function () {
-      const area = document.getElementById("backup-json-area");
-      if (!area || !area.value.trim()) return;
       try {
-        const data = JSON.parse(area.value);
-        if (data.student) state.student = Object.assign(state.student, data.student);
-        if (typeof data.xp === "number") state.xp = data.xp;
-        if (data.answers) state.answers = data.answers;
-        if (data.vfAnswers) state.vfAnswers = data.vfAnswers;
-        if (Array.isArray(data.errorIds)) state.errorIds = data.errorIds;
-        if (data.errorNotes) state.errorNotes = data.errorNotes;
-        if (data.errorReasons) state.errorReasons = data.errorReasons;
-        if (data.checklist) state.checklist = data.checklist;
-        if (data.schedDone) state.schedDone = data.schedDone;
-        if (typeof data.essay === "string") state.essay = data.essay;
-        if (typeof data.health === "string") state.health = data.health;
-        if (typeof data.pomoCycles === "number") state.pomoCycles = data.pomoCycles;
+        const ta = document.getElementById("backup-json-area");
+        const parsed = JSON.parse(ta ? ta.value : "");
+        if (!parsed || typeof parsed !== "object") throw new Error("Inválido");
+        if (parsed.student) state.student = Object.assign(state.student, parsed.student);
+        if (typeof parsed.xp === "number") state.xp = parsed.xp;
+        if (parsed.answers) state.answers = parsed.answers;
+        if (parsed.vfAnswers) state.vfAnswers = parsed.vfAnswers;
+        if (Array.isArray(parsed.errorIds)) state.errorIds = parsed.errorIds;
+        if (parsed.errorNotes) state.errorNotes = parsed.errorNotes;
+        if (parsed.errorReasons) state.errorReasons = parsed.errorReasons;
+        if (parsed.checklist) state.checklist = parsed.checklist;
+        if (parsed.schedDone) state.schedDone = parsed.schedDone;
+        if (parsed.essayTheme) state.essayTheme = parsed.essayTheme;
+        if (typeof parsed.essay === "string") state.essay = parsed.essay;
+        if (typeof parsed.health === "string") state.health = parsed.health;
+        if (typeof parsed.pomoCycles === "number") state.pomoCycles = parsed.pomoCycles;
         persistState();
         updateChrome();
+        window.switchSection(state.section);
         showToast("Backup restaurado com sucesso!");
       } catch (e) {
         showToast("JSON inválido. Verifique o conteúdo colado.", true);
@@ -3475,7 +3698,7 @@
     };
 
     window.resetAllProgress = function () {
-      state.xp = 0;
+      state.xp = 15;
       state.answers = {};
       state.vfAnswers = {};
       state.errorIds = [];
@@ -3488,23 +3711,19 @@
       state.pomoCycles = 0;
       persistState();
       updateChrome();
-      showToast("Progresso resetado.");
+      window.switchSection(state.section);
+      showToast("Progresso reiniciado.");
     };
 
     /* =====================================================================
-       15. BOOTSTRAP ON LOAD
+       15. CLEAN INITIALIZATION
     ===================================================================== */
     function initPlatform() {
-      try {
-        renderAllSenninhaAvatars();
-        updateChrome();
-        updatePomoUI();
-        renderBiblioteca();
-        renderEsquenta();
-        calculateCutoffScore();
-      } catch (e) {
-        console.error("Erro na inicialização:", e);
-      }
+      renderAllSenninhaAvatars();
+      updateChrome();
+      updatePomodoroDisplay();
+      renderBiblioteca();
+      window.navigateTo("welcome");
     }
 
     if (document.readyState === "loading") {
