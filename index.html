@@ -9,31 +9,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-burgundy: #340f1e;
-      --bg-burgundy-deep: #1b060e;
-      --bg-plum: #5a1a33;
-      --accent-purple: #642c7a;
-      --accent-purple-soft: #f2e8f8;
-      --accent-gold: #e0bd6d;
-      --accent-gold-hover: #ebd08b;
-      --accent-gold-soft: #fbf1d6;
-      --bg-cream: #fdf8ef;
+      --bg-burgundy: #35101f;
+      --bg-burgundy-deep: #1e0711;
+      --bg-plum: #571b31;
+      --accent-purple: #5b2c6f;
+      --accent-purple-soft: #efe6f5;
+      --accent-gold: #d9b66d;
+      --accent-gold-hover: #e6c783;
+      --accent-gold-soft: #f8eed6;
+      --bg-cream: #fff9ef;
       --surface-white: #ffffff;
-      --surface-muted: #f6eff3;
-      --border-soft: #e6d6de;
-      --ink-dark: #251d26;
-      --ink-muted: #6f5f6e;
-      --status-emerald: #236b50;
-      --status-crimson: #a63d40;
-      --status-amber: #9b5a10;
+      --surface-muted: #f5eff2;
+      --border-soft: #e6d8de;
+      --ink-dark: #29232a;
+      --ink-muted: #766975;
+      --status-emerald: #2d6f56;
+      --status-crimson: #a94747;
+      --status-amber: #9a5b13;
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-soft: 0 12px 28px rgba(52, 15, 30, 0.08);
-      --shadow-hero: 0 24px 58px rgba(20, 4, 11, 0.34);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-sm: 8px;
+      --shadow-soft: 0 10px 26px rgba(53, 16, 31, 0.08);
+      --shadow-hero: 0 22px 54px rgba(18, 4, 10, 0.34);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -45,7 +45,7 @@
     html, body {
       min-height: 100%;
       font-family: var(--font-sans);
-      background: var(--bg-cream);
+      background-color: var(--bg-cream);
       color: var(--ink-dark);
       line-height: 1.58;
       overflow-x: hidden;
@@ -66,11 +66,11 @@
     .screen.active {
       display: flex;
       flex-direction: column;
-      animation: fadeRise 0.2s ease-out;
+      animation: screenReveal 0.16s ease-out;
     }
 
-    @keyframes fadeRise {
-      from { opacity: 0.35; transform: translateY(5px); }
+    @keyframes screenReveal {
+      from { opacity: 0.35; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -80,59 +80,28 @@
       100% { transform: scale(1.24); opacity: 0; }
     }
 
-    /* ==================== AVATAR / MASCOTE DO SENNINHA ==================== */
+    /* ==================== PORTRAIT & IDENTIDADE SENNINHA ==================== */
     .senninha-frame {
       position: relative;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, var(--accent-gold), #b977ff, var(--bg-plum));
-      box-shadow: 0 12px 26px rgba(52, 15, 30, 0.28);
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple), var(--bg-plum));
+      box-shadow: 0 10px 24px rgba(53, 16, 31, 0.28);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #210711;
+      background-color: #18040b;
     }
 
-    .senninha-badge-core {
+    .senninha-frame img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #7c3aed 0%, #340f1e 68%, #18050c 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .senninha-badge-core::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%);
-      pointer-events: none;
-    }
-
-    .senninha-visor {
-      width: 68%;
-      height: 28%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-gold), #fff3c4, var(--accent-gold));
-      margin-bottom: 4%;
-      box-shadow: 0 0 10px rgba(224, 189, 109, 0.65);
-    }
-
-    .senninha-sigil {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.05rem;
-      line-height: 1;
-      color: #ffffff;
-      letter-spacing: 0.02em;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
     }
 
     /* ==================== BOTÕES, BADGES & CARDS ==================== */
@@ -140,64 +109,49 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 7px;
+      padding: 10px 17px;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
       text-decoration: none;
+      user-select: none;
     }
 
     .btn:active { transform: scale(0.985); }
-
     .btn-gold {
-      background: linear-gradient(135deg, var(--accent-gold), #cfa549);
-      color: var(--bg-burgundy-deep);
-      box-shadow: 0 10px 20px rgba(224, 189, 109, 0.25);
+      background-color: var(--accent-gold);
+      color: var(--bg-burgundy);
+      box-shadow: 0 8px 18px rgba(217, 182, 109, 0.24);
     }
-
-    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
-
+    .btn-gold:hover { background-color: var(--accent-gold-hover); transform: translateY(-1px); }
     .btn-burgundy {
       background: linear-gradient(135deg, var(--bg-burgundy), var(--bg-plum));
       color: #ffffff;
-      box-shadow: 0 10px 20px rgba(52, 15, 30, 0.18);
+      box-shadow: 0 8px 18px rgba(53, 16, 31, 0.18);
     }
-
-    .btn-burgundy:hover { filter: brightness(1.09); transform: translateY(-1px); }
-
+    .btn-burgundy:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-purple {
       background: linear-gradient(135deg, var(--accent-purple), var(--bg-burgundy));
       color: #ffffff;
     }
-
     .btn-outline-light {
-      background: rgba(255, 255, 255, 0.07);
-      color: #f8eff3;
-      border-color: rgba(235, 222, 228, 0.28);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #f7eef1;
+      border-color: rgba(234, 223, 227, 0.3);
     }
-
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--accent-gold);
-    }
-
+    .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.14); border-color: var(--accent-gold); }
     .btn-outline {
-      background: var(--surface-white);
+      background-color: var(--surface-white);
       color: var(--bg-burgundy);
       border-color: var(--border-soft);
     }
-
-    .btn-outline:hover {
-      background: var(--surface-muted);
-      border-color: var(--bg-plum);
-    }
-
-    .btn-sm { padding: 7px 13px; font-size: 0.8rem; }
+    .btn-outline:hover { background-color: var(--surface-muted); border-color: var(--bg-plum); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
     .btn-xs { padding: 5px 10px; font-size: 0.74rem; }
 
     .badge {
@@ -211,13 +165,13 @@
       letter-spacing: 0.02em;
     }
 
-    .badge-gold { background: var(--accent-gold); color: var(--bg-burgundy-deep); }
+    .badge-gold { background: var(--accent-gold); color: var(--bg-burgundy); }
     .badge-gold-soft { background: var(--accent-gold-soft); color: #68490a; }
-    .badge-plum { background: #f4e5ec; color: var(--bg-plum); }
+    .badge-plum { background: #f3e4ea; color: var(--bg-plum); }
     .badge-purple { background: var(--accent-purple-soft); color: var(--accent-purple); }
-    .badge-emerald { background: #dff3ea; color: var(--status-emerald); }
-    .badge-crimson { background: #fce6e7; color: var(--status-crimson); }
-    .badge-amber { background: #fdf0de; color: var(--status-amber); }
+    .badge-emerald { background: #e1f2ea; color: var(--status-emerald); }
+    .badge-crimson { background: #fae6e6; color: var(--status-crimson); }
+    .badge-amber { background: #fdf0df; color: var(--status-amber); }
 
     .surface-card {
       background: var(--surface-white);
@@ -235,12 +189,9 @@
     .welcome-wrap {
       min-height: 100vh;
       width: 100%;
-      background:
-        radial-gradient(circle at 84% 18%, rgba(124, 58, 237, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 18% 82%, rgba(224, 189, 109, 0.14) 0%, transparent 45%),
-        linear-gradient(155deg, #3b1022 0%, #240914 58%, #15040b 100%);
+      background: radial-gradient(circle at 82% 16%, #591c34 0%, #35101f 56%, #1d060f 100%);
       color: #ffffff;
-      padding: 22px 24px 44px;
+      padding: 20px 24px 44px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -249,9 +200,9 @@
     .welcome-header {
       max-width: 1200px;
       width: 100%;
-      margin: 0 auto 28px;
+      margin: 0 auto 30px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(234, 223, 227, 0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -259,20 +210,18 @@
     }
 
     .brand-box { display: flex; align-items: center; gap: 12px; }
-
     .brand-monogram {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-gold), #c89d42);
-      color: var(--bg-burgundy-deep);
+      border-radius: 10px;
+      background: var(--accent-gold);
+      color: var(--bg-burgundy);
       font-weight: 800;
       font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(224, 189, 109, 0.25);
     }
 
     .welcome-grid {
@@ -291,17 +240,17 @@
       gap: 14px;
       margin-top: 28px;
       padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(234, 223, 227, 0.16);
     }
 
     .senninha-welcome-card {
-      background: linear-gradient(180deg, #fffdf9 0%, #faf1e1 100%);
+      background: var(--bg-cream);
       color: var(--ink-dark);
       border-radius: 26px;
       padding: 24px 22px;
       text-align: center;
       box-shadow: var(--shadow-hero);
-      border: 1.5px solid rgba(224, 189, 109, 0.65);
+      border: 1.5px solid rgba(217, 182, 109, 0.55);
     }
 
     /* ==================== TELA 2: LOGIN ==================== */
@@ -346,17 +295,15 @@
       background: var(--surface-muted);
       color: var(--ink-dark);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
     .form-input:focus { outline: none; background: #ffffff; border-color: var(--bg-plum); }
 
-    /* ==================== TELA 3: ESCOLHA DAS 3 TRILHAS ==================== */
+    /* ==================== TELA 3: TRILHAS ==================== */
     .pathway-page {
       min-height: 100vh;
       width: 100%;
-      background:
-        radial-gradient(circle at 90% 10%, rgba(100, 44, 122, 0.08) 0%, transparent 38%),
-        var(--bg-cream);
+      background: var(--bg-cream);
       padding: 26px 20px 56px;
     }
 
@@ -365,7 +312,7 @@
       margin: 0 auto 24px;
       background: var(--surface-white);
       border: 1px solid var(--border-soft);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 16px 22px;
       display: flex;
       align-items: center;
@@ -385,31 +332,23 @@
     .pathway-card {
       background: var(--surface-white);
       border: 1.5px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 24px 22px;
+      border-radius: 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: all 0.15s ease;
     }
 
-    .pathway-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--bg-plum);
-      box-shadow: 0 18px 34px rgba(52, 15, 30, 0.13);
-    }
+    .pathway-card:hover { transform: translateY(-3px); border-color: var(--bg-plum); }
+    .pathway-card.gold-ring { border: 2px solid var(--accent-gold); }
 
-    .pathway-card.gold-ring {
-      border: 2px solid var(--accent-gold);
-      background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
-    }
-
-    /* ==================== TELA 4: PLATAFORMA PRINCIPAL ==================== */
+    /* ==================== TELA 4: APP PRINCIPAL ==================== */
     .app-layout { display: flex; min-height: 100vh; width: 100%; background: var(--bg-cream); }
 
     .app-sidebar {
-      width: 282px;
+      width: 286px;
       flex-shrink: 0;
       background: linear-gradient(180deg, var(--bg-burgundy) 0%, var(--bg-burgundy-deep) 100%);
       color: #ffffff;
@@ -426,7 +365,7 @@
 
     .sidebar-student {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(224, 189, 109, 0.25);
+      border: 1px solid rgba(217, 182, 109, 0.25);
       border-radius: 14px;
       padding: 11px;
       margin: 12px 0 14px;
@@ -457,7 +396,7 @@
     }
 
     .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-    .nav-btn.active { background: var(--accent-gold); color: var(--bg-burgundy-deep); font-weight: 800; }
+    .nav-btn.active { background: var(--accent-gold); color: var(--bg-burgundy); font-weight: 800; }
 
     .nav-pill {
       font-size: 0.67rem;
@@ -486,19 +425,19 @@
 
     .app-content { flex: 1; min-width: 0; padding: 22px 26px 96px; }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: fadeRise 0.16s ease-out; }
+    .tab-pane.active { display: block; animation: screenReveal 0.15s ease-out; }
 
     .hero-banner {
-      background: linear-gradient(125deg, var(--bg-burgundy) 0%, var(--bg-plum) 58%, var(--accent-purple) 100%);
+      background: linear-gradient(125deg, var(--bg-burgundy) 0%, var(--bg-plum) 62%, var(--accent-purple) 100%);
       color: #ffffff;
       border-radius: 22px;
       padding: 24px 26px;
       box-shadow: var(--shadow-hero);
-      border: 1px solid rgba(224, 189, 109, 0.35);
+      border: 1px solid rgba(217, 182, 109, 0.35);
       margin-bottom: 18px;
     }
 
-    /* ==================== QUESTÕES & APOSTILAS ==================== */
+    /* ==================== QUESTÕES, APOSTILAS & OFICINA DE REDAÇÃO ==================== */
     .q-card {
       background: var(--surface-white);
       border: 1.5px solid var(--border-soft);
@@ -519,7 +458,7 @@
       border-bottom: 1px solid var(--surface-muted);
     }
 
-    .q-prompt { font-size: 0.92rem; color: var(--ink-dark); margin-bottom: 13px; white-space: pre-line; }
+    .q-prompt { font-size: 0.93rem; color: var(--ink-dark); margin-bottom: 13px; white-space: pre-line; }
     .alt-list { display: flex; flex-direction: column; gap: 8px; }
 
     .alt-btn {
@@ -534,14 +473,14 @@
       background: #ffffff;
       color: var(--ink-dark);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       cursor: pointer;
       transition: all 0.13s ease;
     }
 
     .alt-btn:hover { border-color: var(--bg-plum); background: var(--bg-cream); }
-    .alt-btn.correct { border-color: var(--status-emerald); background: #e3f5ec; color: #164734; font-weight: 700; }
-    .alt-btn.wrong { border-color: var(--status-crimson); background: #fce8e8; color: #7e2222; }
+    .alt-btn.correct { border-color: var(--status-emerald); background: #e3f4ec; color: #174634; font-weight: 700; }
+    .alt-btn.wrong { border-color: var(--status-crimson); background: #fbe8e8; color: #7e2222; }
 
     .alt-badge {
       width: 24px;
@@ -564,9 +503,10 @@
       margin-top: 12px;
       padding: 13px 15px;
       border-radius: var(--radius-sm);
-      background: #fdf7e6;
-      border: 1px solid #e7ce96;
-      font-size: 0.85rem;
+      background: #fdf7e8;
+      border: 1px solid #e6cd99;
+      font-size: 0.86rem;
+      color: #2c2228;
     }
 
     .socratic-box {
@@ -574,15 +514,15 @@
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--accent-purple-soft);
-      border: 1px solid #d7c0e8;
+      border: 1px solid #d4bee4;
       font-size: 0.85rem;
-      color: #2b143b;
+      color: #2b153a;
     }
 
     .guide-sheet h2 { font-size: 1.95rem; color: var(--bg-burgundy); margin-bottom: 6px; line-height: 1.15; }
-    .guide-sheet h3 { font-size: 1.38rem; color: var(--bg-burgundy); margin: 20px 0 9px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-gold); }
-    .guide-sheet p { font-size: 0.91rem; color: #2b232c; margin-bottom: 11px; }
-    .guide-sheet ul { margin: 6px 0 12px 20px; font-size: 0.89rem; }
+    .guide-sheet h3 { font-size: 1.4rem; color: var(--bg-burgundy); margin: 22px 0 9px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-gold); }
+    .guide-sheet p { font-size: 0.92rem; color: #2b242c; margin-bottom: 11px; }
+    .guide-sheet ul { margin: 6px 0 12px 20px; font-size: 0.9rem; color: #2b242c; }
     .guide-sheet li { margin-bottom: 5px; }
 
     .guide-table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 0.84rem; }
@@ -593,7 +533,48 @@
     .bar-track { height: 9px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--bg-plum), var(--accent-gold)); border-radius: 999px; }
 
-    /* ==================== SENNINHA FLUTUANTE & CHAT IA ==================== */
+    .resource-card {
+      background: linear-gradient(135deg, #fff 0%, #fbf6fa 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .resource-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .resource-actions a { text-decoration: none; }
+    .resource-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-purple);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .comp-pill {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: var(--bg-cream);
+    }
+
+    .repertorio-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==================== SENNINHA FLUTUANTE + CHAT ==================== */
     .senninha-float-wrap {
       position: fixed;
       right: 22px;
@@ -606,7 +587,7 @@
     }
 
     .senninha-bubble {
-      max-width: 270px;
+      max-width: 278px;
       background: #ffffff;
       color: var(--ink-dark);
       border: 1.5px solid var(--accent-gold);
@@ -623,7 +604,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 14px 7px 7px;
+      padding: 6px 14px 6px 6px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--bg-burgundy), var(--accent-purple));
       color: #ffffff;
@@ -641,7 +622,7 @@
       inset: -4px;
       border-radius: 999px;
       border: 2px solid var(--accent-gold);
-      animation: pulseRing 2.4s infinite;
+      animation: pulseRing 2.5s infinite;
       pointer-events: none;
     }
 
@@ -649,7 +630,7 @@
       position: fixed;
       right: 22px;
       bottom: 88px;
-      width: min(410px, calc(100vw - 24px));
+      width: min(415px, calc(100vw - 24px));
       max-height: min(620px, calc(100vh - 112px));
       background: #ffffff;
       border: 2px solid var(--accent-gold);
@@ -661,13 +642,10 @@
       overflow: hidden;
     }
 
-    .senninha-drawer.open {
-      display: flex;
-      animation: fadeRise 0.16s ease-out;
-    }
+    .senninha-drawer.open { display: flex; animation: screenReveal 0.16s ease-out; }
 
     .senninha-drawer-head {
-      background: linear-gradient(135deg, var(--bg-burgundy), var(--bg-plum) 65%, var(--accent-purple));
+      background: linear-gradient(135deg, var(--bg-burgundy), var(--bg-plum) 62%, var(--accent-purple));
       color: #ffffff;
       padding: 14px 16px;
       display: flex;
@@ -731,10 +709,7 @@
       cursor: pointer;
     }
 
-    .quick-chip:hover {
-      background: var(--accent-gold-soft);
-      border-color: var(--accent-gold);
-    }
+    .quick-chip:hover { background: var(--accent-gold-soft); border-color: var(--accent-gold); }
 
     .senninha-input-row {
       display: flex;
@@ -751,18 +726,18 @@
       background: var(--status-emerald);
       color: #ffffff;
       padding: 11px 16px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 700;
       box-shadow: var(--shadow-hero);
       z-index: 250;
       display: none;
     }
 
-    .toast-popup.show { display: block; animation: fadeRise 0.15s ease; }
+    .toast-popup.show { display: block; animation: screenReveal 0.15s ease; }
 
     @media (max-width: 960px) {
-      .welcome-grid, .auth-card, .pathway-grid, .grid-2, .grid-3, .grid-4 {
+      .welcome-grid, .auth-card, .pathway-grid, .grid-2, .grid-3, .grid-4, .resource-grid {
         grid-template-columns: 1fr;
       }
       .welcome-kpis { grid-template-columns: repeat(2, 1fr); }
@@ -773,20 +748,30 @@
         left: 0;
         top: 0;
         height: 100vh;
-        width: 282px;
+        width: 286px;
         z-index: 160;
         box-shadow: var(--shadow-hero);
       }
       .app-sidebar.drawer-open { display: flex; }
-      .app-content { padding: 16px 14px 96px; }
+      .app-content { padding: 16px 13px 96px; }
       .senninha-float-wrap { right: 14px; bottom: 14px; }
       .senninha-drawer { right: 12px; bottom: 78px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      body { background: #ffffff !important; color: #111111 !important; font-size: 10.5pt; }
+      .app-sidebar, .mobile-bar, .senninha-float-wrap, .senninha-drawer, .toast-popup { display: none !important; }
+      .screen { display: block !important; }
+      .app-layout { display: block !important; }
+      .app-content { padding: 0 !important; width: 100% !important; }
+      .surface-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== TELA 1: BOAS-VINDAS ==================== -->
+  <!-- ==================== TELA 1: #welcome ==================== -->
   <section id="screen-welcome" class="screen active">
     <div class="welcome-wrap">
       <header class="welcome-header">
@@ -794,111 +779,104 @@
           <div class="brand-monogram">RS</div>
           <div>
             <div style="font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-gold); font-weight:700;">
-              MEDICINA • INTELIGÊNCIA ACADÊMICA &amp; DIAGNÓSTICO
+              EDTECH CLÍNICA &amp; ALTA PERFORMANCE
             </div>
             <div class="font-display" style="font-size:1.38rem; font-weight:700; line-height:1.1;">
-              Dr. Robert Senna | Edição 360°
+              Dr. Robert Senna | Medicina
             </div>
           </div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-outline-light btn-sm" onclick="navigateTo('pathway')">Ver 3 Trilhas</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="navigateTo('login')">Entrar</button>
+          <button type="button" class="btn btn-outline-light btn-sm" onclick="navigateTo('pathway')">3 Trilhas</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="navigateTo('login')">Entrar na Plataforma</button>
         </div>
       </header>
 
       <div class="welcome-grid">
         <div>
           <div style="margin-bottom:13px;">
-            <span class="badge" style="background:rgba(255,255,255,0.09); color:#f2e7ec; border:1px solid rgba(224,189,109,0.35);">
-              &#10022; Senninha Tutor Ativo • ENEM, UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST
+            <span class="badge" style="background:rgba(255,255,255,0.08); color:#eadfe3; border:1px solid rgba(217,182,109,0.28);">
+              &#10022; Edição 360° • ENEM, UNEB, UESB, UNIMONTES, UEMG &amp; FUVEST
             </span>
           </div>
 
-          <h1 style="font-size:clamp(2.35rem, 4.4vw, 3.8rem); line-height:1.05; font-weight:700; margin-bottom:15px;">
-            Sua aprovação em <span style="color:var(--accent-gold); font-style:italic;">Medicina</span> com tutoria contínua e apostilas de alto nível.
+          <h1 style="font-size:clamp(2.35rem, 4.4vw, 3.8rem); line-height:1.06; font-weight:700; margin-bottom:15px;">
+            Sua aprovação em <span style="color:var(--accent-gold); font-style:italic;">Medicina</span> guiada por diagnóstico e precisão.
           </h1>
 
-          <p style="font-size:0.97rem; color:#ede1e6; max-width:610px; margin-bottom:22px;">
-            Escolha entre <strong>Foco UNEB &amp; Estaduais</strong>, <strong>Foco ENEM &amp; FUVEST</strong> ou <strong>Trilha Híbrida 360°</strong> — todas operacionais — e estude com o <strong>Senninha</strong> acompanhando suas dúvidas, questões, revisões e apostilas.
+          <p style="font-size:0.98rem; color:#ebe0e4; max-width:610px; margin-bottom:22px;">
+            Plataforma integrada com o <strong>Tutor Senninha</strong>, <strong>3 trilhas funcionais</strong> (UNEB, ENEM e Híbrida 360°), <strong>Banco de Questões</strong>, <strong>Caderno de Erros</strong>, <strong>Apostilas</strong> e <strong>Oficina de Redação</strong> renovada.
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <button type="button" class="btn btn-gold" onclick="navigateTo('pathway')">Escolher Trilha Agora &rarr;</button>
-            <button type="button" class="btn btn-outline-light" onclick="quickStudentLogin()">Entrar Direto na Plataforma</button>
+            <button type="button" class="btn btn-gold" onclick="navigateTo('pathway')">Escolher Trilha &rarr;</button>
+            <button type="button" class="btn btn-outline-light" onclick="quickStudentLogin()">Acesso Rápido (Estudante)</button>
           </div>
 
           <div class="welcome-kpis">
             <div>
-              <div style="font-size:1.38rem; font-weight:800; color:var(--accent-gold);">3 Trilhas</div>
-              <div style="font-size:0.74rem; color:#d8c6ce;">UNEB • ENEM/FUVEST • Híbrida</div>
+              <div style="font-size:1.42rem; font-weight:800; color:var(--accent-gold);">3 Trilhas</div>
+              <div style="font-size:0.74rem; color:#d9c8cf;">UNEB • ENEM • Híbrida</div>
             </div>
             <div>
-              <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">Senninha IA</div>
-              <div style="font-size:0.74rem; color:#d8c6ce;">Dicas, Revisão &amp; Resumo</div>
+              <div style="font-size:1.42rem; font-weight:800; color:#ffffff;">Senninha IA</div>
+              <div style="font-size:0.74rem; color:#d9c8cf;">Tutor Contextual 24h</div>
             </div>
             <div>
-              <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">Apostilas</div>
-              <div style="font-size:0.74rem; color:#d8c6ce;">Conteúdo Estruturado</div>
+              <div style="font-size:1.42rem; font-weight:800; color:#ffffff;">Redação 360°</div>
+              <div style="font-size:0.74rem; color:#d9c8cf;">Repertório &amp; Diagnóstico</div>
             </div>
             <div>
-              <div style="font-size:1.38rem; font-weight:800; color:#ffffff;">SRS + Erros</div>
-              <div style="font-size:0.74rem; color:#d8c6ce;">Diagnóstico &amp; Ritmo</div>
+              <div style="font-size:1.42rem; font-weight:800; color:#ffffff;">100%</div>
+              <div style="font-size:0.74rem; color:#d9c8cf;">Offline-First &amp; Backup JSON</div>
             </div>
           </div>
         </div>
 
         <div class="senninha-welcome-card">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-weight:700;">
-            <span class="badge" style="background:var(--bg-burgundy); color:#ffffff;">Tutor &amp; Diagnóstico</span>
-            <span style="color:var(--status-emerald);">&#9679; Senninha Online</span>
+            <span class="badge" style="background:var(--bg-burgundy); color:#ffffff;">Preceptor &amp; Tutor IA</span>
+            <span style="color:var(--status-emerald);">&#9679; Senninha Ativo</span>
           </div>
 
-          <div class="senninha-frame" style="width:146px; height:146px; margin:14px auto;">
-            <div class="senninha-badge-core">
-              <div class="senninha-visor"></div>
-              <div class="senninha-sigil">SENNINHA</div>
-              <div style="font-size:0.62rem; color:var(--accent-gold); letter-spacing:0.08em; margin-top:2px;">MED 360°</div>
-            </div>
+          <div class="senninha-frame" style="width:158px; height:158px; margin:14px auto 15px;">
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha — Preceptor Oficial" onerror="this.style.display='none'" />
           </div>
 
-          <h2 style="font-size:1.78rem; color:var(--bg-burgundy); margin-bottom:6px;">Pronto para acelerar?</h2>
+          <h2 style="font-size:1.82rem; color:var(--bg-burgundy); margin-bottom:6px;">Olá, futuro(a) colega!</h2>
           <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:14px;">
-            "Posso explicar conceitos em etapas, dar dicas sem entregar o gabarito de cara, montar revisões e cruzar o conteúdo com a sua trilha."
+            "Eu sou o <strong>Senninha</strong>. Ajudo você com dicas sem entregar o gabarito, explicações por etapas, revisão de temas e estrutura de redação."
           </p>
 
-          <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="openSenninhaChat('Quero testar o Senninha agora com uma explicação ou revisão.')">
-            Conversar com o Senninha
+          <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="openSenninhaChat('Quero começar com uma revisão ou dica de estudo.')">
+            Falar com o Senninha agora
           </button>
         </div>
       </div>
 
-      <footer style="max-width:1200px; width:100%; margin:28px auto 0; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.74rem; color:#d5c2ca;">
-        <span>&copy; 2026 Dr. Robert Senna &bull; Preparação para Medicina</span>
-        <span>Todas as trilhas e o tutor Senninha ativos na sessão</span>
+      <footer style="max-width:1200px; width:100%; margin:32px auto 0; padding-top:14px; border-top:1px solid rgba(234,223,227,0.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.74rem; color:#d7c4cc;">
+        <span>&copy; 2026 Dr. Robert Senna &bull; Plataforma de Preparação para Medicina</span>
+        <span>Base visual preservada + trilhas, IA e redação integradas</span>
       </footer>
     </div>
   </section>
 
-  <!-- ==================== TELA 2: LOGIN ==================== -->
+  <!-- ==================== TELA 2: #login ==================== -->
   <section id="screen-login" class="screen auth-page">
     <div class="auth-card">
       <div class="auth-aside">
         <div>
           <button type="button" class="btn btn-outline-light btn-sm" style="margin-bottom:18px;" onclick="navigateTo('welcome')">&larr; Voltar ao início</button>
-          <div class="senninha-frame" style="width:108px; height:108px; margin:0 0 14px;">
-            <div class="senninha-badge-core">
-              <div class="senninha-visor"></div>
-              <div class="senninha-sigil">RS</div>
-            </div>
+          <div class="senninha-frame" style="width:116px; height:116px; margin:0 0 14px;">
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha — Portal do Vestibulando" onerror="this.style.display='none'" />
           </div>
-          <h2 style="font-size:1.92rem; line-height:1.1; margin-bottom:9px;">Portal do Vestibulando</h2>
-          <p style="font-size:0.84rem; color:#ede0e6;">
-            Defina seu perfil para calibrar a trilha, o acompanhamento de questões e as recomendações do Senninha.
+          <h2 style="font-size:1.95rem; line-height:1.1; margin-bottom:9px;">Portal do Vestibulando</h2>
+          <p style="font-size:0.83rem; color:#ebe0e4;">
+            Seu perfil, trilha escolhida, questões respondidas, caderno de erros e rascunhos de redação são salvos localmente e exportáveis em JSON.
           </p>
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.16); padding-top:13px; margin-top:22px; font-size:0.8rem; color:var(--accent-gold); font-style:italic;">
-          "Consistência diária + clareza conceitual vencem a improvisação."
+          "Diagnóstico preciso orienta esforço de alto rendimento."
         </div>
       </div>
 
@@ -906,9 +884,9 @@
         <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-purple); margin-bottom:4px;">
           IDENTIFICAÇÃO DO ESTUDANTE
         </div>
-        <h2 style="font-size:1.92rem; color:var(--bg-burgundy); line-height:1.1; margin-bottom:6px;">Acesse sua Área de Estudos</h2>
+        <h2 style="font-size:1.95rem; color:var(--bg-burgundy); line-height:1.1; margin-bottom:6px;">Acesse sua Área de Estudos</h2>
         <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:18px;">
-          Em seguida você poderá escolher entre as 3 trilhas principais de preparação.
+          Configure sua instituição alvo e modalidade para avançar para a escolha de trilha.
         </p>
 
         <form id="login-form" onsubmit="return handleLoginSubmit(event)">
@@ -929,55 +907,49 @@
                 <option value="UNEB - Medicina (BA)">UNEB - Medicina (BA)</option>
                 <option value="UESB - Medicina (BA)">UESB - Medicina (BA)</option>
                 <option value="UNIMONTES - Medicina (MG)">UNIMONTES - Medicina (MG)</option>
-                <option value="UEMG - Medicina (MG)">UEMG - Medicina (MG)</option>
-                <option value="ENEM / SISU - Medicina">ENEM / SISU - Medicina</option>
+                <option value="UEMG Passos - Medicina (MG)">UEMG Passos - Medicina (MG)</option>
                 <option value="FUVEST / USP - Medicina (SP)">FUVEST / USP - Medicina (SP)</option>
+                <option value="ENEM / SISU - Medicina">ENEM / SISU - Medicina</option>
+                <option value="Trilha Híbrida Multicêntrica">Trilha Híbrida Multicêntrica</option>
               </select>
             </div>
 
             <div class="form-field">
-              <label class="form-label" for="login-modality">Modalidade</label>
+              <label class="form-label" for="login-modality">Modalidade de Concorrência</label>
               <select id="login-modality" class="form-input">
                 <option value="Ampla Concorrência">Ampla Concorrência</option>
                 <option value="Escola Pública">Escola Pública</option>
                 <option value="Cotas Raciais/Sociais">Cotas Raciais/Sociais</option>
+                <option value="Quilombola/Indígena">Quilombola/Indígena</option>
               </select>
             </div>
           </div>
 
           <button type="submit" class="btn btn-burgundy" style="width:100%; padding:12px; margin-top:6px;">
-            Escolher Trilha de Estudo &rarr;
+            Continuar para Escolha de Modalidade &rarr;
           </button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TELA 3: ESCOLHA DAS 3 TRILHAS ==================== -->
+  <!-- ==================== TELA 3: #pathway ==================== -->
   <section id="screen-pathway" class="screen">
     <div class="pathway-page">
       <div class="pathway-top">
         <div style="display:flex; align-items:center; gap:12px;">
           <div class="senninha-frame" style="width:52px; height:52px;">
-            <div class="senninha-badge-core">
-              <div class="senninha-visor"></div>
-              <div class="senninha-sigil" style="font-size:0.85rem;">IA</div>
-            </div>
+            <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onerror="this.style.display='none'" />
           </div>
           <div>
-            <div id="pathway-welcome-line" style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">
-              Bem-vindo(a), Robert Sena
-            </div>
-            <h2 style="font-size:1.68rem; color:var(--bg-burgundy); line-height:1.1;">
-              Escolha sua Modalidade / Trilha
-            </h2>
+            <div id="pathway-welcome-line" style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">Bem-vindo(a), Robert Sena</div>
+            <h2 style="font-size:1.68rem; color:var(--bg-burgundy); line-height:1.1;">Escolha sua Trilha de Preparação</h2>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('login')">Alterar perfil</button>
       </div>
 
       <div class="pathway-grid">
-        <!-- TRILHA 1: FOCO UNEB -->
         <div class="pathway-card" data-track-card="uneb">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -985,81 +957,79 @@
               <span class="badge badge-plum">Bahia &amp; Estaduais</span>
             </div>
             <h3 style="font-size:1.58rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:9px;">
-              Foco na UNEB (e Estaduais)
+              Foco UNEB (e Estaduais)
             </h3>
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:13px;">
-              Prioriza o estilo de questões, interdisciplinaridade e ritmo de prova da UNEB, com apoio direto do Senninha e revisão espaçada.
+              Direcionado para a UNEB e estaduais de Medicina, filtrando questões da banca e calibrando o Senninha para o estilo analítico/interdisciplinar.
             </p>
-            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
-              <li>&#10003; Filtro automático priorizando questões da UNEB</li>
-              <li>&#10003; Resumos e dicas adaptadas à banca estadual</li>
-              <li>&#10003; Caderno de erros e revisão espaçada ativos</li>
+            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:5px; margin-bottom:18px;">
+              <li>&#8226; Prioriza questões e foco da UNEB</li>
+              <li>&#8226; Tutor Senninha calibrado para a trilha</li>
+              <li>&#8226; Caderno de Erros, Apostilas e Redação</li>
             </ul>
           </div>
           <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="selectTrack('uneb')">
-            Entrar no Foco UNEB &rarr;
+            Selecionar Foco UNEB &rarr;
           </button>
         </div>
 
-        <!-- TRILHA 2: FOCO ENEM -->
         <div class="pathway-card" data-track-card="enem">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <span class="badge badge-purple">Foco no ENEM</span>
-              <span class="badge badge-gold-soft">Interpretação &amp; Contexto</span>
+              <span class="badge badge-gold-soft">ENEM &amp; SISU</span>
             </div>
             <h3 style="font-size:1.58rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:9px;">
-              Foco no ENEM (e SISU)
+              Foco ENEM (e SISU)
             </h3>
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:13px;">
-              Voltado à leitura crítica de situações-problema, gráficos, experimentos e aplicação cotidiana com orientação passo a passo do Senninha.
+              Foco em situações-problema, interpretação de dados/contextos e redação dissertativa com intervenção estruturada.
             </p>
-            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
-              <li>&#10003; Filtro automático priorizando questões do ENEM</li>
-              <li>&#10003; Treino de leitura de enunciado e distratores</li>
-              <li>&#10003; Apoio em redação, revisão e simulados</li>
+            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:5px; margin-bottom:18px;">
+              <li>&#8226; Prioriza questões e foco do ENEM</li>
+              <li>&#8226; Oficina de Redação com 5 competências</li>
+              <li>&#8226; Dicas socráticas e revisão contínua</li>
             </ul>
           </div>
           <button type="button" class="btn btn-purple" style="width:100%;" onclick="selectTrack('enem')">
-            Entrar no Foco ENEM &rarr;
+            Selecionar Foco ENEM &rarr;
           </button>
         </div>
 
-        <!-- TRILHA 3: TRILHA HÍBRIDA -->
         <div class="pathway-card gold-ring" data-track-card="hibrida">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span class="badge badge-gold">Trilha Híbrida 360°</span>
+              <span class="badge badge-gold-soft">Trilha Híbrida 360°</span>
               <span class="badge badge-emerald">Completa</span>
             </div>
             <h3 style="font-size:1.58rem; color:var(--bg-burgundy); line-height:1.12; margin-bottom:9px;">
-              Trilha Híbrida (ENEM + UNEB + Bancas)
+              Trilha Híbrida 360° Medicina
             </h3>
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:13px;">
-              Combina todas as bancas do banco, apostilas aprofundadas, revisão espaçada e tutoria completa do Senninha sem restrição de filtro.
+              Integra todas as bancas (ENEM, UNEB, UESB, UNIMONTES, UEMG, FUVEST), apostilas, caderno de erros e oficina de redação sem restrição.
             </p>
-            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
-              <li>&#10003; Acesso amplo a ENEM, UNEB, UESB, UNIMONTES, UEMG e FUVEST</li>
-              <li>&#10003; Apostilas teóricas estruturadas + flashcards</li>
-              <li>&#10003; Diagnóstico completo do Senninha em todas as áreas</li>
+            <ul style="list-style:none; font-size:0.82rem; color:var(--ink-dark); display:flex; flex-direction:column; gap:5px; margin-bottom:18px;">
+              <li>&#8226; Acesso completo a todas as bancas do banco</li>
+              <li>&#8226; Tutor Senninha com contexto global</li>
+              <li>&#8226; Apostilas, Simulado, Redação &amp; Backup JSON</li>
             </ul>
           </div>
           <button type="button" class="btn btn-gold" style="width:100%;" onclick="selectTrack('hibrida')">
-            Entrar na Trilha Híbrida &rarr;
+            Selecionar Trilha Híbrida 360° &rarr;
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TELA 4: PLATAFORMA PRINCIPAL ==================== -->
+  <!-- ==================== TELA 4: #app ==================== -->
   <section id="screen-app" class="screen">
     <div class="mobile-bar">
       <div style="display:flex; align-items:center; gap:10px;">
         <button type="button" class="btn btn-outline-light btn-sm" onclick="toggleMobileSidebar()" aria-label="Menu">&#9776;</button>
         <div>
           <div class="font-display" style="font-size:1.08rem; font-weight:700; color:var(--accent-gold); line-height:1.1;">Dr. Robert Senna</div>
-          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Painel &amp; Senninha</div>
+          <div id="mobile-active-tab" style="font-size:0.72rem; color:#eadfe3;">Painel &amp; Diagnóstico</div>
         </div>
       </div>
       <span id="mobile-xp-badge" class="badge badge-gold">0 XP</span>
@@ -1072,16 +1042,13 @@
             <div class="brand-monogram" style="width:36px; height:36px; font-size:0.88rem;">RS</div>
             <div>
               <div class="font-display" style="font-size:1.12rem; font-weight:700; line-height:1.1;">Dr. Robert Senna</div>
-              <div id="sidebar-track-sub" style="font-size:0.69rem; color:var(--accent-gold);">Trilha Híbrida 360°</div>
+              <div id="sidebar-track-label" style="font-size:0.69rem; color:var(--accent-gold);">Trilha Híbrida 360°</div>
             </div>
           </div>
 
           <div class="sidebar-student">
-            <div class="senninha-frame" style="width:46px; height:46px;">
-              <div class="senninha-badge-core">
-                <div class="senninha-visor"></div>
-                <div class="senninha-sigil" style="font-size:0.78rem;">IA</div>
-              </div>
+            <div class="senninha-frame" style="width:48px; height:48px;">
+              <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onerror="this.style.display='none'" />
             </div>
             <div style="min-width:0;">
               <div id="sidebar-name" style="font-size:0.84rem; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Robert Sena</div>
@@ -1094,23 +1061,25 @@
           </div>
 
           <nav class="sidebar-nav" id="app-sidebar-nav">
-            <button type="button" class="nav-btn active" data-sec="painel"><span>&#129658; Painel &amp; Senninha</span><span class="nav-pill" id="pill-srs">0</span></button>
-            <button type="button" class="nav-btn" data-sec="apostilas"><span>&#128218; Apostilas &amp; Revisão</span><span class="nav-pill">3</span></button>
-            <button type="button" class="nav-btn" data-sec="questoes"><span>&#127942; Banco de Questões</span><span class="nav-pill" id="pill-q">0</span></button>
+            <button type="button" class="nav-btn active" data-sec="painel"><span>&#129658; Painel &amp; Senninha</span><span class="nav-pill" id="pill-err-top">0</span></button>
+            <button type="button" class="nav-btn" data-sec="ligas"><span>&#127942; Banco de Questões</span><span class="nav-pill" id="pill-q">0</span></button>
             <button type="button" class="nav-btn" data-sec="erros"><span>&#128269; Caderno de Erros</span><span class="nav-pill" id="pill-err">0</span></button>
-            <button type="button" class="nav-btn" data-sec="simulado"><span>&#9201; Simulado Rápido</span></button>
-            <button type="button" class="nav-btn" data-sec="rotina"><span>&#128197; Cronograma &amp; Foco</span></button>
+            <button type="button" class="nav-btn" data-sec="simulados"><span>&#9201; Simulado Rápido</span></button>
+            <button type="button" class="nav-btn" data-sec="biblioteca"><span>&#128218; Apostilas &amp; PDFs</span><span class="nav-pill">3</span></button>
+            <button type="button" class="nav-btn" data-sec="redacao"><span>&#9997; Oficina de Redação</span><span class="nav-pill" style="background:var(--accent-gold); color:var(--bg-burgundy);">360°</span></button>
+            <button type="button" class="nav-btn" data-sec="cronograma"><span>&#128197; Cronograma &amp; Foco</span></button>
+            <button type="button" class="nav-btn" data-sec="backup"><span>&#128190; Backup JSON</span></button>
           </nav>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:18px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);">
           <button type="button" class="btn btn-outline-light btn-sm" onclick="navigateTo('pathway')">Trocar Trilha</button>
-          <button type="button" class="btn btn-outline-light btn-sm" onclick="navigateTo('welcome')">Início</button>
+          <button type="button" class="btn btn-outline-light btn-sm" onclick="navigateTo('welcome')">Sair</button>
         </div>
       </aside>
 
       <main class="app-content">
-        <!-- SEÇÃO 1: PAINEL & SENNINHA -->
+        <!-- 1. PAINEL & SENNINHA -->
         <section id="sec-painel" class="tab-pane active">
           <div class="hero-banner">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
@@ -1118,12 +1087,12 @@
                 <span id="painel-track-badge" class="badge badge-gold" style="margin-bottom:7px;">TRILHA HÍBRIDA 360°</span>
                 <h2 id="painel-greeting" style="font-size:2.05rem; line-height:1.08;">Olá, Robert Sena!</h2>
                 <p id="painel-sub" style="font-size:0.86rem; color:#f0e2e7; margin-top:4px;">
-                  Senninha integrado à sua trilha, apostilas e questões para Medicina.
+                  Senninha integrado à sua trilha, questões, apostilas e redação.
                 </p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-gold btn-sm" onclick="openSenninhaChat()">Abrir Chat com Senninha</button>
-                <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('questoes')">Resolver Questões</button>
+                <button type="button" class="btn btn-outline-light btn-sm" onclick="switchSection('redacao')">Ir para Oficina de Redação</button>
               </div>
             </div>
           </div>
@@ -1134,13 +1103,10 @@
             <div class="surface-card">
               <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
                 <div class="senninha-frame" style="width:54px; height:54px;">
-                  <div class="senninha-badge-core">
-                    <div class="senninha-visor"></div>
-                    <div class="senninha-sigil" style="font-size:0.86rem;">IA</div>
-                  </div>
+                  <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onerror="this.style.display='none'" />
                 </div>
                 <div>
-                  <span class="badge badge-purple">Tutor Inteligente Senninha</span>
+                  <span class="badge badge-purple">Tutor IA Senninha</span>
                   <h3 style="font-size:1.45rem; color:var(--bg-burgundy); line-height:1.1;">Recomendações Ativas</h3>
                 </div>
               </div>
@@ -1150,49 +1116,40 @@
             <div class="surface-card">
               <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-bottom:8px;">Desempenho por Disciplina</h3>
               <p style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:12px;">
-                Atualizado automaticamente conforme você responde questões e revisa subassuntos.
+                Calculado a partir das respostas registradas no banco e simulados.
               </p>
               <div id="painel-disc-bars"></div>
             </div>
           </div>
         </section>
 
-        <!-- SEÇÃO 2: APOSTILAS TEÓRICAS APROFUNDADAS -->
-        <section id="sec-apostilas" class="tab-pane">
-          <div class="surface-card" style="margin-bottom:16px;">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-              <div>
-                <span class="badge badge-gold">Base Teórica Estruturada • Medicina</span>
-                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Apostilas Teóricas de Revisão</h2>
-                <p style="font-size:0.84rem; color:var(--ink-muted);">
-                  Conteúdo aprofundado com conceitos-chave, comparação de bancas, pontos de atenção e consulta direta ao Senninha.
-                </p>
-              </div>
-              <button type="button" class="btn btn-purple btn-sm" onclick="askSenninhaAboutCurrentGuide()">
-                Pedir Resumo &amp; Quiz desta Apostila
-              </button>
+        <!-- 2. BANCO DE QUESTÕES -->
+        <section id="sec-ligas" class="tab-pane">
+          <div class="surface-card" style="margin-bottom:16px; border-left:5px solid var(--accent-purple);">
+            <div class="resource-label">&#128218; Material complementar • Biologia</div>
+            <h3 style="font-family:var(--font-sans); color:var(--bg-burgundy); font-size:1.05rem; margin:4px 0 6px;">Caderno completo de exercícios de Biologia</h3>
+            <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:10px;">
+              PDF enviado para a plataforma, com 806 páginas de questões. Use o banco interativo abaixo ou abra o caderno completo.
+            </p>
+            <div class="resource-actions">
+              <a class="btn btn-burgundy btn-sm" href="exercicios-biologia-zona-nerd.pdf" target="_blank" rel="noopener">&#128196; Abrir PDF completo</a>
+              <a class="btn btn-outline btn-sm" href="exercicios-biologia-zona-nerd.pdf" download>&#11015; Baixar material</a>
             </div>
-            <div class="grid-3" style="gap:8px;" id="guide-selector-grid"></div>
           </div>
 
-          <article id="guide-content-card" class="surface-card guide-sheet"></article>
-        </section>
-
-        <!-- SEÇÃO 3: BANCO DE QUESTÕES -->
-        <section id="sec-questoes" class="tab-pane">
           <div class="surface-card" style="margin-bottom:16px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
               <div>
-                <span class="badge badge-plum">ENEM • UNEB • UESB • UNIMONTES • UEMG • FUVEST</span>
+                <span class="badge badge-plum">ENEM • UNEB • UESB • FUVEST</span>
                 <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Banco de Questões Comentadas</h2>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="resetQuestionFilters()">Mostrar Todas da Trilha</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetQuestionFilters()">Aplicar Filtro da Trilha</button>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="banca-filter-bar"></div>
 
             <div class="grid-2" style="gap:10px;">
-              <input type="text" id="q-search" class="form-input" placeholder="Buscar por tema, fisiologia, estequiometria, ecologia..." oninput="renderQuestions()" />
+              <input type="text" id="q-search" class="form-input" placeholder="Buscar por tema, renal, ecologia, equilíbrio, refração..." oninput="renderQuestions()" />
               <select id="q-disc" class="form-input" onchange="renderQuestions()">
                 <option value="ALL">Todas as Disciplinas</option>
                 <option value="Biologia">Biologia</option>
@@ -1205,27 +1162,27 @@
           <div id="questions-list"></div>
         </section>
 
-        <!-- SEÇÃO 4: CADERNO DE ERROS -->
+        <!-- 3. CADERNO DE ERROS -->
         <section id="sec-erros" class="tab-pane">
           <div class="surface-card" style="margin-bottom:16px;">
             <span class="badge badge-crimson">Recuperação Direcionada</span>
             <h2 style="font-size:1.95rem; color:var(--bg-burgundy); margin:4px 0 6px;">Caderno de Erros &amp; Revisão</h2>
             <p style="font-size:0.85rem; color:var(--ink-muted);">
-              Questões erradas entram aqui automaticamente para você revisar o raciocínio e pedir ajuda socrática ao Senninha.
+              Questões incorretas ficam reunidas aqui para revisão ativa e apoio do Senninha.
             </p>
           </div>
           <div id="errors-list"></div>
         </section>
 
-        <!-- SEÇÃO 5: SIMULADO RÁPIDO -->
-        <section id="sec-simulado" class="tab-pane">
+        <!-- 4. SIMULADO RÁPIDO -->
+        <section id="sec-simulados" class="tab-pane">
           <div class="surface-card" style="margin-bottom:16px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
               <div>
                 <span class="badge badge-purple">Treino Cronometrado</span>
                 <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Simulado de Treino</h2>
                 <p id="sim-subtitle" style="font-size:0.84rem; color:var(--ink-muted);">
-                  Resolva um bloco focado de questões e veja sua taxa de acerto ao finalizar.
+                  Inicie um bloco focado de questões calibrado para a sua trilha.
                 </p>
               </div>
               <div style="display:flex; gap:8px;">
@@ -1238,24 +1195,144 @@
           <div id="sim-container"></div>
         </section>
 
-        <!-- SEÇÃO 6: CRONOGRAMA & FOCO -->
-        <section id="sec-rotina" class="tab-pane">
+        <!-- 5. APOSTILAS & PDFS -->
+        <section id="sec-biblioteca" class="tab-pane">
+          <div class="surface-card" style="margin-bottom:16px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <div>
+                <span class="badge badge-gold">Base Teórica Estruturada • Medicina</span>
+                <h2 style="font-size:1.95rem; color:var(--bg-burgundy);">Biblioteca Teórica Detalhada</h2>
+              </div>
+              <button type="button" class="btn btn-purple btn-sm" onclick="askSenninhaAboutCurrentGuide()">
+                Pedir Resumo &amp; Quiz ao Senninha
+              </button>
+            </div>
+            <div class="grid-3" style="gap:8px;" id="guide-selector-grid"></div>
+          </div>
+
+          <article id="guide-content-card" class="surface-card guide-sheet"></article>
+        </section>
+
+        <!-- 6. OFICINA DE REDAÇÃO APRIMORADA (360°) -->
+        <section id="sec-redacao" class="tab-pane">
+          <div class="hero-banner" style="margin-bottom:16px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="badge badge-gold" style="margin-bottom:7px;">&#9997; OFICINA DE REDAÇÃO MEDICINA • EDIÇÃO 360°</span>
+                <h2 style="font-size:2.05rem; line-height:1.08;">Arquitetura Argumentativa, Repertório &amp; Diagnóstico</h2>
+                <p style="font-size:0.87rem; color:#f0e2e7; margin-top:5px; max-width:720px;">
+                  Tema em foco: <strong>"Desafios éticos, sanitários e sociais do acesso à saúde e à biotecnologia na sociedade contemporânea"</strong> (meta recomendada: 20 a 30 linhas, ~450 a 750 palavras de referência de rascunho).
+                </p>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" onclick="reviewEssayWithSenninha()">
+                Avaliar Rascunho com Senninha
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-2 resource-grid" style="margin-bottom:16px;">
+            <div class="resource-card" style="border-left:5px solid var(--accent-purple);">
+              <div class="resource-label">&#128218; Apostila adicionada • Redação ENEM 2026</div>
+              <h3 style="font-family:var(--font-sans); color:var(--bg-burgundy); font-size:1.05rem;">Aulão de Véspera 2026 — Redação com Fernanda Pessoa</h3>
+              <p>Material completo enviado (371 páginas) com orientações sobre compreensão temática, repertório sociocultural, estrutura dissertativo-argumentativa e proposta de intervenção.</p>
+              <div class="resource-actions">
+                <a class="btn btn-burgundy btn-sm" href="aulao-redacao-2026.pdf" target="_blank" rel="noopener">&#128196; Abrir apostila completa</a>
+                <a class="btn btn-outline btn-sm" href="aulao-redacao-2026.pdf" download>&#11015; Baixar apostila</a>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="resource-label" style="margin-bottom:6px;">&#129513; Estrutura em 4 Blocos</div>
+              <div class="grid-2" style="gap:8px; font-size:0.81rem;">
+                <div class="comp-pill">
+                  <strong style="color:var(--bg-burgundy);">1. Introdução (6–7 linhas)</strong>
+                  <div style="color:var(--ink-muted); margin-top:2px;">Repertório legitimado + recorte do tema + tese com dois eixos.</div>
+                </div>
+                <div class="comp-pill">
+                  <strong style="color:var(--bg-burgundy);">2. D1 — Causa / Gargalo</strong>
+                  <div style="color:var(--ink-muted); margin-top:2px;">Tópico frasal + fundamentação + exemplo/dado + fechamento crítico.</div>
+                </div>
+                <div class="comp-pill">
+                  <strong style="color:var(--bg-burgundy);">3. D2 — Efeito / Ética</strong>
+                  <div style="color:var(--ink-muted); margin-top:2px;">Segundo argumento aprofundado com conectivo interparágrafos.</div>
+                </div>
+                <div class="comp-pill">
+                  <strong style="color:var(--bg-burgundy);">4. Conclusão (6–7 linhas)</strong>
+                  <div style="color:var(--ink-muted); margin-top:2px;">Agente + Ação + Meio/Modo + Efeito + Detalhamento.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <span class="badge badge-purple">Repertórios Curados para Saúde &amp; Bioética</span>
+                <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin-top:3px;">Banco Rápido de Repertório Pertinente</h3>
+              </div>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">Clique para inserir o gancho no seu rascunho</span>
+            </div>
+            <div class="grid-3" id="repertorio-grid"></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="surface-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <h3 style="font-size:1.45rem; color:var(--bg-burgundy);">Editor &amp; Diagnóstico do Rascunho</h3>
+                <span id="essay-metrics" class="badge badge-gold-soft">0 palavras • 0 parágrafos</span>
+              </div>
+
+              <textarea id="essay-pad" class="form-input" rows="13" placeholder="Escreva aqui sua introdução, desenvolvimentos e conclusão (ou clique em um repertório acima para inserir um ponto de partida)..." oninput="onEssayChange()"></textarea>
+
+              <div id="essay-live-checklist" style="margin-top:12px; display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; font-size:0.79rem;"></div>
+
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:12px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="insertEssaySkeleton()">Inserir Esqueleto Guiado</button>
+                <button type="button" class="btn btn-burgundy btn-sm" onclick="saveEssayAction()">Salvar Redação (+20 XP)</button>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <span class="badge badge-emerald">Avaliação Estrutural em Tempo Real</span>
+              <h3 style="font-size:1.45rem; color:var(--bg-burgundy); margin:4px 0 8px;">Painel de Competências &amp; Intervenção</h3>
+              <div id="essay-diagnostics"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. CRONOGRAMA & FOCO -->
+        <section id="sec-cronograma" class="tab-pane">
           <div class="grid-2">
             <div class="surface-card">
-              <span class="badge badge-purple">Rotina Semanal</span>
-              <h2 style="font-size:1.75rem; color:var(--bg-burgundy); margin:4px 0 10px;">Checklist de Execução</h2>
-              <div id="routine-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+              <span class="badge badge-purple">Execução Semanal</span>
+              <h2 style="font-size:1.75rem; color:var(--bg-burgundy); margin:4px 0 10px;">Checklist de Rotina de Alta Performance</h2>
+              <div id="routine-checklist" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
 
             <div class="surface-card" style="text-align:center;">
               <span class="badge badge-gold">Foco Cronometrado</span>
               <h2 style="font-size:1.75rem; color:var(--bg-burgundy); margin:4px 0 8px;">Temporizador de Estudo</h2>
-              <div id="pomo-display" style="font-size:3rem; font-weight:800; color:var(--bg-burgundy); font-variant-numeric:tabular-nums; margin:12px 0;">25:00</div>
-              <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px;">
+              <div id="pomo-clock" style="font-size:3rem; font-weight:800; color:var(--bg-burgundy); font-variant-numeric:tabular-nums; margin:12px 0;">25:00</div>
+              <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <button type="button" class="btn btn-burgundy btn-sm" onclick="togglePomo()">Iniciar / Pausar</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="resetPomo(25)">25 min</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="resetPomo(50)">50 min</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPomo(25)">25 min</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPomo(50)">50 min</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setPomo(5)">Pausa 5 min</button>
               </div>
+              <div style="font-size:0.83rem; color:var(--ink-muted);">Ciclos concluídos: <strong id="pomo-done-count">0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. BACKUP JSON -->
+        <section id="sec-backup" class="tab-pane">
+          <div class="surface-card">
+            <span class="badge badge-gold">Persistência &amp; Integridade de Dados</span>
+            <h3 style="font-size:1.55rem; color:var(--bg-burgundy); margin:4px 0 8px;">Exportar / Importar Backup JSON (v360)</h3>
+            <textarea id="json-backup-box" class="form-input" rows="8" placeholder="Clique em 'Exportar JSON' para gerar seu backup ou cole um JSON exportado para restaurar..."></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-burgundy btn-sm" onclick="exportStateJSON()">Exportar JSON</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="importStateJSON()">Importar JSON</button>
             </div>
           </div>
         </section>
@@ -1263,30 +1340,24 @@
     </div>
   </section>
 
-  <!-- ==================== SENNINHA FLUTUANTE + JANELA DE CHAT ==================== -->
-  <div class="senninha-float-wrap no-print">
+  <!-- ==================== SENNINHA FLUTUANTE + CHAT ==================== -->
+  <div class="senninha-float-wrap">
     <div id="senninha-bubble" class="senninha-bubble" onclick="openSenninhaChat()">
-      Oi! Quer uma dica sem gabarito, revisar o tema da tela ou testar seus conhecimentos?
+      Oi! Posso dar uma dica sem gabarito, revisar o tema da tela ou avaliar seu rascunho de redação.
     </div>
     <button type="button" class="senninha-fab" onclick="toggleSenninhaChat()" aria-label="Abrir chat com Senninha">
       <span class="senninha-frame" style="width:38px; height:38px; padding:2px;">
-        <span class="senninha-badge-core">
-          <span class="senninha-visor"></span>
-          <span class="senninha-sigil" style="font-size:0.72rem;">IA</span>
-        </span>
+        <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onerror="this.style.display='none'" />
       </span>
-      <span>Senninha Tutor</span>
+      <span>Senninha IA</span>
     </button>
   </div>
 
-  <aside id="senninha-drawer" class="senninha-drawer no-print" aria-label="Chat com o Senninha">
+  <aside id="senninha-drawer" class="senninha-drawer" aria-label="Chat com o Senninha">
     <div class="senninha-drawer-head">
       <div style="display:flex; align-items:center; gap:10px;">
         <div class="senninha-frame" style="width:42px; height:42px;">
-          <div class="senninha-badge-core">
-            <div class="senninha-visor"></div>
-            <div class="senninha-sigil" style="font-size:0.76rem;">IA</div>
-          </div>
+          <img data-senninha-avatar src="43F16E8B-5B39-48DC-A890-1E853CCB5D6C.png" alt="Senninha" onerror="this.style.display='none'" />
         </div>
         <div>
           <div style="font-weight:800; font-size:0.92rem; line-height:1.1;">Senninha • Tutor Acadêmico</div>
@@ -1300,13 +1371,13 @@
 
     <div class="senninha-quick-chips">
       <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Me dê uma dica socrática sem entregar a resposta')">Dica sem gabarito</button>
-      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Explique o assunto atual passo a passo com analogia')">Explicar em etapas</button>
-      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Faça uma pergunta para testar meu conhecimento agora')">Testar conhecimento</button>
-      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Monte um resumo rápido para revisão')">Resumo rápido</button>
+      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Explique o assunto atual por etapas')">Por etapas</button>
+      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Faça uma pergunta para testar meu conhecimento')">Testar agora</button>
+      <button type="button" class="quick-chip" onclick="sendSenninhaPrompt('Avalie meu texto e intervenção da redação')">Revisar redação</button>
     </div>
 
     <form class="senninha-input-row" onsubmit="return handleSenninhaSubmit(event)">
-      <input id="senninha-input" type="text" class="form-input" placeholder="Pergunte sobre biologia, química, física, questões ou revisão..." required />
+      <input id="senninha-input" type="text" class="form-input" placeholder="Pergunte sobre conteúdos, questões, redação ou revisão..." required />
       <button type="button" class="btn btn-burgundy btn-sm" onclick="sendSenninhaPrompt()">Enviar</button>
     </form>
   </aside>
@@ -1314,85 +1385,83 @@
   <div id="toast" class="toast-popup"></div>
 
   <script>
-    const TRACK_META = {
+    const STORAGE_KEY = 'dr_robert_senna_360_state_v2';
+
+    const TRACK_CONFIG = {
       uneb: {
         id: 'uneb',
         label: 'Foco na UNEB',
         short: 'Foco UNEB',
-        bancaDefault: 'UNEB',
-        desc: 'Trilha direcionada para a UNEB (e vestibulares estaduais), com ênfase em interdisciplinaridade e análise conceitual.'
+        banca: 'UNEB',
+        desc: 'Trilha focada na UNEB e vestibulares estaduais, com prioridade nas questões da banca e orientação contextual do Senninha.'
       },
       enem: {
         id: 'enem',
         label: 'Foco no ENEM',
         short: 'Foco ENEM',
-        bancaDefault: 'ENEM',
-        desc: 'Trilha direcionada para o ENEM, focada em leitura de cenários, gráficos, experimentos e aplicação no cotidiano.'
+        banca: 'ENEM',
+        desc: 'Trilha focada no ENEM e SISU, priorizando interpretação de cenários, raciocínio aplicado e redação dissertativa.'
       },
       hibrida: {
         id: 'hibrida',
         label: 'Trilha Híbrida 360°',
         short: 'Trilha Híbrida 360°',
-        bancaDefault: 'ALL',
-        desc: 'Trilha completa integrando ENEM, UNEB e demais bancas de Medicina, apostilas aprofundadas e revisão espaçada.'
+        banca: 'ALL',
+        desc: 'Trilha completa reunindo todas as bancas do banco, apostilas aprofundadas, caderno de erros e oficina de redação.'
       }
     };
 
     const GUIDES = [
       {
-        id: 'fisiologia-renal',
+        id: 'renal',
         disc: 'Biologia',
         title: 'Fisiologia Renal & Osmorregulação',
-        resumo: 'O néfron regula volemia, osmolaridade plasmática e equilíbrio ácido-base por filtração glomerular, reabsorção tubular e secreção.',
+        resumo: 'O néfron regula volemia, osmolaridade plasmática e equilíbrio hidroeletrolítico por filtração glomerular, reabsorção tubular e secreção.',
         pontos: [
-          '<strong>Corpúsculo renal (glomérulo + cápsula de Bowman):</strong> a filtração ocorre por pressão hidrostática sanguínea; proteínas grandes e células sanguíneas não filtram em condições normais.',
-          '<strong>Túbulo contorcido proximal (TCP):</strong> reabsorve cerca de 65–70% da água, sódio, glicose e aminoácidos por transporte ativo/acoplado.',
-          '<strong>Alça de Néfron (Henle):</strong> o ramo descendente é permeável à água; o ramo ascendente é impermeável à água e transporta íons, criando o gradiente osmótico medular.',
-          '<strong>ADH (vasopressina) e Aldosterona:</strong> o ADH aumenta a permeabilidade do ducto coletor à água (inserção de aquaporinas); a aldosterona aumenta a reabsorção de Na+ e excreção de K+.'
+          '<strong>Filtração glomerular:</strong> ocorre no glomérulo pela pressão hidrostática; proteínas de alto peso molecular e células não atravessam a barreira íntegra.',
+          '<strong>Túbulo contorcido proximal (TCP):</strong> reabsorve a maior parte da água, Na+, glicose e aminoácidos.',
+          '<strong>ADH (vasopressina):</strong> aumenta a permeabilidade do ducto coletor à água, concentrando a urina em quadros de desidratação.'
         ],
-        comparacao: [
-          ['Hormônio', 'Origem', 'Efeito Principal na Água / Íons'],
-          ['ADH (Vasopressina)', 'Neuro-hipófise (síntese no hipotálamo)', 'Retém água livre no ducto coletor, concentrando a urina'],
-          ['Aldosterona', 'Córtex da adrenal', 'Aumenta reabsorção de Na+ (e acompanha água) e secreção de K+'],
-          ['PTH (Paratormônio)', 'Glândulas paratireoides', 'Eleva calcemia: estimula reabsorção renal de Ca2+ e ativa vitamina D']
-        ],
-        pegadinha: 'Confundir ADH com aldosterona: o ADH atua diretamente na permeabilidade à água no ducto coletor sem elevar diretamente o sódio plasmático na mesma proporção que a retenção hídrica.'
+        tabela: [
+          ['Hormônio / Estrutura', 'Função Principal', 'Cuidado em Prova'],
+          ['ADH', 'Retém água livre no ducto coletor', 'Álcool inibe ADH e eleva volume urinário'],
+          ['Aldosterona', 'Aumenta reabsorção de Na+ e excreção de K+', 'Atua no néfron distal / ducto coletor'],
+          ['Néfron', 'Unidade funcional do rim', 'Cada rim possui cerca de um milhão de néfrons']
+        ]
       },
       {
-        id: 'cinetica-equilibrio',
+        id: 'equilibrio',
         disc: 'Química',
-        title: 'Cinética Química & Equilíbrio Químico',
-        resumo: 'A cinética trata da velocidade das reações e da energia de ativação; o equilíbrio trata do balanço dinâmico onde v1 = v2.',
+        title: 'Equilíbrio Químico & Princípio de Le Chatelier',
+        resumo: 'No equilíbrio dinâmico, as velocidades direta e inversa se igualam (v1 = v2), mantendo constantes as concentrações macroscópicas.',
         pontos: [
-          '<strong>Energia de ativação (Ea):</strong> barreira energética mínima para o complexo ativado se formar. Catalisadores reduzem Ea sem alterar ΔH.',
-          '<strong>Superfície de contato e temperatura:</strong> maior fragmentação aumenta colisões efetivas; maior temperatura aumenta a fração de moléculas com energia maior que Ea.',
-          '<strong>Princípio de Le Chatelier:</strong> perturbações em sistema em equilíbrio deslocam o sentido para amenizar o efeito (ex.: aumento de pressão desloca para o menor volume gasoso).'
+          '<strong>Temperatura:</strong> é o único fator que altera o valor numérico de Kc/Kp; aquecer favorece o sentido endotérmico.',
+          '<strong>Pressão (gases):</strong> aumentar a pressão desloca o equilíbrio para o lado de menor volume gasoso.',
+          '<strong>Catalisador:</strong> acelera igualmente v1 e v2 para atingir o equilíbrio mais rápido, sem alterar o rendimento.'
         ],
-        comparacao: [
-          ['Fator', 'Efeito na Velocidade (Cinética)', 'Efeito no Equilíbrio (Kc)'],
-          ['Catalisador', 'Aumenta v1 e v2 igualmente', 'Não altera Kc nem o rendimento final'],
-          ['Temperatura', 'Aumenta velocidade em geral', 'Altera Kc (favorece sentido endotérmico ao aquecer)'],
-          ['Concentração', 'Aumenta velocidade ao elevar reagentes', 'Desloca posição, mas não altera Kc']
-        ],
-        pegadinha: 'Dizer que catalisador aumenta o rendimento de uma reação reversível em equilíbrio: ele apenas faz o sistema atingir o equilíbrio mais rápido.'
+        tabela: [
+          ['Perturbação', 'Deslocamento Esperado', 'Altera Kc?'],
+          ['Aumento de temperatura', 'Sentido endotérmico', 'Sim'],
+          ['Aumento de pressão', 'Menor volume gasoso (mol de gás)', 'Não'],
+          ['Adição de catalisador', 'Nenhum deslocamento', 'Não']
+        ]
       },
       {
-        id: 'ondas-acustica',
+        id: 'ondas',
         disc: 'Física',
-        title: 'Ondulatória, Interferência & Acústica',
-        resumo: 'Ondas transportam energia sem transporte de matéria; a velocidade de propagação depende do meio (v = λ · f).',
+        title: 'Ondulatória, Refração & Acústica',
+        resumo: 'A velocidade de uma onda depende do meio (v = λ · f); ao refratar, a frequência permanece constante.',
         pontos: [
-          '<strong>Frequência (f) vs. Comprimento de onda (λ):</strong> ao mudar de meio, a frequência da fonte se mantém constante, mudando velocidade e comprimento de onda.',
-          '<strong>Qualidades fisiológicas do som:</strong> altura relaciona-se à frequência (grave = baixa f, agudo = alta f); intensidade relaciona-se à amplitude/potência.',
-          '<strong>Efeito Doppler:</strong> aproximação relativa entre fonte e observador aumenta a frequência percebida; afastamento diminui.'
+          '<strong>Frequência (f):</strong> determinada pela fonte; não muda na passagem de um meio para outro.',
+          '<strong>Altura do som:</strong> relaciona-se à frequência (sons agudos têm maior frequência; graves, menor).',
+          '<strong>Intensidade sonora:</strong> relaciona-se à energia/amplitude transportada pela onda.'
         ],
-        comparacao: [
-          ['Conceito', 'Grandeza Física Associada', 'Observação em Vestibulares'],
-          ['Altura do som', 'Frequência (Hz)', 'Não confunda som alto (forte/intenso) com som alto (agudo)'],
-          ['Timbre', 'Formato da onda / harmônicos', 'Permite distinguir dois instrumentos na mesma nota e intensidade'],
-          ['Refração', 'Mudança de velocidade entre meios', 'Frequência permanece constante na travessia']
-        ],
-        pegadinha: 'Chamar som intenso de "som alto": na física/acústica cotidiana de provas, "alto" ou "baixo" refere-se à altura (frequência), não ao volume.'
+        tabela: [
+          ['Conceito', 'Grandeza Associada', 'Erro Comum'],
+          ['Altura', 'Frequência (Hz)', 'Confundir som alto (agudo) com som forte'],
+          ['Timbre', 'Formato da onda / harmônicos', 'Distingue fontes na mesma nota e intensidade'],
+          ['Refração', 'Mudança de meio (v e λ mudam)', 'Dizer que a frequência muda ao refratar']
+        ]
       }
     ];
 
@@ -1402,104 +1471,106 @@
         banca: 'UNEB',
         disc: 'Biologia',
         tema: 'Fisiologia Renal & ADH',
-        prompt: 'Um estudante passa várias horas em atividade física intensa sob calor, sem reposição hídrica imediata, apresentando redução do volume urinário e aumento da osmolaridade da urina. Esse ajuste fisiológico ocorre principalmente porque:',
+        prompt: 'Em um dia quente e sem reposição hídrica adequada, o organismo reduz o volume urinário e eleva a concentração da urina principalmente por meio de:',
         options: [
-          'A neuro-hipófise libera maior quantidade de ADH, aumentando a permeabilidade do ducto coletor à água.',
-          'O glomérulo interrompe completamente a filtração do sangue para impedir a perda de sódio.',
-          'A aldosterona bloqueia a reabsorção de água no túbulo contorcido proximal.',
-          'A diminuição da osmolaridade sanguínea inibe a reabsorção tubular de água.'
+          'Maior liberação de ADH, elevando a permeabilidade do ducto coletor à água.',
+          'Bloqueio total da filtração glomerular para reter ureia no sangue.',
+          'Queda da osmolaridade sanguínea estimulando a perda de água livre.',
+          'Inibição completa da reabsorção tubular no néfron.'
         ],
         correct: 0,
-        hint: 'Pense no hormônio que controla a retenção de água livre no ducto coletor quando o plasma fica mais concentrado.',
-        explain: 'A desidratação eleva a osmolaridade plasmática, estimulando a secreção de ADH (antidiurético), que promove a inserção de canais de água (aquaporinas) no ducto coletor, concentrando a urina.'
+        hint: 'Qual hormônio ajusta a permeabilidade do ducto coletor quando falta água no corpo?',
+        explain: 'A redução hídrica eleva a osmolaridade plasmática e estimula o ADH, que promove maior reabsorção de água no ducto coletor.'
       },
       {
         id: 'q2',
         banca: 'ENEM',
         disc: 'Biologia',
-        tema: 'Ecologia & Ciclos Biogeoquímicos',
-        prompt: 'Em uma lagoa eutrofizada por excesso de fertilizantes nitrogenados e fosfatados, observa-se intensa proliferação de algas na superfície seguida, dias depois, de mortandade de peixes. A causa direta da morte dos peixes nesse processo é:',
+        tema: 'Ecologia & Eutrofização',
+        prompt: 'O excesso de nutrientes em um corpo d’água favorece a proliferação de algas seguida de queda drástica de oxigênio dissolvido, afetando a fauna aquática. Esse consumo de O2 ocorre sobretudo pela:',
         options: [
-          'A queda do oxigênio dissolvido na água provocada pela respiração aeróbia de bactérias decompositoras.',
-          'O consumo imediato de todo o gás carbônico dissolvido pelas algas durante a noite.',
-          'A toxicidade direta do nitrogênio atmosférico dissolvido nas brânquias dos peixes.',
-          'A interrupção da fotossíntese das bactérias anaeróbias no fundo da lagoa.'
+          'Atividade respiratória aeróbia de decompositores sobre a matéria orgânica morta.',
+          'Fotossíntese noturna das bactérias nitrificantes no sedimento.',
+          'Fixação biológica de nitrogênio atmosférico pelas macrófitas.',
+          'Evaporação térmica da água superficial sem troca gasosa.'
         ],
         correct: 0,
-        hint: 'Após o pico de matéria orgânica morta (algas), quem aumenta sua atividade e consome O2 na água?',
-        explain: 'Com a morte das algas, bactérias decompositoras aeróbias multiplicam-se intensamente e consomem o oxigênio dissolvido (hipóxia/anóxia), levando peixes à asfixia.'
+        hint: 'Depois que as algas morrem em grande quantidade, quem degrada essa biomassa consumindo oxigênio?',
+        explain: 'Bactérias decompositoras aeróbias multiplicam-se com a abundância de matéria orgânica morta e consomem o O2 dissolvido.'
       },
       {
         id: 'q3',
         banca: 'UNEB',
         disc: 'Química',
-        tema: 'Equilíbrio Químico & Le Chatelier',
-        prompt: 'Considere o sistema gasoso em equilíbrio dinâmico: N2(g) + 3 H2(g) ⇌ 2 NH3(g), com variação de entalpia ΔH < 0. A elevação da temperatura desse sistema, mantendo-se a pressão constante, tende a:',
+        tema: 'Equilíbrio Químico',
+        prompt: 'Em um sistema gasoso em equilíbrio com reação direta exotérmica (ΔH < 0), o aumento da temperatura tende a:',
         options: [
-          'Deslocar o equilíbrio no sentido endotérmico (reverso), diminuindo a proporção de NH3.',
-          'Deslocar o equilíbrio no sentido direto, aumentando o valor de Kc.',
-          'Manter inalterada a composição de equilíbrio, pois a temperatura só altera a velocidade.',
-          'Favorecer a formação de NH3 por diminuir o volume total do sistema.'
+          'Deslocar o equilíbrio no sentido endotérmico, reduzindo o rendimento direto.',
+          'Aumentar a constante de equilíbrio no sentido exotérmico.',
+          'Manter a composição inalterada, pois temperatura não afeta equilíbrio.',
+          'Favorecer o sentido de maior liberação de calor.'
         ],
         correct: 0,
-        hint: 'Se a reação direta libera calor (exotérmica, ΔH < 0), qual sentido absorve calor quando você aquece o sistema?',
-        explain: 'Pelo princípio de Le Chatelier, aumentar a temperatura favorece o sentido endotérmico (inverso, ΔH > 0), reduzindo a concentração de NH3 no equilíbrio e diminuindo Kc.'
+        hint: 'Pelo princípio de Le Chatelier, aquecer favorece o processo que absorve calor (endotérmico).',
+        explain: 'Ao elevar a temperatura, o sistema tende a absorver calor, deslocando o equilíbrio para o sentido endotérmico.'
       },
       {
         id: 'q4',
         banca: 'ENEM',
         disc: 'Física',
-        tema: 'Ondulatória & Propagação',
-        prompt: 'Ao passar do ar para a água, um feixe luminoso monocromático sofre refração. Durante essa passagem entre os meios ópticos, a grandeza que permanece constante é:',
+        tema: 'Refração Ondulatória',
+        prompt: 'Na refração de uma onda entre dois meios distintos, a grandeza que permanece invariável é:',
         options: [
-          'A frequência da onda, determinada pela fonte emissora.',
-          'O comprimento de onda, pois o índice de refração da água é maior que o do ar.',
-          'A velocidade de propagação, já que a luz não muda de velocidade em meios transparentes.',
-          'A amplitude, sem qualquer interação com a interface.'
+          'A frequência, fixada pela fonte emissora.',
+          'O comprimento de onda, independentemente do meio.',
+          'A velocidade de propagação.',
+          'A direção de propagação em qualquer ângulo de incidência.'
         ],
         correct: 0,
-        hint: 'Lembre-se de v = λ · f: o que não muda quando uma onda atravessa a fronteira entre dois meios?',
-        explain: 'A frequência depende da fonte que oscila e não muda na refração. Como a velocidade diminui na água (n maior), o comprimento de onda também diminui proporcionalmente.'
+        hint: 'A frequência depende da fonte que oscila ou do meio por onde a onda passa?',
+        explain: 'A frequência é imposta pela fonte e não se altera na refração; velocidade e comprimento de onda mudam conforme o meio.'
       },
       {
         id: 'q5',
         banca: 'FUVEST',
         disc: 'Biologia',
-        tema: 'Genética & Expressão Gênica',
-        prompt: 'Uma mutação pontual em um éxon de um gene humano altera um códon de aminoácido para um códon de parada prematura (UAG, UAA ou UGA). Como consequência mais provável na tradução, haverá:',
+        tema: 'Genética & Tradução',
+        prompt: 'O surgimento de um códon de parada prematura na região codificadora de um RNA mensageiro tende a produzir:',
         options: [
-          'Interrupção antecipada da cadeia polipeptídica, gerando uma proteína encurtada e frequentemente não funcional.',
-          'Substituição de um único aminoácido sem alteração no tamanho da cadeia.',
-          'Aumento da velocidade de transcrição do DNA em ribossomos nucleares.',
-          'Impedimento total da formação de ligações fosfodiéster no DNA.'
+          'Uma cadeia polipeptídica encurtada devido ao encerramento antecipado da tradução.',
+          'A duplicação do número de ribossomos no núcleo celular.',
+          'A conversão do RNA mensageiro em DNA fita dupla.',
+          'A ausência total de transcrição gênica.'
         ],
         correct: 0,
-        hint: 'O que o ribossomo faz quando encontra um códon de terminação (stop codon) no meio do RNAm?',
-        explain: 'Uma mutação sem sentido (nonsense) introduz um códon de parada precoce, encerrando a tradução antes do término normal e produzindo um peptídeo incompleto.'
+        hint: 'O que acontece quando o ribossomo lê um códon de parada antes do fim habitual?',
+        explain: 'A tradução é interrompida precocemente, gerando uma proteína incompleta ou truncada.'
+      }
+    ];
+
+    const REPERTORIOS = [
+      {
+        tag: 'Saúde Pública & Equidade',
+        cit: 'Constituição Federal (Art. 196) — Saúde como direito de todos e dever do Estado.',
+        hook: 'Embora a Constituição assegure a saúde como direito universal, gargalos regionais e desigualdades socioeconômicas ainda limitam o acesso pleno a diagnósticos e tratamentos.'
       },
       {
-        id: 'q6',
-        banca: 'UESB',
-        disc: 'Química',
-        tema: 'Cinética & Catalisadores',
-        prompt: 'Em uma reação química, a adição de um catalisador adequado aumenta a velocidade da transformação porque:',
-        options: [
-          'Oferece um caminho reacional alternativo com menor energia de ativação.',
-          'Aumenta a energia cinética média de todas as moléculas sem alterar o mecanismo.',
-          'Torna a variação de entalpia (ΔH) mais negativa.',
-          'É consumido estequiometricamente ao final de cada ciclo.'
-        ],
-        correct: 0,
-        hint: 'Catalisador mexe na "montanha" de energia de ativação ou no ΔH da reação?',
-        explain: 'O catalisador cria um mecanismo alternativo de menor energia de ativação (Ea), aumentando a fração de colisões efetivas e sendo regenerado ao final.'
+        tag: 'Bioética & Tecnologia',
+        cit: 'Hans Jonas — Princípio da Responsabilidade diante do avanço técnico-científico.',
+        hook: 'O avanço da biotecnologia exige responsabilidade ética para que inovações médicas não fiquem restritas a elites econômicas nem ultrapassem limites bioéticos.'
+      },
+      {
+        tag: 'Sociologia & InVisibilidade',
+        cit: 'Zygmunt Bauman — Modernidade líquida e fragilidade de vínculos/proteção social.',
+        hook: 'Em uma sociedade marcada pela fluidez e pela urgência, populações vulneráveis correm o risco de sofrer invisibilidade sanitária se faltarem políticas públicas contínuas.'
       }
     ];
 
     const ROUTINE_ITEMS = [
-      { id: 'r1', text: 'Resolver pelo menos 6 questões comentadas com foco na trilha escolhida' },
-      { id: 'r2', text: 'Revisar 1 apostila teórica e anotar pontos de atenção no Caderno de Erros' },
-      { id: 'r3', text: 'Fazer 1 ciclo de 25 min de estudo focado sem distrações' },
-      { id: 'r4', text: 'Pedir uma pergunta de teste ao Senninha sobre o tema do dia' }
+      { id: 'r1', text: 'Resolver questões da trilha ativa e registrar dúvidas no Senninha' },
+      { id: 'r2', text: 'Ler 1 apostila teórica e revisar os pontos de atenção' },
+      { id: 'r3', text: 'Praticar 1 parágrafo ou redação completa na Oficina de Redação' },
+      { id: 'r4', text: 'Revisar itens do Caderno de Erros' }
     ];
 
     const state = {
@@ -1517,21 +1588,876 @@
       errors: [],
       bancaFilter: 'ALL',
       activeGuideId: GUIDES[0].id,
+      essayText: '',
       routineDone: {},
       pomoSeconds: 25 * 60,
       pomoRunning: false,
+      pomoDone: 0,
       simQuestions: [],
       simAnswers: {},
       chatOpen: false,
       chatHistory: [
         {
           role: 'ia',
-          text: 'Olá! Sou o Senninha, seu tutor acadêmico. Posso te dar uma dica sem entregar a resposta, explicar um conteúdo em etapas ou testar o que você acabou de estudar. O que vamos trabalhar agora?'
+          text: 'Oi! Sou o Senninha. Posso te dar uma dica sem entregar o gabarito, explicar um tema por etapas, testar seu conhecimento ou avaliar seu rascunho de redação.'
         }
       ]
     };
 
-    let pomoTimer = null;
+    let pomoInterval = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          user: state.user,
+          xp: state.xp,
+          answered: state.answered,
+          errors: state.errors,
+          bancaFilter: state.bancaFilter,
+          activeGuideId: state.activeGuideId,
+          essayText: state.essayText,
+          routineDone: state.routineDone,
+          pomoDone: state.pomoDone
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.user) state.user = { ...state.user, ...parsed.user };
+        if (typeof parsed.xp === 'number') state.xp = parsed.xp;
+        if (parsed.answered) state.answered = parsed.answered;
+        if (Array.isArray(parsed.errors)) state.errors = parsed.errors;
+        if (parsed.bancaFilter) state.bancaFilter = parsed.bancaFilter;
+        if (parsed.activeGuideId) state.activeGuideId = parsed.activeGuideId;
+        if (typeof parsed.essayText === 'string') state.essayText = parsed.essayText;
+        if (parsed.routineDone) state.routineDone = parsed.routineDone;
+        if (typeof parsed.pomoDone === 'number') state.pomoDone = parsed.pomoDone;
+      } catch (_) {}
+    }
 
     function showToast(msg) {
-      const el = doc
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function navigateTo(screenName) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenName);
+      if (target) target.classList.add('active');
+      state.screen = screenName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updatePathwayUI();
+      updateSenninhaContext();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById('login-name').value.trim() || 'Estudante';
+      state.user.email = document.getElementById('login-email').value.trim() || 'rv@gmail.com';
+      state.user.uni = document.getElementById('login-uni').value;
+      state.user.modality = document.getElementById('login-modality').value;
+      saveState();
+      updatePathwayUI();
+      navigateTo('pathway');
+      showToast('Perfil salvo! Agora escolha sua trilha.');
+      return false;
+    }
+
+    function quickStudentLogin() {
+      updatePathwayUI();
+      navigateTo('pathway');
+    }
+
+    function updatePathwayUI() {
+      const wLine = document.getElementById('pathway-welcome-line');
+      if (wLine) {
+        wLine.textContent = `Bem-vindo(a), ${state.user.name} • ${state.user.uni}`;
+      }
+      document.querySelectorAll('[data-track-card]').forEach((card) => {
+        const active = card.getAttribute('data-track-card') === state.user.track;
+        card.style.outline = active ? '3px solid rgba(91, 44, 111, 0.28)' : 'none';
+      });
+    }
+
+    // ==================== 3 TRILHAS FUNCIONAIS ====================
+    function selectTrack(trackKey) {
+      const cfg = TRACK_CONFIG[trackKey] || TRACK_CONFIG.hibrida;
+      state.user.track = cfg.id;
+      state.bancaFilter = cfg.banca;
+
+      if (cfg.id === 'uneb') {
+        state.user.uni = 'UNEB - Medicina (BA)';
+      } else if (cfg.id === 'enem') {
+        state.user.uni = 'ENEM / SISU - Medicina';
+      } else if (cfg.id === 'hibrida') {
+        state.user.uni = 'Trilha Híbrida Multicêntrica';
+      }
+
+      saveState();
+      syncAllViews();
+      navigateTo('app');
+      switchSection('painel');
+
+      state.chatHistory.push({
+        role: 'ia',
+        text: `${cfg.label} ativada! ${cfg.desc}`
+      });
+      renderChatMessages();
+      showToast(`${cfg.label} ativada!`);
+    }
+
+    function switchSection(secName) {
+      state.section = secName;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-sec') === secName);
+      });
+      document.querySelectorAll('.tab-pane').forEach((pane) => {
+        pane.classList.toggle('active', pane.id === 'sec-' + secName);
+      });
+
+      const activeBtn = document.querySelector(`.nav-btn[data-sec="${secName}"]`);
+      const mobileTab = document.getElementById('mobile-active-tab');
+      if (activeBtn && mobileTab) {
+        mobileTab.textContent = activeBtn.textContent.trim();
+      }
+
+      const sidebar = document.getElementById('app-sidebar');
+      if (sidebar) sidebar.classList.remove('drawer-open');
+
+      updateSenninhaContext();
+      updateSenninhaBubble();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      if (sidebar) sidebar.classList.toggle('drawer-open');
+    }
+
+    // ==================== PAINEL ====================
+    function renderDashboard() {
+      const cfg = TRACK_CONFIG[state.user.track] || TRACK_CONFIG.hibrida;
+      const totalAns = Object.keys(state.answered).length;
+      const rightAns = Object.values(state.answered).filter((x) => x.isCorrect).length;
+      const acc = totalAns > 0 ? Math.round((rightAns / totalAns) * 100) : 0;
+
+      document.getElementById('sidebar-track-label').textContent = cfg.short;
+      document.getElementById('sidebar-name').textContent = state.user.name;
+      document.getElementById('sidebar-uni').textContent = state.user.uni;
+      document.getElementById('sidebar-xp').textContent = `${state.xp} XP`;
+      document.getElementById('sidebar-acc').textContent = `${acc}% acerto`;
+      document.getElementById('mobile-xp-badge').textContent = `${state.xp} XP`;
+
+      document.getElementById('pill-q').textContent = QUESTIONS.length;
+      document.getElementById('pill-err').textContent = state.errors.length;
+      document.getElementById('pill-err-top').textContent = state.errors.length;
+
+      document.getElementById('painel-track-badge').textContent = cfg.label.toUpperCase();
+      document.getElementById('painel-greeting').textContent = `Olá, ${state.user.name}!`;
+      document.getElementById('painel-sub').textContent = `${cfg.desc} • Modalidade: ${state.user.modality}`;
+
+      document.getElementById('painel-kpis').innerHTML = `
+        <div class="surface-card">
+          <div style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">PONTUAÇÃO</div>
+          <div style="font-size:1.7rem; font-weight:800; color:var(--bg-burgundy); margin-top:4px;">${state.xp} XP</div>
+          <div style="font-size:0.76rem; color:var(--status-emerald);">Trilha: ${cfg.short}</div>
+        </div>
+        <div class="surface-card">
+          <div style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">QUESTÕES FEITAS</div>
+          <div style="font-size:1.7rem; font-weight:800; color:var(--bg-burgundy); margin-top:4px;">${totalAns} / ${QUESTIONS.length}</div>
+          <div style="font-size:0.76rem; color:var(--ink-muted);">Aproveitamento: ${acc}%</div>
+        </div>
+        <div class="surface-card">
+          <div style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">CADERNO DE ERROS</div>
+          <div style="font-size:1.7rem; font-weight:800; color:var(--status-crimson); margin-top:4px;">${state.errors.length}</div>
+          <div style="font-size:0.76rem; color:var(--ink-muted);">Para revisão ativa</div>
+        </div>
+        <div class="surface-card">
+          <div style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">RASCUNHO REDAÇÃO</div>
+          <div style="font-size:1.7rem; font-weight:800; color:var(--accent-purple); margin-top:4px;">${countWords(state.essayText)}</div>
+          <div style="font-size:0.76rem; color:var(--ink-muted);">palavras escritas</div>
+        </div>
+      `;
+
+      const recs = [
+        {
+          title: `Praticar na ${cfg.short}`,
+          text: 'Resolva questões comentadas e peça dica ao Senninha sem entregar o gabarito.',
+          btn: 'Abrir Questões',
+          fn: "switchSection('ligas')"
+        },
+        {
+          title: 'Aprimorar Redação Dissertativa',
+          text: 'Use repertórios curados, esqueleto guiado e diagnóstico em tempo real.',
+          btn: 'Abrir Oficina de Redação',
+          fn: "switchSection('redacao')"
+        }
+      ];
+
+      if (state.errors.length > 0) {
+        recs.unshift({
+          title: `Revisar erro em ${state.errors[0].tema}`,
+          text: 'Você tem questão pendente no Caderno de Erros para consolidar.',
+          btn: 'Ir ao Caderno de Erros',
+          fn: "switchSection('erros')"
+        });
+      }
+
+      document.getElementById('senninha-recs').innerHTML = recs.map((r) => `
+        <div style="background:var(--bg-cream); border:1px solid var(--border-soft); border-radius:12px; padding:12px;">
+          <div style="font-weight:800; font-size:0.86rem; color:var(--bg-burgundy); margin-bottom:3px;">${r.title}</div>
+          <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:8px;">${r.text}</div>
+          <button type="button" class="btn btn-outline btn-xs" onclick="${r.fn}">${r.btn} &rarr;</button>
+        </div>
+      `).join('');
+
+      document.getElementById('painel-disc-bars').innerHTML = ['Biologia', 'Química', 'Física'].map((d) => {
+        const dq = QUESTIONS.filter((q) => q.disc === d);
+        const done = dq.filter((q) => state.answered[q.id]);
+        const ok = done.filter((q) => state.answered[q.id].isCorrect).length;
+        const pct = dq.length > 0 ? Math.round((ok / dq.length) * 100) : 0;
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+              <span>${d}</span>
+              <span>${ok}/${dq.length} acertos (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== QUESTÕES ====================
+    function renderBancaFilterBar() {
+      const bancas = ['ALL', 'UNEB', 'ENEM', 'FUVEST'];
+      document.getElementById('banca-filter-bar').innerHTML = bancas.map((b) => {
+        const label = b === 'ALL' ? 'Todas as Bancas' : b;
+        const active = state.bancaFilter === b;
+        return `<button type="button" class="btn ${active ? 'btn-burgundy' : 'btn-outline'} btn-xs" onclick="setBancaFilter('${b}')">${label}</button>`;
+      }).join('');
+    }
+
+    function setBancaFilter(b) {
+      state.bancaFilter = b;
+      saveState();
+      renderBancaFilterBar();
+      renderQuestions();
+    }
+
+    function resetQuestionFilters() {
+      const cfg = TRACK_CONFIG[state.user.track] || TRACK_CONFIG.hibrida;
+      state.bancaFilter = cfg.banca;
+      document.getElementById('q-search').value = '';
+      document.getElementById('q-disc').value = 'ALL';
+      saveState();
+      renderBancaFilterBar();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const term = (document.getElementById('q-search')?.value || '').trim().toLowerCase();
+      const disc = document.getElementById('q-disc')?.value || 'ALL';
+
+      const items = QUESTIONS.filter((q) => {
+        if (state.bancaFilter !== 'ALL' && q.banca !== state.bancaFilter) return false;
+        if (disc !== 'ALL' && q.disc !== disc) return false;
+        if (term) {
+          const hay = `${q.banca} ${q.disc} ${q.tema} ${q.prompt}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById('questions-list');
+      if (items.length === 0) {
+        list.innerHTML = `<div class="surface-card"><p>Nenhuma questão encontrada nesse filtro. Clique em <strong>Todas as Bancas</strong> ou <strong>Aplicar Filtro da Trilha</strong>.</p></div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      list.innerHTML = items.map((q) => {
+        const ans = state.answered[q.id];
+        return `
+          <article class="q-card">
+            <div class="q-head">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <span class="badge badge-plum">${q.banca}</span>
+                <span class="badge badge-purple">${q.disc}</span>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--ink-muted);">${q.tema}</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-xs" onclick="askHint('${q.id}')">&#128161; Dica do Senninha</button>
+            </div>
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="alt-list">
+              ${q.options.map((opt, idx) => {
+                let cls = 'alt-btn';
+                if (ans) {
+                  if (idx === q.correct) cls += ' correct';
+                  else if (idx === ans.picked && !ans.isCorrect) cls += ' wrong';
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuestion('${q.id}', ${idx})">
+                    <span class="alt-badge">${letters[idx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div id="hint-${q.id}" class="socratic-box" style="display:none;"></div>
+            ${ans ? `
+              <div class="explain-box">
+                <strong>${ans.isCorrect ? '&#10004; Correto! (+15 XP)' : '&#10008; Incorreta — salva no Caderno de Erros.'}</strong>
+                <div style="margin-top:5px;">${q.explain}</div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerQuestion(qId, idx) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const firstTime = !state.answered[qId];
+      const isCorrect = idx === q.correct;
+      state.answered[qId] = { picked: idx, isCorrect };
+
+      if (isCorrect && firstTime) {
+        state.xp += 15;
+        showToast('Correto! +15 XP');
+      } else if (!isCorrect) {
+        if (!state.errors.some((e) => e.id === q.id)) {
+          state.errors.unshift({ ...q });
+        }
+        showToast('Salva no Caderno de Erros.');
+      }
+
+      saveState();
+      syncAllViews();
+    }
+
+    function askHint(qId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const box = document.getElementById('hint-' + qId);
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = `<strong>Dica:</strong> ${q.hint}`;
+      }
+      openSenninhaChat(`Estou na questão de ${q.tema} (${q.banca}). Dica: ${q.hint}. Como avançar sem dar a resposta pronta?`);
+    }
+
+    // ==================== CADERNO DE ERROS ====================
+    function renderErrors() {
+      const wrap = document.getElementById('errors-list');
+      if (state.errors.length === 0) {
+        wrap.innerHTML = `<div class="surface-card"><p style="font-size:0.86rem; color:var(--ink-muted);">Nenhum erro registrado no momento.</p></div>`;
+        return;
+      }
+
+      wrap.innerHTML = state.errors.map((err) => `
+        <article class="q-card">
+          <div class="q-head">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="badge badge-crimson">Revisar</span>
+              <span class="badge badge-plum">${err.banca}</span>
+              <span class="badge badge-purple">${err.disc} • ${err.tema}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" onclick="resolveError('${err.id}')">Marcar revisada (+10 XP)</button>
+          </div>
+          <p class="q-prompt">${err.prompt}</p>
+          <div class="explain-box"><strong>Comentário:</strong> ${err.explain}</div>
+        </article>
+      `).join('');
+    }
+
+    function resolveError(qId) {
+      state.errors = state.errors.filter((e) => e.id !== qId);
+      state.xp += 10;
+      saveState();
+      syncAllViews();
+      showToast('Revisada! +10 XP');
+    }
+
+    // ==================== SIMULADO ====================
+    function startSim() {
+      const cfg = TRACK_CONFIG[state.user.track] || TRACK_CONFIG.hibrida;
+      const pool = cfg.banca !== 'ALL'
+        ? [...QUESTIONS.filter((q) => q.banca === cfg.banca), ...QUESTIONS.filter((q) => q.banca !== cfg.banca)]
+        : [...QUESTIONS];
+
+      state.simQuestions = pool.slice(0, 5);
+      state.simAnswers = {};
+      document.getElementById('sim-result').style.display = 'none';
+      document.getElementById('btn-finish-sim').style.display = 'inline-flex';
+      document.getElementById('sim-subtitle').textContent = `Bloco ativo (${state.simQuestions.length} questões) • ${cfg.label}`;
+      renderSim();
+    }
+
+    function renderSim() {
+      const cont = document.getElementById('sim-container');
+      if (state.simQuestions.length === 0) {
+        cont.innerHTML = `<div class="surface-card"><p style="font-size:0.86rem; color:var(--ink-muted);">Clique em <strong>Novo Bloco (5 Questões)</strong> para iniciar.</p></div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      cont.innerHTML = state.simQuestions.map((q, idx) => {
+        const chosen = state.simAnswers[q.id];
+        return `
+          <div class="q-card">
+            <div class="q-head">
+              <strong>Questão ${idx + 1} • ${q.disc} (${q.banca})</strong>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">${q.tema}</span>
+            </div>
+            <p class="q-prompt">${q.prompt}</p>
+            <div class="alt-list">
+              ${q.options.map((opt, oIdx) => `
+                <button type="button" class="alt-btn ${chosen === oIdx ? 'correct' : ''}" onclick="pickSimAnswer('${q.id}', ${oIdx})">
+                  <span class="alt-badge">${letters[oIdx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickSimAnswer(qId, oIdx) {
+      state.simAnswers[qId] = oIdx;
+      renderSim();
+    }
+
+    function finishSim() {
+      if (state.simQuestions.length === 0) return;
+      let hits = 0;
+      state.simQuestions.forEach((q) => {
+        if (state.simAnswers[q.id] === q.correct) {
+          hits += 1;
+        } else if (!state.errors.some((e) => e.id === q.id)) {
+          state.errors.unshift({ ...q });
+        }
+      });
+
+      const pct = Math.round((hits / state.simQuestions.length) * 100);
+      state.xp += hits * 10;
+      saveState();
+
+      const box = document.getElementById('sim-result');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <h3 style="font-size:1.5rem; color:var(--status-emerald);">Resultado: ${hits}/${state.simQuestions.length} (${pct}%)</h3>
+        <p style="font-size:0.86rem; margin-top:4px;">Você ganhou <strong>+${hits * 10} XP</strong>. Erros foram enviados para o Caderno de Erros.</p>
+      `;
+      document.getElementById('btn-finish-sim').style.display = 'none';
+      syncAllViews();
+    }
+
+    // ==================== APOSTILAS ====================
+    function renderGuides() {
+      document.getElementById('guide-selector-grid').innerHTML = GUIDES.map((g) => {
+        const active = g.id === state.activeGuideId;
+        return `
+          <button type="button" class="btn ${active ? 'btn-burgundy' : 'btn-outline'} btn-sm" style="justify-content:flex-start; text-align:left;" onclick="selectGuide('${g.id}')">
+            <span>${g.disc}: ${g.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const g = GUIDES.find((item) => item.id === state.activeGuideId) || GUIDES[0];
+      const rows = g.tabela.slice(1).map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+      document.getElementById('guide-content-card').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="badge badge-purple">${g.disc}</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openSenninhaChat('Explique ${g.title} passo a passo e faça uma pergunta de teste.')">
+            Perguntar ao Senninha
+          </button>
+        </div>
+        <h2>${g.title}</h2>
+        <p style="background:var(--surface-muted); padding:12px 14px; border-radius:10px; border-left:4px solid var(--accent-gold);">
+          <strong>Síntese:</strong> ${g.resumo}
+        </p>
+        <h3>Pontos Centrais</h3>
+        <ul>${g.pontos.map((p) => `<li>${p}</li>`).join('')}</ul>
+        <h3>Quadro Comparativo</h3>
+        <table class="guide-table">
+          <thead><tr><th>${g.tabela[0][0]}</th><th>${g.tabela[0][1]}</th><th>${g.tabela[0][2]}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function selectGuide(id) {
+      state.activeGuideId = id;
+      saveState();
+      renderGuides();
+      updateSenninhaContext();
+    }
+
+    function askSenninhaAboutCurrentGuide() {
+      const g = GUIDES.find((item) => item.id === state.activeGuideId) || GUIDES[0];
+      openSenninhaChat(`Faça um resumo rápido e uma pergunta de revisão sobre "${g.title}".`);
+    }
+
+    // ==================== OFICINA DE REDAÇÃO APRIMORADA ====================
+    function countWords(text) {
+      const clean = (text || '').trim();
+      if (!clean) return 0;
+      return clean.split(/\s+/).length;
+    }
+
+    function renderRepertorios() {
+      const grid = document.getElementById('repertorio-grid');
+      grid.innerHTML = REPERTORIOS.map((rep, idx) => `
+        <div class="repertorio-card">
+          <div>
+            <span class="badge badge-purple" style="margin-bottom:6px;">${rep.tag}</span>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--bg-burgundy); margin-bottom:4px;">${rep.cit}</div>
+            <p style="font-size:0.79rem; color:var(--ink-muted);">${rep.hook}</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" onclick="insertRepertorio(${idx})">+ Inserir no rascunho</button>
+        </div>
+      `).join('');
+    }
+
+    function insertRepertorio(idx) {
+      const rep = REPERTORIOS[idx];
+      if (!rep) return;
+      const pad = document.getElementById('essay-pad');
+      const prefix = pad.value.trim() ? pad.value.trim() + '\n\n' : '';
+      pad.value = `${prefix}${rep.hook} `;
+      onEssayChange();
+      showToast('Repertório inserido no rascunho.');
+    }
+
+    function insertEssaySkeleton() {
+      const pad = document.getElementById('essay-pad');
+      if (pad.value.trim() && !confirm('Substituir o rascunho atual por um esqueleto guiado?')) return;
+      pad.value =
+`[Introdução — Contextualização + Tese]
+A garantia do acesso equitativo à saúde e aos avanços biotecnológicos constitui um desafio central na sociedade contemporânea. Embora o direito à saúde seja previsto constitucionalmente, desigualdades socioeconômicas e entraves na gestão pública comprometem a universalidade desse atendimento e a democratização de novas terapias.
+
+[Desenvolvimento 1 — Gargalo Estrutural / Acesso]
+Em primeiro plano, observa-se a assimetria na distribuição de recursos diagnósticos, equipes médicas e tecnologias entre regiões e camadas sociais. Quando a rede pública enfrenta filas ou carência de infraestrutura, parcela da população fica vulnerável a diagnósticos tardios e à exclusão de inovações terapêuticas.
+
+[Desenvolvimento 2 — Dimensão Ética & Social]
+Ademais, o avanço acelerado da biotecnologia impõe dilemas éticos que exigem regulação transparente e educação científica. Sem fiscalização rigorosa e compromisso com o interesse coletivo, inovações biomédicas tendem a ampliar disparidades em vez de promover equidade sanitária.
+
+[Conclusão — Proposta de Intervenção]
+Portanto, medidas articuladas são indispensáveis para enfrentar o problema. Cabe ao Ministério da Saúde, em parceria com governos estaduais e instituições de ensino, ampliar o investimento em atenção primária, descentralizar serviços especializados e fortalecer protocolos éticos, por meio de orçamento dedicado e monitoramento de metas, a fim de assegurar acesso digno e equitativo à saúde e à biotecnologia.`;
+      onEssayChange();
+      showToast('Esqueleto guiado inserido.');
+    }
+
+    function onEssayChange() {
+      const pad = document.getElementById('essay-pad');
+      state.essayText = pad.value;
+      saveState();
+
+      const words = countWords(state.essayText);
+      const paras = state.essayText.trim()
+        ? state.essayText.trim().split(/\n\s*\n/).filter((p) => p.trim().length > 0)
+        : [];
+      const approxLines = Math.max(0, Math.ceil(words / 14));
+
+      document.getElementById('essay-metrics').textContent =
+        `${words} palavras • ${paras.length} parágrafos • ~${approxLines} linhas`;
+
+      const lower = state.essayText.toLowerCase();
+      const hasIntroAndDev = paras.length >= 3;
+      const hasConclusao = paras.length >= 4 || /\b(portanto|logo|dessa forma|assim|em suma|por fim)\b/.test(lower);
+      const hasIntervencao = /\b(cabe ao|ministério|governo|estado|sociedade|por meio de|mediante|a fim de|para que)\b/.test(lower);
+      const hasExtensao = words >= 140;
+
+      const checks = [
+        { ok: hasIntroAndDev, label: 'Estrutura em parágrafos (3+ blocos)' },
+        { ok: hasConclusao, label: 'Fechamento / conectivo conclusivo' },
+        { ok: hasIntervencao, label: 'Elementos de proposta de intervenção' },
+        { ok: hasExtensao, label: 'Densidade argumentativa (140+ palavras)' }
+      ];
+
+      document.getElementById('essay-live-checklist').innerHTML = checks.map((c) => `
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid ${c.ok ? '#bde3d1' : 'var(--border-soft)'}; background:${c.ok ? '#eef8f3' : 'var(--bg-cream)'}; color:${c.ok ? 'var(--status-emerald)' : 'var(--ink-muted)'}; font-weight:700;">
+          ${c.ok ? '&#10004;' : '&#9675;'} ${c.label}
+        </div>
+      `).join('');
+
+      document.getElementById('essay-diagnostics').innerHTML = `
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:10px;">
+          Diagnóstico objetivo do texto atual (${words} palavras):
+        </p>
+        <ul style="margin-left:18px; font-size:0.84rem; display:flex; flex-direction:column; gap:7px;">
+          <li><strong>Parágrafos identificados:</strong> ${paras.length} (ideal dissertativo: 4 parágrafos bem delimitados).</li>
+          <li><strong>Tese e argumentos:</strong> verifique se cada parágrafo de desenvolvimento apresenta um único argumento central ligado ao tema.</li>
+          <li><strong>Proposta de intervenção:</strong> confira se há agente, ação, meio/modo, finalidade/efeito e detalhamento sem ferir direitos humanos.</li>
+        </ul>
+        <div style="margin-top:12px; padding:11px 13px; border-radius:10px; background:var(--accent-gold-soft); font-size:0.81rem; color:#573c07;">
+          <strong>Dica prática:</strong> evite repetições de conectivos no início dos parágrafos e garanta que o repertório dialogue de fato com o argumento, sem ficar "solto".
+        </div>
+      `;
+    }
+
+    function saveEssayAction() {
+      state.essayText = document.getElementById('essay-pad').value;
+      state.xp += 20;
+      saveState();
+      renderDashboard();
+      showToast('Redação salva! +20 XP');
+    }
+
+    function reviewEssayWithSenninha() {
+      const words = countWords(state.essayText);
+      const prompt = words > 15
+        ? `Avalie meu rascunho de redação (${words} palavras) e aponte o que posso melhorar em estrutura, repertório e intervenção:\n"${state.essayText.slice(0, 600)}"`
+        : 'Me dê um roteiro objetivo para estruturar uma redação dissertativa sobre acesso à saúde e biotecnologia.';
+      openSenninhaChat(prompt);
+    }
+
+    // ==================== CRONOGRAMA & POMODORO ====================
+    function renderRoutine() {
+      document.getElementById('routine-checklist').innerHTML = ROUTINE_ITEMS.map((item) => {
+        const done = !!state.routineDone[item.id];
+        return `
+          <label style="display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border-soft); border-radius:10px; background:${done ? '#eef8f3' : '#fff'}; cursor:pointer; font-size:0.85rem;">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleRoutine('${item.id}')" />
+            <span style="${done ? 'text-decoration:line-through; color:var(--ink-muted);' : ''}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('pomo-done-count').textContent = state.pomoDone;
+    }
+
+    function toggleRoutine(id) {
+      state.routineDone[id] = !state.routineDone[id];
+      if (state.routineDone[id]) {
+        state.xp += 10;
+        showToast('Item concluído! +10 XP');
+      }
+      saveState();
+      renderRoutine();
+      renderDashboard();
+    }
+
+    function updatePomoClock() {
+      const m = String(Math.floor(state.pomoSeconds / 60)).padStart(2, '0');
+      const s = String(state.pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-clock').textContent = `${m}:${s}`;
+    }
+
+    function togglePomo() {
+      if (state.pomoRunning) {
+        clearInterval(pomoInterval);
+        state.pomoRunning = false;
+        showToast('Temporizador pausado.');
+        return;
+      }
+      state.pomoRunning = true;
+      showToast('Foco iniciado.');
+      pomoInterval = setInterval(() => {
+        if (state.pomoSeconds > 0) {
+          state.pomoSeconds -= 1;
+          updatePomoClock();
+        } else {
+          clearInterval(pomoInterval);
+          state.pomoRunning = false;
+          state.pomoDone += 1;
+          state.xp += 25;
+          saveState();
+          renderRoutine();
+          renderDashboard();
+          showToast('Ciclo concluído! +25 XP');
+        }
+      }, 1000);
+    }
+
+    function setPomo(mins) {
+      clearInterval(pomoInterval);
+      state.pomoRunning = false;
+      state.pomoSeconds = mins * 60;
+      updatePomoClock();
+    }
+
+    // ==================== BACKUP JSON ====================
+    function exportStateJSON() {
+      const payload = JSON.stringify({
+        version: 'v360-merged',
+        exportedAt: new Date().toISOString(),
+        data: {
+          user: state.user,
+          xp: state.xp,
+          answered: state.answered,
+          errors: state.errors,
+          bancaFilter: state.bancaFilter,
+          activeGuideId: state.activeGuideId,
+          essayText: state.essayText,
+          routineDone: state.routineDone,
+          pomoDone: state.pomoDone
+        }
+      }, null, 2);
+      document.getElementById('json-backup-box').value = payload;
+      showToast('Backup JSON gerado.');
+    }
+
+    function importStateJSON() {
+      const raw = document.getElementById('json-backup-box').value.trim();
+      if (!raw) return showToast('Cole um JSON válido primeiro.');
+      try {
+        const obj = JSON.parse(raw);
+        const d = obj.data || obj;
+        if (d.user) state.user = { ...state.user, ...d.user };
+        if (typeof d.xp === 'number') state.xp = d.xp;
+        if (d.answered) state.answered = d.answered;
+        if (Array.isArray(d.errors)) state.errors = d.errors;
+        if (d.bancaFilter) state.bancaFilter = d.bancaFilter;
+        if (d.activeGuideId) state.activeGuideId = d.activeGuideId;
+        if (typeof d.essayText === 'string') state.essayText = d.essayText;
+        if (d.routineDone) state.routineDone = d.routineDone;
+        if (typeof d.pomoDone === 'number') state.pomoDone = d.pomoDone;
+        saveState();
+        syncAllViews();
+        showToast('Backup restaurado com sucesso!');
+      } catch (_) {
+        showToast('JSON inválido.');
+      }
+    }
+
+    // ==================== CHAT DO SENNINHA ====================
+    function toggleSenninhaChat() {
+      state.chatOpen = !state.chatOpen;
+      document.getElementById('senninha-drawer').classList.toggle('open', state.chatOpen);
+      updateSenninhaContext();
+      renderChatMessages();
+    }
+
+    function openSenninhaChat(initialPrompt) {
+      state.chatOpen = true;
+      document.getElementById('senninha-drawer').classList.add('open');
+      updateSenninhaContext();
+      renderChatMessages();
+      if (initialPrompt) {
+        sendSenninhaPrompt(initialPrompt);
+      }
+    }
+
+    function updateSenninhaContext() {
+      const cfg = TRACK_CONFIG[state.user.track] || TRACK_CONFIG.hibrida;
+      const guide = GUIDES.find((g) => g.id === state.activeGuideId) || GUIDES[0];
+      const tag = document.getElementById('senninha-context-tag');
+      if (!tag) return;
+      if (state.screen !== 'app') {
+        tag.textContent = `${cfg.short} • Tela: ${state.screen}`;
+      } else if (state.section === 'biblioteca') {
+        tag.textContent = `${cfg.short} • ${guide.title}`;
+      } else {
+        tag.textContent = `${cfg.short} • ${state.section}`;
+      }
+    }
+
+    function updateSenninhaBubble() {
+      const bubble = document.getElementById('senninha-bubble');
+      if (!bubble) return;
+      const tips = {
+        painel: 'Oi! Quer que eu indique o próximo passo na sua trilha?',
+        ligas: 'Precisa de uma dica sem entregar o gabarito?',
+        erros: 'Vamos revisar os erros para não repetir na prova?',
+        simulados: 'Foco no ritmo! Quer estratégia para resolver com calma?',
+        biblioteca: 'Quer resumo rápido ou uma pergunta de teste sobre esta apostila?',
+        redacao: 'Quer revisar tese, repertório ou proposta de intervenção?',
+        cronograma: 'Pronto para um bloco de estudo focado?'
+      };
+      bubble.textContent = tips[state.section] || tips.painel;
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('senninha-messages');
+      if (!box) return;
+      box.innerHTML = state.chatHistory.map((m) => `
+        <div class="msg-bubble ${m.role === 'user' ? 'msg-user' : 'msg-ia'}">${m.text}</div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateSenninhaResponse(userText) {
+      const lower = userText.toLowerCase();
+      const cfg = TRACK_CONFIG[state.user.track] || TRACK_CONFIG.hibrida;
+      const guide = GUIDES.find((g) => g.id === state.activeGuideId) || GUIDES[0];
+      const words = countWords(state.essayText);
+
+      if (lower.includes('dica') || lower.includes('gabarito')) {
+        return `Vamos por etapas sem entregar a resposta direta:\n1) Identifique o processo ou grandeza central pedido pelo enunciado.\n2) Descarte alternativas que contradizem a base teórica ou o cenário.\n3) Conecte com a sua trilha (${cfg.short}).\n\nQual ponto do enunciado te gerou mais dúvida?`;
+      }
+
+      if (lower.includes('redação') || lower.includes('redacao') || lower.includes('rascunho') || lower.includes('intervenção')) {
+        return `Sobre a Oficina de Redação (rascunho atual: ${words} palavras):\n• Garanta uma tese clara na introdução com dois eixos argumentativos.\n• No desenvolvimento, conecte o repertório ao argumento com explicação própria, não apenas citação.\n• Na conclusão, apresente agente, ação, meio/modo, efeito e detalhamento.\n\nQuer que eu sugira uma tese ou revise um parágrafo específico?`;
+      }
+
+      if (lower.includes('testar') || lower.includes('pergunta') || lower.includes('quiz')) {
+        return `Pergunta de revisão (${guide.disc} — ${guide.title}):\n${guide.pontos[0].replace(/<[^>]+>/g, '')}\n\nExplique com suas palavras por que esse mecanismo é essencial para a homeostase ou equilíbrio do sistema.`;
+      }
+
+      if (lower.includes('etapas') || lower.includes('resumo') || lower.includes('explic')) {
+        return `Resumo em etapas (${guide.title}):\n1. Conceito-base: ${guide.resumo}\n2. Ponto-chave: ${guide.pontos[0].replace(/<[^>]+>/g, '')}\n\nQuer que eu detalhe algum ponto ou gere uma questão prática?`;
+      }
+
+      return `Estou acompanhando você na ${cfg.short} (apostila em foco: ${guide.title}).\nPosso te ajudar com uma dica sem gabarito, explicação por etapas, pergunta de teste ou revisão de redação. O que você prefere agora?`;
+    }
+
+    function sendSenninhaPrompt(preset) {
+      const input = document.getElementById('senninha-input');
+      const text = (typeof preset === 'string' ? preset : input.value).trim();
+      if (!text) return;
+
+      state.chatHistory.push({ role: 'user', text });
+      state.chatHistory.push({ role: 'ia', text: generateSenninhaResponse(text) });
+
+      if (!preset && input) input.value = '';
+      renderChatMessages();
+    }
+
+    function handleSenninhaSubmit(e) {
+      e.preventDefault();
+      sendSenninhaPrompt();
+      return false;
+    }
+
+    function syncAllViews() {
+      renderDashboard();
+      renderBancaFilterBar();
+      renderQuestions();
+      renderErrors();
+      renderSim();
+      renderGuides();
+      renderRepertorios();
+      const pad = document.getElementById('essay-pad');
+      if (pad && pad.value !== state.essayText) {
+        pad.value = state.essayText;
+      }
+      onEssayChange();
+      renderRoutine();
+      updatePomoClock();
+      updatePathwayUI();
+      updateSenninhaContext();
+      updateSenninhaBubble();
+    }
+
+    document.getElementById('app-sidebar-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (btn && btn.dataset.sec) {
+        switchSection(btn.dataset.sec);
+      }
+    });
+
+    loadState();
+    syncAllViews();
+  </script>
+</body>
+</html>
