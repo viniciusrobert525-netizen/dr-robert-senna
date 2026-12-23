@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c451">
+  <title>Macaco sem paciência</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #f5c451;
+      font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+      color: #34221b;
+    }
+    main {
+      width: min(100vw, 760px);
+      padding: 22px;
+      text-align: center;
+    }
+    svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 0 rgba(85, 52, 20, .12)); }
+    h1 {
+      margin: 8px 0 0;
+      font-size: clamp(1.6rem, 6vw, 3rem);
+      font-weight: 950;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+    }
+    p { margin: 5px 0 0; font-size: clamp(.85rem, 2.5vw, 1rem); opacity: .7; }
+  </style>
+</head>
+<body>
+  <main aria-label="Ilustração de um macaco fazendo um gesto ofensivo">
+    <svg viewBox="0 0 640 600" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="title">Macaco fazendo dedo do meio</title>
+      <desc id="desc">Um macaco marrom sorrindo de lado, com a mão levantada e o dedo do meio estendido.</desc>
+      <!-- fundo decorativo -->
+      <circle cx="320" cy="285" r="230" fill="#ffe38c"/>
+      <path d="M92 176l13 27 30 4-22 20 6 30-27-15-27 15 6-30-22-20 30-4z" fill="#fff4c6" opacity=".8"/>
+      <path d="M523 340l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#fff4c6" opacity=".8"/>
+      <!-- corpo -->
+      <path d="M218 505c5-81 41-119 102-119s97 38 102 119c-47 41-157 41-204 0z" fill="#8c4d2d" stroke="#34221b" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M258 505c4-52 27-82 62-82s58 30 62 82c-34 24-90 24-124 0z" fill="#d99557"/>
+      <!-- orelhas -->
+      <circle cx="177" cy="253" r="60" fill="#8c4d2d" stroke="#34221b" stroke-width="9"/>
+      <circle cx="463" cy="253" r="60" fill="#8c4d2d" stroke="#34221b" stroke-width="9"/>
+      <circle cx="179" cy="255" r="31" fill="#e9a176"/>
+      <circle cx="461" cy="255" r="31" fill="#e9a176"/>
+      <!-- cabeça -->
+      <path d="M205 183c0-73 48-117 115-117s115 44 115 117v102c0 82-51 135-115 135s-115-53-115-135z" fill="#9c5a34" stroke="#34221b" stroke-width="9"/>
+      <!-- topete -->
+      <path d="M267 83c-18-34 10-55 28-39 13-32 48-26 47 3 31-22 55 4 38 30-28-14-78-12-113 6z" fill="#34221b" stroke="#34221b" stroke-width="6" stroke-linejoin="round"/>
+      <!-- focinho -->
+      <path d="M224 270c0-54 37-81 96-81s96 27 96 81c0 71-43 110-96 110s-96-39-96-110z" fill="#f1bd83"/>
+      <!-- olhos e sobrancelhas -->
+      <path d="M242 216c14-12 34-13 49-3M349 213c15-10 35-9 49 3" fill="none" stroke="#34221b" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="267" cy="242" rx="8" ry="12" fill="#34221b"/>
+      <ellipse cx="372" cy="242" rx="8" ry="12" fill="#34221b"/>
+      <!-- nariz -->
+      <ellipse cx="320" cy="278" rx="31" ry="21" fill="#34221b"/>
+      <ellipse cx="310" cy="273" rx="6" ry="4" fill="#79503c"/>
+      <ellipse cx="330" cy="273" rx="6" ry="4" fill="#79503c"/>
+      <!-- sorriso maroto -->
+      <path d="M276 316c19 27 70 34 94 0" fill="none" stroke="#34221b" stroke-width="8" stroke-linecap="round"/>
+      <path d="M296 323l8 1-4 12zM342 324l8-2-3 13z" fill="#fff5df"/>
+      <!-- braço levantado atrás da mão -->
+      <path d="M393 423c37-17 55-48 68-76l35 18c-10 50-37 93-87 113z" fill="#9c5a34" stroke="#34221b" stroke-width="9" stroke-linejoin="round"/>
+      <!-- punho e mão: dedo médio estendido -->
+      <path d="M424 373c-5-14 1-26 13-30 10-4 20 2 23 13l5 19 3-96c1-16 11-25 23-24 13 1 20 11 19 26l-2 91 11-49c4-15 15-21 27-17 12 4 17 16 12 31l-17 58c-8 28-28 44-58 43l-32-1c-25-1-42-17-45-40l-3-24c-2-15 5-25 18-27z" fill="#bc7548" stroke="#34221b" stroke-width="9" stroke-linejoin="round"/>
+      <!-- vincos nos dedos -->
+      <path d="M463 342l1 17M506 350l-1 18M545 366l-5 16" fill="none" stroke="#82482f" stroke-width="5" stroke-linecap="round"/>
+      <!-- punho da camisa -->
+      <path d="M427 415c12 12 29 17 47 17l-3 30c-23 0-43-8-59-24z" fill="#f6e7bd" stroke="#34221b" stroke-width="8" stroke-linejoin="round"/>
+      <!-- rabinho -->
+      <path d="M229 476c-52 21-57 69-23 79 24 7 40-13 32-28-5-10-19-9-22 0" fill="none" stroke="#34221b" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <h1>Hoje não, chefe.</h1>
+    <p>Um macaquinho com opiniões fortes.</p>
+  </main>
+</body>
+</html>
